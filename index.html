@@ -230,9 +230,9 @@ a{color:var(--blue)}
 </div></section>
 
 <section id="light"><div class="w">
-<span class="tag">2a · Observer measurements</span>
+<span class="tag">1 · Substrate</span>
 <h2>Light rings in the same chords at every level</h2>
-<p>The screen field lives on the faces around the corners of a sphere, 10·4<sup>L</sup> + 2 of them. Its tones come in multiplets of 3, 5, 3, 4, 5, 4 and 3 modes at every level, the pattern of an icosahedral drum. Measured in units of c/a they converge as 4<sup>−L</sup> to the tones of the continuum surface, so in hertz each level halves them.</p>
+<p>The law declares a wave on the faces around the corners of a sphere, 10·4<sup>L</sup> + 2 of them. Its tones come in multiplets of 3, 5, 3, 4, 5, 4 and 3 modes at every level, the pattern of an icosahedral drum. Measured in units of c/a they converge as 4<sup>−L</sup> to the tones of the continuum surface, so in hertz each level halves them. The declared wave has no mass term, so its tones are those of a massless field. Whether observers record it as photons is open: that takes light arriving in whole quanta of energy ħω, two polarizations, emission and absorption by charges, and one speed on the observers' own clocks.</p>
 <div class="figs" id="lfigs"></div>
 <div class="chart" id="c-lines"><h4>Spectral lines of the five computed spheres</h4><p class="sub">Every mode of the screen field below 4.6 c/a. Taller lines hold more modes. The named multiplets of the Bernhard Mueller Universe label the top row.</p></div>
 <div class="scroll"><table id="ltable"></table></div>
@@ -476,7 +476,7 @@ function p202(){const u=U(202),K=D.constants,b=D.bernon,E0=E0x(),LY=9.4607e15;
  const reach=r=>r?`reach ${num(r.v[0],3)} homes = ${num(r.v[0]*H,3)} ℓ<sub>P</sub> (Level ${r.L})`:'–';
  const frac=r=>r?`${sci(r.v[0]*H/u.a,2)} of the horizon radius`:'–';
  const ex=[
-  ['Light','the screen field on the faces','0','spreads at the front speed; massless',`lowest tone ${D.tones.fit[0].limit.toFixed(4)} c/a, near the √2 c/a of a round sphere`,`${sci(u.f,3)} Hz, ${sci(u.EGeV,2)} GeV`,'Photons are massless.'],
+  ['Light','the wave the law declares on the faces of the screen','0','massless by its declaration; whether it comes in quanta that charges emit and absorb is open',`lowest tone ${D.tones.fit[0].limit.toFixed(4)} c/a, near the √2 c/a of a round sphere`,`${sci(u.f,3)} Hz`,'Photons are massless quanta of energy ħω with two polarizations.'],
   [N1.sp[4],'released neutral single U','0',`moves freely, mean speed ${b.speeds['8'].mean.toFixed(2)} c`,`${E0.toFixed(2)} E<sub>P</sub> = ${sci(E0*K.E_P_GeV,3)} GeV, ${num(E0*K.m_P_kg*1e9,3)} μg; Compton length ${num(1/E0,3)} ℓ<sub>P</sub>`,`rings ${sci(E0*u.a/3,2)} times before the horizon takes it`,'No particle of Planck mass is known.'],
   ['Third '+N1.sp[1].split(' ')[1]+'s','released triplet Tα, Tβ or Tγ','+1/3','held near its launch by the electric string',reach(tr),frac(tr),'Quarks carry thirds of e, come in three colours and are never seen alone.'],
   [N1.sp[5],'released charged single L','−1','held near its launch',reach(lr),frac(lr),'The electron carries −1, moves freely and weighs 4.2×10⁻²³ of the Planck mass.'],
@@ -484,14 +484,14 @@ function p202(){const u=U(202),K=D.constants,b=D.bernon,E0=E0x(),LY=9.4607e15;
   [N1.pair,'U and L of one strict birth','−1','comes apart: the Bernon leaves','','',''],
   ['Charged groups','Tα+Tβ, Tα+Tβ+Tγ, Tα+L','+2/3, +1, −2/3','each member held near its launch','–','','']];
  $('#p202ex').innerHTML=`<thead><tr><th>Excitation</th><th class="t">What it is</th><th>Charge (e)</th><th class="t">Under the law's release</th><th class="t">Rest energy or size</th><th class="t">On the Level 202 sphere</th><th class="t">Our universe, for comparison</th></tr></thead><tbody>${ex.map(r=>`<tr><td>${esc(r[0])}</td><td class="t">${r[1]}</td><td>${r[2]}</td><td class="t">${r[3]}</td><td class="t">${r[4]}</td><td class="t">${r[5]}</td><td class="t">${r[6]}</td></tr>`).join('')}</tbody>`;
- $('#p202sum').innerHTML=`<b>What the computed spheres decide for Level 202.</b> Light is massless and the Bernon moves freely with a rest energy near the Planck energy on every computed sphere, so the observers of the Level 202 sphere record both. Every charged excitation stays within a few dozen homes of its launch on a line sector, where its field runs along the line; for that reader the runs exclude a free charged mover. In our universe the electron and the proton move freely and weigh 4×10⁻²³ and 8×10⁻²⁰ of the Planck mass. Whether the reconstruction of the whole screen in three dimensions, where the field can spread, frees the charges and gives them such rest energies is the open question these runs leave. The last column describes our universe for comparison and identifies no excitation with a particle of the Standard Model.`}
+ $('#p202sum').innerHTML=`<b>What the computed spheres decide for Level 202.</b> The Bernon moves freely with a rest energy near the Planck energy on every computed sphere, so the observers of the Level 202 sphere record it. Light on these spheres is the wave that the law declares on the faces of the screen. Its tones are those of a massless field because the declared wave has no mass term. Whether observers record it as photons, quanta of energy ħω with two polarizations that charges emit and absorb, is open. Every charged excitation stays within a few dozen homes of its launch on a line sector, where its field runs along the line; for that reader the runs exclude a free charged mover. In our universe the electron and the proton move freely and weigh 4×10⁻²³ and 8×10⁻²⁰ of the Planck mass. Whether the reconstruction of the whole screen in three dimensions, where the field can spread, frees the charges and gives them such rest energies is the open question these runs leave. The last column describes our universe for comparison and identifies no excitation with a particle of the Standard Model.`}
 
 function spectrum(){const host=$('#extable');if(!X){host.innerHTML='<tbody><tr><td>The excitation records could not be loaded.</td></tr></tbody>';return}
  const tr=heldRef('Ta'),lr=heldRef('L'),E0=E0x();
  const rows=[
   ['Cell states V, T, U, L, D','a cell\'s label','1','0, +1/3, 0, −1, −1','stays in its cell','never moves','–','–','–','substrate record'],
   ['Formations','cells joined by strict links','1','varies','stays put','never moves','–','–','–','substrate record'],
-  ['Light','the screen field on the faces','2a','0','–','spreads at the front speed','massless','Level 1','–','a massless field'],
+  ['Light','the wave the law declares on the faces','1','0','–','spreads at the front speed','massless by its declaration','Level 1','–','a declared massless wave; photons open'],
   [N1.sp[4],'released U','2a','0','yes',`freely, mean ${D.bernon.speeds['8'].mean.toFixed(2)} c`,`${E0.toFixed(2)} E<sub>P</sub>`,'Level 2','two panels of observers agree on its velocity (Level 4)','particle candidate'],
   ['Third '+N1.sp[1].split(' ')[1]+'s','released Tα, Tβ or Tγ','2a','+1/3','yes','held',tr?`reach ${num(tr.v[0],3)} homes`:'–','Level 5','open','held charge'],
   [N1.sp[5],'released L','2a','−1','yes','held',lr?`reach ${num(lr.v[0],3)} homes`:'–','Level 2','open','held charge'],
@@ -637,10 +637,10 @@ function sheet(L){const u=U(L),m=MEAS[L],K=D.constants,cen=D.census[L],cs=D.caus
    ['Largest formation',`${num(u.kmax,3)} members${ms(kmeas)}`],
    ['Longest repair chain',`${u.chain==null?'–':num(u.chain,3)} events${ms(cs&&cs.longest_chain)}`],
    ['Conflict depth',`${num(u.conflict,3)}${ms(cen&&cen.conflict_depth)}`]]],
-  ['Light · 2a',[
-   ['Lowest tone of the screen field',`${u.tone.toFixed(5)} c/a = ${sci(u.f,3)} Hz${ms(T&&T.lowest[0],v=>v.toFixed(5)+' c/a')}`],
-   ['Its photon energy',`${sci(u.EGeV,3)} GeV`],
-   ['Thermal photons in the field at the horizon temperature',sci(D.tones.thermal_limit,3)]]],
+  ['Light · 1',[
+   ['Lowest tone of the declared face wave',`${u.tone.toFixed(5)} c/a = ${sci(u.f,3)} Hz${ms(T&&T.lowest[0],v=>v.toFixed(5)+' c/a')}`],
+   ['ħω of that tone, if the wave comes in quanta',`${sci(u.EGeV,3)} GeV`],
+   ['Quanta at the horizon temperature, if the wave is a Bose field',sci(D.tones.thermal_limit,3)]]],
   ['Excitations · 2a',[
    ['Held charges, reach on line sectors',`triplet ${exReach('Ta',L)} homes; charged single ${exReach('L',L)} homes`],
    ['The Bernon: rest energy, the same on every level',`${b.E0_EP.toFixed(3)} E<sub>P</sub> = ${sci(b.E0_GeV,3)} GeV, mass ${num(b.mass_ug,3)} μg`],
@@ -679,7 +679,7 @@ function particles(){const c=D.census['202'];const fr=c.frac;
 /* light */
 function light(){const T=D.tones,H=D.horizon,C0=D.constants;
  const f=L=>T.levels[L].lowest[0]*C0.c/H[L].a_m/(2*Math.PI);
- $('#lfigs').innerHTML=[[T.fit[0].limit.toFixed(4)+' c/a','limit of the lowest tone'],[sci(f('1'),2)+' Hz','lowest tone of the Bernhard Mueller Universe'],[T.settled_ratio['8'].toFixed(2)+'×','tones after the pass, against the bare sphere (Level 8)'],[sci(T.thermal_limit,3),'thermal photons in the field at the horizon temperature']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
+ $('#lfigs').innerHTML=[[T.fit[0].limit.toFixed(4)+' c/a','limit of the lowest tone'],[sci(f('1'),2)+' Hz','lowest tone of the Bernhard Mueller Universe'],[T.settled_ratio['8'].toFixed(2)+'×','tones after the pass, against the bare sphere (Level 8)'],[sci(T.thermal_limit,3),'quanta at the horizon temperature, if the wave is a Bose field']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
  const host=$('#c-lines');host.insertAdjacentHTML('beforeend','<svg role="img" aria-label="Spectral lines"></svg><div class="tip"></div>');const svg=host.querySelector('svg');
  const ls=['1','2','3','4','8'];
  const draw=()=>{const W=svg.clientWidth||host.clientWidth;if(!W)return;const rowH=46,top=40,H=top+rowH*ls.length+30,ml=70,mr=14,X=v=>ml+(v/4.6)*(W-ml-mr);let s='';
@@ -692,7 +692,7 @@ function light(){const T=D.tones,H=D.horizon,C0=D.constants;
  function groups(L){const all=L==='1'?T.all1:T.levels[L].lowest;const out=[];for(const v of all){const g=out.find(o=>Math.abs(o[0]-v)<2e-3);if(g)g[1]++;else out.push([v,1])}return out}
  new ResizeObserver(draw).observe(host);
  const rows=ls.map(L=>{const w=T.levels[L].lowest[0],fz=f(L),E=fz*2*Math.PI*C0.t_P*C0.E_P_GeV;return [L,T.levels[L].faces.toLocaleString('en-US'),w.toFixed(4),sci(fz,3),sci(E,3),T.settled_ratio[L].toFixed(3)]});
- $('#ltable').innerHTML=`<thead><tr><th>Level</th><th>Faces</th><th>Lowest tone (c/a)</th><th>Frequency (Hz)</th><th>Photon energy (GeV)</th><th>After the pass (×)</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ $('#ltable').innerHTML=`<thead><tr><th>Level</th><th>Faces</th><th>Lowest tone (c/a)</th><th>Frequency (Hz)</th><th>ħω (GeV)</th><th>After the pass (×)</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
  const li=D.light;
  $('#ctable').innerHTML=`<thead><tr><th>Convention</th><th>Screen field</th><th>Released Bernon front</th><th>What it fixes</th></tr></thead><tbody>
 <tr><td>c is the speed of the field's long waves</td><td>c</td><td>not fixed by this choice</td><td>one step lasts ${li.step_tp.toFixed(3)} t<sub>P</sub> = ${sci(li.step_s,3)} s</td></tr>
@@ -805,7 +805,7 @@ function premises(){const rows=[
  ['Shares, births, formations','1','Records of the law: Levels 1 to 4 recomputed exactly, Levels 2 to 13 settled again by the law (Levels 8 and 10 equal the archive byte for byte; Level 13 counted by stream, without formations), the Level 202 slice from the archive.','The charge table is a declared piece of the law.'],
  ['Settling-pass causal set','1','Owner chains of the enrolled contacts in the records.','The conflict depth is the grading the archive stores.'],
  ['Horizon radius, temperature, entropy','2b','N cells times P⋆ Planck areas per cell, read as a de Sitter horizon.','De Sitter is proved given a ruler and a clock; that these are the instruments\' own awaits proof. Level 202 is OPH\'s hypothesis for our universe.'],
- ['Light tones','2a','The screen field\'s step on each sphere\'s faces, all contacts enrolled, and the settled sphere with merged faces.','The field step (h = 1/3) is declared.'],
+ ['Light tones','1','The declared field step on each sphere\'s faces, all contacts enrolled, and the settled sphere with merged faces.','The field step (h = 1/3) is declared, so its masslessness is built in. ħω and the thermal count assume Bose quanta. Photons, with two polarizations and emission by charges, are open.'],
  ['Speed of light in seconds','2a','One step, one round or one record set to the Planck time.','A choice of unit; the record clock gives two different speeds.'],
  ['Bernon motion, speeds, inertia','1 and 2a','One single released by hand on lines of enrolled contacts, served in the sealed order.','The release is supplied; free motion by the law\'s own process is open.'],
  ['Rest energy and mass','2a','Inertia times the cone squared, with the cone as c and one count per Planck time.','Its band is Galilean (top speed 0.71 c), so the rest energy is the one its inertia implies.'],
