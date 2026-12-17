@@ -85,11 +85,26 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);font-size:14px;color
 footer p{max-width:90ch}
 a{color:var(--blue)}
 .load{font-size:14px;color:var(--mute);min-height:1.5em}
+.unilist{margin-top:14px;border-top:1px solid var(--line)}
+.uni{border-bottom:1px solid var(--line);margin:0}
+.uni>summary{display:grid;grid-template-columns:5.2em minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,1fr) 6.6em;gap:2px 14px;align-items:baseline;padding:9px 4px;color:var(--ink);font-size:14px;min-height:44px;list-style:none}
+.uni>summary::-webkit-details-marker{display:none}
+.uni>summary b{font-weight:700}
+.uni>summary small{display:block;color:var(--mute);font-size:12.5px}
+.uni[open]>summary{background:var(--soft)}
+.badge{justify-self:end;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.badge.m{border-color:var(--blue);color:var(--blue)}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px 34px;padding:8px 4px 20px}
+.sheet h5{margin:10px 0 6px;font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.sheet dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5px 14px;font-size:14px}
+.sheet dt{color:var(--mute)}.sheet dd{margin:0;font-variant-numeric:tabular-nums}
+.sheet dd i{font-style:normal;color:var(--blue)}
+@media(max-width:760px){.uni>summary{grid-template-columns:4.6em minmax(0,1fr) auto}.uni>summary .hide-s{display:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top"><div class="w"><nav class="scroll" aria-label="Sections">
-<a href="#predict">Predictions</a><a href="#universes">Horizons</a><a href="#particles">Particles</a><a href="#light">Light</a><a href="#bernon">The Bernon</a><a href="#causal">Causal sets</a><a href="#observers">Observers</a><a href="#names">Names</a><a href="#premises">Premises</a>
+<a href="#predict">Predictions</a><a href="#universes">Horizons</a><a href="#all">All universes</a><a href="#particles">Particles</a><a href="#light">Light</a><a href="#bernon">The Bernon</a><a href="#causal">Causal sets</a><a href="#observers">Observers</a><a href="#names">Names</a><a href="#premises">Premises</a>
 </nav></div></header>
 
 <main>
@@ -143,6 +158,18 @@ a{color:var(--blue)}
 <h2>Each level doubles the horizon radius</h2>
 <p>Read as a de Sitter universe, a sphere of N cells has a horizon of area N·P<sub>⋆</sub>ℓ<sub>P</sub>², with P<sub>⋆</sub> = 1.631 Planck areas per cell. That fixes its radius a, its Gibbons–Hawking temperature ħc/(2πak<sub>B</sub>), its cosmological constant 3/a² and its entropy, P<sub>⋆</sub>/4 nats per cell. The Bernhard Mueller Universe is 3.2 Planck lengths in radius, glows at 7.0×10³⁰ K and holds 47 bits. The Level 202 sphere, OPH's hypothesis for our universe, has a radius of 1.67×10²⁶ m, 17.7 billion light years.</p>
 <div class="scroll"><table id="htable"></table></div>
+<h3>Three clocks</h3>
+<p><b>Light crossing.</b> Light crosses the radius in a/c, and in the de Sitter reading distances between free bodies double every ln 2 · a/c. The expansion rate is H = c/a.</p>
+<p><b>The bulk clock.</b> An observer that watches for a duration 2R holds the ball of radius R around itself. The whole ball out to the horizon takes 2a/c.</p>
+<p><b>The observer's own clock.</b> A clock is what an observer builds from its own records, one record per Planck tick. Version r of its journal holds the homes within r enrolled contacts. After about 5.90 · 2<sup>L</sup> versions, 3.66 a/c, the journal holds every home of its sphere. That is how long an observer that persists through the whole universe records until its journal holds the whole universe. Levels 1 to 4 measure it; larger levels follow the trend.</p>
+</div></section>
+
+<section id="all"><div class="w">
+<span class="tag">2b · Consensus universe</span><span class="tag">Trends</span>
+<h2>Every universe from Level 1 to Level 220</h2>
+<p>Each level splits every cell into four and doubles the horizon radius. Open a level for its horizon, expansion, clocks, particles, light and Bernon in SI units. Levels 1 to 4, 8 and 10 are computed spheres and the Level 202 slice comes from the archived run of the full sphere; there the measured value stands beside the trend. Every other level is a prediction of the trends.</p>
+<div class="controls"><label>Go to level <input type="number" id="u-go" min="1" max="220" value="202" inputmode="numeric"></label><button id="u-open" type="button">Open</button><button id="u-meas" type="button">Open the measured levels</button><button id="u-close" type="button">Close all</button></div>
+<div id="unilist" class="unilist"></div>
 </div></section>
 
 <section id="particles"><div class="w">
@@ -354,7 +381,7 @@ async function main(){
  const [d,s]=await Promise.all([getJSON('data.json'),getJSON('spheres.json')]);D=d;
  for(const k of Object.keys(s))G[k]=prep(s[k]);
  $('#load').textContent='';resolve();
- hero();predictions();horizons();particles();light();bernon();causal();journal();observers();namesSection();premises();
+ hero();predictions();horizons();allUniverses();particles();light();bernon();causal();journal();observers();namesSection();premises();
 }
 main().catch(e=>{$('#load').textContent='The records could not be loaded: '+e.message});
 
@@ -411,9 +438,68 @@ function predictions(){const P=D.predictions,p202=P.find(p=>p.level===202);
  const meas={10:{lf:'6',dep:'69'},202:{lf:'7 (slice)',dep:'78 (slice)'}};
  $('#ptable').innerHTML=`<thead><tr><th>Level</th><th>Radius</th><th>Temperature</th><th>Lowest tone</th><th>Bernon Q</th><th>Largest formation</th><th>Longest repair chain</th><th>Conflict depth</th><th>Journal versions to seal</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.level}</td><td>${sci(p.a_m)} m</td><td>${sci(p.T_K)} K</td><td>${sci(p.tone_hz)} Hz</td><td>${sci(p.Q)}</td><td>${num(p.largest_formation,3)}${meas[p.level]?' · '+meas[p.level].lf:''}</td><td>${num(p.material_height,3)}</td><td>${num(p.conflict_depth,3)}${meas[p.level]?' · '+meas[p.level].dep:''}</td><td>${sci(p.seal_versions)}</td></tr>`).join('')}</tbody>`}
 
-/* horizons */
-function horizons(){const H=D.horizon,ls=['1','2','3','4','5','6','7','8','9','10','202'];
- $('#htable').innerHTML=`<thead><tr><th>Level</th><th>Cells</th><th>Radius (ℓ<sub>P</sub>)</th><th>Radius (m)</th><th>Temperature (K)</th><th>Entropy (bits)</th><th>Λ (m⁻²)</th><th>Light crossing a/c (s)</th></tr></thead><tbody>${ls.map(L=>{const h=H[L];return `<tr><td>${L}</td><td>${h.cells<1e7?h.cells.toLocaleString('en-US'):sci(h.cells,3)}</td><td>${sci(h.a_lp,3)}</td><td>${sci(h.a_m,3)}</td><td>${sci(h.T_K,2)}</td><td>${sci(h.S_bits,3)}</td><td>${sci(h.Lambda_m2,3)}</td><td>${sci(h.crossing_s,3)}</td></tr>`}).join('')}</tbody>`}
+/* every universe: de Sitter reading, clocks and trends in SI units */
+const YR=3.15576e7,MPC_KM=3.0856775814913673e19,GN=6.6743e-11,KB=1.380649e-23;
+const MEAS={1:'computed',2:'computed',3:'computed',4:'computed',8:'computed',10:'computed',202:'slice'};
+const LAND=[[8.4e-16,'a proton'],[5.29e-11,'a hydrogen atom'],[5e-8,'a virus'],[4e-6,'a red blood cell'],[5e-4,'a grain of sand'],[1,'a person'],[1e4,'a city'],[6.371e6,'the Earth'],[6.957e8,'the Sun'],[1.496e11,'the Earth\'s orbit'],[4.5e12,'Neptune\'s orbit'],[9.461e15,'a light year'],[4.7e20,'the Milky Way'],[4.6e22,'the Local Group']];
+function tfmt(s){const y=s/YR;if(y>=1e13)return sci(y,3)+' years';if(y>=1e9)return num(y/1e9,3)+' billion years';if(y>=1e6)return num(y/1e6,3)+' million years';if(y>=1)return num(y,3)+' years';if(s>=86400)return num(s/86400,3)+' days';if(s>=3600)return num(s/3600,3)+' hours';if(s>=60)return num(s/60,3)+' minutes';return sci(s,3)+' s'}
+const big=x=>x<1e7?Math.round(x).toLocaleString('en-US'):sci(x,3);
+function U(L){const K=D.constants,N=20*4**L,a=Math.sqrt(N*K.P/(4*Math.PI)),am=a*K.l_P,c=K.c;
+ const tf=D.tones.fit[0],tone=tf.limit-tf.K*4**-L,tc=D.causal.tail_coef,lgN=Math.log10(1.318*N),disc=tc[1]**2-4*tc[0]*(tc[2]+lgN);
+ const c10=D.census['10'],ma=a*D.bernon.E0_EP,nu=ma>1.5?Math.sqrt(ma*ma-2.25):null,seal=D.journal_fit.seal_per_2L*2**L;
+ let land=null;if(L!==202)for(const [r,n] of LAND)if(am>r/Math.SQRT2&&am<=r*Math.SQRT2)land=n;
+ return {L,N,a,am,A:N*K.P*K.l_P**2,Lam:3/am**2,H:c/am,Hkm:c/am*MPC_KM/1e3,cross:am/c,dbl:Math.LN2*am/c,bulk:2*am/c,
+  seal,own:seal*K.t_P,diam:D.journal_fit.diameter_per_2L*2**L,T:K.T_P_K/(2*Math.PI*a),Sbits:N*K.P/4/Math.LN2,SJK:N*K.P/4*KB,rho:3*c*c/(8*Math.PI*GN*am*am),
+  tone,f:tone*c/am/(2*Math.PI),EGeV:tone*K.E_P_GeV/a,bern:c10.frac[2]*N,births:c10.births_per_cell*N,intact:c10.intact_per_cell*N,
+  kmax:1+Math.log(N*c10.formations['1'])/Math.log(1/D.formation_ratio),chain:disc>=0?(-tc[1]-Math.sqrt(disc))/(2*tc[0]):null,
+  conflict:D.causal.conflict_fit[0]*Math.log10(N)+D.causal.conflict_fit[1],ma,nu,Q:nu?nu/3:null,life:2*am/(3*c),land}}
+function horizons(){const ls=[1,2,3,4,5,6,7,8,9,10,202];
+ $('#htable').innerHTML=`<thead><tr><th>Level</th><th>Cells</th><th>Radius a</th><th>Λ = 3/a² (m⁻²)</th><th>Expansion rate H = c/a</th><th>Distances double every</th><th>Bulk clock 2a/c</th><th>Observer's own clock</th><th>Temperature</th><th>Entropy</th></tr></thead><tbody>${ls.map(L=>{const u=U(L);return `<tr><td>${L}</td><td>${big(u.N)}</td><td>${sci(u.am,3)} m</td><td>${sci(u.Lam,3)}</td><td>${sci(u.Hkm,3)} km/s/Mpc</td><td>${tfmt(u.dbl)}</td><td>${tfmt(u.bulk)}</td><td>${tfmt(u.own)}</td><td>${sci(u.T,2)} K</td><td>${sci(u.Sbits,3)} bits</td></tr>`}).join('')}</tbody>`}
+function sheet(L){const u=U(L),m=MEAS[L],K=D.constants,cen=D.census[L],cs=D.causal.levels[L],J=D.journal[L],T=D.tones.levels[L],b=D.bernon;
+ const ms=(v,f)=>v==null?'':` · <i>measured ${f?f(v):v}</i>`;
+ const kmeas=cen?Math.max(...Object.entries(cen.formation_counts).filter(([,v])=>v>0).map(([k])=>+k)):null;
+ const groups=[
+  ['Horizon and expansion · 2b',[
+   ['Cells on the screen',big(u.N)],
+   ['Horizon area A = N·P⋆ℓ<sub>P</sub>²',sci(u.A,3)+' m²'],
+   ['Horizon radius a',`${sci(u.a,3)} ℓ<sub>P</sub> = ${sci(u.am,3)} m${u.land?`, about the size of ${u.land}`:''}`],
+   ['Cosmological constant Λ = 3/a² = 12π/A',`${sci(u.Lam,3)} m⁻² = ${sci(3/u.a**2,3)} ℓ<sub>P</sub>⁻²`],
+   ['Expansion rate H = c/a',`${sci(u.H,3)} s⁻¹ = ${sci(u.Hkm,4)} km/s/Mpc`],
+   ['Distances between free bodies double every',`${tfmt(u.dbl)} (ln 2 · a/c)`],
+   ['Light crosses the radius in a/c',tfmt(u.cross)],
+   ['Horizon temperature ħc/2πak<sub>B</sub>',sci(u.T,3)+' K'],
+   ['Horizon entropy',`${sci(u.Sbits,3)} bits = ${sci(u.SJK,3)} J/K`],
+   ['Vacuum density Λc²/8πG',`${sci(u.rho,3)} kg/m³`]]],
+  ['Clocks · 2a and 2b',[
+   ['Bulk clock: watching for 2a/c holds the whole ball',`${tfmt(u.bulk)} = ${sci(2*u.a,3)} t<sub>P</sub>`],
+   ['Observer\'s own clock until its journal holds the whole sphere',`${sci(u.seal,3)} records = ${tfmt(u.own)}${ms(J&&J.seal_version_mean,v=>num(v,4)+' records')}`],
+   ['Widest separation in the journal',`${sci(u.diam,3)} contacts${ms(J&&J.diameter)}`]]],
+  ['Particles · 1',[
+   ['Bernons (18.3 % of cells)',big(u.bern)+ms(cen&&L!==202?Math.round(cen.terminal[2]):null,v=>v.toLocaleString('en-US'))],
+   ['Strict births, Double Muelleron + Null Bernon → Bernon + Charge Muelleron',`${big(u.births)}${ms(cen&&L!==202?Math.round(cen.births_per_cell*cen.owners):null,v=>v.toLocaleString('en-US'))}`],
+   ['Intact Bernmuellerium pairs',big(u.intact)],
+   ['Largest formation',`${num(u.kmax,3)} members${ms(kmeas)}`],
+   ['Longest repair chain',`${u.chain==null?'–':num(u.chain,3)} events${ms(cs&&cs.longest_chain)}`],
+   ['Conflict depth',`${num(u.conflict,3)}${ms(cen&&cen.conflict_depth)}`]]],
+  ['Light · 2a',[
+   ['Lowest tone of the screen field',`${u.tone.toFixed(5)} c/a = ${sci(u.f,3)} Hz${ms(T&&T.lowest[0],v=>v.toFixed(5)+' c/a')}`],
+   ['Its photon energy',`${sci(u.EGeV,3)} GeV`],
+   ['Thermal photons in the field at the horizon temperature',sci(D.tones.thermal_limit,3)]]],
+  ['The Bernon · 2a',[
+   ['Rest energy, the same on every level',`${b.E0_EP.toFixed(3)} E<sub>P</sub> = ${sci(b.E0_GeV,3)} GeV, mass ${num(b.mass_ug,3)} μg`],
+   ['Mean speed (Levels 3, 4, 8)',`${b.speeds['8'].mean.toFixed(3)} c = ${sci(b.speeds['8'].mean*K.c,3)} m/s`],
+   ['Inertia times radius m·a; quality factor Q',`${sci(u.ma,3)}; ${u.Q==null?'below one ring':sci(u.Q,3)}`],
+   ['Time the horizon holds it, 2a/3c',tfmt(u.life)]]]];
+ return `<div class="sheet">${groups.map(([h,rows])=>`<div><h5>${h}</h5><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`).join('')}</div>`}
+function allUniverses(){const host=$('#unilist'),parts=[];
+ for(let L=1;L<=220;L++){const u=U(L),m=MEAS[L],nm=L===202?'OPH\'s hypothesis for our universe':levelName(L).u.replace(/^the /,'');
+  parts.push(`<details class="uni" id="u-${L}" data-l="${L}"><summary><b>Level ${L}</b><span>${esc(nm)}<small>${big(u.N)} cells</small></span><span>a = ${sci(u.am,3)} m<small>${u.land?'about the size of '+u.land:sci(u.a,3)+' ℓP'}</small></span><span class="hide-s">H = ${sci(u.Hkm,3)} km/s/Mpc<small>own clock ${tfmt(u.own)}</small></span><span class="badge${m?' m':''}">${m==='slice'?'202 slice':m?'computed':'predicted'}</span></summary></details>`)}
+ host.innerHTML=parts.join('');
+ host.addEventListener('toggle',e=>{const d=e.target;if(d.open&&!d.dataset.done){d.insertAdjacentHTML('beforeend',sheet(+d.dataset.l));d.dataset.done=1}},true);
+ const go=()=>{const L=Math.max(1,Math.min(220,Math.round(+$('#u-go').value||1)));const d=$('#u-'+L);d.open=true;d.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})};
+ $('#u-open').onclick=go;$('#u-go').onkeydown=e=>{if(e.key==='Enter')go()};
+ $('#u-meas').onclick=()=>{for(const L of Object.keys(MEAS))$('#u-'+L).open=true};
+ $('#u-close').onclick=()=>{for(const d of host.querySelectorAll('details[open]'))d.open=false}}
 
 /* particles */
 function particles(){const c=D.census['202'];const fr=c.frac;
