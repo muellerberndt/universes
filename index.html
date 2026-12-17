@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small universes</title>
+<meta name="description" content="The particles, light, speeds and causal sets of the smallest spheres of the reciprocal seam law, and the trends that predict larger ones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#59616b,#a5adb6);
+--line:light-dark(#e3e6ea,#2b3036);--soft:light-dark(#f2f4f7,#1b1e22);
+--band:#1b64be;--bandink:#ffffff;--bandmute:#d7e6f8;
+--blue:light-dark(#257de0,#338ced);--orange:light-dark(#f47230,#e76624);--aqua:light-dark(#00b894,#00a888);
+--v:light-dark(#d5dae0,#3d434b);--ta:light-dark(#a9b0b8,#878f98);--tb:light-dark(#939ba4,#747c85);--tc:light-dark(#7d858f,#626a73);
+--l1:light-dark(#84b9f3,#1f5fae);--l2:light-dark(#519ced,#2a77d0);--l3:light-dark(#257de0,#3f8fe6);--l4:light-dark(#1b64be,#6aa9ee);--l5:light-dark(#0f4a96,#9cc7f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll{display:flex;gap:2px;white-space:nowrap;padding:6px 0}
+nav.scroll a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--soft)}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:5}}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em;margin:30px 0 14px;max-width:19ch}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.08;font-weight:800;margin:0 0 12px;max-width:24ch;letter-spacing:-.005em}
+h3{font-size:21px;line-height:1.25;margin:34px 0 8px;font-weight:700}
+h4{font-size:16px;line-height:1.3;margin:0 0 2px;font-weight:700}
+p{max-width:68ch;margin:0 0 12px}
+.dek{font-size:18px;color:var(--mute);max-width:64ch}
+section{padding:52px 0 44px;border-top:1px solid var(--line)}
+.band{background:var(--band);color:var(--bandink);border-top:0}
+.band .dek{color:var(--bandmute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute);margin:0 6px 12px 0}
+.band .tag{background:rgba(255,255,255,.16);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px 28px;margin:20px 0 10px}
+.fig b{display:block;font-size:clamp(26px,3.2vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.fig span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.band .fig span{color:var(--bandmute)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:34px 40px;margin-top:22px}
+.chart{position:relative}
+.chart .sub{font-size:14px;color:var(--mute);margin:0 0 8px;max-width:60ch}
+.chart svg{display:block;width:100%;overflow:visible}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 10px));z-index:3}
+.grid{stroke:var(--line);stroke-width:1}
+.tick{fill:var(--mute);font-size:12px;font-family:inherit}
+.axl{fill:var(--mute);font-size:12.5px}
+.lab{font-size:13px;font-weight:600;fill:var(--ink)}
+details{margin:8px 0 0}
+summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 0;min-height:36px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+td.t,th.t{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:13px}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0}
+.controls label{display:flex;gap:10px;align-items:center;font-size:15px}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{width:min(100%,260px);min-height:44px;accent-color:var(--blue)}
+input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,200px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.tri{display:inline-block;width:15px;height:13px;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--c);vertical-align:-1px;margin-right:9px}
+.rows{display:grid;gap:8px;margin:14px 0}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.stackbar{display:flex;height:26px;gap:2px}
+.stackbar i{display:block;height:100%;font-style:normal;font-size:12px;line-height:26px;color:#fff;text-align:center;overflow:hidden;white-space:nowrap}
+.stackbar i:first-child{border-radius:4px 0 0 4px}.stackbar i:last-child{border-radius:0 4px 4px 0}
+.hbar{height:22px;border-radius:0 4px 4px 0;background:var(--c)}
+.stat{font-size:15px;margin:8px 0;min-height:3.2em}
+.stat b{font-weight:700}
+ol.story{padding-left:1.25em;max-width:72ch;margin:10px 0 0}ol.story li{margin:0 0 9px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 34px;margin-top:16px}
+.names ul{list-style:none;padding:0;margin:8px 0 0}.names li{padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.names li small{color:var(--mute);font-size:13px;margin-left:6px}
+footer{padding:40px 0 64px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{max-width:90ch}
+a{color:var(--blue)}
+.load{font-size:14px;color:var(--mute);min-height:1.5em}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="top"><div class="w"><nav class="scroll" aria-label="Sections">
+<a href="#predict">Predictions</a><a href="#universes">Horizons</a><a href="#particles">Particles</a><a href="#light">Light</a><a href="#bernon">The Bernon</a><a href="#causal">Causal sets</a><a href="#observers">Observers</a><a href="#names">Names</a><a href="#premises">Premises</a>
+</nav></div></header>
+
+<main>
+<div class="w">
+<h1>Every small universe settles into the same particles</h1>
+<p class="dek">The reciprocal seam law runs on spheres of 80 cells (Level 1) up to 21 million cells (Level 10), and on a slice of the Level 202 sphere. Read as de Sitter universes, these spheres have horizon radii from 3.2 to 1,650 Planck lengths. From Level 8 on their particle shares agree to three digits, while light, heat and horizon follow the radius. So the spectrum of a larger sphere is a calculation.</p>
+<div class="figs">
+<div class="fig"><b>3.2 ℓ<sub>P</sub></b><span>horizon radius of the Bernhard Mueller Universe (Level 1), 5.2×10⁻³⁵ m</span></div>
+<div class="fig"><b>7.0×10³⁰ K</b><span>its horizon temperature</span></div>
+<div class="fig"><b>47 bits</b><span>its entropy, held by 80 cells</span></div>
+<div class="fig"><b>18.32 %</b><span>of all cells are Bernons, on every large sphere</span></div>
+</div>
+<p class="load" id="load">Loading the records…</p>
+<div class="chart" id="hero"><canvas id="heroc" role="img" aria-label="The spheres of Levels 1 to 4 drawn to scale, cells coloured by species"></canvas><div class="tip"></div></div>
+<div class="controls"><button id="pass" aria-pressed="false" type="button">Show before the pass</button>
+<div class="legend" id="splegend"></div></div>
+<p class="note">Levels 1 to 4 drawn to scale, every cell coloured by its species after the settling pass. Drag sideways to turn them; hover a cell for its name.</p>
+
+<h3>Where these universes sit</h3>
+<ol class="story">
+<li><b>Layer 1 computes the laws.</b> Every cell of a sphere is a native observer with twelve ports. It is not conscious and does not think. It runs one fixed repair rule, the reciprocal seam law, and the agreement of all cells yields stable laws, a consensus spacetime and its particles.</li>
+<li><b>A patch is a history.</b> The patch of surface around an observer holds that observer's history, which reads as a quantum field in two space dimensions and one time.</li>
+<li><b>The patches hold a shared world.</b> From the same surface records observers reconstruct a ball of space around themselves, one order of events and gravity: one four-dimensional spacetime they experience together.</li>
+<li><b>Layer 2 lives in that world.</b> On a sphere large enough, lasting patterns build up into stars, planets, life and people, observers made of many cells. The spheres on this page are far too small for them.</li>
+<li><b>The loop closes.</b> A universe that explains itself without contradiction exists. OPH's hypothesis is that ours is the Level 202 sphere. The small spheres run the same law, so their trends lead toward it.</li>
+</ol>
+</div>
+
+<section class="band" id="predict"><div class="w">
+<span class="tag">Trends across Levels 1 to 10 and the Level 202 slice</span>
+<h2>Four trends predict the spectrum of any larger sphere</h2>
+<p class="dek">Each level splits every cell into four and doubles the radius. The particle shares settle, formations thin out geometrically, light converges to fixed chords, and the causal depth grows slowly. Everything else keeps its value. Extended to the full Level 202 sphere, the trends give:</p>
+<div class="figs" id="pfigs"></div>
+</div></section>
+<div class="w">
+<div class="g2">
+<div class="chart" id="c-births"><h4>Births per cell settle at 0.0403</h4><p class="sub">Strict births (Double Muelleron + Null Bernon → Bernon + Charge Muelleron) per cell after the settling pass, against the number of cells counted.</p></div>
+<div class="chart" id="c-forms"><h4>Each extra member makes a formation 12 times rarer</h4><p class="sub">Formations of k strict links per cell. The dashed line is the geometric fit with ratio 0.084 per member.</p></div>
+<div class="chart" id="c-tones"><h4>Light tones converge as 4<sup>−L</sup></h4><p class="sub">The three lowest multiplets of the screen field in units of c/a. Dots are measured; lines are the fit Ω<sub>∞</sub> − K·4<sup>−L</sup>.</p></div>
+<div class="chart" id="c-chains"><h4>Causal depth grows slowly with size</h4><p class="sub">Longest chain of the settling pass, and the depth of its conflict grading, against the number of cells. Lines are the fitted trends.</p></div>
+<div class="chart" id="c-diam"><h4>The observers' journal doubles in depth with each level</h4><p class="sub">Diameter of the enrolled contacts, and the mean version at which an observer's journal is sealed. Lines are 6.48·2<sup>L</sup> and 5.90·2<sup>L</sup>.</p></div>
+<div class="chart" id="c-block"><h4>Charge fluctuations keep one size at every scale</h4><p class="sub">Variance per cell of the charge of blocks of 4<sup>k</sup> cells on Level 8, in units of (e/3)². Before and after the pass the blocks fluctuate like independent cells.</p></div>
+</div>
+<h3>Predicted readings for larger spheres</h3>
+<p>Levels 10 and 202 have measured values beside the prediction where the archive holds them: the Level 10 sphere complete, and a slice of 296 million owners of the Level 202 sphere.</p>
+<div class="scroll"><table id="ptable"></table></div>
+</div>
+
+<section id="universes"><div class="w">
+<span class="tag">2b · Consensus universe</span>
+<h2>Each level doubles the horizon radius</h2>
+<p>Read as a de Sitter universe, a sphere of N cells has a horizon of area N·P<sub>⋆</sub>ℓ<sub>P</sub>², with P<sub>⋆</sub> = 1.631 Planck areas per cell. That fixes its radius a, its Gibbons–Hawking temperature ħc/(2πak<sub>B</sub>), its cosmological constant 3/a² and its entropy, P<sub>⋆</sub>/4 nats per cell. The Bernhard Mueller Universe is 3.2 Planck lengths in radius, glows at 7.0×10³⁰ K and holds 47 bits. The Level 202 sphere, OPH's hypothesis for our universe, has a radius of 1.67×10²⁶ m, 17.7 billion light years.</p>
+<div class="scroll"><table id="htable"></table></div>
+</div></section>
+
+<section id="particles"><div class="w">
+<span class="tag">1 · Substrate</span>
+<h2>Seven labels, five species, the same shares on every large sphere</h2>
+<p>Each cell carries one of seven labels. The settling pass serves every contact once. A strict birth turns a Double Muelleron and a Null Bernon into a Bernon and a Charge Muelleron, and the three kinds of Third Muellerino never change. The preparation draws every label with share 1/7; after the pass the shares are fixed by one number, the births per cell.</p>
+<div class="figs" id="cfigs"></div>
+<div class="scroll"><table class="stack" id="sptable"></table></div>
+<h3>The census settles by Level 8</h3>
+<div class="controls"><button id="census-pass" aria-pressed="false" type="button">Show before the pass</button></div>
+<div class="legend" id="clegend"></div>
+<div class="rows" id="census"></div>
+<p class="note">The Level 202 row is a slice of 296 million owners from the archived run of the full sphere.</p>
+</div></section>
+
+<section id="light"><div class="w">
+<span class="tag">2a · Observer measurements</span>
+<h2>Light rings in the same chords at every level</h2>
+<p>The screen field lives on the faces around the corners of a sphere, 10·4<sup>L</sup> + 2 of them. Its tones come in multiplets of 3, 5, 3, 4, 5, 4 and 3 modes at every level, the pattern of an icosahedral drum. Measured in units of c/a they converge as 4<sup>−L</sup> to the tones of the continuum surface, so in hertz each level halves them.</p>
+<div class="figs" id="lfigs"></div>
+<div class="chart" id="c-lines"><h4>Spectral lines of the five computed spheres</h4><p class="sub">Every mode of the screen field below 4.6 c/a. Taller lines hold more modes. The named multiplets of the Bernhard Mueller Universe label the top row.</p></div>
+<div class="scroll"><table id="ltable"></table></div>
+<h3>How fast is light on these spheres?</h3>
+<p>Light is the unit of speed: the calibration sets the speed of the screen field's long waves, or the front of a released particle, to c. What the calibration fixes is how long one step lasts. The field's long waves cover h√(3/2) = 0.408 seams per step, 0.792 ℓ<sub>P</sub>. A released Bernon's front covers 2 homes per round, and a home on its line records twice per round, so it covers 1.12 ℓ<sub>P</sub> per record.</p>
+<div class="scroll"><table class="stack" id="ctable"></table></div>
+<p class="note">Under one clock, one record per Planck tick, the two speeds differ. Whether the ruler and clock built from records are the instruments' own is the open premise of the de Sitter reading.</p>
+</div></section>
+
+<section id="bernon"><div class="w">
+<span class="tag">1 · Substrate</span><span class="tag">2a · Observer measurements</span>
+<h2>The Bernon flies at half the speed of light on average</h2>
+<p>Release one Bernon on a line of enrolled contacts and serve the contacts in the sphere's sealed order. Its amplitude spreads inside a fixed cone, and its inertia times that cone is 1.00 ± 0.01 on 16 lines of Level 8 (0.99 on Level 3, 1.07 on Level 4). With the cone as c, its reduced Compton wavelength is 0.999 homes, 1.12 ℓ<sub>P</sub>, so its inertia gives a rest energy near the Planck energy.</p>
+<div class="figs" id="bfigs"></div>
+<div class="g2">
+<div class="chart" id="c-speed"><h4>Speeds pile up just below 0.71 c</h4><p class="sub">Distribution of the Bernon's speed on Level 8 lines (bars) and the exact distribution for a regular order of contacts (line), in units of c.</p></div>
+<div class="chart" id="c-detect"><h4>Reading it out slows the Bernon to a crawl</h4><p class="sub">Mean distance from the launch after a number of rounds, when its position is read out at regular intervals or never. Level 8 line of 1,446 homes.</p></div>
+</div>
+<p style="margin-top:18px">Unwatched for 128 rounds, the Bernon's mean distance grows in step with the rounds to 127 homes. Read out after every round it spreads diffusively and reaches 12.8 homes; every 16 rounds, 52; every 64 rounds, 95. Reading out after every single count gives exactly the same crawl as after every round, because the paths inside one round never cross.</p>
+<h3>Read in de Sitter, a small universe cannot hold a Bernon for long</h3>
+<p>A field with the Bernon's inertia in a de Sitter patch of radius a rings at the quasinormal frequencies ωa = ±ν − i(l + 2n + 3/2), with ν = √(m²a² − 9/4). Its quality factor Q = ν/3 doubles with each level. In the Bernhard Mueller Universe ma = 2.88 and Q = 0.82: the Bernon rings less than once before the horizon takes it, within 2.15 Planck times.</p>
+<div class="scroll"><table id="dtable"></table></div>
+<h3>The Charge Muelleron stays home</h3>
+<p>Released the same way on the same lines, a Charge Muelleron stays within about 1.1 homes of its launch on every level, at most 2.35, while a Bernon travels 25 to 54 homes.</p>
+<div class="rows" id="confine"></div>
+</div></section>
+
+<section id="causal"><div class="w">
+<h2>Two causal sets: the order of repairs and the order observers agree on</h2>
+<span class="tag">1 · Substrate</span>
+<h3 style="margin-top:6px">The settling pass is a thin sheet</h3>
+<p>Every enrolled contact is one event. Two events are ordered when they share a home, in the order that home served them. The pass leaves 1.32 events per cell, and its longest chain holds 11 to 16 events from Level 1 to Level 8: the order is wide and shallow. Myrheim–Meyer estimates on its intervals give 1.3 to 1.5 dimensions.</p>
+<div class="controls"><label>Sphere <select id="h-level"><option value="1">Level 1, 105 events</option><option value="2">Level 2, 411 events</option></select></label><button id="h-clear" type="button">Clear</button></div>
+<div class="chart" id="hasse"><svg role="img" aria-label="Hasse diagram of the settling pass"></svg><div class="tip"></div></div>
+<p class="stat" id="h-stat">Tap an event to see its past (blue) and its future (orange). Tap a second event in either to see the causal diamond between them (aqua).</p>
+<div class="chart" id="c-width"><h4>The width profile has one shape at every level</h4><p class="sub">Share of the pass's events at each height of the order. Level 8 holds 1.73 million events.</p></div>
+
+<span class="tag" style="margin-top:34px">2b · Consensus universe</span>
+<h3 style="margin-top:6px">The journal order is 2+1-dimensional</h3>
+<p>Observers compare records through journals. Version r of a journal holds the homes within r enrolled contacts, a theorem checked in Lean. A journal event (Y, r) follows (Z, r′) when r′ &lt; r and the distance from Z to Y is at most r − r′. The causal diamond between (y, 0) and (y, τ) holds every record that can lie between those two versions of observer y's journal. Drawn with distance from y outward and the version upward, it is a double cone.</p>
+<div class="controls"><label>Sphere <select id="d-level"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3" selected>Level 3</option><option value="4">Level 4</option></select></label><label>Height τ <input type="range" id="d-tau" min="2" max="32" step="2" value="12"><span id="d-tauv">12</span></label></div>
+<div class="chart" id="diamond"><canvas id="dc" role="img" aria-label="Causal diamond of the journal order drawn as a double cone of records"></canvas></div>
+<p class="stat" id="d-stat"></p>
+<div class="g2">
+<div class="chart" id="c-mm"><h4>Journal diamonds approach three dimensions</h4><p class="sub">Myrheim–Meyer dimension of diamonds of height τ, averaged over observers. Two space dimensions and one time give 3.</p></div>
+<div><h4>Journal readings by level</h4><div class="scroll"><table id="jtable"></table></div>
+<p class="note" style="margin-top:10px">Spatial dimension is the growth exponent of an observer's view with the version. A journal version is no elapsed time: a clock is what an observer builds from its own records.</p></div>
+</div>
+</div></section>
+
+<section id="observers"><div class="w">
+<span class="tag">2b · Consensus universe</span>
+<h2>The consensus universe is the history every chosen observer holds</h2>
+<p>Pick observers on a sphere. At version r each journal holds the homes within r enrolled contacts of its owner. The homes that every chosen observer holds are their shared records: the part of history they can compare, agree on and build one space from. Once every journal is sealed, the consensus is the whole settled sphere, apart from homes no contact enrolled.</p>
+<div class="controls"><label>Sphere <select id="o-level"><option value="2">Level 2</option><option value="3" selected>Level 3</option><option value="4">Level 4</option></select></label><label>Version r <input type="range" id="o-r" min="0" max="50" value="14"><span id="o-rv">14</span></label><button id="o-clear" type="button">Clear observers</button></div>
+<div class="chart" id="obs"><canvas id="oc" role="img" aria-label="Sphere with the views of chosen observers and their shared records"></canvas><div class="tip"></div></div>
+<div class="legend" id="olegend"></div>
+<p class="stat" id="o-stat"></p>
+<p class="note">Tap a home to add or remove an observer, up to four. Particles enter this world with a position or a velocity only where an observer records one. Drawing each observer's reconstructed ball of space from these records is the next step of the work.</p>
+</div></section>
+
+<section id="names"><div class="w">
+<h2>Name a universe</h2>
+<p>The smallest universe is the Bernhard Mueller Universe, and its species are named after their properties from those two names. Every other level gets names from the generator below. The names are for fun and identify no particle of the Standard Model. The Level 202 sphere keeps no names here: its observers name things themselves.</p>
+<div class="controls"><label>First name <input type="text" id="n-a" value="Bernhard" maxlength="20" autocomplete="off"></label><label>Last name <input type="text" id="n-b" value="Mueller" maxlength="20" autocomplete="off"></label><button id="n-roll" type="button">Surprise me</button></div>
+<div class="names" id="nlist"></div>
+</div></section>
+
+<section id="premises"><div class="w">
+<h2>What each reading rests on</h2>
+<p>Every number on this page is a record of the law's runs, a computation on those records, or a calibration stated beside it. The three questions are kept apart: <b>1 · Substrate</b> (which labels and orders the law leaves), <b>2a · Observer measurements</b> (what named observers read with fields and detectors) and <b>2b · Consensus universe</b> (which events and orders observers agree on, and the geometry built from them).</p>
+<div class="scroll"><table class="stack" id="prtable"></table></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+<p>Records: the archived runs of the reciprocal seam law, campaign 20261216-v5-r13952-02 (archive digest 444802462d…). Levels 1 to 4 are recomputed exactly from the law; Levels 8 and 10 and the Level 202 slice come from the archive.</p>
+<p>Theory and law: <a href="https://github.com/FloatingPragma/observer-patch-holography">Observer Patch Holography</a> · Particle catalogue: <a href="https://ldc.floatingpragma.ai/">Large Defect Collider</a> · <a href="https://floatingpragma.ai/">floatingpragma.ai</a> · info@floatingpragma.ai</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sup=n=>String(n).replace(/./g,c=>SUP[c]??c);
+function num(x,s=3){if(x==null||!isFinite(x))return '–';const a=Math.abs(x);let t;if(a>=1000&&a<1e6)t=Math.round(x).toLocaleString('en-US');else t=String(+x.toPrecision(s));return t.replace('-','−')}
+function sci(x,s=2){if(x==null||!isFinite(x))return '–';const a=Math.abs(x);if(a===0)return '0';if(a>=0.01&&a<1e6)return num(x,s);let e=Math.floor(Math.log10(a)),m=+(x/10**e).toPrecision(s);if(Math.abs(m)>=10){m=+(m/10).toPrecision(s);e+=1}return String(m).replace('-','−')+'×10'+sup(e)}
+const pct=(x,d=2)=>(100*x).toFixed(d)+' %';
+
+const SPECIES=[
+ {k:'v',label:'vacancy',q:'0',load:0},{k:'ta',label:'triplet',q:'+1/3',load:1},{k:'tb',label:'triplet',q:'+1/3',load:1},{k:'tc',label:'triplet',q:'+1/3',load:1},
+ {k:'blue',label:'upper single',q:'0',load:1},{k:'orange',label:'lower single',q:'−1',load:1},{k:'aqua',label:'double',q:'−1',load:2}];
+
+/* names */
+const A=['Zorba','Quibble','Pimsy','Lumi','Fizzle','Orla','Tambo','Nimbo','Wobble','Dorvi','Kesta','Brambo'];
+const B=['Tockwell','Hazelmoth','Brindleby','Crumple','Fennick','Gloamer','Pondsby','Wurzel','Mopsley','Tinderbox','Higgle','Snorkel'];
+const cap=w=>w? w[0].toUpperCase()+w.slice(1).toLowerCase():w;
+function stemA(w){const m=w.match(/^([^aeiouy]*[aeiouy]+)([^aeiouy]{0,2})/i);if(!m)return w;let c=m[2];if(c.length===2&&c[0].toLowerCase()===c[1].toLowerCase())c=c[0];return m[1]+c}
+const stemB=w=>/[aeiouy]$/i.test(w)&&w.length>3?w.slice(0,-1):w;
+function names(first,last,fixed){
+ const f=cap(first.replace(/[^\p{L}'-]/gu,'').slice(0,20))||'Nobody',l=cap(last.replace(/[^\p{L}'-]/gu,'').slice(0,20))||'Nowhere';
+ const a=stemA(f),b=stemB(l);
+ return {u:`the ${f} ${l} Universe`,sp:[`Null ${a}on`,`Third ${b}ino α`,`Third ${b}ino β`,`Third ${b}ino γ`,`${a}on`,`Charge ${b}on`,`Double ${b}on`],
+  pair:`${a}${b.toLowerCase()}ium`,form:`${b}haufen`,tone:`${a}tone`}}
+const levelName=L=>L===1?names('Bernhard','Mueller'):names(A[(L*7+3)%A.length],B[(L*5+1)%B.length]);
+const N1=levelName(1);
+const TONES=['Dipole','Quadrupole','Octupole T','Octupole G','Hexadecapole H','Hexadecapole G','Dotriacontapole T'];
+
+/* colours for canvases */
+const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
+let COL={};
+function resolve(){for(const k of ['bg','ink','mute','line','soft','blue','orange','aqua','v','ta','tb','tc','l1','l2','l3','l4','l5']){probe.style.color=`var(--${k})`;const m=getComputedStyle(probe).color.match(/[\d.]+/g);COL[k]=m?m.slice(0,3).map(Number):[128,128,128]}}
+const rgba=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const shade=(c,f)=>`rgb(${c[0]*f|0},${c[1]*f|0},${c[2]*f|0})`;
+const redraws=[];
+function retheme(){resolve();for(const f of redraws)f()}
+new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* charts */
+function scale(ax,a,b){const f=ax.log?Math.log10:v=>v,lo=f(ax.min),hi=f(ax.max);return v=>a+(f(v)-lo)/(hi-lo)*(b-a)}
+function tableHTML(t){return `<details><summary>Table view</summary><div class="scroll"><table><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
+function plot(id,sp){
+ const host=document.getElementById(id);
+ host.insertAdjacentHTML('beforeend','<svg role="img"></svg><div class="tip"></div>'+(sp.table?tableHTML(sp.table):''));
+ const svg=host.querySelector('svg'),tip=host.querySelector('.tip');svg.setAttribute('aria-label',host.querySelector('h4')?.textContent||'chart');
+ let pts=[],geo=null;
+ const draw=()=>{const W=svg.clientWidth||host.clientWidth;if(!W)return;const H=sp.h||240;
+  const m={l:sp.ml||50,r:sp.mr??18,t:16,b:sp.xlab?48:30};
+  const X=scale(sp.x,m.l,W-m.r),Y=scale(sp.y,H-m.b,m.t);geo={X,Y,m,W,H};
+  let s='';
+  for(const t of sp.y.ticks){const y=Y(t);s+=`<line class="grid" x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text class="tick" x="${m.l-7}" y="${y+4}" text-anchor="end">${(sp.y.f||num)(t)}</text>`}
+  for(const t of sp.x.ticks){const x=Array.isArray(t)?X(t[0]):X(t);s+=`<text class="tick" x="${x}" y="${H-m.b+17}" text-anchor="middle">${Array.isArray(t)?t[1]:(sp.x.f||num)(t)}</text>`}
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" style="stroke:var(--mute)"/>`;
+  if(sp.xlab)s+=`<text class="axl" x="${(m.l+W-m.r)/2}" y="${H-8}" text-anchor="middle">${sp.xlab}</text>`;
+  if(sp.ylab)s+=`<text class="axl" x="${m.l-44}" y="${m.t-5}">${sp.ylab}</text>`;
+  for(const r of sp.refs||[]){const y=Y(r.y);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" style="stroke:var(--mute);stroke-dasharray:3 4"/><text class="tick" x="${r.left?m.l+6:W-m.r}" y="${y-6}" text-anchor="${r.left?'start':'end'}">${r.label}</text>`}
+  pts=[];const labs=[];
+  for(const se of sp.series){const col=`var(--${se.c})`;
+   if(se.bars){const bw=Math.max(1,(X(se.w)-X(0))-2);for(const p of se.pts){const x=X(p[0]),y=Y(p[1]);if(!isFinite(y))continue;const h=Math.max(0,H-m.b-y);s+=`<rect x="${(x+1).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4,bw/2)}" style="fill:${col}"/>`;pts.push({x:x+bw/2,y,se,p})}continue}
+   let d='',pen=false,last=null;
+   for(const p of se.pts){if(p[1]==null){pen=false;continue}const x=X(p[0]),y=Y(Math.min(Math.max(p[1],sp.y.min),sp.y.max));if(!isFinite(x)||!isFinite(y)){pen=false;continue}d+=(pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);pen=true;last={x,y};if(se.hover!==false)pts.push({x,y,se,p})}
+   if(se.line!==false&&d)s+=`<path d="${d}" fill="none" style="stroke:${col};stroke-width:${se.wd||2};${se.dash?'stroke-dasharray:6 5;':''}stroke-linejoin:round;stroke-linecap:round"/>`;
+   if(se.dots)for(const p of se.pts){if(p[1]==null)continue;const x=X(p[0]),y=Y(p[1]);if(isFinite(x)&&isFinite(y))s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" style="fill:${col};stroke:var(--bg);stroke-width:2"/>`}
+   if(se.label&&last)labs.push({x:last.x+8,y:last.y+4,t:se.label})}
+  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+  for(const l of labs)s+=`<text class="lab" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}">${l.t}</text>`;
+  s+=`<circle class="hov" r="7" style="fill:none;stroke:var(--ink);stroke-width:2;opacity:0"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=s};
+ svg.addEventListener('pointermove',e=>{if(!pts.length)return;const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let b=null,bd=1e9;for(const p of pts){const d=Math.hypot(p.x-mx,(p.y-my)*0.6);if(d<bd){bd=d;b=p}}const hv=svg.querySelector('.hov');if(!b||bd>34){tip.style.opacity=0;hv.style.opacity=0;return}hv.setAttribute('cx',b.x);hv.setAttribute('cy',b.y);hv.style.opacity=1;tip.textContent=(sp.tip||((se,p)=>`${se.name}: ${num(p[1])}`))(b.se,b.p);tip.style.left=b.x+'px';tip.style.top=(b.y+(host.querySelector('svg').offsetTop))+'px';tip.style.opacity=1});
+ svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;const hv=svg.querySelector('.hov');if(hv)hv.style.opacity=0});
+ new ResizeObserver(draw).observe(host);
+}
+
+/* data loading */
+const got={};
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);const rd=r.body&&r.body.getReader?r.body.getReader():null;if(!rd)return r.json();const parts=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;got[u]=n;$('#load').textContent=`Loading the records: ${Math.round(((got['data.json']||0)+(got['spheres.json']||0))/1024)} KB`}const b=new Uint8Array(n);let o=0;for(const p of parts){b.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(b))}
+
+/* sphere geometry */
+function prep(g){const n=g.corners.length/3,P=new Float32Array(3*n);for(let i=0;i<n;i++){const x=g.corners[3*i],y=g.corners[3*i+1],z=g.corners[3*i+2],r=Math.hypot(x,y,z)||1;P[3*i]=x/r;P[3*i+1]=y/r;P[3*i+2]=z/r}
+ const T=g.cells,m=T.length/3,C=new Float32Array(3*m);for(let c=0;c<m;c++){let sx=0,sy=0,sz=0;for(let k=0;k<3;k++){const v=T[3*c+k];sx+=P[3*v];sy+=P[3*v+1];sz+=P[3*v+2]}const r=Math.hypot(sx,sy,sz)||1;C[3*c]=sx/r;C[3*c+1]=sy/r;C[3*c+2]=sz/r}
+ const deg=new Int32Array(m+1);for(let k=0;k<g.edges.length;k++)deg[g.edges[k]+1]++;for(let i=0;i<m;i++)deg[i+1]+=deg[i];const adj=new Int32Array(g.edges.length),fill=deg.slice(0,m);
+ for(let k=0;k<g.edges.length;k+=2){const a=g.edges[k],b=g.edges[k+1];adj[fill[a]++]=b;adj[fill[b]++]=a}
+ return {P,T,C,m,label:g.label,initial:g.initial,off:deg,adj,events:g.events}}
+function bfs(G,src,maxd=1e9){const n=G.m,dist=new Int16Array(n).fill(-1),q=new Int32Array(n);let h=0,t=0;dist[src]=0;q[t++]=src;while(h<t){const u=q[h++],du=dist[u];if(du>=maxd)continue;for(let k=G.off[u];k<G.off[u+1];k++){const v=G.adj[k];if(dist[v]<0){dist[v]=du+1;q[t++]=v}}}return dist}
+function mat(yaw,pitch){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);return [cy,0,sy,sp*sy,cp,-sp*cy,-cp*sy,sp,cp*cy]}
+function drawSphere(ctx,G,cx,cy,R,M,col,lw){const P=G.P,n=P.length/3,sx=new Float32Array(n),sy=new Float32Array(n);
+ for(let i=0;i<n;i++){const x=P[3*i],y=P[3*i+1],z=P[3*i+2];sx[i]=cx+R*(M[0]*x+M[1]*y+M[2]*z);sy[i]=cy-R*(M[3]*x+M[4]*y+M[5]*z)}
+ const vis=[];ctx.lineJoin='round';ctx.strokeStyle=rgba(COL.bg);ctx.lineWidth=lw;
+ for(let c=0;c<G.m;c++){const C=G.C,z=M[6]*C[3*c]+M[7]*C[3*c+1]+M[8]*C[3*c+2];if(z<=0.03)continue;const a=G.T[3*c],b=G.T[3*c+1],d=G.T[3*c+2];
+  ctx.beginPath();ctx.moveTo(sx[a],sy[a]);ctx.lineTo(sx[b],sy[b]);ctx.lineTo(sx[d],sy[d]);ctx.closePath();ctx.fillStyle=shade(col(c),0.6+0.4*z);ctx.fill();if(lw>0)ctx.stroke();vis.push(c)}
+ return {sx,sy,vis,G}}
+function pick(h,x,y){for(const c of h.vis){const a=h.G.T[3*c],b=h.G.T[3*c+1],d=h.G.T[3*c+2];const x1=h.sx[a],y1=h.sy[a],x2=h.sx[b],y2=h.sy[b],x3=h.sx[d],y3=h.sy[d];const den=(y2-y3)*(x1-x3)+(x3-x2)*(y1-y3);if(!den)continue;const l1=((y2-y3)*(x-x3)+(x3-x2)*(y-y3))/den,l2=((y3-y1)*(x-x3)+(x1-x3)*(y-y3))/den;if(l1>=0&&l2>=0&&l1+l2<=1)return c}return -1}
+function sizeCanvas(cv,h){const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth;cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return ctx}
+function dragger(cv,st,redraw,onTap,onHover){let sx=0,sy=0,down=false,moved=false;
+ cv.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sy=e.clientY;st.drag=true});
+ cv.addEventListener('pointermove',e=>{if(!down){onHover&&onHover(e);return}const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)>4){moved=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}}if(moved){st.yaw+=dx*0.008;if(e.pointerType==='mouse')st.pitch=Math.max(-1.3,Math.min(1.3,st.pitch+dy*0.008));sx=e.clientX;sy=e.clientY;redraw()}});
+ const end=e=>{if(down&&!moved&&onTap&&e.type==='pointerup'){const r=cv.getBoundingClientRect();onTap(e.clientX-r.left,e.clientY-r.top)}down=false;st.drag=false};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',e=>{onHover&&onHover(null)})}
+
+/* myrheim-meyer */
+function lg(x){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lg(1-x);x-=1;let a=c[0];const t=x+7.5;for(let i=1;i<9;i++)a+=c[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+const rOf=d=>Math.exp(lg(d+1)+lg(d/2)-lg(1.5*d))/2;
+function mmDim(r){if(!(r>0&&r<1))return NaN;let lo=0.6,hi=12;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(rOf(m)>r)lo=m;else hi=m}return (lo+hi)/2}
+
+let D,G={};
+async function main(){
+ const [d,s]=await Promise.all([getJSON('data.json'),getJSON('spheres.json')]);D=d;
+ for(const k of Object.keys(s))G[k]=prep(s[k]);
+ $('#load').textContent='';resolve();
+ hero();predictions();horizons();particles();light();bernon();causal();journal();observers();namesSection();premises();
+}
+main().catch(e=>{$('#load').textContent='The records could not be loaded: '+e.message});
+
+/* hero */
+function hero(){const cv=$('#heroc'),host=$('#hero'),tip=host.querySelector('.tip');const st={yaw:0.7,pitch:0.32,drag:false};let pre=false,hits=[],layout=null,vis=true;
+ const lg2=$('#splegend');lg2.innerHTML=[[0,'v'],[1,'tb'],[4,'blue'],[5,'orange'],[6,'aqua']].map(([i,k])=>`<span style="--c:var(--${k})">${i===1?'Third Muellerinos α, β, γ':esc(N1.sp[i])}</span>`).join('');
+ const draw=()=>{const W=cv.clientWidth;if(!W)return;const u=Math.min((W-88)/30,23.5),H=Math.round(16*u+86);const ctx=sizeCanvas(cv,H);ctx.clearRect(0,0,W,H);
+  const total=30*u+48,x0=Math.max(0,(W-total)/2),base=H-14;let x=x0;hits=[];const M=mat(st.yaw,st.pitch);ctx.font='600 13px Figtree,system-ui,sans-serif';ctx.textAlign='center';
+  for(let L=1;L<=4;L++){const r=u*2**(L-1),cx=x+r,cy=base-r;const g=G[L];const lab=pre?g.initial:g.label;
+   hits.push({L,...drawSphere(ctx,g,cx,cy,r,M,c=>COL[SPECIES[lab[c]].k],r>40?1:0.6)});
+   ctx.strokeStyle=rgba(COL.mute,.5);ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r+0.5,0,7);ctx.stroke();
+   const t1=`Level ${L}`,t2=`${num(D.horizon[L].a_lp,2)} ℓP`;ctx.fillStyle=rgba(COL.ink);ctx.font='700 13px Figtree,system-ui,sans-serif';const ly=cy-r-24;ctx.fillText(t1,Math.max(28,cx),ly);ctx.fillStyle=rgba(COL.mute);ctx.font='500 12.5px Figtree,system-ui,sans-serif';ctx.fillText(t2,Math.max(28,cx),ly+15);
+   if(L===1)layout={cx,ly};x+=2*r+16}
+  ctx.textAlign='left';ctx.fillStyle=rgba(COL.ink);ctx.font='700 14px Figtree,system-ui,sans-serif';const nx=x0,ny=18;ctx.fillText('The Bernhard Mueller Universe',nx,ny);ctx.strokeStyle=rgba(COL.mute,.8);ctx.beginPath();ctx.moveTo(nx+12,ny+7);ctx.lineTo(Math.max(28,layout.cx),layout.ly-16);ctx.stroke()};
+ redraws.push(draw);new ResizeObserver(draw).observe(host);
+ dragger(cv,st,draw,null,e=>{if(!e){tip.style.opacity=0;return}const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;for(const h of hits){const c=pick(h,mx,my);if(c>=0){const lab=(pre?h.G.initial:h.G.label)[c],nm=levelName(h.L).sp[lab],sp=SPECIES[lab];tip.innerHTML=`<b>${esc(nm)}</b><br>Level ${h.L} · ${sp.label}, charge ${sp.q}`;tip.style.left=mx+'px';tip.style.top=my+'px';tip.style.opacity=1;return}}tip.style.opacity=0});
+ $('#pass').onclick=e=>{pre=!pre;e.currentTarget.setAttribute('aria-pressed',pre);e.currentTarget.textContent=pre?'Show after the pass':'Show before the pass';draw()};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+ let last=0;const tick=t=>{if(!reduce&&vis&&!st.drag&&last){st.yaw+=(t-last)/1000*0.16;draw()}last=t;requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+/* predictions */
+const LCELLS=L=>20*4**L;
+function predictions(){const P=D.predictions,p202=P.find(p=>p.level===202);
+ $('#pfigs').innerHTML=[[num(p202.largest_formation,3),'members in the largest formation (7 in the slice)'],[sci(p202.tone_hz),'Hz, the lowest tone of its light'],[num(p202.material_height,2),'events in the longest repair chain'],[sci(p202.seal_versions),'versions until an observer\'s journal is sealed']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
+ const cen=D.census,lv=['1','2','3','4','8','10','202'],xc=L=>Math.log10(cen[L].owners);
+ const xt=lv.map(L=>[xc(L),L==='202'?'202 slice':'L'+L]);
+ plot('c-births',{x:{min:1.6,max:8.8,ticks:xt},y:{min:0,max:0.045,ticks:[0,0.01,0.02,0.03,0.04],f:v=>v.toFixed(2)},xlab:'level, placed by the number of cells (log scale)',refs:[{y:0.0403,label:'0.0403',left:true}],
+  series:[{name:'Births per cell',c:'blue',dots:true,pts:lv.map(L=>[xc(L),cen[L].births_per_cell])}],tip:(se,p)=>`${num(10**p[0],3)} cells: ${p[1].toFixed(4)} births per cell`,
+  table:{head:['Level','Cells','Births per cell','Intact pairs per cell'],rows:lv.map(L=>[L==='202'?'202 slice':L,cen[L].owners.toLocaleString('en-US'),cen[L].births_per_cell.toFixed(5),cen[L].intact_per_cell.toFixed(5)])}});
+ const fr=D.formation_ratio,f1=cen['202'].formations['1'];const ks=[1,2,3,4,5,6,7,8];
+ const fser=[['8','l2','Level 8'],['10','l4','Level 10'],['202','l5','202 slice']].map(([L,c,n])=>({name:n,c,dots:true,label:n,pts:Object.entries(cen[L].formations).map(([k,v])=>[+k,v])}));
+ plot('c-forms',{x:{min:0.6,max:8.6,ticks:ks},y:{log:true,min:1e-9,max:0.1,ticks:[1e-9,1e-7,1e-5,1e-3,1e-1],f:v=>sci(v,1)},xlab:'members k (strict links)',mr:86,
+  series:[{name:'Geometric fit',c:'mute',dash:true,hover:false,pts:ks.map(k=>[k,f1*fr**(k-1)])},...fser],tip:(se,p)=>`${se.name}, k = ${p[0]}: ${sci(p[1],3)} per cell`,
+  table:{head:['k','Level 8','Level 10','202 slice'],rows:[1,2,3,4,5,6,7].map(k=>[k,...['8','10','202'].map(L=>{const c=cen[L].formation_counts[k];return c==null?'–':c.toLocaleString('en-US')})])}});
+ const fit=D.tones.fit.slice(0,3),tc=['blue','orange','aqua'],Ls=[];for(let L=1;L<=10;L+=0.1)Ls.push(L);
+ const tser=[];fit.forEach((f,i)=>{tser.push({name:TONES[i]+' fit',c:tc[i],hover:false,pts:Ls.map(L=>[L,f.limit-f.K*4**-L]),label:`${TONES[i]} ${f.limit.toFixed(3)}`});tser.push({name:TONES[i],c:tc[i],line:false,dots:true,pts:Object.entries(f.by_level).map(([L,v])=>[+L,v])})});
+ plot('c-tones',{x:{min:0.7,max:10.3,ticks:[1,2,3,4,5,6,7,8,9,10]},y:{min:1.2,max:3.5,ticks:[1.5,2,2.5,3,3.5]},xlab:'level L',mr:136,series:tser,tip:(se,p)=>`${se.name}, Level ${p[0]}: ${p[1].toFixed(4)} c/a`,
+  table:{head:['Multiplet','Modes','Limit (c/a)','K','Level 1','Level 8'],rows:D.tones.fit.map((f,i)=>[TONES[i],f.multiplicity,f.limit.toFixed(4),f.K.toFixed(3),f.by_level['1'].toFixed(4),f.by_level['8'].toFixed(4)])}});
+ const cs=D.causal,ml=['1','2','3','4','8'];const xs=[];for(let x=1.6;x<=8.8;x+=0.1)xs.push(x);
+ const hp=Object.entries(cs.height_check).map(([L,v])=>[Math.log10(LCELLS(+L)),v[1]]);hp.push([Math.log10(LCELLS(10)),D.predictions[0].material_height],[Math.log10(LCELLS(12)),D.predictions[1].material_height]);
+ plot('c-chains',{x:{min:1.6,max:8.8,ticks:[[Math.log10(80),'L1'],[Math.log10(1280),'L3'],[Math.log10(20480),'L5'],[Math.log10(327680),'L7'],[Math.log10(LCELLS(9)),'L9'],[Math.log10(cen['202'].owners),'202 slice']]},y:{min:0,max:90,ticks:[0,20,40,60,80]},xlab:'number of cells (log scale)',mr:96,
+  series:[{name:'Conflict depth trend',c:'orange',dash:true,hover:false,pts:xs.map(x=>[x,cs.conflict_fit[0]*x+cs.conflict_fit[1]])},{name:'Conflict depth',c:'orange',line:false,dots:true,label:'conflict depth',pts:lv.map(L=>[xc(L),cen[L].conflict_depth])},
+   {name:'Longest chain trend',c:'blue',dash:true,hover:false,pts:hp},{name:'Longest chain',c:'blue',line:false,dots:true,label:'longest chain',pts:ml.map(L=>[Math.log10(LCELLS(+L)),cs.levels[L].longest_chain])}],
+  tip:(se,p)=>`${se.name}: ${p[1]} events`,table:{head:['Level','Longest chain','Conflict depth'],rows:lv.map(L=>[L==='202'?'202 slice':L,cs.levels[L]?cs.levels[L].longest_chain:'–',cen[L].conflict_depth])}});
+ const J=D.journal,jl=['1','2','3','4'],xl=[];for(let L=1;L<=6;L+=0.1)xl.push(L);
+ plot('c-diam',{x:{min:0.7,max:6.3,ticks:[1,2,3,4,5,6]},y:{min:0,max:440,ticks:[0,100,200,300,400]},xlab:'level L',mr:110,
+  series:[{name:'Diameter trend',c:'blue',dash:true,hover:false,pts:xl.map(L=>[L,D.journal_fit.diameter_per_2L*2**L])},{name:'Diameter',c:'blue',line:false,dots:true,label:'diameter',pts:jl.map(L=>[+L,J[L].diameter])},
+   {name:'Seal trend',c:'orange',dash:true,hover:false,pts:xl.map(L=>[L,D.journal_fit.seal_per_2L*2**L])},{name:'Mean seal version',c:'orange',line:false,dots:true,label:'seal version',pts:jl.map(L=>[+L,J[L].seal_version_mean])}],
+  tip:(se,p)=>`${se.name}, Level ${p[0]}: ${num(p[1],3)}`,table:{head:['Level','Homes','Diameter','Mean seal version'],rows:jl.map(L=>[L,J[L].homes,J[L].diameter,J[L].seal_version_mean.toFixed(1)])}});
+ const ld=D.ladder['8'];
+ plot('c-block',{x:{log:true,min:0.6,max:1.1e5,ticks:[1,16,256,4096,65536],f:v=>v.toLocaleString('en-US')},y:{min:2.4,max:3.1,ticks:[2.4,2.6,2.8,3.0],f:v=>v.toFixed(1)},xlab:'cells per block (log scale)',mr:96,refs:[{y:2.816,label:'independent cells, 2.816',left:true}],
+  series:[{name:'Before the pass',c:'mute',dash:true,label:'before',pts:ld.map(r=>[r.block_cells,r.var_Q_initial_per_cell])},{name:'After the pass',c:'blue',dots:true,label:'after',pts:ld.map(r=>[r.block_cells,r.var_Q_final_per_cell])}],
+  tip:(se,p)=>`${se.name}, blocks of ${p[0].toLocaleString('en-US')}: ${p[1].toFixed(3)}`,table:{head:['Cells per block','Blocks','Before','After'],rows:ld.map(r=>[r.block_cells.toLocaleString('en-US'),r.blocks.toLocaleString('en-US'),r.var_Q_initial_per_cell.toFixed(3),r.var_Q_final_per_cell.toFixed(3)])}});
+ const meas={10:{lf:'6',dep:'69'},202:{lf:'7 (slice)',dep:'78 (slice)'}};
+ $('#ptable').innerHTML=`<thead><tr><th>Level</th><th>Radius</th><th>Temperature</th><th>Lowest tone</th><th>Bernon Q</th><th>Largest formation</th><th>Longest repair chain</th><th>Conflict depth</th><th>Journal versions to seal</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.level}</td><td>${sci(p.a_m)} m</td><td>${sci(p.T_K)} K</td><td>${sci(p.tone_hz)} Hz</td><td>${sci(p.Q)}</td><td>${num(p.largest_formation,3)}${meas[p.level]?' · '+meas[p.level].lf:''}</td><td>${num(p.material_height,3)}</td><td>${num(p.conflict_depth,3)}${meas[p.level]?' · '+meas[p.level].dep:''}</td><td>${sci(p.seal_versions)}</td></tr>`).join('')}</tbody>`}
+
+/* horizons */
+function horizons(){const H=D.horizon,ls=['1','2','3','4','5','6','7','8','9','10','202'];
+ $('#htable').innerHTML=`<thead><tr><th>Level</th><th>Cells</th><th>Radius (ℓ<sub>P</sub>)</th><th>Radius (m)</th><th>Temperature (K)</th><th>Entropy (bits)</th><th>Λ (m⁻²)</th><th>Light crossing a/c (s)</th></tr></thead><tbody>${ls.map(L=>{const h=H[L];return `<tr><td>${L}</td><td>${h.cells<1e7?h.cells.toLocaleString('en-US'):sci(h.cells,3)}</td><td>${sci(h.a_lp,3)}</td><td>${sci(h.a_m,3)}</td><td>${sci(h.T_K,2)}</td><td>${sci(h.S_bits,3)}</td><td>${sci(h.Lambda_m2,3)}</td><td>${sci(h.crossing_s,3)}</td></tr>`}).join('')}</tbody>`}
+
+/* particles */
+function particles(){const c=D.census['202'];const fr=c.frac;
+ $('#cfigs').innerHTML=[[c.births_per_cell.toFixed(4),'strict births per cell'],[pct(c.abstained_fraction,1),'of contacts abstain'],[num(c.charge_per_cell,3)+' e','net charge per cell'],[(c.intact_per_cell*100).toFixed(2),'intact born pairs per 100 cells']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
+ const rows=[
+  ['v',N1.sp[0],'vacancy','0','0',pct(fr[0]),'The empty seat. A strict birth uses one up.'],
+  ['tb','Third Muellerino α, β, γ','triplet, three kinds','+1/3','1',pct(fr[1]/3)+' each','Never changed by the pass.'],
+  ['blue',N1.sp[4],'upper single','0','1',pct(fr[2]),'The free mover once released.'],
+  ['orange',N1.sp[5],'lower single','−1','1',pct(fr[3]),'Stays within about one home.'],
+  ['aqua',N1.sp[6],'double','−1','2',pct(fr[4]),'Splits in a strict birth.'],
+  ['l2',N1.pair,'intact born pair','−1','2',(c.intact_per_cell*100).toFixed(2)+' per 100 cells','A Bernon and a Charge Muelleron from one birth, still side by side.'],
+  ['l4',N1.form+'-k','formation of k strict links','','',(c.formations['1']*100).toFixed(2)+' per 100 cells for k = 1','Each extra link makes it 12 times rarer.']];
+ $('#sptable').innerHTML=`<thead><tr><th>Name</th><th class="t">What it is</th><th>Charge (e)</th><th>Load</th><th>Share (Level 202 slice)</th><th class="t">Character</th></tr></thead><tbody>${rows.map(r=>`<tr><td><span class="tri" style="--c:var(--${r[0]})"></span>${esc(r[1])}</td><td class="t">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td class="t">${r[6]}</td></tr>`).join('')}</tbody>`;
+ const keys=[['v',N1.sp[0]],['tb','Third Muellerinos'],['blue',N1.sp[4]],['orange',N1.sp[5]],['aqua',N1.sp[6]]];
+ $('#clegend').innerHTML=keys.map(([k,n])=>`<span style="--c:var(--${k})">${esc(n)}</span>`).join('');
+ let pre=false;const ls=['1','2','3','4','8','10','202'];
+ const draw=()=>{$('#census').innerHTML=ls.map(L=>{const cc=D.census[L],arr=pre?cc.initial:cc.terminal,tot=arr.reduce((a,b)=>a+b,0);return `<div class="row"><b>${L==='202'?'202 slice':'Level '+L}</b><div class="stackbar">${arr.map((v,i)=>{const w=100*v/tot;return `<i style="width:${w}%;background:var(--${keys[i][0]})" title="${esc(keys[i][1])}: ${w.toFixed(2)} %">${w>9?w.toFixed(1):''}</i>`}).join('')}</div></div>`}).join('')};
+ draw();$('#census-pass').onclick=e=>{pre=!pre;e.currentTarget.setAttribute('aria-pressed',pre);e.currentTarget.textContent=pre?'Show after the pass':'Show before the pass';draw()}}
+
+/* light */
+function light(){const T=D.tones,H=D.horizon,C0=D.constants;
+ const f=L=>T.levels[L].lowest[0]*C0.c/H[L].a_m/(2*Math.PI);
+ $('#lfigs').innerHTML=[[T.fit[0].limit.toFixed(4)+' c/a','limit of the lowest tone'],[sci(f('1'),2)+' Hz','lowest tone of the Bernhard Mueller Universe'],[T.settled_ratio['8'].toFixed(2)+'×','tones after the pass, against the bare sphere (Level 8)'],[sci(T.thermal_limit,3),'thermal photons in the field at the horizon temperature']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
+ const host=$('#c-lines');host.insertAdjacentHTML('beforeend','<svg role="img" aria-label="Spectral lines"></svg><div class="tip"></div>');const svg=host.querySelector('svg');
+ const ls=['1','2','3','4','8'];
+ const draw=()=>{const W=svg.clientWidth||host.clientWidth;if(!W)return;const rowH=46,top=40,H=top+rowH*ls.length+30,ml=70,mr=14,X=v=>ml+(v/4.6)*(W-ml-mr);let s='';
+  for(let v=0;v<=4.5;v+=0.5)s+=`<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${top-6}" y2="${H-30}"/><text class="tick" x="${X(v)}" y="${H-12}" text-anchor="middle">${v}</text>`;
+  ls.forEach((L,i)=>{const y0=top+rowH*i+rowH-8;s+=`<text class="lab" x="0" y="${y0-6}">Level ${L}</text>`;
+   for(const [v,mult] of T.levels[L].multiplets.length?groups(L):[]){if(v>4.6)continue;const h=6+mult*4.2;s+=`<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="${y0}" y2="${(y0-h).toFixed(1)}" style="stroke:var(--${i===0?'blue':'ink'});stroke-width:2"/>`}});
+  const y1=top-12;T.levels['1'].multiplets.slice(0,4).forEach(([v,mult],i)=>{s+=`<text class="tick" x="${X(v)}" y="${y1-(i%2)*13}" text-anchor="middle">${TONES[i].replace('Octupole ','Oct. ')}</text>`});
+  s+=`<text class="axl" x="${ml}" y="${H}">ω in units of c/a</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=s};
+ function groups(L){const all=L==='1'?T.all1:T.levels[L].lowest;const out=[];for(const v of all){const g=out.find(o=>Math.abs(o[0]-v)<2e-3);if(g)g[1]++;else out.push([v,1])}return out}
+ new ResizeObserver(draw).observe(host);
+ const rows=ls.map(L=>{const w=T.levels[L].lowest[0],fz=f(L),E=fz*2*Math.PI*C0.t_P*C0.E_P_GeV;return [L,T.levels[L].faces.toLocaleString('en-US'),w.toFixed(4),sci(fz,3),sci(E,3),T.settled_ratio[L].toFixed(3)]});
+ $('#ltable').innerHTML=`<thead><tr><th>Level</th><th>Faces</th><th>Lowest tone (c/a)</th><th>Frequency (Hz)</th><th>Photon energy (GeV)</th><th>After the pass (×)</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const li=D.light;
+ $('#ctable').innerHTML=`<thead><tr><th>Convention</th><th>Screen field</th><th>Released Bernon front</th><th>What it fixes</th></tr></thead><tbody>
+<tr><td>c is the speed of the field's long waves</td><td>c</td><td>not fixed by this choice</td><td>one step lasts ${li.step_tp.toFixed(3)} t<sub>P</sub> = ${sci(li.step_s,3)} s</td></tr>
+<tr><td>c is the front of a released Bernon</td><td>not fixed by this choice</td><td>c</td><td>one round lasts ${li.round_tp.toFixed(2)} t<sub>P</sub> = ${sci(li.round_s,3)} s</td></tr>
+<tr><td>one record is one Planck tick</td><td>${li.field_per_step_lp.toFixed(2)} c</td><td>${li.release_per_round_record_lp.toFixed(2)} c</td><td>both speeds, which then differ</td></tr></tbody>`}
+
+/* bernon */
+function bernon(){const b=D.bernon,s8=b.speeds['8'];
+ $('#bfigs').innerHTML=[[b.E0_EP.toFixed(3)+' E<sub>P</sub>','rest energy from its inertia, '+sci(b.E0_GeV,3)+' GeV'],[num(b.mass_ug,3)+' μg','inertial mass'],[s8.mean.toFixed(3)+' c','mean speed on Level 8'],[s8.q999.toFixed(2)+' c','fastest 0.1 %; none faster than 0.74 c']].map(([x,y])=>`<div class="fig"><b>${x}</b><span>${y}</span></div>`).join('');
+ const bins=s8.hist.map((p,i)=>[i/40,p*40]);
+ plot('c-speed',{x:{min:0,max:1,ticks:[0,0.2,0.4,0.6,0.8,1],f:v=>v.toFixed(1)},y:{min:0,max:8,ticks:[0,2,4,6,8]},xlab:'speed (c)',ylab:'density',h:250,
+  series:[{name:'Level 8 lines',c:'blue',bars:true,w:1/40,pts:bins},{name:'Regular order, exact',c:'orange',label:'exact',pts:D.regular_pdf.filter(p=>p[1]<8.5)}],
+  tip:(se,p)=>se.bars?`${p[0].toFixed(3)}–${(p[0]+0.025).toFixed(3)} c: density ${p[1].toFixed(2)}`:`exact at ${p[0].toFixed(3)} c: ${p[1].toFixed(2)}`,
+  table:{head:['Statistic','Level 3','Level 4','Level 8'],rows:[['mean','mean_sd'],['median'],['q10'],['q90'],['q999']].map(([k])=>[k==='q999'?'99.9 % below':k==='q10'?'10 % below':k==='q90'?'90 % below':k,...['3','4','8'].map(L=>b.speeds[L][k].toFixed(3)+' c')])}});
+ const cv=b.detection.curves,ser=[['never','orange','never read out'],['every 64','l2','every 64 rounds'],['every 16','l3','every 16 rounds'],['every 1','l5','every round']];
+ plot('c-detect',{x:{min:0,max:128,ticks:[0,32,64,96,128]},y:{min:0,max:135,ticks:[0,40,80,120]},xlab:'rounds',ylab:'homes',h:250,mr:120,
+  series:ser.map(([k,c,n])=>({name:n,c,label:n,dots:k==='every 64',pts:cv[k].map((v,i)=>[i,v])})),tip:(se,p)=>`${se.name}, after ${p[0]} rounds: ${p[1].toFixed(1)} homes`,
+  table:{head:['Read out','16 rounds','64 rounds','128 rounds'],rows:Object.keys(cv).map(k=>[k,...[16,64,128].map(i=>cv[k][i]==null?'–':cv[k][i].toFixed(1))])}});
+ const ds=D.de_sitter,ls=['1','2','3','4','5','6','8','10','202'];
+ $('#dtable').innerHTML=`<thead><tr><th>Level</th><th>m·a</th><th>ν</th><th>Q</th><th>Lifetime (t<sub>P</sub>)</th><th>Lifetime (s)</th></tr></thead><tbody>${ls.map(L=>{const d=ds[L];return `<tr><td>${L}</td><td>${sci(d.m_a,3)}</td><td>${sci(d.nu,3)}</td><td>${sci(d.Q,3)}</td><td>${sci(d.lifetime_tp,3)}</td><td>${sci(d.lifetime_s,3)}</td></tr>`}).join('')}</tbody>`;
+ const mx=60;$('#confine').innerHTML=['3','4','8'].map(L=>`<div class="row"><b>Level ${L}</b><div><div style="display:flex;align-items:center;gap:8px"><div class="hbar" style="--c:var(--blue);width:${100*b.neutral[L]/mx}%"></div><span>${N1.sp[4]} ${b.neutral[L].toFixed(1)} homes</span></div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="hbar" style="--c:var(--orange);width:${Math.max(1,100*b.charged[L][0]/mx)}%"></div><span>${N1.sp[5]} ${b.charged[L][0].toFixed(2)} homes</span></div></div></div>`).join('')}
+
+/* settling-pass causal set */
+function causal(){const host=$('#hasse'),svg=host.querySelector('svg'),tip=host.querySelector('.tip');let L='1',sel=[],E=null;
+ function build(){const g=G[L],ev=g.events,n=ev.h.length,past=[],fut=[];const ord=[...Array(n).keys()].sort((a,b)=>ev.h[a]-ev.h[b]);
+  for(let e=0;e<n;e++){past.push(new Uint8Array(n));fut.push(new Uint8Array(n))}
+  for(const e of ord)for(let s=0;s<2;s++){const p=ev.p[2*e+s];if(p<0)continue;past[e][p]=1;const pp=past[p];for(let k=0;k<n;k++)if(pp[k])past[e][k]=1}
+  for(let e=0;e<n;e++)for(let k=0;k<n;k++)if(past[e][k])fut[k][e]=1;
+  const lon=[];for(let e=0;e<n;e++){const i=ev.i[e],j=ev.j[e],C=g.C;const x=C[3*i]+C[3*j],z=C[3*i+2]+C[3*j+2];lon.push(Math.atan2(z,x))}
+  E={ev,n,past,fut,lon,hmax:Math.max(...ev.h)}}
+ const draw=()=>{if(!E)return;const W=svg.clientWidth||host.clientWidth;if(!W)return;const rh=L==='1'?30:26,H=rh*E.hmax+40,ml=46,mr=12,X=e=>ml+(E.lon[e]+Math.PI)/(2*Math.PI)*(W-ml-mr),Y=e=>H-22-(E.ev.h[e]-1)*rh;
+  const a=sel[0],b=sel[1];const inP=e=>a!=null&&b==null&&E.past[a][e],inF=e=>a!=null&&b==null&&E.fut[a][e];
+  let lo=null,hi=null;if(b!=null){if(E.past[b][a]){lo=a;hi=b}else{lo=b;hi=a}}
+  const inD=e=>lo!=null&&(e===lo||e===hi||(E.fut[lo][e]&&E.past[hi][e]));
+  const cls=e=>inD(e)?'aqua':inP(e)?'blue':inF(e)?'orange':null;
+  let s='';for(let h=1;h<=E.hmax;h++){const y=H-22-(h-1)*rh;s+=`<line class="grid" x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}"/><text class="tick" x="${ml-8}" y="${y+4}" text-anchor="end">${h}</text>`}
+  s+=`<text class="axl" x="0" y="12">height</text>`;
+  for(let e=0;e<E.n;e++)for(let k=0;k<2;k++){const p=E.ev.p[2*e+k];if(p<0)continue;const c1=cls(e),c2=cls(p),c=(c1&&c1===c2)?c1:null;s+=`<line x1="${X(p).toFixed(1)}" y1="${Y(p)}" x2="${X(e).toFixed(1)}" y2="${Y(e)}" style="stroke:${c?`var(--${c})`:'var(--ta)'};stroke-width:${c?2:1};opacity:${c?1:0.55}"/>`}
+  const r=L==='1'?5.5:4;for(let e=0;e<E.n;e++){const c=cls(e);const isSel=e===a||e===b;s+=`<circle data-e="${e}" cx="${X(e).toFixed(1)}" cy="${Y(e)}" r="${isSel?r+2:r}" style="fill:${c?`var(--${c})`:'var(--tb)'};stroke:${isSel?'var(--ink)':'var(--bg)'};stroke-width:2;cursor:pointer"/>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=s;stat(lo,hi)};
+ function stat(lo,hi){const a=sel[0];if(a==null){$('#h-stat').textContent='Tap an event to see its past (blue) and its future (orange). Tap a second event in either to see the causal diamond between them (aqua).';return}
+  if(sel.length===1){let np=0,nf=0;for(let k=0;k<E.n;k++){np+=E.past[a][k];nf+=E.fut[a][k]}$('#h-stat').innerHTML=`Event at height <b>${E.ev.h[a]}</b>, the contact of homes ${E.ev.i[a]} and ${E.ev.j[a]}. Its past holds <b>${np}</b> events and its future <b>${nf}</b>.`;return}
+  const el=[];for(let e=0;e<E.n;e++)if(e===lo||e===hi||(E.fut[lo][e]&&E.past[hi][e]))el.push(e);let R=0;for(const x of el)for(const y of el)if(E.past[y][x])R++;const n=el.length,r=R/(n*(n-1)/2),d=mmDim(r);
+  $('#h-stat').innerHTML=`The causal diamond from height ${E.ev.h[lo]} to height ${E.ev.h[hi]} holds <b>${n}</b> events and ${R} ordered pairs. Ordering fraction ${r.toFixed(3)}, Myrheim–Meyer dimension <b>${isFinite(d)?d.toFixed(2):'–'}</b>${n<6?' (a diamond this small says little)':''}.`}
+ svg.addEventListener('click',e=>{const t=e.target.closest('circle[data-e]');if(!t)return;const k=+t.dataset.e;if(sel.length===1&&k!==sel[0]&&(E.past[k][sel[0]]||E.fut[k][sel[0]]))sel=[sel[0],k];else if(sel.length===1&&k===sel[0])sel=[];else sel=[k];draw()});
+ svg.addEventListener('pointermove',e=>{const t=e.target.closest('circle[data-e]');if(!t){tip.style.opacity=0;return}const k=+t.dataset.e,r=svg.getBoundingClientRect();tip.textContent=`height ${E.ev.h[k]} · homes ${E.ev.i[k]} and ${E.ev.j[k]}`;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top+svg.offsetTop)+'px';tip.style.opacity=1});
+ svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
+ $('#h-level').onchange=e=>{L=e.target.value;sel=[];build();draw()};$('#h-clear').onclick=()=>{sel=[];draw()};
+ build();new ResizeObserver(draw).observe(host);
+ const lv=['1','2','3','4','8'],lc={1:'l1',2:'l2',3:'l3',4:'l4',8:'l5'},cl=D.causal.levels;
+ plot('c-width',{x:{min:0.5,max:16.5,ticks:[1,4,8,12,16]},y:{log:true,min:1e-6,max:0.5,ticks:[1e-6,1e-4,1e-2],f:v=>sci(v,1)},xlab:'height in the order',mr:70,
+  series:lv.map(L=>{const w=cl[L].width,t=w.reduce((a,b)=>a+b,0);return {name:'Level '+L,c:lc[L],dots:L==='8',label:L==='8'||L==='1'?'Level '+L:null,pts:w.map((v,i)=>[i+1,v/t])}}),
+  tip:(se,p)=>`${se.name}, height ${p[0]}: ${(100*p[1]).toPrecision(3)} %`,table:{head:['Level','Events','Longest chain','Widths by height'],rows:lv.map(L=>[L,cl[L].events.toLocaleString('en-US'),cl[L].longest_chain,cl[L].width.join(' ')])}})}
+
+/* journal causal set */
+function journal(){const cv=$('#dc'),st={yaw:0.5,pitch:0.42,drag:false};let L='3',tau=12,cache={};
+ const J=D.journal;
+ function setup(){const g=G[L],y=J[L].observer,dy=bfs(g,y);const c0=[g.C[3*y],g.C[3*y+1],g.C[3*y+2]];let e1=Math.abs(c0[1])<0.9?[0,1,0]:[1,0,0];const dot=e1[0]*c0[0]+e1[1]*c0[1]+e1[2]*c0[2];e1=e1.map((v,i)=>v-dot*c0[i]);const n1=Math.hypot(...e1);e1=e1.map(v=>v/n1);const e2=[c0[1]*e1[2]-c0[2]*e1[1],c0[2]*e1[0]-c0[0]*e1[2],c0[0]*e1[1]-c0[1]*e1[0]];
+  const phi=new Float32Array(g.m);for(let z=0;z<g.m;z++){const v=[g.C[3*z],g.C[3*z+1],g.C[3*z+2]];phi[z]=Math.atan2(v[0]*e2[0]+v[1]*e2[1]+v[2]*e2[2],v[0]*e1[0]+v[1]*e1[1]+v[2]*e1[2])}
+  let ecc=0;for(let z=0;z<g.m;z++)if(dy[z]>ecc)ecc=dy[z];return {g,y,dy,phi,ecc}}
+ let S=setup();
+ function stats(){const k=L+':'+tau;if(cache[k])return cache[k];const {g,dy}=S,base=[];for(let z=0;z<g.m;z++)if(dy[z]>=0&&2*dy[z]<=tau)base.push(z);
+  let n=0;for(const z of base)n+=tau-2*dy[z]+1;let R=0;
+  for(let a=0;a<base.length;a++){const da=bfs(g,base[a],tau),la=dy[base[a]],ha=tau-la;for(let b=0;b<base.length;b++){const dd=da[base[b]];if(dd<0)continue;const t=Math.max(dd,1),lb=dy[base[b]],hb=tau-lb;for(let r1=la;r1<=ha;r1++){const s=Math.max(lb,r1+t);if(s<=hb)R+=hb-s+1}}}
+  const r=R/(n*(n-1)/2);return cache[k]={n,R,r,d:mmDim(r),homes:base.length}}
+ const draw=()=>{const W=cv.clientWidth;if(!W)return;const H=Math.round(Math.min(520,Math.max(300,W*0.62)));const ctx=sizeCanvas(cv,H);ctx.clearRect(0,0,W,H);
+  const {dy,phi,g}=S,half=tau/2,sc=Math.min(W*0.42,H*0.84)/tau*0.98,cx=W/2,cy=H/2,cyaw=Math.cos(st.yaw),syaw=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+  const P=[];for(let z=0;z<g.m;z++){const d=dy[z];if(d<0||2*d>tau)continue;const x0=d*Math.cos(phi[z]),z0=d*Math.sin(phi[z]);const x=cyaw*x0+syaw*z0,zz=-syaw*x0+cyaw*z0;for(let r=d;r<=tau-d;r++){const yv=r-half;const Y=cp*yv-sp*zz,Z=sp*yv+cp*zz;P.push([cx+sc*x,cy-sc*Y,Z,r])}}
+  P.sort((a,b)=>a[2]-b[2]);const zr=half||1,rad=Math.max(1.6,Math.min(4,sc*0.32));
+  for(const p of P){const col=p[3]===half?COL.aqua:p[3]<half?COL.blue:COL.orange;const a=0.35+0.65*((p[2]/zr+1)/2);ctx.fillStyle=rgba(col,Math.min(1,Math.max(0.2,a)));ctx.beginPath();ctx.arc(p[0],p[1],rad,0,7);ctx.fill()}
+  ctx.fillStyle=rgba(COL.ink);ctx.font='600 13px Figtree,system-ui,sans-serif';ctx.textAlign='center';const tipY=v=>cy-sc*(cp*v);ctx.fillText('(y, 0)',cx,tipY(-half)+20);ctx.fillText(`(y, ${tau})`,cx,tipY(half)-12);
+  const s=stats();$('#d-stat').innerHTML=`Level ${L}, observer home ${S.y}: the diamond of height ${tau} holds <b>${s.n.toLocaleString('en-US')}</b> records on ${s.homes} homes and ${s.R.toLocaleString('en-US')} ordered pairs. Ordering fraction ${s.r.toFixed(3)}, Myrheim–Meyer dimension <b>${s.d.toFixed(2)}</b>. Blue records lie in the past half, orange in the future half, aqua on the widest slice.`};
+ redraws.push(draw);new ResizeObserver(draw).observe(cv);dragger(cv,st,draw);
+ const tauIn=$('#d-tau');const setMax=()=>{const mx=Math.min(32,2*Math.floor(S.ecc/2));tauIn.max=mx;if(tau>mx){tau=mx;tauIn.value=mx}$('#d-tauv').textContent=tau};
+ tauIn.oninput=e=>{tau=+e.target.value;$('#d-tauv').textContent=tau;draw()};$('#d-level').onchange=e=>{L=e.target.value;S=setup();setMax();draw()};setMax();
+ const lc={1:'l1',2:'l2',3:'l3',4:'l4'};
+ plot('c-mm',{x:{min:2,max:34,ticks:[4,8,12,16,20,24,28,32]},y:{min:1.6,max:3.3,ticks:[2,2.5,3],f:v=>v.toFixed(1)},xlab:'diamond height τ (versions)',mr:64,refs:[{y:3,label:'2+1 dimensions',left:true},{y:2,label:'1+1',left:true}],
+  series:['1','2','3','4'].map(L=>({name:'Level '+L,c:lc[L],dots:true,label:'Level '+L,pts:J[L].mm.map(m=>[m.tau,m.d])})),tip:(se,p)=>`${se.name}, τ = ${p[0]}: ${p[1].toFixed(2)}`,
+  table:{head:['τ','Level 1','Level 2','Level 3','Level 4'],rows:[4,6,8,10,12,14,16,20,24,28,32].map(t=>[t,...['1','2','3','4'].map(L=>{const m=J[L].mm.find(x=>x.tau===t);return m?m.d.toFixed(2):'–'})])}});
+ $('#jtable').innerHTML=`<thead><tr><th>Level</th><th>Homes</th><th>Diameter</th><th>Mean seal</th><th>Spatial dimension</th></tr></thead><tbody>${['1','2','3','4'].map(L=>`<tr><td>${L}</td><td>${J[L].homes.toLocaleString('en-US')}</td><td>${J[L].diameter}</td><td>${J[L].seal_version_mean.toFixed(1)}</td><td>${J[L].spatial_dimension.toFixed(2)}</td></tr>`).join('')}</tbody>`}
+
+/* observers */
+function observers(){const cv=$('#oc'),host=$('#obs'),tip=host.querySelector('.tip'),st={yaw:0.3,pitch:0.25,drag:false};let L='3',obs=[],dist=[],r=14,hit=null;
+ const OC=['blue','orange','l5','tc'];
+ $('#olegend').innerHTML=`<span style="--c:var(--aqua)">held by every chosen observer</span><span style="--c:var(--l1)">held by some</span><span style="--c:var(--v)">held by none yet</span>`;
+ function defaults(){const g=G[L],o1=D.journal[L].observer,d1=bfs(g,o1);let o2=0;for(let z=0;z<g.m;z++)if(d1[z]>d1[o2])o2=z;const d2=bfs(g,o2);let o3=0,best=-1;for(let z=0;z<g.m;z++){const m=Math.min(d1[z],d2[z]);if(m>best){best=m;o3=z}}obs=[o1,o3];dist=obs.map(o=>bfs(g,o));const mx=maxEcc();$('#o-r').max=mx;r=Math.min(Math.round(mx*0.42),mx);$('#o-r').value=r;$('#o-rv').textContent=r}
+ function maxEcc(){let m=0;for(const d of dist)for(const v of d)if(v>m)m=v;return Math.max(m,1)}
+ const draw=()=>{const W=cv.clientWidth;if(!W)return;const H=Math.round(Math.min(560,W*0.8));const ctx=sizeCanvas(cv,H);ctx.clearRect(0,0,W,H);const g=G[L],R=H*0.44,cx=W/2,cy=H/2,M=mat(st.yaw,st.pitch);
+  const counts=obs.map(()=>0);let shared=0;const held=new Uint8Array(g.m);
+  for(let z=0;z<g.m;z++){let k=0;dist.forEach((d,i)=>{if(d[z]>=0&&d[z]<=r){k++;counts[i]++}});held[z]=k;if(obs.length&&k===obs.length)shared++}
+  hit=drawSphere(ctx,g,cx,cy,R,M,c=>obs.length===0?COL.v:held[c]===obs.length?COL.aqua:held[c]>0?COL.l1:COL.v,R>200?0.8:0.6);
+  ctx.strokeStyle=rgba(COL.mute,.5);ctx.beginPath();ctx.arc(cx,cy,R+0.5,0,7);ctx.stroke();
+  obs.forEach((o,i)=>{const C=g.C,x=C[3*o],y=C[3*o+1],z=C[3*o+2];const zz=M[6]*x+M[7]*y+M[8]*z;if(zz<=0)return;const px=cx+R*(M[0]*x+M[1]*y+M[2]*z),py=cy-R*(M[3]*x+M[4]*y+M[5]*z);ctx.fillStyle=rgba(COL[OC[i]]);ctx.strokeStyle=rgba(COL.bg);ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(px,py,7,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=rgba(COL.ink);ctx.font='700 13px Figtree,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('O'+(i+1),px+10,py-8)});
+  const tot=g.m;$('#o-stat').innerHTML=obs.length?obs.map((o,i)=>`<b>O${i+1}</b> (home ${o}) holds ${counts[i].toLocaleString('en-US')} homes`).join(' · ')+`. Shared by all: <b>${shared.toLocaleString('en-US')}</b> of ${tot.toLocaleString('en-US')} homes (${(100*shared/tot).toFixed(1)} %).`:'Tap a home to place an observer.'};
+ function tap(x,y){const c=pick(hit,x,y);if(c<0)return;const i=obs.indexOf(c);if(i>=0){obs.splice(i,1);dist.splice(i,1)}else if(obs.length<4){obs.push(c);dist.push(bfs(G[L],c))}else return;const mx=maxEcc();$('#o-r').max=mx;if(r>mx){r=mx;$('#o-r').value=r;$('#o-rv').textContent=r}draw()}
+ redraws.push(draw);new ResizeObserver(draw).observe(cv);
+ dragger(cv,st,draw,tap,e=>{if(!e||!hit){tip.style.opacity=0;return}const rc=cv.getBoundingClientRect(),mx=e.clientX-rc.left,my=e.clientY-rc.top,c=pick(hit,mx,my);if(c<0){tip.style.opacity=0;return}const ds=dist.map((d,i)=>`O${i+1}: ${d[c]<0?'never':'from version '+d[c]}`).join(' · ');tip.textContent=`home ${c}${ds?' · '+ds:''}`;tip.style.left=mx+'px';tip.style.top=my+'px';tip.style.opacity=1});
+ $('#o-r').oninput=e=>{r=+e.target.value;$('#o-rv').textContent=r;draw()};$('#o-level').onchange=e=>{L=e.target.value;defaults();draw()};$('#o-clear').onclick=()=>{obs=[];dist=[];draw()};
+ defaults();draw()}
+
+/* names */
+function namesSection(){const out=$('#nlist');
+ const block=(title,n,sub)=>`<div><h4>${esc(title)}</h4>${sub?`<p class="note" style="margin:0">${sub}</p>`:''}<ul>${n.sp.map((s,i)=>i===2||i===3?'':`<li><span class="tri" style="--c:var(--${SPECIES[i].k})"></span>${esc(i===1?s.replace(' α',' α, β, γ'):s)}<small>${SPECIES[i].label}, charge ${SPECIES[i].q}</small></li>`).join('')}<li><span class="tri" style="--c:var(--l2)"></span>${esc(n.pair)}<small>intact born pair</small></li><li><span class="tri" style="--c:var(--l4)"></span>${esc(n.form)}-k<small>formation of k strict links</small></li><li><span class="tri" style="--c:var(--ink)"></span>${esc(TONES[0]+' '+n.tone)}, ${esc(TONES[1]+' '+n.tone)}, …<small>multiplets of light</small></li></ul></div>`;
+ const draw=()=>{const a=$('#n-a').value,b=$('#n-b').value,mine=names(a||'Bernhard',b||'Mueller');
+  out.innerHTML=block('Your universe: '+cap(mine.u.replace(/^the /,'')),mine,'Type two names above.')+[1,2,3,4,8,10].map(L=>{const n=levelName(L);return block(`Level ${L}: ${cap(n.u.replace(/^the /,''))}`,n,`${D.horizon[L].a_lp.toFixed(1)} ℓP in radius, ${D.horizon[L].cells.toLocaleString('en-US')} cells`)}).join('')};
+ $('#n-a').oninput=draw;$('#n-b').oninput=draw;let k=0;$('#n-roll').onclick=()=>{k++;$('#n-a').value=A[(k*5)%A.length];$('#n-b').value=B[(k*7+2)%B.length];draw()};draw()}
+
+/* premises */
+function premises(){const rows=[
+ ['Shares, births, formations','1','Records of the law: Levels 1 to 4 recomputed exactly, Levels 8 and 10 and the Level 202 slice from the archive.','The charge table is a declared piece of the law.'],
+ ['Settling-pass causal set','1','Owner chains of the enrolled contacts in the records.','The conflict depth is the grading the archive stores.'],
+ ['Horizon radius, temperature, entropy','2b','N cells times P⋆ Planck areas per cell, read as a de Sitter horizon.','De Sitter is proved given a ruler and a clock; that these are the instruments\' own awaits proof. Level 202 is OPH\'s hypothesis for our universe.'],
+ ['Light tones','2a','The screen field\'s step on each sphere\'s faces, all contacts enrolled, and the settled sphere with merged faces.','The field step (h = 1/3) is declared.'],
+ ['Speed of light in seconds','2a','One step, one round or one record set to the Planck time.','A choice of unit; the record clock gives two different speeds.'],
+ ['Bernon motion, speeds, inertia','1 and 2a','One single released by hand on lines of enrolled contacts, served in the sealed order.','The release is supplied; free motion by the law\'s own process is open.'],
+ ['Rest energy and mass','2a','Inertia times the cone squared, with the cone as c and one count per Planck time.','Its band is Galilean (top speed 0.71 c), so the rest energy is the one its inertia implies.'],
+ ['Detection','2a','Position read out at fixed intervals: probabilities replace amplitudes at each readout.','A model of the readout on the same lines.'],
+ ['De Sitter ringing','2a','The standard quasinormal frequencies of a field of the Bernon\'s inertia in a patch of radius a.','Borrowed from de Sitter field theory; the Bernon is no relativistic particle.'],
+ ['Journal causal set and diamonds','2b','Version r holds the homes within r enrolled contacts (Lean); distances on the enrolled contacts of the records.','Versions order records; they are no elapsed time.'],
+ ['Trends and predictions','all','Fits across Levels 1 to 10 and the Level 202 slice, extended to larger levels.','Extrapolations, most of all for the full Level 202 sphere.'],
+ ['Names','none','Invented for fun.','They identify no particle of the Standard Model.']];
+ $('#prtable').innerHTML=`<thead><tr><th>Reading</th><th class="t">Question</th><th class="t">Source</th><th class="t">Premises and limits</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="t">${esc(r[1])}</td><td class="t">${esc(r[2])}</td><td class="t">${esc(r[3])}</td></tr>`).join('')}</tbody>`}
+}
+</script>
+</body>
+</html>
