@@ -159,7 +159,8 @@ a{color:var(--blue)}
 <div class="chart" id="c-reach"><h4>Charges stay near their launch, the Bernon leaves</h4><p class="sub">Largest mean distance from the launch on line sectors of each level, in homes, for a triplet (+1/3) and a charged single (−1). The dashed line is the horizon radius a in homes.</p></div>
 <div class="chart" id="c-e0"><h4>The Bernon's rest energy is the same on every level</h4><p class="sub">Rest energy from its inertia and the front speed, in Planck energies: mean over the lines of each level, with the spread between lines.</p></div>
 </div>
-<div class="chart" id="c-groups"><h4>The birth pair comes apart on every level</h4><p class="sub">Mean distance between the Bernon and the charged single of one birth over the second half of the run, as a share of the line segment. The standard runs use segments of 25 to 121 homes, the deep runs on Levels 6 and 8 segments of 241. A share near one quarter means the Bernon spreads over the whole segment while the charge stays near the middle.</p></div>
+<p>Why a line holds a charge: the law prices the field on every contact, and on a line the field of a moved charge has nowhere to go but along the line. Its price grows with every home between the charge and its launch, like a string, so the charge swings back. The same holds for electrodynamics in one space dimension (Schwinger 1962; Coleman, Jackiw and Susskind 1975). The reach falls roughly as the square of the charge: on every level a charged single, charge −1, stays <span id="reachratio">7.4 to 8.2</span> times closer to its launch than a triplet of charge +1/3, against 9 for an ideal string. A neutral Bernon carries no string and leaves.</p>
+<div class="chart" id="c-groups"><h4>The birth pair comes apart on every level</h4><p class="sub">Mean distance between the Bernon and the charged single of one birth over the second half of the run, as a share of the line segment. The standard runs use segments of 25 to 121 homes, the deep runs segments of 241. A share near one quarter means the Bernon spreads over the whole segment while the charge stays near the middle.</p></div>
 <p>The quartet and the charged groups keep each member within the triplet reach of about 20 homes, and the centre of the neutral quartet stays within a few homes of its launch. Their segments of 25 to 49 homes are hardly longer than that reach, so these runs leave open whether a neutral quartet binds into one heavy body.</p>
 <p class="note" id="nat-note"></p>
 </div></section>
@@ -475,7 +476,7 @@ function p202(){const u=U(202),K=D.constants,b=D.bernon,E0=E0x(),LY=9.4607e15;
  const reach=r=>r?`reach ${num(r.v[0],3)} homes = ${num(r.v[0]*H,3)} ℓ<sub>P</sub> (Level ${r.L})`:'–';
  const frac=r=>r?`${sci(r.v[0]*H/u.a,2)} of the horizon radius`:'–';
  const ex=[
-  ['Light','the screen field on the faces','0','spreads at the front speed; massless','lowest tone √2 c/a',`${sci(u.f,3)} Hz, ${sci(u.EGeV,2)} GeV`,'Photons are massless.'],
+  ['Light','the screen field on the faces','0','spreads at the front speed; massless',`lowest tone ${D.tones.fit[0].limit.toFixed(4)} c/a, near the √2 c/a of a round sphere`,`${sci(u.f,3)} Hz, ${sci(u.EGeV,2)} GeV`,'Photons are massless.'],
   [N1.sp[4],'released neutral single U','0',`moves freely, mean speed ${b.speeds['8'].mean.toFixed(2)} c`,`${E0.toFixed(2)} E<sub>P</sub> = ${sci(E0*K.E_P_GeV,3)} GeV, ${num(E0*K.m_P_kg*1e9,3)} μg; Compton length ${num(1/E0,3)} ℓ<sub>P</sub>`,`rings ${sci(E0*u.a/3,2)} times before the horizon takes it`,'No particle of Planck mass is known.'],
   ['Third '+N1.sp[1].split(' ')[1]+'s','released triplet Tα, Tβ or Tγ','+1/3','held near its launch by the electric string',reach(tr),frac(tr),'Quarks carry thirds of e, come in three colours and are never seen alone.'],
   [N1.sp[5],'released charged single L','−1','held near its launch',reach(lr),frac(lr),'The electron carries −1, moves freely and weighs 4.2×10⁻²³ of the Planck mass.'],
@@ -502,6 +503,7 @@ function spectrum(){const host=$('#extable');if(!X){host.innerHTML='<tbody><tr><
  const xt=[2,4,6,8,10,12].filter(L=>L<=Math.max(...Ls)+1);
  const aH=L=>Math.sqrt(20*D.constants.P/(4*Math.PI))*2**L/X.home_lp;
  const aser=[];for(let L=1.6;L<=Math.max(...Ls)+0.4;L+=0.1)aser.push([L,aH(L)]);
+ {const rr=XL().map(L=>X.levels[L].held).filter(h=>h&&h.Ta&&h.L&&h.Ta.reach_homes&&h.L.reach_homes).map(h=>h.Ta.reach_homes[0]/h.L.reach_homes[0]),e=$('#reachratio');if(e&&rr.length)e.textContent=`${Math.min(...rr).toFixed(1)} to ${Math.max(...rr).toFixed(1)}`}
  plot('c-reach',{x:{min:1.5,max:Math.max(...Ls)+0.5,ticks:xt},y:{log:true,min:1,max:1e4,ticks:[1,10,100,1000,10000],f:v=>v.toLocaleString('en-US')},xlab:'level L',ylab:'homes',mr:120,
   series:[{name:'Horizon radius a',c:'mute',dash:true,hover:false,label:'horizon a',pts:aser},
    {name:'Triplet (+1/3)',c:'blue',dots:true,label:'triplet',pts:lv.map(L=>[L,X.levels[L].held.Ta.reach_homes[0]])},
@@ -611,7 +613,7 @@ function horizons(){const ls=[1,2,3,4,5,6,7,8,9,10,202];
  $('#htable').innerHTML=`<thead><tr><th>Level</th><th>Cells</th><th>Radius a</th><th>Λ = 3/a² (m⁻²)</th><th>Expansion rate H = c/a</th><th>Distances double every</th><th>Bulk clock 2a/c</th><th>Observer's own clock</th><th>Temperature</th><th>Entropy</th></tr></thead><tbody>${ls.map(L=>{const u=U(L);return `<tr><td>${L}</td><td>${big(u.N)}</td><td>${sci(u.am,3)} m</td><td>${sci(u.Lam,3)}</td><td>${sci(u.Hkm,3)} km/s/Mpc</td><td>${tfmt(u.dbl)}</td><td>${tfmt(u.bulk)}</td><td>${tfmt(u.own)}</td><td>${sci(u.T,2)} K</td><td>${sci(u.Sbits,3)} bits</td></tr>`}).join('')}</tbody>`}
 function sheet(L){const u=U(L),m=MEAS[L],K=D.constants,cen=D.census[L],cs=D.causal.levels[L],J=D.journal[L],T=D.tones.levels[L],b=D.bernon;
  const ms=(v,f)=>v==null?'':` · <i>measured ${f?f(v):v}</i>`;
- const kmeas=cen?Math.max(...Object.entries(cen.formation_counts).filter(([,v])=>v>0).map(([k])=>+k)):null;
+ const kmeas=cen&&cen.formation_counts?Math.max(...Object.entries(cen.formation_counts).filter(([,v])=>v>0).map(([k])=>+k)):null;
  const groups=[
   ['Horizon and expansion · 2b',[
    ['Cells on the screen',big(u.N)],
@@ -810,7 +812,8 @@ function premises(){const rows=[
  ['Detection','2a','Position read out at fixed intervals: probabilities replace amplitudes at each readout.','A model of the readout on the same lines.'],
  ['De Sitter ringing','2a','The standard quasinormal frequencies of a field of the Bernon\'s inertia in a patch of radius a.','Borrowed from de Sitter field theory; the Bernon is no relativistic particle.'],
  ['Journal causal set and diamonds','2b','Version r holds the homes within r enrolled contacts (Lean); distances on the enrolled contacts of the records.','Versions order records; they are no elapsed time.'],
- ['Trends and predictions','all','Fits across Levels 1 to 10 and the Level 202 slice, extended to larger levels.','Extrapolations, most of all for the full Level 202 sphere.'],
+ ['Held charges and groups','2a','Stocks released on cleared line sectors of 25 to 1,601 homes, served in the sealed order with the law\'s exchange and electric price; the rest of the sphere is held.','A line is a reader with one space dimension: the field cannot spread, so it holds every charge. The reconstruction of the whole screen in three dimensions is open.'],
+ ['Trends and predictions','all','Fits across the computed spheres and the Level 202 slice, extended to larger levels. The first version\'s fits predicted Levels 5 to 12 before they ran.','Extrapolations, most of all for the full Level 202 sphere.'],
  ['Names','none','Invented for fun.','They identify no particle of the Standard Model.']];
  $('#prtable').innerHTML=`<thead><tr><th>Reading</th><th class="t">Question</th><th class="t">Source</th><th class="t">Premises and limits</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="t">${esc(r[1])}</td><td class="t">${esc(r[2])}</td><td class="t">${esc(r[3])}</td></tr>`).join('')}</tbody>`}
 }
