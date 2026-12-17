@@ -111,7 +111,7 @@ a{color:var(--blue)}
 <main>
 <div class="w">
 <h1>Small universes, and the Level 202 universe they predict</h1>
-<p class="dek">The reciprocal seam law runs on complete spheres from 80 cells (Level 1) to <span id="maxcells">336 million cells (Level 12)</span>, and on a slice of the Level 202 sphere. The observers inside each sphere read it as a de Sitter universe. Its cells are the substrate, and their labels are records of the repair. A particle is an excitation that observers agree on in their reconstruction: it holds together, it persists, it carries a conserved charge and a rest energy. The computed spheres keep these readings from Level 5 on, so they predict what observers of the Level 202 sphere record.</p>
+<p class="dek">The reciprocal seam law runs on complete spheres from 80 cells (Level 1) to <span id="maxcells">1.34 billion cells (Level 13)</span>, and on a slice of the Level 202 sphere. The observers inside each sphere read it as a de Sitter universe. Its cells are the substrate, and their labels are records of the repair. A particle is an excitation that observers agree on in their reconstruction: it holds together, it persists, it carries a conserved charge and a rest energy. The computed spheres keep these readings from Level 5 on, so they predict what observers of the Level 202 sphere record.</p>
 <div class="figs">
 <div class="fig"><b>3.2 ℓ<sub>P</sub></b><span>horizon radius of the Bernhard Mueller Universe (Level 1), 5.2×10⁻³⁵ m</span></div>
 <div class="fig"><b>7.0×10³⁰ K</b><span>its horizon temperature</span></div>
@@ -192,7 +192,7 @@ a{color:var(--blue)}
 <h3>Predicted readings for larger spheres</h3>
 <p>Measured values stand in italics beside the trend: the complete Level <span class="ref-l">12</span> sphere of <span class="ref-cells">336 million</span> cells, settled again from the law, and a slice of 296 million owners of the archived Level 202 run.</p>
 <h3>The trends predicted the larger spheres before they ran</h3>
-<p>The first version of this page fitted its trends on Levels 1 to 4, 8, 10 and the Level 202 slice, and published a value for every level. The release experiments then settled Levels <span id="runlist"></span> from the law. Each cell gives the published value, then the measurement in bold. Births and intact pairs land within 0.1 % on Levels 11 and 12, the longest repair chain within one event, the largest formation within one member, and the conflict depth within two steps from Level 6 on. The journal seal came out 5 to 7 % below the trend of Levels 1 to 4; the refit on Levels 4 to 10 carries that into the observer's own clock of the Level 202 sphere.</p>
+<p>The first version of this page fitted its trends on Levels 1 to 4, 8, 10 and the Level 202 slice, and published a value for every level. The release experiments then settled Levels <span id="runlist"></span> from the law. Each cell gives the published value, then the measurement in bold. Births and intact pairs land within 0.1 % on Levels 11 to 13, the longest repair chain within one event, the largest formation within one member, and the conflict depth within 2.1 steps from Level 6 on. The journal seal came out 5 to 7 % below the trend of Levels 1 to 4; the refit on Levels <span class="jf-lv">5 to 12</span> carries that into the observer's own clock of the Level 202 sphere.</p>
 <div class="scroll"><table id="checktable"></table></div>
 <div class="scroll"><table id="ptable"></table></div>
 </div>
@@ -309,7 +309,7 @@ a{color:var(--blue)}
 </main>
 
 <footer><div class="w">
-<p>Records: the archived runs of the reciprocal seam law, campaign 20261216-v5-r13952-02 (archive digest 444802462d…). Levels 1 to 4 are recomputed exactly from the law. The release experiments of 18 December 2026 settle the spheres of Levels 2 to <span class="ref-l">12</span> again from the law; the settled Levels 8 and 10 reproduce the archived records byte for byte. The Level 202 slice comes from the archive.</p>
+<p>Records: the archived runs of the reciprocal seam law, campaign 20261216-v5-r13952-02 (archive digest 444802462d…). Levels 1 to 4 are recomputed exactly from the law. The release experiments of 18 December 2026 settle the spheres of Levels 2 to <span class="max-l">13</span> again from the law; the settled Levels 8 and 10 reproduce the archived records byte for byte. The Level 202 slice comes from the archive.</p>
 <p>Theory and law: <a href="https://github.com/FloatingPragma/observer-patch-holography">Observer Patch Holography</a> · Particle catalogue: <a href="https://ldc.floatingpragma.ai/">Large Defect Collider</a> · <a href="https://floatingpragma.ai/">floatingpragma.ai</a> · info@floatingpragma.ai</p>
 </div></footer>
 
@@ -589,10 +589,10 @@ function checks(){const C=D.checks;if(!C||!C.rows.length)return;
  $('#checktable').innerHTML=`<thead><tr><th>Level</th><th>Cells</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${C.rows.map(r=>`<tr><td>${r.level}</td><td>${big(r.cells)}</td>${cols.map(([k,,f])=>`<td>${cell(r,k,f)}</td>`).join('')}</tr>`).join('')}</tbody>`;
  const comp=Object.keys(D.census).filter(L=>L!=='202');$('#complist').textContent=levelList(comp);
  const lt=$('#runlist');if(lt)lt.textContent=levelList(C.rows.map(r=>r.level));
- const R=D.census_ref,n=D.census[R].owners,mio=n<1e9?`${Math.round(n/1e6).toLocaleString('en-US')} million`:`${(n/1e9).toPrecision(2)} billion`,jf=D.journal_fit,aL=Math.sqrt(20*D.constants.P/(4*Math.PI));
+ const R=D.census_ref,cnt=n=>n<1e9?`${Math.round(n/1e6).toLocaleString('en-US')} million`:`${(n/1e9).toPrecision(3)} billion`,mio=cnt(D.census[R].owners),Lmax=String(Math.max(...comp.map(Number))),jf=D.journal_fit,aL=Math.sqrt(20*D.constants.P/(4*Math.PI));
  const set=(c,v)=>document.querySelectorAll('.'+c).forEach(e=>e.textContent=v);
- set('ref-l',R);set('ref-cells',mio);set('jf-lv',levelList(jf.levels).replace(/^(\d+)( to | and )/,'$1$2'));set('jf-d',jf.diameter_per_2L.toFixed(2));set('jf-s',jf.seal_per_2L.toFixed(2));set('jf-a',(jf.seal_per_2L/aL).toFixed(2));set('jf-all',levelList(Object.keys(D.journal)));
- const mc=$('#maxcells');if(mc)mc.textContent=`${mio} cells (Level ${R})`}
+ set('ref-l',R);set('max-l',Lmax);set('ref-cells',mio);set('jf-lv',levelList(jf.levels).replace(/^(\d+)( to | and )/,'$1$2'));set('jf-d',jf.diameter_per_2L.toFixed(2));set('jf-s',jf.seal_per_2L.toFixed(2));set('jf-a',(jf.seal_per_2L/aL).toFixed(2));set('jf-all',levelList(Object.keys(D.journal)));
+ const mc=$('#maxcells');if(mc)mc.textContent=`${cnt(D.census[Lmax].owners)} cells (Level ${Lmax})`}
 
 /* every universe: de Sitter reading, clocks and trends in SI units */
 const YR=3.15576e7,MPC_KM=3.0856775814913673e19,GN=6.6743e-11,KB=1.380649e-23;
@@ -802,7 +802,7 @@ function namesSection(){const out=$('#nlist');
 
 /* premises */
 function premises(){const rows=[
- ['Shares, births, formations','1','Records of the law: Levels 1 to 4 recomputed exactly, Levels 2 to 12 settled again by the law (Levels 8 and 10 equal the archive byte for byte), the Level 202 slice from the archive.','The charge table is a declared piece of the law.'],
+ ['Shares, births, formations','1','Records of the law: Levels 1 to 4 recomputed exactly, Levels 2 to 13 settled again by the law (Levels 8 and 10 equal the archive byte for byte; Level 13 counted by stream, without formations), the Level 202 slice from the archive.','The charge table is a declared piece of the law.'],
  ['Settling-pass causal set','1','Owner chains of the enrolled contacts in the records.','The conflict depth is the grading the archive stores.'],
  ['Horizon radius, temperature, entropy','2b','N cells times P⋆ Planck areas per cell, read as a de Sitter horizon.','De Sitter is proved given a ruler and a clock; that these are the instruments\' own awaits proof. Level 202 is OPH\'s hypothesis for our universe.'],
  ['Light tones','2a','The screen field\'s step on each sphere\'s faces, all contacts enrolled, and the settled sphere with merged faces.','The field step (h = 1/3) is declared.'],
@@ -813,7 +813,7 @@ function premises(){const rows=[
  ['De Sitter ringing','2a','The standard quasinormal frequencies of a field of the Bernon\'s inertia in a patch of radius a.','Borrowed from de Sitter field theory; the Bernon is no relativistic particle.'],
  ['Journal causal set and diamonds','2b','Version r holds the homes within r enrolled contacts (Lean); distances on the enrolled contacts of the records.','Versions order records; they are no elapsed time.'],
  ['Held charges and groups','2a','Stocks released on cleared line sectors of 25 to 1,601 homes, served in the sealed order with the law\'s exchange and electric price; the rest of the sphere is held.','A line is a reader with one space dimension: the field cannot spread, so it holds every charge. The reconstruction of the whole screen in three dimensions is open.'],
- ['Trends and predictions','all','Fits across the computed spheres and the Level 202 slice, extended to larger levels. The first version\'s fits predicted Levels 5 to 12 before they ran.','Extrapolations, most of all for the full Level 202 sphere.'],
+ ['Trends and predictions','all','Fits across the computed spheres and the Level 202 slice, extended to larger levels. The first version\'s fits predicted Levels 5 to 13 before they ran.','Extrapolations, most of all for the full Level 202 sphere.'],
  ['Names','none','Invented for fun.','They identify no particle of the Standard Model.']];
  $('#prtable').innerHTML=`<thead><tr><th>Reading</th><th class="t">Question</th><th class="t">Source</th><th class="t">Premises and limits</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="t">${esc(r[1])}</td><td class="t">${esc(r[2])}</td><td class="t">${esc(r[3])}</td></tr>`).join('')}</tbody>`}
 }
