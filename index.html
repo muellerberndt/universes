@@ -62,11 +62,11 @@
 <div class="seg" id="strengthLevels" role="group" aria-label="Level for the four-run strength estimate" hidden><button data-level="3" aria-pressed="false">Level 3</button><button data-level="4" aria-pressed="true">Level 4</button></div></div>
 <p class="note">The same bearing at a proposed latitude of 30°. Each point combines four runs. The horizontal interval spans one instrument standard deviation on each side.</p>
 <div id="strengthChart" aria-live="polite"><a href="fluctuation.json">Open the strength estimates</a></div>
-<p class="note">These relative strengths depend on the supplied round screen and angular modes, the noise subtraction and Gaussian pairing (Wick’s rule). The families share inputs. The intervals omit uncertainty in the field interpretation.</p>
+<p class="note">These relative strengths depend on the supplied round screen and angular modes, the noise subtraction and Gaussian pairing (Wick’s rule). The families share inputs. The signed fluctuation estimates also assume canonical operator ordering. The intervals omit uncertainty in the field interpretation.</p>
 </div>
 <details><summary>How the tests could fail</summary>
-<p>The screen model supplies the mode shapes and frequencies. The first half of each record sets phase and amplitude. Each later window must cover at least one cycle. The forecast competes against zero, a constant, reversed evolution and a 25% faster oscillation.</p>
-<p>The stability test compares each combined angular pattern with its first-half fit. Its error is the norm of the complex difference divided by the original norm. Adding a strong coherent signal to copies of the records gave 34 passes out of 34. Reversing its sign halfway through gave zero.</p>
+<p>The screen model supplies the mode shapes and frequencies. The first half of each record sets phase and amplitude. Each later window must cover at least one cycle. The forecast competes against zero, a constant, the fitted motion played backwards and a 25% faster oscillation.</p>
+<p>The stability test compares each combined angular pattern with its first-half fit. Its error is the norm of the complex difference divided by the original norm. Adding a strong coherent signal to copies of the records gave 34 passes out of 34. Reversing its sign halfway through gave zero passes. The signed input forecasts caught the reversal. The even products alone passed all 34 reversed copies.</p>
 <p>Homes 0 and 1,279 selected a path from the first 16 writes of each 32-write window. The remaining 16 tested the prediction against stopping, a fixed centre and turning back. Other speeds and shapes remain open. The search for a law that yields a stable, moving particle continues.</p>
 <div class="evidence"><a href="coherence.json">Forecasts</a><a href="continuity.json">Phase and amplitude</a><a href="packet.json">Motion</a><a href="matched.json">Geometry controls</a></div>
 </details>
