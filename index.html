@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unison Arc · Small universes</title>
-<meta name="description" content="Explore 20 fully settled Unison Arc spheres. Follow a recorded impulse through two detectors into a conditional 3+1D field spectrum, in SI units.">
+<meta name="description" content="Compare 20 paired Unison Arc simulations with and without an opening pulse. Explore observer records, tests of motion and stability, and a conditional 3+1D scalar spectrum.">
 <meta name="theme-color" content="#071423">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="atlas.css">
@@ -15,7 +15,7 @@
 <header>
 <div class="wrap top">
 <a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="7" ry="15" transform="rotate(36 18 18)"/><path d="M4 13Q18 23 32 23"/><circle fill="#ffb46c" stroke="none" cx="28" cy="7" r="3"/></svg>Small universes</a>
-<nav><a href="#spectrum">Spectrum</a><a href="#scale">Trends</a><a href="#observer">Observer</a><a href="#records">Records</a></nav>
+<nav><a href="#stability">Stability</a><a href="#spectrum">Spectrum</a><a href="#scale">Trends</a><a href="#observer">Observer</a><a href="#records">Records</a></nav>
 <a class="ext" href="https://floatingpragma.ai/experiments/lss202-data.html#data-arc">Data archive ↗</a>
 </div>
 </header>
@@ -25,7 +25,7 @@
 <div class="intro">
 <div class="eyebrow mint">Observer Patch Holography &nbsp; / &nbsp; Unison Arc</div>
 <h1>The spectrum of<br>a <i>small universe</i></h1>
-<p>Twenty spheres settled. In thirteen, observers recorded enough of a pulse to estimate a spectrum. As the sphere grows, its lowest frequency falls by almost half at each level.</p>
+<p>We let 20 spheres settle twice, with and without an opening pulse. Observers could predict later oscillations. They have yet to identify a stable particle.</p>
 <div class="selector"><label>Sphere level</label><div id="levels" role="group" aria-label="Sphere level"></div><label for="seed">Seed</label><select id="seed" aria-label="Run seed"></select></div>
 <p id="loading" role="status">Reading observer records…</p>
 <noscript><p>For interactive results, enable JavaScript. <a href="spectra.csv">Download the full line table</a>.</p></noscript>
@@ -36,10 +36,46 @@
 <figcaption><b></b> Observer 0 <span>·</span> Drag to rotate <span>·</span> Double-click to reset</figcaption>
 </figure>
 </div></div>
+<div class="paper"><section class="wrap" id="stability" aria-labelledby="stableTitle">
+<div class="eyebrow"><span>01</span> Without an opening pulse</div>
+<h2 id="stableTitle">What lasts on its own?</h2>
+<p class="copy">Home 0 and the last home agreed on the active records in each settlement. Switching off the pulse leaves the load transfers, meter noise and recoil. The tests below combine eligible runs across seeds.</p>
+<div class="stability-grid">
+<dl class="findings">
+<div><dt><b>38</b> / 41</dt><dd><strong>Oscillations predicted.</strong> A fit to the first half beat four alternatives in both detectors and both later windows. The noisy Arc model already predicts 37.04 passes on average.</dd></div>
+<div><dt><b>0</b> / 34</dt><dd><strong>Stable combinations.</strong> The input forecasts passed for 23 combinations. None also kept the combined phase and amplitude pattern within 25% of its initial value in both windows.</dd></div>
+<div><dt><b>0</b> / 26</dt><dd><strong>Moving signals confirmed.</strong> At Level 3, no selected path passed all the checks for a localized signal continuing in motion, even after correcting for the screen geometry.</dd></div>
+</dl>
+<figure class="growth" aria-labelledby="growthTitle">
+<a class="eyebrow mint" href="https://floatingpragma.ai/experiments/lss202-data.html#arc-unforced-L4-1805">Level 4 &nbsp; / &nbsp; Seed 1805 ↗</a>
+<h3 id="growthTitle">The closest match grew stronger</h3>
+<p>Orison (2, 2) kept the closest alignment in direction and phase. Its amplitude more than quadrupled.</p>
+<div class="growthRow growthLabels"><span>Writes</span><span>Amplitude</span><span>Cosine</span></div>
+<div class="growthRow"><span>1–319</span><span><i style="width:20%"></i>1.00×</span><span>1.000</span></div>
+<div class="growthRow"><span>320–479</span><span><i style="width:66.82%"></i>3.34×</span><span>0.846</span></div>
+<div class="growthRow"><span>480–638</span><span><i style="width:93.13%"></i>4.66×</span><span>0.932</span></div>
+<figcaption>A cosine of 1 means perfect alignment with the first window. In 140 of 199 repeats of the full search on the noisy model, the best match equalled or exceeded the observed minimum cosine of 0.846.</figcaption>
+</figure>
+</div>
+<div class="instrument strengths">
+<div class="heading"><h3>Estimated line strengths without a pulse</h3>
+<div class="seg" id="strengthLevels" role="group" aria-label="Level for the four-run strength estimate" hidden><button data-level="3" aria-pressed="false">Level 3</button><button data-level="4" aria-pressed="true">Level 4</button></div></div>
+<p class="note">The same bearing at a proposed latitude of 30°. Each point combines four runs. The horizontal interval spans one instrument standard deviation on each side.</p>
+<div id="strengthChart" aria-live="polite"><a href="fluctuation.json">Open the strength estimates</a></div>
+<p class="note">These relative strengths depend on the supplied round screen and angular modes, the noise subtraction and Gaussian pairing (Wick’s rule). The families share inputs. The intervals omit uncertainty in the field interpretation.</p>
+</div>
+<details><summary>How the tests could fail</summary>
+<p>The screen model supplies the mode shapes and frequencies. The first half of each record sets phase and amplitude. Each later window must cover at least one cycle. The forecast competes against zero, a constant, reversed evolution and a 25% faster oscillation.</p>
+<p>The stability test compares each combined angular pattern with its first-half fit. Its error is the norm of the complex difference divided by the original norm. Adding a strong coherent signal to copies of the records gave 34 passes out of 34. Reversing its sign halfway through gave zero.</p>
+<p>Homes 0 and 1,279 selected a path from the first 16 writes of each 32-write window. The remaining 16 tested the prediction against stopping, a fixed centre and turning back. Other speeds and shapes remain open. The search for a law that yields a stable, moving particle continues.</p>
+<div class="evidence"><a href="coherence.json">Forecasts</a><a href="continuity.json">Phase and amplitude</a><a href="packet.json">Motion</a><a href="matched.json">Geometry controls</a></div>
+</details>
+<div class="evidence"><a href="https://floatingpragma.ai/experiments/lss202-data.html#arc-unforced">No-pulse records ↗</a><a href="fluctuation.json">Strength estimates</a><a href="#spectrum">Compare the pulse runs ↓</a></div>
+</section></div>
 <section class="wrap" id="spectrum">
-<div class="eyebrow"><span>01</span> Conditional 3+1D reconstruction</div>
+<div class="eyebrow"><span>02</span> With a pulse · conditional 3+1D reconstruction</div>
 <div class="heading"><h2>Five families of lines</h2><div class="seg" id="units" role="group" aria-label="Spectral axis"><button data-u="hz" aria-pressed="true">Frequency · Hz</button><button data-u="joules" aria-pressed="false">Energy · J</button></div></div>
-<p class="copy">The names label groups of predicted resonances of one scalar field. No measurement here identifies a Standard Model particle. Choose a group to see how the two channels contribute.</p>
+<p class="copy">Thirteen pulse runs supported a spectral fit. Of 26 angular profiles long enough for a persistence test, 25 passed. One response lasted through 43 observed cycles. The five names group predicted resonances of one scalar field. <a href="persistence.json">Check the driven responses ↗</a></p>
 <div class="instrument">
 <div class="bar"><strong id="runTitle"></strong><span id="lineCount"></span></div>
 <div id="lines"></div>
@@ -49,7 +85,7 @@
 <details id="componentDetails"><summary>Inspect the component frequencies and rejected fits</summary><div id="components" class="scroll"></div></details>
 </section>
 <div class="paper"><section id="scale" class="wrap">
-<div class="eyebrow"><span>02</span> Particle search</div>
+<div class="eyebrow"><span>03</span> Particle search</div>
 <h2>Does a line keep its energy?</h2>
 <div class="halves"><div>
 <p class="copy">A fixed rest energy would leave a common positive term after allowing for the size of the sphere. The lowest line, Luma, follows the inverse size of the sphere instead. Doubling the optical radius nearly doubles its period.</p>
@@ -66,7 +102,7 @@
 <a href="controls.json">Independent fits and controls ↗</a>
 </details></section></div>
 <section class="wrap" id="observer">
-<div class="eyebrow"><span>03</span> From the inbox</div>
+<div class="eyebrow"><span>04</span> From the inbox</div>
 <div class="heading"><h2>What observer 0 recorded</h2><select id="channel" aria-label="Readout"><option value="rate">Rate detector</option><option value="close">Closing pin</option></select></div>
 <p class="copy">The observer sends one impulse at its first active write. Each trace below is the uniform angular projection of reports that reached that observer. The fit uses the first part of the record. The remaining measurements test the prediction.</p>
 <div id="wave"></div><div id="waveStats" class="note"></div>
@@ -74,9 +110,9 @@
 <div><h3>Control with shuffled time</h3><p id="shuffle"></p></div></div>
 </section>
 <div class="paper"><section id="records" class="wrap">
-<div class="eyebrow"><span>04</span> Data and calibration</div>
+<div class="eyebrow"><span>05</span> Data and calibration</div>
 <h2>Replay the settlements</h2>
-<p class="copy">All four seeds at every level are included. A blank frequency means a run finished too early or failed the measurement checks. Select a run to inspect its spectrum, or open its recorded projections and file hashes.</p>
+<p class="copy">Each of the 20 pulse runs on AWS has a <a href="https://floatingpragma.ai/experiments/lss202-data.html#arc-unforced">local no-pulse counterpart</a> with the same load history. The pair shares random inputs. Select a pulse run below to see its spectrum. A blank frequency means the record was too short or the measurement checks failed.</p>
 <div id="runs" class="scroll"></div>
 <details><summary>How the 3+1D field was reconstructed</summary>
 <p>The repair operates on a round two-dimensional screen. Two receivers independently rebuild the same active history. On each, the detector series comes from delivered packets with the same origin and event identities. Observer 0 uses the recorded pulse and the first five angular patterns of the rate and closing pin. A free-frequency sinusoid is fitted to each detector separately. No catalogued particle frequencies enter.</p>

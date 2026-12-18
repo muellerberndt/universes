@@ -10,6 +10,32 @@ const pct=x=>(x*100).toFixed(2)+'%';
 const get=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()};
 const key=r=>'L'+r.level+'-'+r.seed;
 const palette=['#007c73','#2e65a1','#a04b20','#805e9b','#a37c17'];
+// Each point pools four unforced histories. Keep this selector independent of
+// the single pulse-run selector and keep one common scale for both levels.
+async function strengths(){
+ const source=await get('fluctuation.json');
+ const names=['Luma','Vesper','Aster','Nacre','Orison'];
+ const controls=$('strengthLevels'), buttons=controls.querySelectorAll('button');
+ function show(selected){
+  const {blocks,degrees,same}=source.levels.find(r=>r.level===selected);
+  const rows=degrees.map((n,i)=>{
+   const a=same.measured[i], sd=same.instrument_sd[i];
+   const left=(a-sd)*100/6,width=2*sd*100/6;
+   return '<div class="strengthLine" role="listitem"><strong>'+names[n]+'</strong>'+
+    '<div class="interval" aria-hidden="true"><i style="left:'+left+'%;width:'+width+'%"></i></div>'+
+    '<span>'+a.toFixed(3)+' ± '+sd.toFixed(3)+'</span></div>';
+  });
+  const ticks=[0,1,2,3,4,5,6].map(v=>'<span>'+v+'</span>').join('');
+  $('strengthChart').innerHTML='<div class="bar"><strong>Level '+selected+' · '+blocks+' blocks of 16 writes</strong><span>Relative strength ± 1 SD</span></div>'+
+   '<div role="list" aria-label="Line strengths at Level '+selected+'">'+rows.join('')+'</div>'+
+   '<div class="strengthLine axis" aria-hidden="true"><span></span><div>'+ticks+'</div><span></span></div>';
+  buttons.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.level===selected));
+ }
+ buttons.forEach(b=>b.onclick=()=>show(+b.dataset.level));
+ show(4);
+ controls.hidden=false;
+}
+strengths().catch(e=>console.error('No-pulse strength estimates unavailable',e));
 let data,mesh,lines,checks,level=3,seed=1804,degree=0,unit="hz",run,record;
 function cell(name,val){return '<div><small>'+name+'</small><b>'+val+'</b></div>'}
 function tab(head,rows){return '<table><thead><tr>'+head.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
@@ -17,7 +43,7 @@ function spectrum(){
  const list=run.families;
  const active=list.find(v=>v.degree===degree)||list[0];
  $('runTitle').textContent='Level '+level+'  /  Seed '+seed;
- $('lineCount').textContent=run.accepted+' of '+lines[key(run)].length+' components pass';
+ $('lineCount').textContent=run.accepted+' fits pass · '+run.contributing+' contribute at 30°';
  document.querySelectorAll('#units button').forEach(b=>b.setAttribute("aria-pressed",b.dataset.u===unit));
  if(!active){
   $('lines').innerHTML='<div class="empty">Settled after '+run.passes+' writes. This record is too short for a spectral fit and its independent check.</div>';
@@ -36,10 +62,10 @@ function spectrum(){
  }).join('')+Array.from({length:6},(_,i)=>'<span class="axis" style="left:'+(i*19.5)+'%">'+(i?(top/scale*i*.195).toFixed(2):0)+'</span>').join('');
  $('lines').querySelectorAll('button').forEach(b=>b.onclick=()=>{degree=+b.dataset.n;spectrum();$('lines').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
  $('readout').innerHTML=cell('Family · degree '+degree,active.name)+cell('Frequency',sci(active.hz,'Hz'))+cell('Energy per quantum',sci(active.joules,'J'))+cell('Period',sci(active.period_s,'s'));
- const subset=lines[key(run)].filter(r=>r.valid&&r.degree===degree);
+ const subset=lines[key(run)].filter(r=>r.valid&&!r.node&&r.degree===degree);
  const alpha=subset.filter(r=>r.channel==='alpha').length;
  $('bandNote').innerHTML='<strong>Axis × 10<sup>'+exponent+'</sup> '+label+'.</strong> Height is relative spectral weight at 30° latitude. '+active.name+' combines '+alpha+' value and '+(subset.length-alpha)+' derivative terms. '+(active.complete?'':'Some terms failed. This is a partial family. ')+'Largest held waveform error '+pct(active.max_held)+'. The horizontal position is a weighted mean. Fourier bin spacing is '+sci(run.bin_hz,'Hz')+'.';
- $('components').innerHTML=tab(['Family','Channel','Angular modes','Frequency (Hz)','Energy (J)','Weight at 30°','Held error','Fit check'],lines[key(run)].map(r=>[r.name,r.channel==='alpha'?'α · value':'β · derivative',r.modes.join(' + '),sci(r.hz,'',5),sci(r.joules,'',4),r.bulk_weight.toPrecision(4),pct(r.late),r.valid?'Pass':'<span class="fail">'+r.flags.join(', ').replaceAll('_',' ')+'</span>']));
+ $('components').innerHTML=tab(['Family','Channel','Inputs','Output ℓ','Frequency (Hz)','Energy (J)','Weight at 30°','Held error','Fit check'],lines[key(run)].map(r=>[r.name,r.channel==='alpha'?'α · value':'β · derivative',r.modes.join(' + '),r.ell,sci(r.hz,'',5),sci(r.joules,'',4),r.bulk_weight.toPrecision(4),pct(r.late),r.valid?(r.node?'Node at 30°':'Pass'):'<span class="fail">'+r.flags.join(', ').replaceAll('_',' ')+'</span>']));
 }
 function trend(){
  const levels=data.levels, good=levels.filter(r=>r.hz);
