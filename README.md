@@ -1,11 +1,9 @@
-# Small universes
+# Small universes · Unison Arc
 
-An illustrated report on the smallest complete universes of the reciprocal seam law of [Observer Patch Holography](https://github.com/FloatingPragma/observer-patch-holography): spheres of 80 cells (Level 1, the Bernhard Mueller Universe) up to 1.34 billion cells (Level 13), and a slice of the Level 202 sphere, with the predictions they make for the Level 202 universe.
+[Explore the atlas](https://universes.floatingpragma.ai/) · [Download actual recordings](https://floatingpragma.ai/experiments/lss202-data.html#data-arc) · [Replay the measurements](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen/spectra)
 
-The observers inside each sphere read it as a de Sitter universe with a horizon radius of a few to a few thousand Planck lengths. The cells are the substrate: their seven labels are records of the repair, and no observer reads a label as a particle. A particle is an excitation that observers agree on in their reconstruction. The page tests each candidate with the law's own release on line sectors of the settled spheres: does it hold together, does it move or stay, what charge and rest energy does it carry, and does it fit inside the horizon. It also shows light tones, speeds, causal sets, the journal diamonds that reach three dimensions, the trends that carry the computed spheres to larger levels, and all values in SI units.
+Twenty complete Unison Arc settlements on AWS. Observer 0 follows a pulse during repair and checks the recovered active events with the last home. Thirteen histories support a spectral fit. The five names label resonance groups in a conditional 3+1D scalar description. No stable particle species has been identified.
 
-The site is static. Open `index.html` through any web server; it reads `data.json`, `spheres.json` and `particles.json` from the same folder.
+The default view is Level 3, seed 1804. Choose a level, seed, unit, spectral group and detector. The renderer uses the delivered triangles and settled loads. SI values assume one Planck time per active write. Local delivery and seal versions carry no extra elapsed time.
 
-Records: the archived runs of the reciprocal seam law, campaign `20261216-v5-r13952-02`, and the release experiments of 18 December 2026. Levels 1 to 4 are recomputed exactly from the law. The release experiments settle Levels 2 to 13 again from the law; the settled Levels 8 and 10 reproduce the archived records byte for byte. The trends published with the first version predicted the newly settled levels before they ran, and the page compares both. The Level 202 slice comes from the archive.
-
-Contact: info@floatingpragma.ai
+Serve this directory using any local static web server. Source projections and receipts are in records/, with calibration in data.json, screen meshes in spheres.json and individual components in particles.json and spectra.csv. The independent frequency and shuffle checks are in controls.json.
