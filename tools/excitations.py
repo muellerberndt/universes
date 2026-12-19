@@ -64,6 +64,18 @@ def multiplets(k2):
     return out
 
 
+_MODES = {}
+
+
+def modes(C, M):
+    """Mesh modes, cached for the spheres of one level in a single process."""
+    key = sha256(C.tobytes()).hexdigest()
+    if key not in _MODES:
+        _MODES.clear()
+        _MODES[key] = eigh(C.T@C, np.diag(M))
+    return _MODES[key]
+
+
 def observe(folder):
     """Project home 0's delivered reports on the law's own mesh modes."""
     info, tape, signs, receipts = receive(Path(folder))
@@ -72,7 +84,7 @@ def observe(folder):
         raise ValueError('not settled')
     C, sgn = oriented(info)
     M = abs(C).sum(axis=0)/6
-    k2, V = eigh(C.T@C, np.diag(M))
+    k2, V = modes(C, M)
     if abs(k2[0]) > 1e-9 or k2[1] < 1e-6:
         raise ValueError('unexpected constant mode')
     k = np.sqrt(k2[1:])

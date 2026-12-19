@@ -28,7 +28,7 @@ python tools/build_site.py --roots PATH PATH_TO_LOOM
 python -m http.server
 ~~~
 
-`records/spindle/` and `records/loom/` hold one result file per sphere with the receipts of both receiving homes and the SHA-256 of every input file. `excitations.json` collects them for the page. `spheres.json` holds the delivered triangles and settled loads for the globe. The round chart used for the globe and for naming the two lowest mode multiplets is a supplied piece.
+`records/spindle/` and `records/loom/` hold one result file per sphere of the settled release `20261219-settled-v1`, with the receipts of both receiving homes and the SHA-256 of every input file. `records/development/` holds the development set used before the plan was frozen (the archived Level 1 and 2 spheres and eight Level 2 clock replicas); it stays out of the series. `tools/release.sh` runs a release level by level. `excitations.json` collects them for the page. `spheres.json` holds the delivered triangles and settled loads for the globe. The round chart used for the globe and for naming the two lowest mode multiplets is a supplied piece.
 
 SI values assume one Planck time per active write. Delivery and seal versions carry no elapsed time.
 

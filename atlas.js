@@ -51,9 +51,9 @@ function legend(el,items){el.innerHTML=items.map(([c,t,ring])=>'<span><i class="
 const mark=v=>v?'<span class="mark yes" aria-label="pass">✓</span>':'<span class="mark no" aria-label="no">·</span>';
 
 // ------------------------------------------------------------ 00 summary
+function span(levels){return levels.length>1?'Levels '+levels[0]+' to '+levels.at(-1):levels.length?'Level '+levels[0]:'no level'}
 function findings(){
- const S=data.spheres,levels=[...new Set(S.map(s=>s.level))],L=levels.join(levels.length>1?' and ':'');
- const span=levels.length>1?'Levels '+levels[0]+' to '+levels.at(-1):'Level '+levels[0];
+ const S=data.spheres,tested=data.levels.filter(l=>l.eligible>0).map(l=>l.level);
  const aE=S.filter(s=>s.A.eligible),aP=S.filter(s=>s.A.passed);
  const sp=aP.map(s=>s.A.speed);
  const elig=S.reduce((t,s)=>t+s.B.eligible,0),last=S.reduce((t,s)=>t+s.B.lasting,0);
@@ -62,11 +62,13 @@ function findings(){
  const g=S.filter(s=>s.D.gauss_passed).length;
  const rows=[
   [aP.length+' / '+aE.length,'2a','A wave on the screen.','On '+aP.length+' of '+aE.length+' spheres long enough to test, the loop reports follow the electric reports as a wave would. Its speed is '+f(Math.min(...sp),2)+' to '+f(Math.max(...sp),2)+' of the bare law\'s speed. The tangle of the loops slows it, and the measured average trace predicts most of that slowing.'],
-  [fam+'','2a','No lasting line family.',fam?fam+' mode families lasted on at least three seeds of a level.':'No mode lasted on three seeds of one level on '+span+' under these checks. Single lasting lines appeared in '+last+' of '+elig+' tested multiplets, mostly short waves near the mesh scale. The modes are kicked by every load move and fade within about a period.'],
+  [fam+'','2a','No lasting line family.',(fam?fam+' mode families lasted on at least three seeds of a level.':'No mode lasted on three seeds of one level on '+span(tested)+' under these checks.')+' Single lasting lines appeared in '+last+' of '+elig+' tested multiplets'+(nearMesh(S)>last/2?', mostly short waves near the mesh scale':'')+'. The modes are kicked by every load move, and most fade within a period.'],
   [cS+' / '+S.length,'2a','The hand clock is readable.','Fitting the two hand angles to the recorded signs recovers Spindle\'s clock on '+cS+' of '+S.length+' spheres. On the matching Loom records the reader prefers Loom\'s single turn on '+cL+' of '+cN+'. This is the one place the two laws differ.'],
   [g+' / '+S.length,'1 · 2a','Charges leave a field.','Summed around each home, the electric reports equal the load that home gained or lost, within 3 standard errors on '+g+' of '+S.length+' spheres. '+(S.every(s=>s.D.last_count_change===s.writes)?'On every sphere the defect count last changes at the final write, when the last opposite pair meets and the repair stops.':'')]];
  $('findings').innerHTML=rows.map(([n,l,t,d])=>'<div><dt><b>'+n+'</b><small>'+l+'</small></dt><dd><strong>'+t+'</strong> '+d+'</dd></div>').join('');
 }
+
+function nearMesh(S){return S.reduce((t,s)=>t+s.B.lines.filter(l=>l.lasting&&l.k>=2).length,0)}
 
 // ------------------------------------------------------------ 01 wave speed
 function speedChart(){
@@ -122,7 +124,7 @@ function linesChart(){
 }
 function controlWords(){
  const sum=(k,p)=>data.spheres.reduce((t,s)=>t+(s.controls[k]?.[p]?.total||0),0),el=(k,p)=>data.spheres.reduce((t,s)=>t+(s.controls[k]?.[p]?.eligible||0),0);
- $('controlWords').textContent='Across all spheres: shuffled writes gave '+sum('time_shuffle','lasting')+' lasting lines in '+number(el('time_shuffle','lasting'))+' tests, randomized phases '+sum('phase_random','lasting')+' in '+number(el('phase_random','lasting'))+'. Never-decaying synthetic lines passed '+sum('positive','lasting')+' of '+number(el('positive','lasting'))+'. Lines decaying in half a period passed '+sum('short_lived','lasting')+' of '+number(el('short_lived','lasting'))+'.';
+ $('controlWords').textContent='Across all spheres: shuffled writes gave '+sum('time_shuffle','lasting')+' lasting lines in '+number(el('time_shuffle','lasting'))+' tests, randomized phases '+sum('phase_random','lasting')+' in '+number(el('phase_random','lasting'))+'. Never-decaying synthetic lines passed '+number(sum('positive','lasting'))+' of '+number(el('positive','lasting'))+'. Lines decaying in half a period passed '+sum('short_lived','lasting')+' of '+number(el('short_lived','lasting'))+'.';
 }
 
 // ------------------------------------------------------------ 03 size series
@@ -140,8 +142,10 @@ function scaleChart(){
   const [l,x]=pts.at(-1);if(m<3)s+='<text class="lab" x="'+(F.X(l.level)+10)+'" y="'+(F.Y(x.theta_scaled)+4)+'">'+(m<2?'ℓ'+(m+1):'#'+m)+'</text>';
  }
  el.innerHTML=s+'</svg>';bindTips(el,tips);
- const a=lv[0],b=lv.at(-1),r=a.low_multiplets.map((m,i)=>b.low_multiplets[i]?b.low_multiplets[i].theta_scaled/m.theta_scaled:null).filter(Boolean);
- $('scaleWords').innerHTML=lv.length>1?'From Level '+a.level+' to Level '+b.level+' the scaled frequency of the lowest eight multiplets changes by a factor between '+f(Math.min(...r),2)+' and '+f(Math.max(...r),2)+'. A frequency fixed per write would have doubled the scaled value at each level. These frequencies follow the mesh and the measured stiffness, so they read a gapless screen wave. No mass gap is resolved. The lowest modes fade in less than one period at every tested size.':'Only one level is available.';
+ const tl=lv.filter(l=>l.eligible>0),a=tl[0]||lv[0],b=lv.at(-1),r=a.low_multiplets.map((m,i)=>b.low_multiplets[i]?b.low_multiplets[i].theta_scaled/m.theta_scaled:null).filter(Boolean);
+ const lows=lv.filter(l=>l.eligible>0).map(l=>({level:l.level,life:l.low_multiplets.map(m=>m.lifetime_periods).filter(v=>v!=null)}));
+ const fade=lows.filter(l=>l.life.length&&l.life.filter(v=>v<1).length>l.life.length/2).map(l=>l.level);
+ $('scaleWords').innerHTML=lv.length>1?'From Level '+a.level+' to Level '+b.level+' the scaled frequency of the lowest eight multiplets changes by a factor between '+f(Math.min(...r),2)+' and '+f(Math.max(...r),2)+'. A frequency fixed per write would double the scaled value at each level. These frequencies come from the mesh and the measured stiffness. The model that uses them predicts the loop reports of most testable multiplets, so the records are consistent with a gapless screen wave. These checks measure no separate gap.'+(fade.length?' Most of the lowest multiplets fade in less than one period on '+span(fade)+'.':''):'Only one level is available.';
  $('pending').textContent=data.pending||'';
  const head=['Level','Homes','Spheres','Writes','Check A','Speed','Testable multiplets','Present','Lasting','Families','Short-lived false rate','Clock S / L','Charge field'];
  $('levelTable').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+lv.map(l=>'<tr><td>'+l.level+'</td><td class="num">'+number(l.homes)+'</td><td class="num">'+l.spheres+'</td><td>'+Math.min(...l.writes)+'–'+Math.max(...l.writes)+'</td><td class="num">'+l.a_passed+'</td><td class="num">'+f(l.speed,2)+'</td><td class="num">'+l.eligible+'</td><td class="num">'+l.present+'</td><td class="num">'+l.lasting+'</td><td class="num">'+l.families.length+'</td><td class="num">'+(l.short_lived_rate==null?'—':f(100*l.short_lived_rate,1)+'%')+'</td><td class="num">'+l.spindle_clock+' / '+l.loom_clock+'</td><td class="num">'+l.gauss_passed+'</td></tr>').join('')+'</tbody></table>';
@@ -164,7 +168,12 @@ function clockChart(){
  el.innerHTML=s+'</svg>';bindTips(el,tips);
  legend($('clockLegend'),[[AQUA,'Low angle'],[ORANGE,'High angle'],[SUB,'Filled: Spindle records'],[SUB,'Open: Loom records',true]]);
  const cS=S.filter(s=>s.C.spindle.spindle_clock).length,cN=S.filter(s=>s.C.loom).length,cL=S.filter(s=>s.C.loom&&s.C.loom.loom_clock).length;
- $('clockNote').innerHTML='Signs through write 52 or the earlier stop. Spindle records recover both Spindle angles within 0.1 rad, with the Spindle clock ahead of Loom\'s and of a stopped hand by a likelihood ratio of 20, on '+cS+' of '+S.length+' spheres. Loom records prefer Loom\'s single turn on '+cL+' of '+cN+'. Short records miss: Level 1 histories end after 6 to 25 writes.';
+ const miss=S.filter(s=>!s.C.spindle.spindle_clock),L20=Math.log(20);
+ const weak=miss.filter(s=>!(s.C.spindle.spindle_vs_loom>=L20&&s.C.spindle.spindle_vs_stopped>=L20)),off=miss.filter(s=>!weak.includes(s));
+ const dist=(a,b)=>Math.abs(((a-b+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI);
+ const missWords=(weak.length?' On '+weak.length+' records of '+Math.min(...weak.map(s=>s.writes))+' to '+Math.max(...weak.map(s=>s.writes))+' writes ('+Math.min(...weak.map(s=>s.C.spindle.signs))+' to '+Math.max(...weak.map(s=>s.C.spindle.signs))+' signs) the signs cannot separate the clocks.':'')+
+  off.map(s=>' On '+s.sphere+' the Spindle clock leads by '+f(s.C.spindle.spindle_vs_loom,1)+' log units, but a fitted angle lies '+f(Math.max(dist(s.C.spindle.angles[0],Math.PI/6),dist(s.C.spindle.angles[1],(3+Math.sqrt(5))/2*Math.PI/6)),2)+' rad from the law, outside the 0.1 rad window.').join('');
+ $('clockNote').innerHTML='Signs through write 52 or the earlier stop. Spindle records recover both Spindle angles within 0.1 rad, with the Spindle clock ahead of Loom\'s and of a stopped hand by a likelihood ratio of 20, on '+cS+' of '+S.length+' spheres. '+(cN?'Loom records prefer Loom\'s single turn on '+cL+' of '+cN+'.':'The Loom records of these bookings are not yet read.')+missWords;
 }
 
 // ------------------------------------------------------------ 05 defects
@@ -195,8 +204,8 @@ function records(){
  const head=['Sphere','Homes','Writes','Receivers agree','Check A','Lasting lines','Clock','Charge field','Result'];
  $('runs').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+data.spheres.map(r=>'<tr data-key="'+r.sphere+'"><td><button data-key="'+r.sphere+'">'+r.sphere+'</button></td><td class="num">'+number(r.homes)+'</td><td class="num">'+r.writes+'</td><td>'+r.receipts.map(x=>x.receiver).join(' and ')+' · '+r.receipts[0].active_sha256.slice(0,10)+'…</td><td>'+mark(r.A.passed)+'</td><td class="num">'+r.B.lasting+' / '+r.B.eligible+'</td><td>'+mark(r.C.spindle.spindle_clock)+'</td><td>'+mark(r.D.gauss_passed)+'</td><td><a href="records/spindle/'+r.sphere+'.json">Spindle</a>'+(r.C.loom?'<a href="records/loom/'+r.sphere+'.json">Loom</a>':'')+'</td></tr>').join('')+'</tbody></table>';
  $('runs').querySelectorAll('button').forEach(b=>b.onclick=()=>{select(b.dataset.key);$('top').scrollIntoView()});
- const c=data.spheres.find(s=>s.conditional_3d);
- $('conditional').innerHTML=c?'Take the round chart and its area calibration, a shell of radius a = √(6√3 F/(16π)) proper periods for F homes (SHELL.md). Take the local Klein–Gordon reading of THERMAL.md, one write per proper period of that shell, and the names ℓ = 1 and 2 for the two lowest multiplets. Under all of these supplied pieces the screen wave of '+c.sphere+' (a = '+f(c.conditional_3d.shell_radius_periods,2)+') would read as a 3+1D field moving at <b>'+f(c.conditional_3d.speed_light_units,2)+'</b> of the speed of light, from v = a √((θ₂² − θ₁²)/4). This maps the field, not a particle: no mode family lasted, so there is no lasting line to map.':'No sphere passes Check A with both lowest multiplets named, so no conditional speed is given.';
+ const c=[...data.spheres].reverse().find(s=>s.conditional_3d);
+ $('conditional').innerHTML=c?'Take the round chart and its area calibration, a shell of radius a = √(6√3 F/(16π)) proper periods for F homes (SHELL.md). Take the local Klein–Gordon reading of THERMAL.md, one write per proper period of that shell, and the names ℓ = 1 and 2 for the two lowest multiplets. Under all of these supplied pieces the screen wave of '+c.sphere+' (a = '+f(c.conditional_3d.shell_radius_periods,2)+') would read as a 3+1D field moving at <b>'+f(c.conditional_3d.speed_light_units,2)+'</b> of the speed of light, from v = a √((θ₂² − θ₁²)/4). This maps the field, not a particle'+(data.levels.some(l=>l.families.length)?'.':': no mode family lasted, so there is no lasting line to map.'):'No sphere passes Check A with both lowest multiplets named, so no conditional speed is given.';
 }
 
 // ------------------------------------------------------------ selection

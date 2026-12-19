@@ -1,0 +1,277 @@
+{
+ "plan_sha256": "93b1da940df84aec2e00a05bc42e4dd8c106c9f4a2b40f43a711e4c2040d83fc",
+ "law": "spindle",
+ "sphere": "L0-1801",
+ "level": 0,
+ "seed": 1801,
+ "homes": 20,
+ "corners": 12,
+ "seams": 30,
+ "writes": 4,
+ "receipts": [
+  {
+   "receiver": 0,
+   "first": 0,
+   "last_repair": 4,
+   "last_receipt": 9,
+   "seal": 10,
+   "active_sha256": "446c2f1760850ec7e761e0ac914e75df44316707dc206b60fe80964b3fd80ec2",
+   "local_sha256": "cf751c3aaac408fd2471932b44027da33dc4a6af664c01ad7c0eb1f0b1422d3c"
+  },
+  {
+   "receiver": 19,
+   "first": 0,
+   "last_repair": 4,
+   "last_receipt": 9,
+   "seal": 10,
+   "active_sha256": "446c2f1760850ec7e761e0ac914e75df44316707dc206b60fe80964b3fd80ec2",
+   "local_sha256": "1ef19590f4b049c9bc1c4cf0ba9bbf2632d34f3a9b43914540f0fe38205dd9e8"
+  }
+ ],
+ "files": {
+  "home.json": "5478b13e18ded92c419da7df2b8e0c630cffc36f89886fb4c0fb5d5611195254",
+  "pass.npz": "1e10a50c1d6e09b4cc630ddada17668d3d53158619a0cb6c611c3073463d7154",
+  "versions.npz": "bcef24fe3903975eae8d37af629073b42b5d9552c03987085ac0fba88fa3f96c"
+ },
+ "multiplets": [
+  3,
+  5,
+  3
+ ],
+ "degrees": {
+  "0": 1,
+  "1": 2
+ },
+ "C": {
+  "signs": 40,
+  "writes": 4,
+  "angles": [
+   1.9065196753477545,
+   1.4661769657625396
+  ],
+  "nominal_angles": [
+   0.5235987755982988,
+   1.3707993909841754
+  ],
+  "spindle_vs_loom": 0.9251508526946992,
+  "spindle_vs_stopped": 2.3648851248506304,
+  "loom_vs_stopped": 1.4397342721559312,
+  "spindle_clock": false,
+  "loom_clock": false
+ },
+ "loom_field_identical": null,
+ "A": {
+  "writes": 4,
+  "eligible": false,
+  "s_mean": 0.4702508216703635,
+  "s_early": 0.47518014086977023,
+  "s_late": 0.46532150247095677,
+  "passed": false,
+  "reason": "fewer than 16 writes"
+ },
+ "B": {
+  "s_eff_mean": 0.4378105691870849,
+  "lines": [
+   {
+    "multiplet": 0,
+    "dim": 3,
+    "k": 1.8211859946200584,
+    "theta": 0.40442681994587043,
+    "theta_scaled": 0.40442681994587043,
+    "period": 15.53602530124126,
+    "q": 0.001,
+    "r": 0.7,
+    "lifetime": 2.8036732520571284,
+    "lifetime_periods": 0.1804627115168979,
+    "signal_over_noise": -0.2468988231926947,
+    "eligible": false
+   },
+   {
+    "multiplet": 1,
+    "dim": 5,
+    "k": 2.6832815729997477,
+    "theta": 0.6008139119602709,
+    "theta_scaled": 0.6008139119602709,
+    "period": 10.45778931230052,
+    "q": 0.001,
+    "r": 0.6,
+    "lifetime": 1.9576151889712174,
+    "lifetime_periods": 0.18719206617297765,
+    "signal_over_noise": 0.502708807676831,
+    "eligible": false
+   },
+   {
+    "multiplet": 2,
+    "dim": 3,
+    "k": 2.9467408391305376,
+    "theta": 0.6619450461282388,
+    "theta_scaled": 0.6619450461282388,
+    "period": 9.492004425337663,
+    "q": 0.001,
+    "r": 1.0,
+    "lifetime": null,
+    "lifetime_periods": null,
+    "signal_over_noise": 0.3053239277957624,
+    "eligible": false
+   }
+  ],
+  "eligible": 0,
+  "present": 0,
+  "long_lived": 0,
+  "memory": 0,
+  "lasting": 0,
+  "gain": 1.0
+ },
+ "D": {
+  "gauss_gain": -0.019473047979380646,
+  "gauss_se": null,
+  "gauss_passed": false,
+  "defects_initial": 7,
+  "defects_final": 1,
+  "strict_repairs": 3,
+  "last_count_change": 4,
+  "defects_by_write": [
+   7,
+   5,
+   3,
+   3,
+   1
+  ],
+  "holes_by_write": [
+   4,
+   3,
+   2,
+   2,
+   1
+  ],
+  "heaps_by_write": [
+   3,
+   2,
+   1,
+   1,
+   0
+  ],
+  "homes_moving_last_write": 4
+ },
+ "controls": {
+  "time_shuffle": [
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   },
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   },
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   },
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   }
+  ],
+  "phase_random": [
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   },
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   },
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   },
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   }
+  ],
+  "positive": [
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   },
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   }
+  ],
+  "short_lived": [
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   },
+   {
+    "a_passed": false,
+    "a_held_b": null,
+    "eligible": 0,
+    "present": 0,
+    "memory": 0,
+    "lasting": 0
+   }
+  ]
+ },
+ "series": {
+  "stiffness": [
+   0.23683841820942883,
+   0.7135218635301116,
+   0.5513823046434021,
+   0.37926070029851144
+  ],
+  "transfer_power": [
+   5.133333333333333,
+   4.133333333333333,
+   1.566666666666666,
+   3.733333333333333
+  ]
+ },
+ "seconds": 0.5
+}

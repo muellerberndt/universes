@@ -8,11 +8,8 @@ set -eu
 root=$1; shift
 py=${PYTHON:-python}
 for level in "$@"; do
-  for sphere in "$root"/spindle/L"$level"-*; do
-    "$py" -B tools/excitations.py "$sphere" --law spindle --out records/spindle \
-      --loom-root "$root/loom" --workers "${WORKERS:-1}"
-  done
-  for sphere in "$root"/loom/L"$level"-*; do
-    "$py" -B tools/excitations.py "$sphere" --law loom --clock-only --out records/loom
-  done
+  # One process per level reuses the mesh modes for all seeds.
+  "$py" -B tools/excitations.py "$root"/spindle/L"$level"-* --law spindle --out records/spindle \
+    --loom-root "$root/loom" --workers "${WORKERS:-1}"
+  "$py" -B tools/excitations.py "$root"/loom/L"$level"-* --law loom --clock-only --out records/loom
 done

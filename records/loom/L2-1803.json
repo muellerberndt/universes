@@ -1,0 +1,98 @@
+{
+ "plan_sha256": "93b1da940df84aec2e00a05bc42e4dd8c106c9f4a2b40f43a711e4c2040d83fc",
+ "law": "loom",
+ "sphere": "L2-1803",
+ "level": 2,
+ "seed": 1803,
+ "homes": 320,
+ "corners": 162,
+ "seams": 480,
+ "writes": 47,
+ "receipts": [
+  {
+   "receiver": 0,
+   "first": 0,
+   "last_repair": 47,
+   "last_receipt": 70,
+   "seal": 71,
+   "active_sha256": "f96890f22dc5b32da357e694060df6e55d17efe22e0a6f8232b025ec04996dbf",
+   "local_sha256": "152027233f9062308164cbd436b10a90e2682e4341587f03908b33a37f499d8b"
+  },
+  {
+   "receiver": 319,
+   "first": 0,
+   "last_repair": 47,
+   "last_receipt": 68,
+   "seal": 69,
+   "active_sha256": "f96890f22dc5b32da357e694060df6e55d17efe22e0a6f8232b025ec04996dbf",
+   "local_sha256": "1b5a3ddb571632524f53de4ca596ca124a8ce401c250a03e7523b31f4ad7e64f"
+  }
+ ],
+ "files": {
+  "home.json": "870d21d2ad9b50a5127a1e7f069c50884401b82b1229d8a80790986bb5950e5e",
+  "pass.npz": "4017da9087db47cfd18656e9a25d63276a8202785e4905cd824a2d37ee3f8c4c",
+  "versions.npz": "33f411a529f583b0c23722f3e90107732feaad113bab70782828afaa08a3e2c7"
+ },
+ "multiplets": [
+  3,
+  5,
+  3,
+  4,
+  5,
+  4,
+  3,
+  5,
+  3,
+  1,
+  3,
+  5,
+  4,
+  3,
+  3,
+  5,
+  4,
+  5,
+  4,
+  5,
+  3,
+  3,
+  4,
+  3,
+  5,
+  4,
+  5,
+  4,
+  3,
+  18,
+  3,
+  5,
+  4,
+  3,
+  5,
+  4,
+  5,
+  3
+ ],
+ "degrees": {
+  "0": 1,
+  "1": 2
+ },
+ "C": {
+  "signs": 1953,
+  "writes": 47,
+  "angles": [
+   6.213493302058572,
+   0.4833042457397894
+  ],
+  "nominal_angles": [
+   0.5235987755982988,
+   1.3707993909841754
+  ],
+  "spindle_vs_loom": -201.6188778897149,
+  "spindle_vs_stopped": 5.379227395058706,
+  "loom_vs_stopped": 206.9981052847736,
+  "spindle_clock": false,
+  "loom_clock": true
+ },
+ "seconds": 1.2
+}

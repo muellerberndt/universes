@@ -13,7 +13,7 @@ import json
 import math
 from pathlib import Path
 
-from excitations import PLANCK_H, PLANCK_TIME, PLAN_SHA, SITE, receive
+from excitations import PLANCK_H, PLANCK_TIME, PLAN_SHA, SITE, receive, same_field
 
 LOW = math.pi/6
 RHO = (3+5**.5)/2
@@ -134,9 +134,9 @@ def level_summary(rows):
             lasting_resolved=bool(sl_elig and sum(x.get('total', 0) for x in sl)/sl_elig <= .05),
             writes=[r['writes'] for r in rs],
             a_passed=sum(bool(r['A']['passed']) for r in rs),
-            gain=mean([(r['A'].get('all') or {}).get('b') for r in rs]),
+            gain=mean([r['A']['all']['b'] for r in rs if r['A']['passed']]),
             stiffness=mean([r['A']['s_mean'] for r in rs]),
-            speed=mean([r['A'].get('speed') for r in rs]),
+            speed=mean([r['A'].get('speed') for r in rs if r['A']['passed']]),
             eligible=sum(r['B']['eligible'] for r in rs),
             present=sum(r['B']['present'] for r in rs),
             memory=sum(r['B']['memory'] for r in rs),
@@ -175,6 +175,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--roots', nargs='+', type=Path, required=True)
     ap.add_argument('--release', default='')
+    ap.add_argument('--spindle-root', type=Path, help='Spindle spheres, for the Loom identity check')
+    ap.add_argument('--loom-root', type=Path, help='Loom spheres on the same bookings')
     ap.add_argument('--default', default='', help='sphere shown first')
     ap.add_argument('--pending', default='', help='plain sentence on runs still to come')
     args = ap.parse_args()
@@ -188,6 +190,14 @@ def main():
             raise ValueError('Spindle and Loom deliveries should differ in their hand signs')
     rows = [sphere_summary(rec, loom.get(name)) for name, rec in spindle.items()
             if 'A' in rec]
+    for row in rows:
+        row['loom_field_identical'] = spindle[row['sphere']].get('loom_field_identical')
+        if args.spindle_root and args.loom_root:
+            a, b = args.spindle_root/row['sphere'], args.loom_root/row['sphere']
+            if (a/'pass.npz').exists() and (b/'pass.npz').exists():
+                row['loom_field_identical'] = same_field(a, b)
+        if row['loom_field_identical'] is False:
+            print('WARNING: Spindle and Loom field records differ on', row['sphere'])
     rows.sort(key=lambda r: (r['level'], r['seed']))
     plan_versions = sorted({rec['plan_sha256'] for rec in spindle.values()})
     data = dict(plan_sha256=PLAN_SHA, record_plans=plan_versions, release=args.release,
