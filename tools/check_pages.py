@@ -11,12 +11,27 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = 'L4-1805'
 
 
-def check_sphere(page, name, tracks):
+def check_sphere(page, name, tracks, law, paired):
     record = json.loads((ROOT / 'records' / 'spindle' / f'{name}.json').read_text())
+    control = json.loads((ROOT / 'records' / 'loom' / f'{name}.json').read_text())
+    assert record['loom_field_identical'] is True
+    assert control['writes'] == record['writes']
     page.select_option('#pick', name)
     page.wait_for_selector('#reading')
     assert page.url.endswith('#' + name)
-    assert page.locator('#record').get_attribute('href') == f'records/spindle/{name}.json'
+    assert page.locator('#record').get_attribute('href') == f'records/{law}/{name}.json'
+    assert page.locator('[data-law][aria-current]').get_attribute('data-law') == law
+    summary = page.inner_text('#lawDifference')
+    pair = paired[name]
+    assert f"{pair['different']:,} of {pair['signs']:,}" in summary
+    for j, source in enumerate([record, control]):
+        row = page.locator('#hands tbody tr').nth(j).locator('td').all_text_contents()
+        fit = source['C'].get('angles') or []
+        if fit:
+            for value, expected in zip(row[1].split(' / '), fit, strict=True):
+                assert math.isclose(float(value), expected, rel_tol=.0006), (name, row, fit)
+        assert (row[2] == 'Pass') == source['C'].get(source['law'] + '_clock', False)
+        assert source['C']['signs'] == pair['fit_signs']
     assert all(h == '#' + name for h in page.locator('[data-page]').evaluate_all(
         'links => links.map(a => a.hash)'))
     lines = record['B']['lines']
@@ -64,6 +79,7 @@ def check_sphere(page, name, tracks):
 def check(url, sample):
     errors = []
     tracks = json.loads((ROOT / 'tracks.json').read_text())['spheres']
+    paired = json.loads((ROOT / 'hands.json').read_text())['spheres']
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page()
@@ -93,7 +109,7 @@ def check(url, sample):
             page.click(f'a[data-page={link}]')
             page.wait_for_selector('.empty' if path else '#reading')
             assert page.url == f'{url}/{path}#{REFERENCE}'
-            assert page.locator('[aria-current=page]').get_attribute('data-page') == link
+            assert page.locator('[data-page][aria-current=page]').get_attribute('data-page') == link
             if path:
                 assert page.inner_text('h2') == 'No data yet'
                 assert not page.locator('table, select, .chart').count()
@@ -109,7 +125,7 @@ def check(url, sample):
         if sample:
             names = [REFERENCE, 'L0-1801', 'L2-41003', 'L4-41005']
         for name in names:
-            check_sphere(page, name, tracks)
+            check_sphere(page, name, tracks, 'spindle', paired)
             if name == 'L4-41005':
                 assert 'negative charge in both halves' in page.inner_text('#consensus')
         page.select_option('#pick', REFERENCE)
@@ -119,8 +135,25 @@ def check(url, sample):
                                   !document.querySelector('#reading').hidden""", timeout=5000)
         assert page.input_value('#pick') == 'L4-41005'
         assert 'negative charge in both halves' in page.inner_text('#consensus')
+        page.click('[data-law=loom]')
+        page.wait_for_selector('#reading')
+        assert page.url == f'{url}/?law=loom#L4-41005'
+        page.click('[data-page=depth]')
+        page.wait_for_selector('.empty')
+        assert page.url == f'{url}/3d.html?law=loom#L4-41005'
+        assert page.locator('[data-law=loom]').get_attribute('aria-current') == 'page'
+        assert not page.locator('table, select, .chart').count()
+        page.click('[data-page=surface]')
+        page.wait_for_selector('#reading')
+        assert page.url == f'{url}/?law=loom#L4-41005'
+        page.click('#time summary')
+        for name in names:
+            check_sphere(page, name, tracks, 'loom', paired)
+        page.click('[data-law=spindle]')
+        page.wait_for_selector('#reading')
+        assert page.url == f'{url}/#{names[-1]}'
         assert not errors, errors
-        print(f'Both pages and {len(names)} spheres passed. Checked navigation, widths, clocks, bands, filters and charges.')
+        print(f'Both pages, both laws and {len(names)} spheres passed. Checked navigation, widths, clocks, bands, filters and charges.')
         browser.close()
 
 

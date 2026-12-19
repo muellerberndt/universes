@@ -2,9 +2,17 @@
 
 [Explore the site](https://universes.floatingpragma.ai/) · [Settled release manifest](https://dovybzrnzxfo1.cloudfront.net/local-replays/unison-spindle/20261219-settled-v1/spindle/manifest.json) · [Law folder](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle) · [Frozen analysis plan](PLAN.md)
 
-The [2+1D continuum](https://universes.floatingpragma.ai/#L4-1805) shows what observers can detect on a two-dimensional surface. The [3+1D continuum with gravity](https://universes.floatingpragma.ai/3d.html#L4-1805) has no data yet. Switching pages preserves the selected sphere.
+The [2+1D continuum](https://universes.floatingpragma.ai/#L4-1805) shows what observers can detect on a two-dimensional surface. The [3+1D continuum with gravity](https://universes.floatingpragma.ai/3d.html#L4-1805) has no data yet. Switching pages preserves the selected sphere and law. [Spindle](https://universes.floatingpragma.ai/#L4-1805) and [Loom](https://universes.floatingpragma.ai/?law=loom#L4-1805) have separate clock records.
 
-Unison Spindle is a candidate repair law for Observer Patch Holography. Its control, Unison Loom, changes the free turn of each home's five-level clock hand. The final law remains open.
+Unison Spindle is a candidate repair law for Observer Patch Holography. Its control, Unison Loom, changes the free turn of each home’s five-level clock hand. The random stream for the signs also differs. The final law remains open.
+
+## What changes between the laws?
+
+The common contact decisions, loop and electric reports are verified for each pair before sharing the field measurements. Only the clock signs change in the active reports. On L4-1805 the same homes answer on the same writes. Of 112,658 signs, 34,248 differ. The clock fits use the first 52 writes. Their two fitted angles are 0.5276 and 1.373 radians per write for Spindle, 0.00262 and 0.5284 for Loom. Those angles are inferred from the signs. Counting sign differences alone cannot isolate the free turn.
+
+[All paired counts](hands.json) · [Reader](tools/compare_hands.py) · [Spindle record](records/spindle/L4-1805.json) · [Loom record](records/loom/L4-1805.json)
+
+The reader joins the hand answers by home and active write from the verified versions journals. It requires matching receipt hashes for both homes within each law, consistent file hashes against that law’s manifest, a seal at every home and identical positions of answered questions across the two laws. The two observers share one report of each answer.
 
 ## What this site asks
 
@@ -17,7 +25,7 @@ The frozen plan defines four checks.
 * **C · 2a.** Can observers read the hand clock from their signs? This is where Spindle and Loom differ.
 * **D · 1 and 2a.** Defects on the screen and the electric field that records every load move.
 
-The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–4. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
+The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–5. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
 
 ## The clock on the surface
 
@@ -27,13 +35,14 @@ Set the parent edge and the bare long-wave speed to one. At level L the [free fi
 
 ## Reproduce
 
-Clone the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/43072edd049d2304172a01a640fa20a64c781974) as `reverse-engineering-reality` next to this one or set `OPH_THEORY` to its path. Use its Python environment. Keep the released folders under their sphere names. To regenerate the charge results, supply the Spindle manifest and the same 20 sphere folders after generating the sphere records.
+Clone the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/43072edd049d2304172a01a640fa20a64c781974) as `reverse-engineering-reality` next to this one or set `OPH_THEORY` to its path. Use its Python environment. Keep the released folders under their sphere names. To regenerate the charge results, supply the Spindle manifest and the same 24 sphere folders after generating the sphere records.
 
 ~~~sh
-python tools/excitations.py PATH/spindle/L[0-4]-* --law spindle --out records/spindle --loom-root PATH/loom
-python tools/excitations.py PATH/loom/L[0-4]-* --law loom --clock-only --out records/loom
+python tools/excitations.py PATH/spindle/L[0-5]-* --law spindle --out records/spindle --loom-root PATH/loom
+python tools/excitations.py PATH/loom/L[0-5]-* --law loom --clock-only --out records/loom
+python tools/compare_hands.py PATH --out hands.json
 python tools/build_site.py --release 20261219-settled-v1
-python tools/surface_tracks.py PATH/spindle/manifest.json PATH/spindle/L[0-4]-* --out tracks.json
+python tools/surface_tracks.py PATH/spindle/manifest.json PATH/spindle/L[0-5]-* --out tracks.json
 python -m http.server
 ~~~
 

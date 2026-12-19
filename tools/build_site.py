@@ -108,8 +108,8 @@ def level_summary(rows, lines, full):
         for r in rs:
             for m, row in enumerate(lines[r['sphere']]['rows']):
                 if row[5] & 16:
-                    lasting[m] += 1
-        families = [dict(multiplet=m, seeds=n) for m, n in sorted(lasting.items()) if n >= FAMILY] \
+                    lasting[m, row[0]] += 1
+        families = [dict(multiplet=m, dim=dim, seeds=n) for (m, dim), n in sorted(lasting.items()) if n >= FAMILY] \
             if complete else None
 
         def pooled(name, key):

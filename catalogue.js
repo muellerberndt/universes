@@ -17,7 +17,7 @@ const COLOR = Object.fromEntries(STATUS.map(s => [s[0], s[1]]));
 const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
 const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e'];
 const TABLE_ROWS = 300;
-let data, survey, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
+let data, survey, hands, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
 const num = (x, d = 3) => {
@@ -279,10 +279,13 @@ async function show(name) {
   $('sphereInfo').innerHTML = `Level ${s.level} · ${int(s.homes)} homes · ${int(s.writes)} active writes` +
     (lv.complete ? '' : ` · <span class="incomplete">${lv.spheres} of ${lv.full} spheres read</span>`);
   try {
+    if (laws.loom && (s.loom_field_identical !== true || s.C.loom_clock == null)) {
+      throw new Error('Loom comparison pending for this preparation.');
+    }
     const groups = await load(name);
     if (mine !== token) return;
     currentGroups = groups;
-    readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey);
+    readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey, hands?.spheres[name]);
     analysis(s);
     spectrum(s, groups);
     dispersion(s, groups);
@@ -309,13 +312,13 @@ async function sameLevel(level, mine) {
     return;
   }
   if (mine !== token) return;
-  const fam = new Set((lv.complete && !readings.unresolved(lv) ? lv.families : []).map(f => f.multiplet));
+  const fam = new Set((lv.complete && !readings.unresolved(lv) ? lv.families : []).map(f => f.multiplet + '/' + f.dim));
   const pts = [], lives = [], ths = [];
   all.forEach((groups, i) => groups.forEach(g => {
     if (!(g.omega > 0)) return;
     lives.push(g.life); ths.push(g.omega);
     pts.push({x: g.omega, y: g.life, r: g.lasting ? 3.4 : 1.8, color: SEEDS[i % 4], opacity: g.eligible ? .85 : .25,
-      ring: fam.has(g.m) ? '#ffffff' : null, tip: groupTip(g, spheres[names[i]])});
+      ring: fam.has(g.m + '/' + g.dim) ? '#ffffff' : null, tip: groupTip(g, spheres[names[i]])});
   }));
   const [lo, hi] = span(lives, 1e-4, 10);
   chart($('overlay'), {w: 900, h: 340, label: `Spectra of the seeds of Level ${level}`,
@@ -390,8 +393,10 @@ function start() {
     if (!response.ok) throw new Error(file + ' (' + response.status + ')');
     return response.json();
   };
-  Promise.all([read('excitations.json'), read('tracks.json').catch(() => null)]).then(([d, tracks]) => {
+  Promise.all([read('excitations.json?v=3'), read('tracks.json?v=3').catch(() => null),
+    read('hands.json?v=3').catch(() => null)]).then(([d, tracks, paired]) => {
     survey = tracks;
+    hands = paired;
     data = d;
     for (const s of d.spheres) spheres[s.sphere] = s;
     for (const lv of d.levels) levelOf[lv.level] = lv;

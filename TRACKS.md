@@ -2,14 +2,16 @@
 
 **2a · Electrical readings and 2b · Agreement.** Home 0 and the last home receive the same active reports. Each uses a different electrical reading to test a proposed path on the two-dimensional surface. We ask whether both can tell a moving unit charge from a stationary source and from a reversed charge. Agreement here concerns the **sign on that path**. It does not require equal amplitudes or establish how a free particle would move.
 
-This is a retrospective follow-up to the [frozen wave analysis](PLAN.md). It uses the settled Spindle histories of release `20261219-settled-v1`, levels 0 through 4. [Results and input digests](tracks.json) · [Reader](tools/surface_tracks.py) · [Reproduction instructions](README.md#reproduce)
+This is a retrospective follow-up to the [frozen wave analysis](PLAN.md). It uses the settled Spindle histories of release `20261219-settled-v1`, levels 0 through 5. [Results and input digests](tracks.json) · [Reader](tools/surface_tracks.py) · [Reproduction instructions](README.md#reproduce)
 
 ## What the observers found
 
-Fourteen of the 20 histories have moving segments after the first five writes. The two readers agree on the sign over the whole interval for 12 of the 28 selected segments. Of the 26 with two measurable halves, one passes the whole test and both halves.
+Eighteen of the 24 histories have moving segments after the first five writes. The two readers agree on the sign over the whole interval for 18 of the 36 selected segments. Of the 34 with two measurable halves, four pass the whole test and both halves.
 
 * **[L4-1805](https://universes.floatingpragma.ai/#L4-1805)** · Homes 0 and 5119 test the positive path from 672 to 487, with 523 moves. For closing writes 162 through 523, the estimates are +1.31 ± 0.36 and +1.23 ± 0.36. Both resolve the proposed sign on this interval. They cannot confirm it separately in both halves. The last move is at 524 and the charge cancels at 525. The negative path runs from 97 to 374 in 434 moves. The estimates are −1.22 ± 0.31 and −0.59 ± 0.31. The second reading does not clear the full-interval threshold. A like-charge meeting at 385 obscures which charge continues. [Sphere record](records/spindle/L4-1805.json)
 * **[L4-41005](https://universes.floatingpragma.ai/#L4-41005)** · The same two home numbers test the negative path from 28 to 391, with 2,388 moves. The estimates are −0.885 ± 0.103 and −0.896 ± 0.103. Both readers resolve the negative sign for closing writes 324 through 1942 and separately on each side of write 1133. The last move and cancellation occur at 1943. [Sphere record](records/spindle/L4-41005.json)
+* **[L5-1806](https://universes.floatingpragma.ai/#L5-1806)** · Homes 0 and 20479 resolve both signs in both halves. On the full intervals the negative readings are −1.00 and −1.08, each ±0.11. The positive readings are +0.86 and +1.06, each ±0.11. Both paths end in cancellation. [Sphere record](records/spindle/L5-1806.json)
+* **[L5-3806](https://universes.floatingpragma.ai/#L5-3806)** · Homes 0 and 20479 resolve a positive sign in both halves. The full estimates are +1.16 and +1.31, each ±0.16. This path begins moving at write 863, makes 1,618 moves and remains identifiable at the stop at write 1947. The archive contains no later motion. [Sphere record](records/spindle/L5-3806.json)
 
 The reported errors are one model standard error. These tests describe finite signals. A cancellation is an interaction. It cannot decide stability during free motion. The estimates alone give neither a mass nor an energy spectrum at different momenta. Other paths with indistinguishable projections, including alternative identities after a meeting, remain possible. A failed sign test leaves the alternatives unresolved on these bands.
 

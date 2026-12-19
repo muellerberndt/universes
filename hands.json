@@ -1,0 +1,152 @@
+{
+  "manifest_sha256": {
+    "spindle": "92e95bed8ccff42a29c2eee054c04fc66aef67668d9d02801d6e5ce7fa78e9e9",
+    "loom": "9e754d7e1162ad799f99fad1c18b4f6a81f94b257eba4a57c7d48bace99fe559"
+  },
+  "spheres": {
+    "L0-1801": {
+      "signs": 40,
+      "different": 13,
+      "fit_signs": 40,
+      "fit_different": 13
+    },
+    "L0-2801": {
+      "signs": 22,
+      "different": 8,
+      "fit_signs": 22,
+      "fit_different": 8
+    },
+    "L0-3801": {
+      "signs": 25,
+      "different": 3,
+      "fit_signs": 25,
+      "fit_different": 3
+    },
+    "L0-41001": {
+      "signs": 24,
+      "different": 9,
+      "fit_signs": 24,
+      "fit_different": 9
+    },
+    "L1-1802": {
+      "signs": 479,
+      "different": 144,
+      "fit_signs": 398,
+      "fit_different": 115
+    },
+    "L1-2802": {
+      "signs": 274,
+      "different": 90,
+      "fit_signs": 274,
+      "fit_different": 90
+    },
+    "L1-3802": {
+      "signs": 80,
+      "different": 23,
+      "fit_signs": 80,
+      "fit_different": 23
+    },
+    "L1-41002": {
+      "signs": 78,
+      "different": 21,
+      "fit_signs": 78,
+      "fit_different": 21
+    },
+    "L2-1803": {
+      "signs": 1953,
+      "different": 617,
+      "fit_signs": 1953,
+      "fit_different": 617
+    },
+    "L2-2803": {
+      "signs": 2733,
+      "different": 831,
+      "fit_signs": 2113,
+      "fit_different": 667
+    },
+    "L2-3803": {
+      "signs": 2727,
+      "different": 791,
+      "fit_signs": 2008,
+      "fit_different": 585
+    },
+    "L2-41003": {
+      "signs": 2863,
+      "different": 902,
+      "fit_signs": 2025,
+      "fit_different": 672
+    },
+    "L3-1804": {
+      "signs": 22288,
+      "different": 6811,
+      "fit_signs": 9005,
+      "fit_different": 2788
+    },
+    "L3-2804": {
+      "signs": 11874,
+      "different": 3723,
+      "fit_signs": 7802,
+      "fit_different": 2450
+    },
+    "L3-3804": {
+      "signs": 17501,
+      "different": 5204,
+      "fit_signs": 7893,
+      "fit_different": 2344
+    },
+    "L3-41004": {
+      "signs": 17183,
+      "different": 5308,
+      "fit_signs": 7516,
+      "fit_different": 2327
+    },
+    "L4-1805": {
+      "signs": 112658,
+      "different": 34248,
+      "fit_signs": 33858,
+      "fit_different": 10468
+    },
+    "L4-2805": {
+      "signs": 181435,
+      "different": 54850,
+      "fit_signs": 34395,
+      "fit_different": 10707
+    },
+    "L4-3805": {
+      "signs": 137920,
+      "different": 41460,
+      "fit_signs": 32266,
+      "fit_different": 9815
+    },
+    "L4-41005": {
+      "signs": 172085,
+      "different": 52251,
+      "fit_signs": 34640,
+      "fit_different": 10724
+    },
+    "L5-1806": {
+      "signs": 908418,
+      "different": 272957,
+      "fit_signs": 128030,
+      "fit_different": 39144
+    },
+    "L5-2806": {
+      "signs": 644402,
+      "different": 195104,
+      "fit_signs": 129806,
+      "fit_different": 39975
+    },
+    "L5-3806": {
+      "signs": 735635,
+      "different": 222570,
+      "fit_signs": 129690,
+      "fit_different": 40006
+    },
+    "L5-41006": {
+      "signs": 479522,
+      "different": 144824,
+      "fit_signs": 133007,
+      "fit_different": 40963
+    }
+  }
+}

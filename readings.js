@@ -9,9 +9,9 @@ const readings = (() => {
   const unresolved = level => level.shuffled[0] > 0 || level.short_lived[0] > .05 * level.short_lived[1];
 
   function select(s) {
-    for (const link of document.querySelectorAll('a[data-page], a.brand')) link.hash = s.sphere;
-    $('record').href = 'records/spindle/' + s.sphere + '.json';
-    document.title = s.sphere + ' · 2+1D continuum · Universes';
+    laws.select(s.sphere);
+    $('record').href = 'records/' + laws.key + '/' + s.sphere + '.json';
+    $('record').textContent = laws.name + ' record ↗';
   }
 
   function table(headers, rows) {
@@ -57,7 +57,7 @@ const readings = (() => {
     halves.forEach(({name, r}, i) => {
       const link = document.createElement('a');
       link.setAttribute('href', '#' + name);
-      link.textContent = name + (r.sign > 0 ? ' (+)' : ' (−)');
+      link.textContent = name + (r.sign > 0 ? ' (+)' : ' (−)') + (r.ending.kind === 'stop' ? ' through settlement' : '');
       if (i) line.append(', ');
       line.append(link);
     });
@@ -90,7 +90,7 @@ const readings = (() => {
     return panel.tracks.filter(r => resolved(r, 'whole'));
   }
 
-  function clock(s, du) {
+  function clock(s, du, pair) {
     const c = s.C, dt = step(s.level);
     $('timeLine').textContent = 'Continuum time t = 0 to ' + fmt(s.writes * dt) +
       ' · ' + fmt(dt) + ' time units per active write';
@@ -103,16 +103,31 @@ const readings = (() => {
       $('clock').value = int(3*n) + ' comparisons · u = ' + (n * du).toFixed(3) + ' · t = ' + (n * dt).toFixed(3);
     };
     slider.oninput();
-    $('signs').textContent = c.signs ? 'Across all homes, ' + int(c.signs) + ' signs through write ' + Math.min(52, s.writes) +
-      ' give fitted turns of ' + c.angles.map(fmt).join(' and ') + ' rad per write. ' +
-      'The model specifies ' + c.nominal.map(fmt).join(' and ') + '. ' +
-      (c.spindle_clock ? 'The hand passes Check C.' : 'Check C does not resolve the hand here.') : 'No hand signs were recorded.';
-    $('control').textContent = s.loom_field_identical === true ?
-      'On the same preparation, changing the hand’s free turn from Spindle to Loom leaves the electric and loop readings identical.' :
-      'The release has no confirmed match with the Loom field readings on this preparation.';
+    const match = s.loom_field_identical === true;
+    const selected = laws.loom ? c.loom_angles : c.angles;
+    const seen = laws.loom ? c.loom_clock : c.spindle_clock;
+    const comparison = match && pair ? 'Same field readings. ' + int(pair.different) + ' of ' +
+      int(pair.signs) + ' clock signs differ between the laws. ' : 'Paired sign counts pending. ';
+    $('lawDifference').textContent = comparison + (seen ? laws.name + ' fits at ' +
+      selected.map(fmt).join(' and ') + ' rad per write.' : 'The signs do not resolve the ' + laws.name + ' clock here.');
+    function row(law, nominal, angles, passed) {
+      const link = '<a href="records/' + law.toLowerCase() + '/' + s.sphere + '.json">' + law + '</a>';
+      return [laws.name === law ? '<strong>' + link + '</strong>' : link, nominal.map(fmt).join(' / '),
+        angles?.length ? angles.map(fmt).join(' / ') : '—', passed == null ? 'Pending' : passed ? 'Pass' : 'Unresolved'];
+    }
+    $('hands').innerHTML = table(['Law', 'Expected turns', 'Fitted turns', 'Check C'], [
+      row('Spindle', [Math.PI/6, (3 + Math.sqrt(5))*Math.PI/12], c.angles, c.spindle_clock),
+      row('Loom', [0, Math.PI/6], c.loom_angles, c.loom_clock)
+    ]);
+    $('signs').textContent = 'Angles in radians per write. The fit uses ' + int(c.signs) +
+      ' answers across all homes through write ' + Math.min(52, s.writes) + '.' +
+      (pair ? ' In this window ' + int(pair.fit_different) + ' answers differ.' : '');
+    $('control').textContent = 'Spindle turns two parts of the hand at different rates. Loom leaves the first fixed. ' +
+      'The random stream for the hand also changes, so the number of different signs alone cannot identify the turn. ' +
+      'The same homes answer at the same writes under both laws. The hand never drives the field.';
   }
 
-  function surface(s, groups, level, du, survey) {
+  function surface(s, groups, level, du, survey, pair) {
     const b = s.B;
     const both = groups.filter(g => g.eligible && g.b1 && g.b2).length;
     const shared = tracks(s, survey);
@@ -124,7 +139,9 @@ const readings = (() => {
     $('result').textContent = persistent.length ? 'Shared charge detected · Stability unconfirmed' :
       'No stable particle species identified';
     $('consensus').textContent = persistent.length
-      ? observers + ' detect ' + signs(persistent) + ' in both halves of the track. Their agreement covers this interval of motion.'
+      ? observers + ' detect ' + signs(persistent) + ' in both halves. ' +
+        (persistent.some(r => r.ending.kind === 'stop') ? 'The track remains identifiable through settlement.' :
+          'Their agreement covers this interval of motion.')
       : shared.length
         ? observers + ' detect ' + signs(shared) + ' over the full interval. They cannot confirm it in both halves separately.'
         : observers + ' agree on the active history. Identifying a particle requires a signal both can distinguish over time and a reproducible energy spectrum.';
@@ -139,7 +156,7 @@ const readings = (() => {
       else report += 'No group lasts on three seeds at this level.';
     } else report = 'A test needs a full period in each half of the history. No group meets that condition.';
     $('counts').textContent = report;
-    clock(s, du);
+    clock(s, du, pair);
     bands(groups, du);
   }
 

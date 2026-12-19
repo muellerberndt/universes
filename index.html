@@ -8,15 +8,20 @@
 <meta name="description" content="A particle catalogue for two spatial dimensions. Compare what two observers can detect, how long it lasts and the clock used to time it.">
 <link rel="canonical" href="https://universes.floatingpragma.ai/">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css?v=2">
-<script defer src="readings.js"></script>
-<script defer src="catalogue.js?v=2"></script>
+<link rel="stylesheet" href="site.css?v=3">
+<script defer src="laws.js"></script>
+<script defer src="readings.js?v=3"></script>
+<script defer src="catalogue.js?v=3"></script>
 </head>
 <body data-view="surface">
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
 <main class="page" id="main">
 <div class="heading">
-<h1>Unison Spindle</h1>
+<h1>Unison</h1>
+<nav class="laws switch" aria-label="Law">
+<a data-law="spindle" href="?law=spindle">Spindle</a>
+<a data-law="loom" href="?law=loom">Loom</a>
+</nav>
 <nav class="fields" aria-label="Field reading">
 <a data-page="surface" href="./" aria-current="page">2+1D continuum</a>
 <a data-page="depth" href="3d.html">3+1D continuum with gravity</a>
@@ -34,17 +39,19 @@
 <p class="result" id="result"></p>
 <p class="summary" id="consensus"></p>
 <p class="note" id="timeLine"></p>
+<p class="note" id="lawDifference"></p>
 <details class="checks prose" id="time">
-<summary>The continuum clock</summary>
-<p>One observer can time every measurement with the same clock. Home 0 starts counting at the opening. Each active write adds one tick and records three load comparisons. Several answers can share one tick. Each free hand turn advances the modular parameter by Δu = π/(6 ln 3).</p>
+<summary>Compare clocks and calibrate time</summary>
+<div id="hands"></div>
+<p class="note" id="signs"></p>
+<p class="note" id="control"></p>
+<p>One observer can time every measurement with the same clock. Home 0 starts counting at the opening. Each active write adds one tick and records three load comparisons. Several answers can share one tick. Spindle’s free hand turn advances its modular parameter by Δu = π/(6 ln 3). The same tick scale is supplied for Loom.</p>
 <div class="interval">
 <label for="endWrite">Opening to write <output id="endLabel" for="endWrite"></output></label>
 <input type="range" min="0" step="1" id="endWrite">
 <output for="endWrite" id="clock"></output>
 </div>
 <p class="note">The surface has two spatial coordinates. Its time coordinate is t = n δ<sub>L</sub> for n local ticks, with δ<sub>L</sub> = √(3/2) 2<sup>−L</sup> / 3. We set the original edge length and the free long-wave speed to one. This is the <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/screen_microphysics_and_observer_synchronization.tex#L906-L944">free field’s continuum scaling</a>. Applying it to these driven measurements is a calibration. Seconds require another standard.</p>
-<p class="note" id="signs"></p>
-<p class="note" id="control"></p>
 </details>
 <div id="tracks"></div>
 <h3>Surface waves</h3>
@@ -91,7 +98,7 @@
 </section>
 
 <details class="methods"><summary>Methods</summary>
-<p><b>Records.</b> Every reading comes from the records home 0 holds after delivery. The last home reconstructs the same active history. Each sphere record includes both digests. Only spheres the law's own repair settled enter. On one booking Spindle and its control Loom write identical load, loop and electric records and differ only in the hand signs, so Checks A, B and D run once and Check C runs on both.</p>
+<p><b>Records.</b> Every reading comes from the records home 0 holds after delivery. The last home reconstructs the same active history. Each sphere record includes both digests. Only spheres the law's own repair settled enter. On matched preparations Spindle and its control Loom give identical loads, loops and electrical readings. We verify that match before sharing Checks A, B and D and the charge tracks. Check C uses each law’s own signs. <a href="hands.json">Paired counts</a> · <a href="tools/compare_hands.py">Comparison code</a></p>
 <p><b>Modes.</b> The detector combines loop and electric reports on the sphere. Groups of equal frequency are multiplets. Check B assigns θ = 2 asin(k√⟨s′⟩ / 6) from the mesh wavenumber k, the measured stiffness and the early gain (or a fallback gain of one). These frequencies are model values. The uniform mode is excluded, so the fit cannot measure a rest gap.</p>
 <p><b>Check A</b> tests whether changes in loop reports follow electric reports. The gain b in the second half must exceed five standard errors. The two halves must agree within three combined standard errors. The fitted speed is √(b s̄) in units of the bare speed. <b>Check B</b> needs a period in each half. B1 requires the filter to beat zero field and persistence by ln 20 each on later writes. B2 requires a fitted lifetime of at least one period. B3 requires the earlier history to beat a reset by ln 20 over the later segments. These are retrospective tests. A lasting line passes all three. A family requires the same group and dimension to last on at least 3 of the 4 seeds of a level. <b>Check C</b> fits the Spindle hand angles to the signs through write 52 or the earlier stop. It compares Spindle with the Loom turn and a stopped hand. <b>Check D</b> compares the electric reports with load moves and counts defects.</p>
 <p><b>Controls.</b> Four time-shuffled and four phase-randomized records must give no lasting group and no Check A pass. Two synthetic records with lines that never decay give the sensitivity. Two with lines that live half a period give the false-lasting rate. Above 5% across a level, its lasting groups count as unresolved. Where the shuffled controls pass Check A, the page reports A as unresolved on that sphere.</p>
@@ -102,11 +109,11 @@
 </details>
 <details class="methods"><summary>What modular flow predicts</summary>
 <p>An observer’s algebra describes the questions available and how they compose. Together with a faithful reference it fixes one modular flow. A recorded answer in the centre stays fixed under that flow. Each new write adds answers to the history.</p>
-<p>On the five-level hand, σ ∝ 3<sup>−G</sup> and α<sub>u</sub>(A) = σ<sup>−iu</sup>Aσ<sup>iu</sup>. The free turn S gives S†AS = α<sub>Δu</sub>(A) for every hand observable A. Different observables can change at different rates along the same time axis. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/executable_observer_construction.tex#L629-L701">Hand theorem</a></p>
+<p>On the five-level Spindle hand, σ ∝ 3<sup>−G</sup> and α<sub>u</sub>(A) = σ<sup>−iu</sup>Aσ<sup>iu</sup>. The free turn S gives S†AS = α<sub>Δu</sub>(A) for every hand observable A. Loom leaves the triplet fixed and turns the doublet by π/6. The same modular step represents this turn if its generator G is the doublet projector. Different observables can change at different rates along the same time axis. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/executable_observer_construction.tex#L629-L701">Hand theorem</a></p>
 <p>If the free rotation of each angular oscillator also follows this flow, its thermal reference must have adjacent weight ratio exp(−θ/Δu) on the principal branch. Its quiet variance relative to vacuum is coth(θ/(2Δu)). These predictions use the model phase at mean stiffness. An independent measurement of fluctuations, with the drive and detector noise separated, could test them. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/model/candidate_laws/unison_spindle/THERMAL.md#measuring-the-thermal-noise">Thermal calculation on separate preparations</a></p>
 <div id="thermal"></div>
 </details>
-<p class="plainline"><a href="README.md">Reproduce</a> · <a href="PLAN.md">Analysis plan</a> · <span id="release"></span> · Unison Spindle is a candidate law. The final law remains open.</p>
+<p class="plainline"><a href="README.md">Reproduce</a> · <a href="PLAN.md">Analysis plan</a> · <span id="release"></span> · Spindle is the reference candidate. Loom is its control.</p>
 </main>
 <div id="tip" role="tooltip" hidden></div>
 </body>
