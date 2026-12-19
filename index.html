@@ -8,12 +8,13 @@
 <meta name="description" content="A particle catalogue for two spatial dimensions. Compare what two observers can detect, how long it lasts and the clock used to time it.">
 <link rel="canonical" href="https://universes.floatingpragma.ai/">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 <link rel="stylesheet" href="motion.css?v=4">
 <script defer src="motion.js?v=4"></script>
 <script defer src="laws.js"></script>
 <script defer src="readings.js?v=6"></script>
-<script defer src="catalogue.js?v=7"></script>
+<script defer src="reach.js?v=1"></script>
+<script defer src="catalogue.js?v=8"></script>
 </head>
 <body data-view="surface">
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
@@ -64,6 +65,19 @@
 <p class="note" id="responseValues"></p>
 </div>
 <p class="note"><a href="TRANSFERS.md">Strength</a> · <a href="ROUTES.md">Motion</a> · <a href="RESPONSE.md">Field response</a> · <a id="measures" href="comparisons.json">Readings</a></p>
+</details>
+<details class="checks prose" id="reach" hidden>
+<summary>Field signal by distance</summary>
+<div class="interval"><span id="reachSample"></span><button class="info" type="button" aria-label="Field reach" data-info="On even splits the first comparison sign leaves the loads unchanged. Can receivers read that sign in later loop reports? Each row tests a different group of sources. Steps count links between neighbouring rings. A dot marks a score beyond ±5.03. This tests a shared signal. It gives no speed or particle identity.">i</button></div>
+<p class="summary" id="reachResult"></p>
+<div class="reach-chart">
+<div class="reach-axes"><span>Steps</span><span>Active write →</span></div>
+<div id="reachGrid" role="group" aria-label="Signed response by ring distance and active write. Use the arrow keys to explore."></div>
+<div class="reach-legend"><span>+ <b>Positive</b> 　 − <b>Negative</b> 　 • Detected</span></div>
+<output id="reachValue" aria-live="polite"></output>
+</div>
+<p class="note" id="reachCheck"></p>
+<p class="note"><a href="REACH.md">Method</a> · <a href="reach.json">All levels</a> · <a id="reachRecord">This sphere</a></p>
 </details>
 <details class="checks prose" id="time">
 <summary>Clock comparison</summary>

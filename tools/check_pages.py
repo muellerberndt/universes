@@ -51,6 +51,18 @@ def check_sphere(page, name, tracks, law, paired):
                     assert abs(float(text.replace('−', '-')) - fit[key]) <= .00501
                 else:
                     assert text == '—'
+    radius = json.loads((ROOT / 'reach.json').read_text())['levels'].get(level)
+    assert page.locator('#reach').is_visible() == bool(radius)
+    if radius:
+        cells = page.locator('#reachGrid button')
+        expected = [v for g in radius['distances'] for v in g['scores']]
+        assert len(expected) == cells.count()
+        assert page.locator('#reachRecord').get_attribute('href') == f'reach/{name}.json'
+        labels = cells.evaluate_all('buttons => buttons.map(b => b.getAttribute("aria-label"))')
+        for i,(label,v) in enumerate(zip(labels,expected,strict=True)):
+            assert f'Write {i%32+1} ·' in label and label.startswith(f'{i//32} step')
+            if v is not None:
+                assert abs(float(label.split(' ')[-1].replace('−','-')) - v) <= .00501
     summary = page.inner_text('#lawDifference')
     pair = paired[name]
     assert f"{pair['different']:,} of {pair['signs']:,}" in summary
