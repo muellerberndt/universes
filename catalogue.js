@@ -18,7 +18,7 @@ const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
 const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e', '#dba4ef'];
 const TABLE_ROWS = 300, DENSE = 4096;
 let page = 0;
-let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, angularData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
+let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, angularData, homeData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
 const num = (x, d = 3) => {
@@ -347,6 +347,22 @@ function table(next = 0) {
       : `First ${TABLE_ROWS} of ${int(rows.length)} groups, testable ones first. <button type="button" id="all">Show all</button>`) : '';
 }
 
+function showHome(name) {
+  const row = homeData?.[name];
+  $('homeForecast').hidden = !row;
+  if (!row) return;
+  const {all, quiet} = row;
+  $('homeRecord').href = 'home/' + name + '.json';
+  $('homeResult').textContent = all.better ? 'Both meters favor the forecast over zero change.' :
+    (all.n ? 'Forecast advantage unresolved.' : 'Too few ticks.');
+  const rank = x => x.two ? 'two response directions resolved' : 'second direction unresolved';
+  $('homeInfo').dataset.info = 'Using only earlier local answers, observer 0 predicts the field change beyond direct transfers. ' +
+    int(all.n) + ' windows, ' + rank(all) + '. ' +
+    (quiet.n ? 'Restricting to ' + int(quiet.n) + ' locally quiet windows, ' +
+      (quiet.better ? 'both meters favor the forecast' : 'advantage unresolved') + ', ' + rank(quiet) + '.' :
+      'No locally quiet windows.');
+}
+
 function showSource(name) {
   const row = sourceData?.spheres[name];
   $('source').hidden = !row;
@@ -395,6 +411,7 @@ async function show(name) {
     if (mine !== token) return;
     currentGroups = groups;
     readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey, hands?.spheres[name]);
+    showHome(name);
     showSource(name);
     readings.transfers(s, transfers, routes, comparisons, fieldData, angularData);
     showReach(s, reachData);
@@ -515,8 +532,10 @@ function start() {
     read('hands.json?v=3').catch(() => null), read('transfers.json?v=1').catch(() => null),
     read('routes.json?v=1').catch(() => null), read('comparisons.json?v=1').catch(() => null),
     read('reach.json?v=1').catch(() => null), read('field.json?v=1').catch(() => null),
-    read('source.json?v=1').catch(() => null), read('angular.json?v=1').catch(() => null)
-  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source, angular]) => {
+    read('source.json?v=1').catch(() => null), read('angular.json?v=1').catch(() => null),
+    read('home.json?v=1').catch(() => null)
+  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source, angular, home]) => {
+    homeData = home;
     angularData = angular;
     sourceData = source;
     fieldData = field;

@@ -25,6 +25,8 @@ The frozen plan defines four checks.
 * **C · 2a.** Can observers read the hand clock from their signs? This is where Spindle and Loom differ.
 * **D · 1 and 2a.** Defects on the screen and the electric field that records every load move.
 
+The [four-tick forecast](HOME.md) uses only observer 0’s earlier local answers. It compares the next field change with a prediction of zero residual impulse on two meters, including a separate check during locally quiet intervals.
+
 The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–5. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
 
 The [transfer test](TRANSFERS.md) compares the signal strength on all eligible contacts with a specified fading control. It also checks for a preference to avoid returning after a move.

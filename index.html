@@ -14,7 +14,7 @@
 <script defer src="laws.js"></script>
 <script defer src="readings.js?v=8"></script>
 <script defer src="reach.js?v=1"></script>
-<script defer src="catalogue.js?v=11"></script>
+<script defer src="catalogue.js?v=12"></script>
 </head>
 <body data-view="surface">
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
@@ -104,6 +104,7 @@
 <input type="range" min="0" step="1" id="endWrite">
 <output for="endWrite" id="clock"></output>
 </div>
+<p id="homeForecast" class="note" hidden><a href="HOME.md">Four ticks ahead</a> · <span id="homeResult"></span> <button class="info" id="homeInfo" type="button" aria-label="Observer 0’s local forecast">i</button> · <a id="homeRecord">Readings</a></p>
 <p class="note">The surface has two spatial coordinates. Its time coordinate is t = n δ<sub>L</sub> for n local ticks, with δ<sub>L</sub> = √(3/2) 2<sup>−L</sup> / 3. We set the original edge length and the free long-wave speed to one. This is the <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/screen_microphysics_and_observer_synchronization.tex#L906-L944">free field’s continuum scaling</a>. Applying it to these driven measurements is a calibration. Seconds require another standard.</p>
 </details>
 <h3>Surface spectrum <button type="button" class="info" aria-label="Wave measurements" data-info="K is surface wavenumber. The model assigns angular frequency ω. If quantized the energy spacing is ℏω. The two rows show the lowest bands. The full spectrum is plotted below.">i</button></h3>

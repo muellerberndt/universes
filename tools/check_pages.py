@@ -21,6 +21,18 @@ def check_sphere(page, name, tracks, law, paired):
     assert page.url.endswith('#' + name)
     assert page.locator('#record').get_attribute('href') == f'records/{law}/{name}.json'
     assert page.locator('[data-law][aria-current]').get_attribute('data-law') == law
+    home = json.loads((ROOT / 'home.json').read_text()).get(name)
+    assert page.locator('#homeForecast').evaluate('e => e.hidden') == (home is None)
+    if home:
+        assert page.locator('#homeRecord').get_attribute('href') == f'home/{name}.json'
+        forecast = page.locator('#homeResult').text_content()
+        assert ('Both meters' in forecast) == home['all']['better']
+        more = page.locator('#homeInfo').get_attribute('data-info')
+        assert f"{home['all']['n']:,} windows" in more
+        assert more.count('two response directions resolved') == sum(bool(t['two']) for t in home.values())
+        if home['quiet']['n']:
+            assert f"{home['quiet']['n']:,} locally quiet windows" in more
+            assert ('both meters favor the forecast' in more) == home['quiet']['better']
     stats = json.loads((ROOT / 'transfers.json').read_text())
     follow = json.loads((ROOT / 'comparisons.json').read_text())
     errors = json.loads((ROOT / 'routes.json').read_text())
