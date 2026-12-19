@@ -7,16 +7,17 @@ const NS = 'http://www.w3.org/2000/svg';
 const BIT = {eligible: 1, b1: 2, b2: 4, b3: 8, lasting: 16};
 const STATUS = [
   ['last', '#ffffff', 'lasting (B1 + B2 + B3)'],
-  ['long', '#ffc57c', 'long-lived (B2)'],
+  ['both', '#ffc57c', 'present for ≥1 fitted period (B1 + B2)'],
+  ['long', '#8d98c9', 'lifetime only (B2)'],
   ['present', '#80e7ee', 'present (B1)'],
   ['test', '#5f8a8d', 'testable'],
-  ['off', '#2c4649', 'shorter than two periods'],
+  ['off', '#2c4649', 'too few writes'],
 ];
 const COLOR = Object.fromEntries(STATUS.map(s => [s[0], s[1]]));
 const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
 const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e'];
 const TABLE_ROWS = 300;
-let data, spheres = {}, levelOf = {}, cache = {}, cur = null, yMode = 'life';
+let data, survey, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
 const num = (x, d = 3) => {
@@ -45,13 +46,14 @@ async function load(name) {
 }
 
 function expand(t, s) {
-  const scale = 2 ** s.level;
+  const dt = readings.step(s.level);
   return t.rows.map(([dim, k, theta, tau, sn, f], m) => {
-    const period = theta > 0 ? 2 * Math.PI / theta : Infinity;
-    const g = {m, dim, k, theta, tau, sn, ts: theta * scale, period,
-      life: tau == null ? Infinity : tau / period, ell: s.degrees[String(m)] ?? null};
+    const period = theta > 0 ? 2 * Math.PI * dt / theta : Infinity;
+    const g = {m, dim, K: k / (3 * dt), omega: theta / dt, theta, rate: theta / data.clock.modular_units_per_write,
+      tau: tau == null ? null : tau * dt, sn, period,
+      life: tau == null ? Infinity : tau * dt / period, ell: s.degrees[String(m)] ?? null};
     for (const [key, bit] of Object.entries(BIT)) g[key] = !!(f & bit);
-    g.status = g.lasting ? 'last' : g.eligible && g.b2 ? 'long' : g.eligible && g.b1 ? 'present'
+    g.status = g.lasting ? 'last' : g.eligible && g.b1 && g.b2 ? 'both' : g.eligible && g.b2 ? 'long' : g.eligible && g.b1 ? 'present'
       : g.eligible ? 'test' : 'off';
     return g;
   });
@@ -62,8 +64,10 @@ function expand(t, s) {
 function ticksLog(lo, hi) {
   const out = [];
   for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) {
-    const v = 10 ** e;
-    if (v >= lo * .999 && v <= hi * 1.001) out.push(v);
+    for (const factor of (hi / lo < 100 ? [1, 2, 5] : [1])) {
+      const v = factor * 10 ** e;
+      if (v >= lo * .999 && v <= hi * 1.001) out.push(v);
+    }
   }
   return out;
 }
@@ -91,7 +95,7 @@ function chart(el, o) {
   parts.push(`<text transform="translate(11 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`);
   for (const h of o.hlines || []) {
     const y = sy(h.y);
-    parts.push(`<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${h.color || '#6d8f92'}" stroke-dasharray="4 4"/><text x="${W - R - 4}" y="${y - 4}" text-anchor="end">${esc(h.label || '')}</text>`);
+    parts.push(`<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${h.color || '#6d8f92'}" stroke-dasharray="4 4"/><text x="${L + 5}" y="${y - 4}" text-anchor="start">${esc(h.label || '')}</text>`);
   }
   for (const ln of o.lines || []) {
     const pts = ln.pts.filter(([x, y]) => x >= o.x.min && x <= o.x.max && y >= o.y.min && y <= o.y.max)
@@ -128,7 +132,7 @@ document.addEventListener('pointerover', e => {
 function groupTip(g, s) {
   const flag = v => g.eligible ? (v ? 'yes' : 'no') : '—';
   return `${s.sphere} · group ${g.m}${g.ell ? ` (ℓ = ${g.ell})` : ''} · dim ${g.dim}\n` +
-    `θ = ${num(g.theta, 4)} rad per write · period ${num(g.period, 4)} writes\n` +
+    `ω = ${num(g.omega, 4)} rad per t · period ${num(g.period, 4)} in t\n` +
     `τ/period ${num(g.life, 3)} · signal/noise ${num(g.sn, 3)}\n` +
     `B1 ${flag(g.b1)} · B2 ${flag(g.b2)} · B3 ${flag(g.b3)} · lasting ${flag(g.lasting)}`;
 }
@@ -138,40 +142,39 @@ function groupTip(g, s) {
 function analysis(s) {
   const c = s.controls, out = [];
   const d = s.D;
-  out.push(['1', `${int(d.defects_initial)} defects at the first write, ${int(d.defects_final)} at write ${int(s.writes)}; the count last changes at write ${int(d.last_count_change)}. ${int(d.strict_repairs)} strict repairs.`]);
+  out.push(['1', `${int(d.defects_initial)} defects at the first write, ${int(d.defects_final)} at write ${int(s.writes)}. The count last changes at write ${int(d.last_count_change)}. ${int(d.strict_repairs)} strict repairs.`]);
   const b = s.B;
   const sens = c.positive ? `never-decaying synthetic lines last in ${int(c.positive.lasting)} of ${int(c.positive.eligible)} (${pct(c.positive.lasting, c.positive.eligible)})` : '';
   const fl = c.short_lived ? `half-period ones in ${int(c.short_lived.lasting)} of ${int(c.short_lived.eligible)} (false lasting ${pct(c.short_lived.lasting, c.short_lived.eligible)})` : '';
   const sh = ['time_shuffle', 'phase_random'].filter(n => c[n]);
   const shl = sh.reduce((a, n) => a + c[n].lasting, 0), she = sh.reduce((a, n) => a + c[n].eligible, 0);
   out.push(['2a · B', b.eligible
-    ? `${int(b.eligible)} of ${int(s.multiplets)} groups testable: ${int(b.present)} present, ${int(b.long_lived)} long-lived, ${int(b.lasting)} lasting. Controls on this sphere: ${sens}, ${fl}, shuffled and phase-randomized records in ${int(shl)} of ${int(she)}.`
+    ? `${int(b.eligible)} of ${int(s.multiplets)} groups were testable. ${int(b.present)} present, ${int(b.long_lived)} long-lived, ${int(b.lasting)} lasting. In the controls, ${sens}, ${fl}, shuffled and phase-randomized records in ${int(shl)} of ${int(she)}.`
     : `No group fits two periods into ${int(s.writes)} writes, so none is testable.`]);
   const a = s.A, actl = sh.reduce((x, n) => x + c[n].a_passed, 0), aruns = sh.reduce((x, n) => x + c[n].runs, 0);
   let aw;
-  if (!a.eligible) aw = `Check A needs at least 16 writes; this sphere has ${int(s.writes)}.`;
-  else if (a.b == null) aw = `Check A: ${a.reason || 'too few writes in a half'}.`;
+  if (!a.eligible) aw = `Check A needs at least 16 writes. This sphere has ${int(s.writes)}.`;
+  else if (a.b == null) aw = `Check A failed with ${a.reason || 'too few writes in a half'}.`;
   else {
-    const base = `gain b = ${num(a.b, 3)} ± ${num(a.b_se, 2)}, effective speed ${num(a.speed, 3)} of the bare law's`;
-    if (a.passed && !actl) aw = `The loop reports follow the electric reports as a screen wave: ${base}.`;
+    const base = `gain b = ${num(a.b, 3)} ± ${num(a.b_se, 2)}, speed ${num(a.speed, 3)} times the bare speed`;
+    if (a.passed && !actl) aw = `The loop reports follow the electric reports as a screen wave with ${base}.`;
     else if (a.passed) aw = `Check A passes (${base}), but ${actl} of ${aruns} shuffled or phase-randomized records pass it too, so no wave is resolved here.`;
-    else aw = `Check A does not pass (${base}; held z ${num(a.held_z, 3)}, halves differ by ${num(a.stability_z, 3)} standard errors).`;
+    else aw = `Check A does not pass (${base}, held z ${num(a.held_z, 3)}, halves differ by ${num(a.stability_z, 3)} standard errors).`;
   }
   out.push(['2a · A', aw]);
   const C = s.C;
-  let cw = C.signs ? (C.spindle_clock ? `Spindle's signs read the Spindle hand: angles ${num(C.angles[0], 4)} and ${num(C.angles[1], 4)} against ${num(C.nominal[0], 4)} and ${num(C.nominal[1], 4)} (${int(C.signs)} signs).`
+  let cw = C.signs ? (C.spindle_clock ? `Spindle’s hand angles are ${num(C.angles[0], 4)} and ${num(C.angles[1], 4)} against ${num(C.nominal[0], 4)} and ${num(C.nominal[1], 4)} (${int(C.signs)} signs).`
     : `Spindle's signs do not single out the Spindle hand (${int(C.signs)} signs).`) : 'No hand signs recorded.';
   cw += C.loom_clock == null ? ' The Loom record of this booking is still being read.'
     : C.loom_clock ? ' Loom\'s signs on the same booking read the Loom turn.' : ' Loom\'s signs on the same booking do not single out the Loom turn.';
   out.push(['2a · C', cw]);
-  out.push(['2a · D', `Gauss gain ${num(d.gauss_gain, 4)} ± ${num(d.gauss_se, 2)}: ${d.gauss_passed ? 'the electric reports record the load moves' : 'not resolved on this sphere'}.`]);
-  out.push(['2b', 'No 3+1D reading: it stays gated until observers decode depth from their own records.']);
+  out.push(['2a · D', `Gauss gain ${num(d.gauss_gain, 4)} ± ${num(d.gauss_se, 2)} · ${d.gauss_passed ? 'the electric reports record the load moves' : 'not resolved on this sphere'}.`]);
   $('analysis').innerHTML = out.map(([l, t]) => `<li><b>${l}</b><span>${esc(t)}</span></li>`).join('');
 }
 
 function spectrum(s, groups) {
-  const [x0, x1] = span(groups.map(g => g.theta), 1e-6, 1e-6, 1.4);
-  const x = {log: true, min: x0, max: Math.min(Math.PI * 1.1, x1), label: 'θ, radians per active write (hand clock)'};
+  const [x0, x1] = span(groups.map(g => g.omega), 1e-6, 1e-6, 1.4);
+  const x = {log: true, min: x0, max: x1, label: 'ω, radians per unit of t'};
   let y, val;
   if (yMode === 'life') {
     const [lo, hi] = span(groups.map(g => g.life), 1e-4, 10);
@@ -182,9 +185,9 @@ function spectrum(s, groups) {
     y = {log: true, min: lo, max: hi, label: 'signal / noise'};
     val = g => g.sn > 0 ? g.sn : y.min;
   }
-  const order = ['off', 'test', 'present', 'long', 'last'];
+  const order = ['off', 'test', 'present', 'long', 'both', 'last'];
   const pts = [...groups].sort((p, q) => order.indexOf(p.status) - order.indexOf(q.status))
-    .filter(g => g.theta > 0).map(g => ({x: g.theta, y: val(g), r: 1.6 + 1.1 * Math.sqrt(g.dim),
+    .filter(g => g.omega > 0).map(g => ({x: g.omega, y: val(g), r: 1.6 + 1.1 * Math.sqrt(g.dim),
       color: COLOR[g.status], opacity: g.status === 'off' ? .5 : .9, ring: g.lasting ? '#80e7ee' : null, tip: groupTip(g, s)}));
   chart($('spec'), {x, y, points: pts, label: `Spectrum of ${s.sphere}`,
     hlines: yMode === 'life' ? [{y: 1, label: 'τ = one period (B2)'}] : []});
@@ -192,23 +195,52 @@ function spectrum(s, groups) {
 }
 
 function dispersion(s, groups) {
-  const kmax = Math.max(1e-3, ...groups.map(g => g.k)) * 1.03;
-  const curve = c => Array.from({length: 121}, (_, i) => { const k = kmax * i / 120; return [k, 2 * Math.asin(Math.min(1, c * k / 6))]; });
+  const count = aControls(s);
+  $('waveNote').textContent = !s.A.speed ? 'Check A provides no speed here.' :
+    !s.A.passed ? 'The solid curve is a fit. Check A fails here.' :
+    count ? 'The solid curve is unresolved. ' + count + ' of 8 controls also pass Check A.' :
+    'The solid curve uses the speed from Check A. All eight controls fail.';
+  const kmax = Math.max(1e-3, ...groups.map(g => g.K)) * 1.03;
+  const dt = readings.step(s.level);
+  const curve = c => Array.from({length: 121}, (_, i) => {
+    const K = kmax * i / 120;
+    return [K, 2 * Math.asin(Math.min(1, c * K * dt / 2)) / dt];
+  });
   const lines = [{pts: curve(1), color: '#6d8f92', dash: '5 4', width: 1.2}];
   if (s.A.speed) lines.push({pts: curve(s.A.speed), color: s.A.passed && !aControls(s) ? '#80e7ee' : '#5f8a8d', width: 1.8});
-  const order = ['off', 'test', 'present', 'long', 'last'];
+  const order = ['off', 'test', 'present', 'long', 'both', 'last'];
   const pts = [...groups].sort((p, q) => order.indexOf(p.status) - order.indexOf(q.status))
-    .map(g => ({x: g.k, y: g.theta, r: 1.3 + .8 * Math.sqrt(g.dim), color: COLOR[g.status], opacity: .9, tip: groupTip(g, s)}));
-  const ymax = Math.min(Math.PI * 1.02, 1.15 * Math.max(...groups.map(g => g.theta), ...lines.map(l => l.pts[l.pts.length - 1][1])));
-  chart($('disp'), {x: {min: 0, max: kmax, label: 'k, mesh wavenumber'}, y: {min: 0, max: ymax, label: 'θ, radians per write'},
+    .map(g => ({x: g.K, y: g.omega, r: 1.3 + .8 * Math.sqrt(g.dim), color: COLOR[g.status], opacity: .9, tip: groupTip(g, s)}));
+  const ymax = 1.15 * Math.max(...groups.map(g => g.omega), ...lines.map(l => l.pts[l.pts.length - 1][1]));
+  chart($('disp'), {x: {min: 0, max: kmax, label: 'K, surface wavenumber'}, y: {min: 0, max: ymax, label: 'ω, radians per unit of t'},
     points: pts, lines, label: `Dispersion of ${s.sphere}`});
 }
 
 const COLS = [
-  ['m', 'group'], ['dim', 'dim'], ['ell', 'ℓ'], ['k', 'k'], ['theta', 'θ'], ['ts', 'θ·2^L'], ['period', 'period'],
+  ['m', 'group'], ['dim', 'dim'], ['ell', 'ℓ'], ['K', 'K'], ['omega', 'ω'], ['theta', 'θ'], ['rate', 'θ/Δu'], ['period', 'period'],
   ['tau', 'τ'], ['life', 'τ/period'], ['sn', 'S/N'], ['b1', 'B1'], ['b2', 'B2'], ['b3', 'B3'], ['lasting', 'lasting']];
 
-function table(s, groups) {
+const filters = [
+  ['both', 'Signal + lifetime', g => g.eligible && g.b1 && g.b2],
+  ['lasting', 'All three tests', g => g.lasting],
+  ['present', 'Signal', g => g.eligible && g.b1],
+  ['all', 'All groups', () => true],
+];
+function setupTable(groups) {
+  $('scope').innerHTML = filters.map(([key, name, test]) => {
+    const n = groups.filter(test).length;
+    return `<option value="${key}" ${n ? '' : 'disabled'}>${name} · ${int(n)}</option>`;
+  }).join('');
+  $('scope').value = groups.some(filters[0][2]) ? 'both' : 'all';
+  $('legend').innerHTML = STATUS.filter(([key]) => groups.some(g => g.status === key))
+    .map(([, color, label]) => `<span><i style="background:${color}"></i>${label}</span>`).join('');
+  showAll = false;
+  table();
+}
+
+function table() {
+  if (!currentGroups) return;
+  const groups = currentGroups.filter(filters.find(([key]) => key === $('scope').value)[2]);
   const key = sortKey, dir = sortDir;
   const v = g => { const x = g[key]; return x == null ? -Infinity : typeof x === 'boolean' ? +x : x; };
   const rows = [...groups].sort((p, q) => (q.eligible - p.eligible) || dir * (v(p) - v(q)) || p.m - q.m);
@@ -217,7 +249,7 @@ function table(s, groups) {
     `<th scope="col" data-k="${k}"${k === key ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}>${l}${k === key ? (dir > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('') + '</tr></thead>';
   const flag = (g, x) => g.eligible ? (x ? '<td class="y">yes</td>' : '<td>no</td>') : '<td class="n">—</td>';
   const body = shown.map(g => `<tr class="${g.eligible ? '' : 'off'}${g.lasting ? ' last' : ''}"><td>${g.m}</td><td>${g.dim}</td><td>${g.ell ?? ''}</td>` +
-    `<td>${num(g.k, 4)}</td><td>${num(g.theta, 4)}</td><td>${num(g.ts, 4)}</td><td>${num(g.period, 4)}</td>` +
+    `<td>${num(g.K, 4)}</td><td>${num(g.omega, 4)}</td><td>${num(g.theta, 4)}</td><td>${num(g.rate, 4)}</td><td>${num(g.period, 4)}</td>` +
     `<td>${g.tau == null ? '∞' : num(g.tau, 4)}</td><td>${num(g.life, 3)}</td><td>${num(g.sn, 3)}</td>` +
     `${flag(g, g.b1)}${flag(g, g.b2)}${flag(g, g.b3)}${flag(g, g.lasting)}</tr>`).join('');
   $('table').innerHTML = head + '<tbody>' + body + '</tbody>';
@@ -233,21 +265,35 @@ function aControls(s) {
 async function show(name) {
   const s = spheres[name];
   if (!s) return;
+  readings.select(s);
+  currentGroups = null;
+  $('reading').hidden = true;
+  document.querySelector('.plots').hidden = true;
+  $('compare').hidden = true;
+  for (const id of ['overlay', 'seedLegend', 'familyLine']) $(id).replaceChildren();
   const mine = ++token;
   cur = name;
   $('pick').value = name;
   if (location.hash !== `#${name}`) history.replaceState(null, '', `#${name}`);
   const lv = levelOf[s.level];
-  $('sphereInfo').innerHTML = `Level ${s.level} · ${int(s.homes)} homes · ${int(s.writes)} writes on the hand clock of home 0` +
-    (lv.complete ? '' : ` · <span class="incomplete">Level ${s.level}: ${lv.spheres} of ${lv.full} spheres read so far</span>`);
-  analysis(s);
-  let groups;
-  try { groups = await load(name); } catch (e) { $('sphereInfo').textContent = String(e); return; }
-  if (mine !== token) return;
-  spectrum(s, groups);
-  dispersion(s, groups);
-  table(s, groups);
-  sameLevel(s.level, mine);
+  $('sphereInfo').innerHTML = `Level ${s.level} · ${int(s.homes)} homes · ${int(s.writes)} active writes` +
+    (lv.complete ? '' : ` · <span class="incomplete">${lv.spheres} of ${lv.full} spheres read</span>`);
+  try {
+    const groups = await load(name);
+    if (mine !== token) return;
+    currentGroups = groups;
+    readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey);
+    analysis(s);
+    spectrum(s, groups);
+    dispersion(s, groups);
+    setupTable(groups);
+    document.querySelector('.plots').hidden = false;
+    $('compare').hidden = false;
+    sameLevel(s.level, mine);
+    $('reading').hidden = false;
+  } catch (e) {
+    if (mine === token) $('sphereInfo').textContent = String(e);
+  }
 }
 
 // ---------------------------------------------------------------- comparison
@@ -256,41 +302,45 @@ async function sameLevel(level, mine) {
   const lv = levelOf[level];
   const names = data.spheres.filter(s => s.level === level).map(s => s.sphere);
   $('sameTitle').textContent = `Same level · Level ${level}`;
-  $('compareInfo').innerHTML = lv.complete ? `Level ${level}: all ${lv.full} spheres read` : `<span class="incomplete">Level ${level}: ${lv.spheres} of ${lv.full} spheres read so far</span>`;
+  $('compareInfo').innerHTML = lv.complete ? `Level ${level} · all ${lv.full} spheres read` : `<span class="incomplete">Level ${level} · ${lv.spheres} of ${lv.full} spheres read so far</span>`;
   let all;
-  try { all = await Promise.all(names.map(load)); } catch (e) { return; }
+  try { all = await Promise.all(names.map(load)); } catch (e) {
+    if (mine === token) $('familyLine').textContent = 'Could not read all spheres for comparison.';
+    return;
+  }
   if (mine !== token) return;
-  const fam = new Set((lv.families || []).map(f => f.multiplet));
+  const fam = new Set((lv.complete && !readings.unresolved(lv) ? lv.families : []).map(f => f.multiplet));
   const pts = [], lives = [], ths = [];
   all.forEach((groups, i) => groups.forEach(g => {
-    if (!(g.theta > 0)) return;
-    lives.push(g.life); ths.push(g.theta);
-    pts.push({x: g.theta, y: g.life, r: g.lasting ? 3.4 : 1.8, color: SEEDS[i % 4], opacity: g.eligible ? .85 : .25,
+    if (!(g.omega > 0)) return;
+    lives.push(g.life); ths.push(g.omega);
+    pts.push({x: g.omega, y: g.life, r: g.lasting ? 3.4 : 1.8, color: SEEDS[i % 4], opacity: g.eligible ? .85 : .25,
       ring: fam.has(g.m) ? '#ffffff' : null, tip: groupTip(g, spheres[names[i]])});
   }));
   const [lo, hi] = span(lives, 1e-4, 10);
   chart($('overlay'), {w: 900, h: 340, label: `Spectra of the seeds of Level ${level}`,
-    x: {log: true, min: span(ths, 1e-6, 1e-6, 1.4)[0], max: Math.min(Math.PI * 1.1, span(ths, 1e-6, 1e-6, 1.4)[1]), label: 'θ, radians per active write (hand clock)'},
+    x: {log: true, min: span(ths, 1e-6, 1e-6, 1.4)[0], max: span(ths, 1e-6, 1e-6, 1.4)[1], label: 'ω, radians per unit of t'},
     y: {log: true, min: lo, max: hi, label: 'τ / period'},
     points: pts, hlines: [{y: 1, label: 'τ = one period (B2)'}]});
   $('seedLegend').innerHTML = names.map((n, i) => `<span><i style="background:${SEEDS[i % 4]}"></i>${n} · ${int(spheres[n].B.lasting)} lasting</span>`).join('') +
-    '<span>larger dot: lasting · faint: not testable · white ring: family</span>';
+    '<span>Larger dots last · Faint dots lack two periods · White rings mark a family</span>';
   $('familyLine').textContent = !lv.complete
-    ? `Level ${level} has ${lv.spheres} of ${lv.full} spheres read; a family needs one group lasting on 3 of 4 seeds, so none is counted yet.`
+    ? `Level ${level} has ${lv.spheres} of ${lv.full} spheres read. A family needs one group lasting on 3 of 4 seeds, so none is counted yet.`
+    : readings.unresolved(lv) ? 'The controls leave this level unresolved.'
     : lv.families.length
-      ? `Families on Level ${level}: ${lv.families.map(f => `group ${f.multiplet} on ${f.seeds} seeds`).join(', ')}.`
-      : `No family on Level ${level}: no group lasts on 3 of the ${lv.full} seeds${lv.most_seeds ? ` (at most ${lv.most_seeds})` : ''}.`;
+      ? `Families on Level ${level} include ${lv.families.map(f => `group ${f.multiplet} on ${f.seeds} seeds`).join(', ')}.`
+      : `On Level ${level} no group lasts on 3 of the ${lv.full} seeds${lv.most_seeds ? ` (at most ${lv.most_seeds})` : ''}.`;
 }
 
 function acrossLevels() {
-  const levels = data.levels;
-  const lines = levels.map(lv => ({pts: lv.low_theta_scaled.map((v, m) => [m, v]), color: LEVELS[lv.level % LEVELS.length],
+  const levels = data.levels.map(lv => ({...lv, frequencies: lv.low_theta_scaled.map(x => x * readings.units)}));
+  const lines = levels.map(lv => ({pts: lv.frequencies.map((v, m) => [m, v]), color: LEVELS[lv.level % LEVELS.length],
     dash: lv.complete ? null : '4 3', width: 1.6}));
-  const vals = levels.flatMap(lv => lv.low_theta_scaled).filter(v => v > 0);
-  chart($('collapse'), {w: 420, h: 300, label: 'Scaled frequency of the lowest groups by level',
-    x: {min: 0, max: 40, label: 'group index, lowest k first'}, y: {log: true, min: Math.min(...vals) / 1.3, max: Math.max(...vals) * 1.3, label: 'θ·2^L'},
-    lines, points: levels.flatMap(lv => lv.low_theta_scaled.map((v, m) => ({x: m, y: v, r: 1.8, color: LEVELS[lv.level % LEVELS.length],
-      tip: `Level ${lv.level}${lv.complete ? '' : ` (${lv.spheres} of ${lv.full} spheres)`} · group ${m} · θ·2^L = ${num(v, 4)}`})))});
+  const vals = levels.flatMap(lv => lv.frequencies).filter(v => v > 0);
+  chart($('collapse'), {w: 420, h: 300, label: 'Continuum frequency of the lowest groups by level',
+    x: {min: 0, max: 40, label: 'group index, lowest K first'}, y: {log: true, min: Math.min(...vals) / 1.3, max: Math.max(...vals) * 1.3, label: 'ω'},
+    lines, points: levels.flatMap(lv => lv.frequencies.map((v, m) => ({x: m, y: v, r: 1.8, color: LEVELS[lv.level % LEVELS.length],
+      tip: `Level ${lv.level}${lv.complete ? '' : ` (${lv.spheres} of ${lv.full} spheres)`} · group ${m} · ω = ${num(v, 4)}`})))});
   const marks = key => data.spheres.filter(s => s.A.eligible && s.A[key] != null).map(s => {
     const i = data.spheres.filter(t => t.level === s.level).indexOf(s);
     const clean = s.A.passed && !aControls(s);
@@ -311,14 +361,14 @@ function acrossLevels() {
     ['Writes', 'active writes on the receiver\'s hand clock'], ['A', 'Check A passes (with failing controls)'],
     ['A ctl', 'shuffled or phase-randomized records passing Check A'], ['Speed', 'mean effective speed where A passes with failing controls'],
     ['b', 'mean gain b, same spheres'], ['Testable', 'testable groups'], ['B1', 'present groups'], ['B2', 'long-lived groups'],
-    ['Lasting', 'lasting groups (B1 + B2 + B3)'], ['Fam.', 'families: a group lasting on 3 of 4 seeds'],
+    ['Lasting', 'lasting groups (B1 + B2 + B3)'], ['Fam.', 'families lasting on 3 of 4 seeds'],
     ['Sens.', 'never-decaying synthetic lines found lasting'], ['False', 'half-period synthetic lines found lasting (false-lasting rate)'],
     ['Shuf.', 'shuffled and phase-randomized records with a lasting group'], ['Clock S / L', 'Spindle clock read / Loom clock read'],
     ['Gauss', 'Check D passes']];
   const body = levels.map(lv => `<tr><td>${lv.level}</td><td class="${lv.complete ? '' : 'w'}">${lv.spheres}/${lv.full}</td><td>${int(lv.homes)}</td>` +
     `<td>${int(lv.writes[0])}–${int(lv.writes[1])}</td><td>${lv.a_passed} (${lv.a_clean})</td><td>${lv.a_controls[0]}/${lv.a_controls[1]}</td>` +
     `<td>${num(lv.speed, 3)}</td><td>${num(lv.gain, 3)}</td><td>${int(lv.eligible)}</td><td>${int(lv.present)}</td><td>${int(lv.long_lived)}</td>` +
-    `<td>${int(lv.lasting)}</td><td>${lv.complete ? lv.families.length : '—'}</td><td>${pct(...lv.positive)}</td><td>${pct(...lv.short_lived)}</td>` +
+    `<td>${int(lv.lasting)}</td><td>${lv.complete && !readings.unresolved(lv) ? lv.families.length : '—'}</td><td>${pct(...lv.positive)}</td><td>${pct(...lv.short_lived)}</td>` +
     `<td>${int(lv.shuffled[0])}/${int(lv.shuffled[1])}</td><td>${lv.spindle_clock}/${lv.spheres} · ${lv.loom_read ? `${lv.loom_clock}/${lv.loom_read}` : '—'}</td><td>${lv.gauss_passed}/${lv.spheres}</td></tr>`).join('');
   $('levelTable').innerHTML = `<thead><tr>${head.map(([h, t]) => `<th scope="col" title="${esc(t)}">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
   $('pending').textContent = data.pending || '';
@@ -329,35 +379,46 @@ function acrossLevels() {
 function picker() {
   const sel = $('pick');
   sel.innerHTML = data.levels.map(lv => `<optgroup label="Level ${lv.level} · ${int(lv.homes)} homes${lv.complete ? '' : ` · ${lv.spheres} of ${lv.full} read`}">` +
-    data.spheres.filter(s => s.level === lv.level).map(s => `<option value="${s.sphere}">${s.sphere} · ${int(s.writes)} writes</option>`).join('') +
+    data.spheres.filter(s => s.level === lv.level).map(s => `<option value="${s.sphere}">${s.sphere}</option>`).join('') +
     '</optgroup>').join('');
   sel.addEventListener('change', () => show(sel.value));
 }
 
 function start() {
-  fetch('excitations.json').then(r => r.json()).then(d => {
+  const read = async file => {
+    const response = await fetch(file);
+    if (!response.ok) throw new Error(file + ' (' + response.status + ')');
+    return response.json();
+  };
+  Promise.all([read('excitations.json'), read('tracks.json').catch(() => null)]).then(([d, tracks]) => {
+    survey = tracks;
     data = d;
     for (const s of d.spheres) spheres[s.sphere] = s;
     for (const lv of d.levels) levelOf[lv.level] = lv;
     if (d.release) $('release').textContent = d.release;
     picker();
+    readings.comparison(survey);
     acrossLevels();
     const complete = d.levels.filter(l => l.complete);
     const lastFull = complete.length ? complete[complete.length - 1].level : d.levels[0].level;
     const first = d.spheres.find(s => s.level === lastFull);
-    const want = decodeURIComponent(location.hash.slice(1));
+    const want = location.hash.slice(1);
     show(spheres[want] ? want : first.sphere);
   }).catch(e => { $('sphereInfo').textContent = `Could not read excitations.json: ${e}`; });
   window.addEventListener('hashchange', () => {
-    const want = decodeURIComponent(location.hash.slice(1));
-    if (spheres[want] && want !== cur) show(want);
+    const want = location.hash.slice(1);
+    if (spheres[want] && want !== cur) {
+      show(want);
+      window.scrollTo(0, 0);
+    }
   });
+  $('scope').addEventListener('change', () => { showAll = false; table(); });
   $('yUnit').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
     yMode = b.dataset.y;
     for (const x of $('yUnit').querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
-    load(cur).then(g => spectrum(spheres[cur], g));
+    if (currentGroups) spectrum(spheres[cur], currentGroups);
   });
   $('table').addEventListener('click', e => {
     const th = e.target.closest('th');
@@ -365,12 +426,12 @@ function start() {
     const k = th.dataset.k;
     sortDir = k === sortKey ? -sortDir : (k === 'm' ? 1 : -1);
     sortKey = k;
-    load(cur).then(g => table(spheres[cur], g));
+    table();
   });
   $('more').addEventListener('click', e => {
     if (!e.target.closest('button')) return;
     showAll = e.target.id === 'all';
-    load(cur).then(g => table(spheres[cur], g));
+    table();
   });
 }
 start();

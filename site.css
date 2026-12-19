@@ -87,3 +87,68 @@ details.methods{border:1px solid var(--line);border-radius:6px;background:var(--
 details.methods summary{cursor:pointer;color:var(--accent);font:550 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
 details.methods p,details.methods li{color:var(--sub);font-size:.9rem;max-width:62rem}
 #tip{position:fixed;z-index:30;pointer-events:none;max-width:18rem;padding:.45rem .6rem;border:1px solid var(--line2);border-radius:4px;background:#0b1b1d;color:var(--ink);font:.76rem/1.45 var(--mono);box-shadow:0 6px 18px #0008}
+
+/* Keep the same selection between field readings. */
+.heading,.fields,.table-head{display:flex;align-items:center;flex-wrap:wrap}
+.heading,.table-head{justify-content:space-between;gap:.6rem;margin-bottom:.8rem}
+.fields{gap:1.5rem;font:500 .87rem/1.4 var(--mono)}
+.fields a{text-decoration:none;color:var(--sub);padding:.5rem 0;border-bottom:2px solid transparent}
+.fields a:hover{color:var(--ink)}
+.fields [aria-current]{color:var(--accent);border-color:var(--accent)}
+label[for=pick],.checks summary{color:var(--accent);font:550 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.record{margin-left:auto;font:.78rem var(--mono)}
+.result{color:var(--ink);margin:.4rem 0;font:600 1.25rem/1.3 var(--sans);letter-spacing:-.01em;text-transform:none}
+.summary,.prose p{margin:.4rem 0 .8rem;line-height:1.5;max-width:66rem}
+.prose p:last-child{margin-bottom:.2rem}
+.prose .note{margin-top:.7rem}
+.empty{padding:1.3rem}
+:is(#reading,#thermal) th{cursor:default;position:static;user-select:text}
+:is(#reading,#thermal) tbody th{background:transparent;color:var(--ink)}
+:is(#reading,#thermal) :is(td,th){padding:.5rem .7rem;font-size:.84rem}
+#bands td:nth-child(4){color:var(--accent)}
+.plots{padding-top:0}
+.table-head{margin:1.25rem 0 .5rem}
+.table-head h3{margin:0}
+.checks{margin-top:1rem}
+.checks summary{cursor:pointer}
+ul.analysis{margin:.8rem 0 .3rem}
+.interval{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:1.2rem 0 .6rem;font:.86rem/1.6 var(--mono)}
+.interval label{min-width:15rem}
+.interval input{flex:1 1 9rem;accent-color:var(--accent);margin:0;cursor:pointer;min-height:24px}
+.interval output{color:var(--accent)}
+#clock{min-width:25rem;text-align:right}
+@media(max-width:850px){
+  #clock{min-width:0;text-align:left}
+  .interval input{flex-basis:100%;max-width:100%}
+  .interval{gap:.25rem;font-size:.8rem}
+  .band-name{display:none}
+}
+@media(max-width:600px){
+  main.page{padding-top:.9rem}
+  .heading{gap:.1rem .6rem}
+  .fields{font-size:clamp(.64rem,3.15vw,.8rem);gap:1rem}
+  .panel-head,.panel-body{padding:.75rem}
+  .panel-head{column-gap:.6rem}
+  .status{order:2;flex-basis:100%}
+  .summary,.prose p{font-size:.93rem}
+  .prose .note{font-size:.85rem}
+  .figtop{flex-wrap:wrap}
+  .figtop span{font-size:.72rem}
+  .switch button{font-size:.74rem}
+  .record{font-size:.72rem}
+  .table-head select{font-size:.75rem}
+  :is(#reading,#thermal) :is(td,th){font-size:.73rem;padding:.45rem .28rem;white-space:normal;line-height:1.3}
+  #bands tbody th{white-space:nowrap}
+  svg.chart text{font-size:13px}
+}
+@media(max-width:380px){header.mast nav{gap:.55rem}header.mast nav a{font-size:.7rem}}
+#tracks .narrow{display:none}
+@media(max-width:1030px){
+  #tracks .wide{display:none}
+  #tracks .narrow{display:block}
+  #tracks :is(td,th){font-size:clamp(.65rem,2.95vw,.84rem);padding:.45rem .28rem}
+  #tracks tbody th{color:var(--sub)}
+}
+@media(max-width:380px){
+  #bands :is(td,th){font-size:.66rem;padding:.42rem .2rem}
+}

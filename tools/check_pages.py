@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Compare the two public pages with the full records using Chromium."""
+import argparse
+import json
+import math
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+REFERENCE = 'L4-1805'
+
+
+def check_sphere(page, name, tracks):
+    record = json.loads((ROOT / 'records' / 'spindle' / f'{name}.json').read_text())
+    page.select_option('#pick', name)
+    page.wait_for_selector('#reading')
+    assert page.url.endswith('#' + name)
+    assert page.locator('#record').get_attribute('href') == f'records/spindle/{name}.json'
+    assert all(h == '#' + name for h in page.locator('[data-page]').evaluate_all(
+        'links => links.map(a => a.hash)'))
+    lines = record['B']['lines']
+    both = [g for g in lines if g.get('eligible') and g.get('b1') and g.get('b2')]
+    assert page.input_value('#scope') == ('both' if both else 'all')
+    assert page.locator('#spec circle').count() == len(lines)
+    assert page.locator('#table tbody tr').count() == min(300, len(both or lines))
+    assert page.locator('#table th').count() == page.locator('#table tbody tr').first.locator('td').count()
+    du = math.pi / (6 * math.log(3))
+    dt = math.sqrt(1.5) / (3 * 2**record['level'])
+    n = record['writes']
+    assert page.text_content('#clock') == f'{3*n:,} comparisons · u = {n*du:.3f} · t = {n*dt:.3f}'
+    for i, g in enumerate(lines[:2]):
+        rate = g['theta'] / du
+        for section, values in [('bands', [g['dim'], g['k'] / (3*dt), g['theta'] / dt]),
+                                ('thermal', [g['theta'], rate, math.exp(-rate), 1/math.tanh(rate/2)])]:
+            row = page.locator(f'#{section} tbody tr').nth(i).locator('td').all_text_contents()
+            assert len(row) >= len(values)
+            for value, expected in zip(row, values):
+                assert math.isclose(float(value.rstrip('×')), expected, rel_tol=.0006), (name, row, values)
+    if name not in tracks:
+        assert 'pending' in page.inner_text('#tracks')
+        return
+    panel = tracks[name]
+    assert {r['active_sha256'] for r in record['receipts']} == {panel['active_sha256']}
+    assert [r['receiver'] for r in record['receipts']] == [0, record['homes'] - 1]
+    rows = page.locator('#tracks .wide tbody tr')
+    assert rows.count() == len(panel['tracks'])
+    for i, track in enumerate(panel['tracks']):
+        # Profile likelihood for the unit source, computed directly from squared errors.
+        def passes(window):
+            fit = track[window]
+            return fit and all((q-alt)**2 - (q-track['sign'])**2 >= 2*fit['se']**2*math.log(20)
+                               for q in fit['charge'] for alt in (0, -track['sign']))
+        expected = ('Unresolved' if not passes('whole') else 'Both halves' if passes('early')
+                    and passes('late') else 'Full interval only')
+        row = rows.nth(i).locator('th,td').all_text_contents()
+        assert row[4] == expected
+        if track['whole']:
+            for j, charge in enumerate(track['whole']['charge']):
+                q, se = map(float, row[2+j].replace('−', '-').split(' ± '))
+                assert abs(charge-q) <= .005 and abs(track['whole']['se']-se) <= .005
+
+
+def check(url, sample):
+    errors = []
+    tracks = json.loads((ROOT / 'tracks.json').read_text())['spheres']
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.on('response', lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
+        page.goto(f'{url}/#{REFERENCE}')
+        page.wait_for_selector('#overlay svg')
+        assert page.input_value('#pick') == REFERENCE
+        assert page.locator('#table tbody tr td:first-child').all_inner_texts() == ['348', '539', '597']
+        assert page.locator('#table tbody tr td:last-child').all_inner_texts() == ['no'] * 3
+        assert '417 of 643' in page.inner_text('#counts')
+        assert 'positive charge' in page.inner_text('#consensus')
+        page.click('#time summary')
+        page.locator('#endWrite').press('Home')
+        assert page.inner_text('#clock') == '0 comparisons · u = 0.000 · t = 0.000'
+        page.locator('#endWrite').press('ArrowRight')
+        assert page.inner_text('#clock') == '3 comparisons · u = 0.477 · t = 0.026'
+        page.select_option('#scope', 'all')
+        page.click('#all')
+        assert page.locator('#table tbody tr').count() == 643
+        page.click('#less')
+        page.click('#table [data-k=omega]')
+        assert page.locator('#table tbody tr td:first-child').first.inner_text() == '642'
+        page.click('[data-y=sn]')
+        assert 'signal / noise' in page.locator('#spec').inner_text()
+        for path, link in [('3d.html', 'depth'), ('', 'surface')]:
+            page.click(f'a[data-page={link}]')
+            page.wait_for_selector('.empty' if path else '#reading')
+            assert page.url == f'{url}/{path}#{REFERENCE}'
+            assert page.locator('[aria-current=page]').get_attribute('data-page') == link
+            if path:
+                assert page.inner_text('h2') == 'No data yet'
+                assert not page.locator('table, select, .chart').count()
+            else:
+                page.click('#time summary')
+                page.locator('details.methods').last.locator('summary').click()
+            for width in (320, 375, 390, 560, 768, 910, 1280):
+                page.set_viewport_size({'width': width, 'height': 900})
+                assert page.evaluate('document.body.scrollWidth <= innerWidth'), (path, width)
+                for div in page.locator('#reading .scroll:visible').all():
+                    assert div.evaluate('d => d.scrollWidth <= d.clientWidth+1'), (path, width, div.inner_text())
+        names = page.locator('#pick option').evaluate_all('xs => xs.map(x => x.value)')
+        if sample:
+            names = [REFERENCE, 'L0-1801', 'L2-41003', 'L4-41005']
+        for name in names:
+            check_sphere(page, name, tracks)
+            if name == 'L4-41005':
+                assert 'negative charge in both halves' in page.inner_text('#consensus')
+        page.select_option('#pick', REFERENCE)
+        page.wait_for_selector('#reading')
+        page.click('#chargeComparison a[href="#L4-41005"]')
+        page.wait_for_function("""document.querySelector('#pick').value === 'L4-41005' &&
+                                  !document.querySelector('#reading').hidden""", timeout=5000)
+        assert page.input_value('#pick') == 'L4-41005'
+        assert 'negative charge in both halves' in page.inner_text('#consensus')
+        assert not errors, errors
+        print(f'Both pages and {len(names)} spheres passed. Checked navigation, widths, clocks, bands, filters and charges.')
+        browser.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--url', default='http://127.0.0.1:8000')
+    parser.add_argument('--sample', action='store_true', help='Check four representative spheres')
+    args = parser.parse_args()
+    check(args.url.rstrip('/'), args.sample)

@@ -1,42 +1,51 @@
 # Small universes · Unison Spindle
 
-[Explore the site](https://universes.floatingpragma.ai/) · [Download the settled records](https://floatingpragma.ai/experiments/lss202-data.html#data-spindle) · [Law folder](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle) · [Frozen analysis plan](PLAN.md)
+[Explore the site](https://universes.floatingpragma.ai/) · [Settled release manifest](https://dovybzrnzxfo1.cloudfront.net/local-replays/unison-spindle/20261219-settled-v1/spindle/manifest.json) · [Law folder](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle) · [Frozen analysis plan](PLAN.md)
 
-Unison Spindle is the reference candidate for the repair law of Observer Patch Holography, and Unison Loom is its control; the two differ only in the free turn of each home's five-level clock hand. The final law, the one that unifies the theory and discharges all premises, has not been found.
+The [2+1D continuum](https://universes.floatingpragma.ai/#L4-1805) shows what observers can detect on a two-dimensional surface. The [3+1D continuum with gravity](https://universes.floatingpragma.ai/3d.html#L4-1805) has no data yet. Switching pages preserves the selected sphere.
+
+Unison Spindle is a candidate repair law for Observer Patch Holography. Its control, Unison Loom, changes the free turn of each home's five-level clock hand. The final law remains open.
 
 ## What this site asks
 
 What lasts in what observers record, and how does it change with the size of the universe? Every number is computed from the records home 0 holds after delivery. The same reader checks that the last home reconstructs the same active history. Only spheres that the law's own repair settled enter.
 
-Four checks, each with a level label:
+The frozen plan defines four checks.
 
 * **A · 2a.** Does the screen carry a wave, and how fast is it? The change of the loop reports follows the electric reports with a gain set by the measured average loop trace.
 * **B · 2a.** Do the wave's normal modes last? A mode lasts if a forecast from what observers learned earlier still predicts its loop reports a full period later.
 * **C · 2a.** Can observers read the hand clock from their signs? This is where Spindle and Loom differ.
 * **D · 1 and 2a.** Defects on the screen and the electric field that records every load move.
 
-Label 1 is the substrate: loads and defects on the screen, which are not particles. Label 2a is the observers' effective field on the two-dimensional screen. Label 2b is what homes agree on and any 3+1D geometry built from it. A 3+1D reading is given only as a conditional statement with its supplied pieces named.
+The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–4. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
+
+## The clock on the surface
+
+One local tick groups several recorded answers. After n active writes, a home has made 3n load comparisons. The [free turn of its hand](https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/executable_observer_construction.tex#L629-L701) advances by Δu = π/(6 ln 3) in the modular flow of the supplied reference per version. Delivery also advances the hand. The spectrum uses only the active interval.
+
+Set the parent edge and the bare long-wave speed to one. At level L the [free field refinement theorem](https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/screen_microphysics_and_observer_synchronization.tex#L906-L944) uses δ = √(3/2) 2⁻ᴸ / 3. We apply that calibration to Spindle. Continuum time t = nδ = uδ/Δu, surface wavenumber K = k/(3δ) and angular frequency ω = θ/δ. The theorem concerns fixed modes of the free linear field. Check B assigns θ from the driven model. The driven continuum limit and any physical conversion to seconds remain open. The raw records retain the optional convention of one Planck time per write.
 
 ## Reproduce
 
-Clone the theory repository next to this one, or set `OPH_THEORY` to its path. Use its Python environment.
+Clone the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/43072edd049d2304172a01a640fa20a64c781974) as `reverse-engineering-reality` next to this one or set `OPH_THEORY` to its path. Use its Python environment. Keep the released folders under their sphere names. To regenerate the charge results, supply the Spindle manifest and the same 20 sphere folders after generating the sphere records.
 
 ~~~sh
-python tools/excitations.py PATH/L2-1803 [more sphere folders] --law spindle --out records/spindle --loom-root PATH_TO_LOOM
-python tools/excitations.py PATH_TO_LOOM/L2-1803 [...] --law loom --clock-only --out records/loom
+python tools/excitations.py PATH/spindle/L[0-4]-* --law spindle --out records/spindle --loom-root PATH/loom
+python tools/excitations.py PATH/loom/L[0-4]-* --law loom --clock-only --out records/loom
 python tools/build_site.py --release 20261219-settled-v1
+python tools/surface_tracks.py PATH/spindle/manifest.json PATH/spindle/L[0-4]-* --out tracks.json
 python -m http.server
 ~~~
 
-The two tests of the plan's amendment:
+With the site running, use a second terminal with Playwright and Chromium installed to run `python tools/check_pages.py`. It compares the displayed readings with the full records and checks navigation, filtering, the clock and phone layouts.
+
+Two tests check the amendment to the plan.
 
 ~~~sh
 python tools/test_basis.py PATH/L2-1803 [...]          # random rotations inside every multiplet change nothing
 python tools/compare_records.py RECORDS_A RECORDS_B     # two runs of the same spheres give the same counts
 ~~~
 
-`records/spindle/` and `records/loom/` hold one result file per sphere of the settled release `20261219-settled-v1`, with the receipts of both receiving homes and the SHA-256 of every input file. `records/development/` holds the development set used before the plan was frozen (the archived Level 1 and 2 spheres and eight Level 2 clock replicas); it stays out of the series. `tools/release.sh` runs a release level by level; on large spheres `--workers`, `--held-workers` and `--modes-cache` share the work without changing any reading. `excitations.json` holds one summary per sphere and per level for the page, and `lines/<sphere>.json` one row per multiplet of that sphere (dimension, k, θ, τ, signal over noise and the B flags, rounded to 5 significant digits; the records keep full precision). A level with fewer than four settled spheres is marked incomplete on the page and no line family is counted on it. The plan's dated amendment of 19 December makes every reading independent of the basis inside a multiplet of equal frequencies; every record of the release follows the amended plan. The round chart used for naming the two lowest mode multiplets as degrees ℓ = 1 and 2 is a supplied piece.
-
-Frequencies are quoted on the hand clock of the receiving home: its count of active writes, in units of the modular flow of the hand's supplied reference, π/(6 ln 3) per write. SI values assume one Planck time per active write (a declared convention). Delivery and seal versions carry no elapsed time. The page has one catalogue per sphere (every multiplet on the receiver's hand clock, its table and the readings of Checks A to D), a comparison of the seeds of one level and of the levels, and a 3+1D catalogue that stays empty until observers read depth from signal returns and a withheld distance is predicted from another home's frame.
+`records/spindle/` and `records/loom/` hold one result file per sphere of the settled release `20261219-settled-v1`, with the receipts of both receiving homes and the SHA-256 of every input file. `records/development/` holds the development set used before the plan was frozen (the archived Level 1 and 2 spheres and eight Level 2 clock replicas). It stays out of the series. `tools/release.sh` runs a release level by level. On large spheres `--workers`, `--held-workers` and `--modes-cache` share the work without changing any reading. `excitations.json` holds one summary per sphere and per level for the page, and `lines/<sphere>.json` one row per multiplet of that sphere (dimension, k, θ, τ, signal over noise and the B flags, rounded to 5 significant digits). The records keep full precision. A level with fewer than four settled spheres is marked incomplete on the page and no line family is counted on it. The plan's dated amendment of 19 December makes every reading independent of the basis inside a multiplet of equal frequencies. Every record of the release follows the amended plan. The round chart used for naming the two lowest mode multiplets as degrees ℓ = 1 and 2 is a supplied piece.
 
 The previous Unison Arc atlas is in the git history.
