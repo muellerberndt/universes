@@ -18,7 +18,7 @@ const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
 const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e', '#dba4ef'];
 const TABLE_ROWS = 300, DENSE = 4096;
 let page = 0;
-let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
+let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, angularData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
 const num = (x, d = 3) => {
@@ -396,7 +396,7 @@ async function show(name) {
     currentGroups = groups;
     readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey, hands?.spheres[name]);
     showSource(name);
-    readings.transfers(s, transfers, routes, comparisons, fieldData);
+    readings.transfers(s, transfers, routes, comparisons, fieldData, angularData);
     showReach(s, reachData);
     const panel = survey?.spheres[name];
     if (map && panel && map.active_sha256 === panel.active_sha256 && map.paths.length === panel.tracks.length) {
@@ -515,8 +515,9 @@ function start() {
     read('hands.json?v=3').catch(() => null), read('transfers.json?v=1').catch(() => null),
     read('routes.json?v=1').catch(() => null), read('comparisons.json?v=1').catch(() => null),
     read('reach.json?v=1').catch(() => null), read('field.json?v=1').catch(() => null),
-    read('source.json?v=1').catch(() => null)
-  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source]) => {
+    read('source.json?v=1').catch(() => null), read('angular.json?v=1').catch(() => null)
+  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source, angular]) => {
+    angularData = angular;
     sourceData = source;
     fieldData = field;
     reachData = reach;

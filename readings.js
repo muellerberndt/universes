@@ -131,7 +131,41 @@ const readings = (() => {
     $('fieldRecord').href = pooled ? 'field.json' : 'field/' + s.sphere + '.json';
   }
 
-  function transfers(s, data, routes, comparisons, fields) {
+  function byQuarter(s, pooled, data) {
+    const row = data?.[s.sphere];
+    $('angular').hidden = !row;
+    if (!row) return;
+    const chart = $('angularChart');
+    chart.replaceChildren();
+    $('angularRecord').href = pooled ? 'angular.json' : 'angular/' + s.sphere + '.json';
+    if (pooled) {
+      const level = Object.values(data).filter(x => x.level === s.level);
+      $('angularResult').textContent = 'Weaker in the last quarter on ' +
+        level.filter(x => x.declines).length + ' of ' + level.length + ' spheres.';
+      return;
+    }
+    $('angularResult').textContent = row.declines ?
+      'Every tested pattern responds less in the last quarter than in the first.' :
+      'The first and last ranges overlap.';
+    const low = Math.min(0, ...row.quarters.map(x => x[2]));
+    const high = Math.max(0, ...row.quarters.map(x => x[3]));
+    const x = v => (100 * (v-low)/(high-low)) + '%';
+    const out = (v, up) => ((up ? Math.ceil : Math.floor)(v*10000)/10000).toFixed(4).replace('-', '−');
+    for (const [i, [a, b, lo, hi]] of row.quarters.entries()) {
+      const label = document.createElement('div');
+      label.className = 'angular-range';
+      label.title = 'Active writes ' + int(a) + '–' + int(b);
+      label.setAttribute('aria-label', label.title + ', response ' + out(lo, false) + ' to ' + out(hi, true));
+      label.innerHTML = '<span>Q' + (i+1) + '</span><span aria-hidden="true"><b></b></span><span>' +
+        out(lo, false) + ' – ' + out(hi, true) + '</span>';
+      label.style.setProperty('--zero', x(0));
+      label.style.setProperty('--start', x(lo));
+      label.style.setProperty('--end', x(hi));
+      chart.append(label);
+    }
+  }
+
+  function transfers(s, data, routes, comparisons, fields, angular) {
     const here = data?.spheres[s.sphere], level = data?.levels[s.level];
     $('transfers').hidden = !here || !level;
     if (!here || !level) return;
@@ -191,6 +225,7 @@ const readings = (() => {
           ' · Outside reading ' + f.remote.mean.toFixed(4) + ' ± ' + f.remote.scatter.toFixed(4);
       }
       turn(s, pooled, fields);
+      byQuarter(s, pooled, angular);
       $('measures').href = pooled ? 'comparisons.json' : 'comparisons/' + s.sphere + '.json';
     }
     $('pooled').textContent = 'Level ' + s.level + ' · ' + level.seeds.length + ' spheres';

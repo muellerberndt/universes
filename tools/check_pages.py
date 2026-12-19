@@ -39,6 +39,21 @@ def check_sphere(page, name, tracks, law, paired):
             z=meter['phase']['stats'][k]['z']
             assert (label.endswith('Unresolved') if z is None else abs(float(label.split(' · ')[1])-z)<=.00501)
         assert page.locator('#fieldRecord').get_attribute('href')==('field.json' if scope=='pooled' else 'field/'+name+'.json')
+        angular = json.loads((ROOT / "angular.json").read_text())
+        assert page.locator('#angular').evaluate('e => e.hidden') == (name not in angular)
+        if name in angular:
+            text = page.locator('#angularResult').text_content()
+            if scope == 'single':
+                limits = page.locator('.angular-range span:last-child').all_text_contents()
+                assert len(limits) == 4 and ('Every tested' in text) == angular[name]['declines']
+                for label, (_, _, lo, hi) in zip(limits, angular[name]['quarters'], strict=True):
+                    a,b = (float(x.replace('−','-')) for x in label.split(' – '))
+                    assert a <= lo < a + .000101 and b - .000101 < hi <= b, (label,lo,hi)
+                assert page.locator('#angularRecord').get_attribute('href') == 'angular/' + name + '.json'
+            else:
+                samples = [v for v in angular.values() if str(v['level']) == level]
+                assert str(sum(v['declines'] for v in samples)) + ' of 4' in text
+                assert not page.locator('.angular-range').count()
         bars = errors['spheres'][name]['scores'] if scope == 'single' else errors['levels'][level]
         estimate = bars[str(2 ** int(level))]
         predicted = page.locator('#routeErrors .route-bar span:last-child').all_text_contents()

@@ -231,3 +231,10 @@ button.info:hover,button.info:focus-visible,button.info[aria-expanded=true]{colo
 #turnChart button:hover{color:var(--ink)}
 #turnValue{font: .78rem/1.5 var(--mono)}
 @media(max-width:470px){#turnChart button{font-size:clamp(.55rem,2.45vw,.72rem)}}
+
+.angular-range{display:grid;grid-template-columns:2ch minmax(1rem,1fr) 17ch;align-items:center;gap:.6rem;max-width:32rem;font:.8rem/1.9 var(--mono);color:var(--sub)}
+.angular-range span:nth-child(2){background:var(--line);height:.38rem;position:relative}
+.angular-range span:nth-child(2):before{content:"";position:absolute;left:var(--zero);top:-.15rem;height:.68rem;border-left:1px solid var(--sub)}
+.angular-range b{position:absolute;inset:0 calc(100% - var(--end)) 0 var(--start);background:var(--accent);border-radius:2px}
+.angular-range span:last-child{text-align:right;white-space:nowrap}
+@media(max-width:450px){.angular-range{font-size:.71rem;gap:.4rem}}
