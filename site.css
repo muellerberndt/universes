@@ -238,3 +238,15 @@ button.info:hover,button.info:focus-visible,button.info[aria-expanded=true]{colo
 .angular-range b{position:absolute;inset:0 calc(100% - var(--end)) 0 var(--start);background:var(--accent);border-radius:2px}
 .angular-range span:last-child{text-align:right;white-space:nowrap}
 @media(max-width:450px){.angular-range{font-size:.71rem;gap:.4rem}}
+
+#oneMove .reach-chart{max-width:32rem}
+#oneGrid{table-layout:fixed;margin:.2rem 0 .35rem;border-collapse:separate;border-spacing:2px}
+#oneGrid :is(th,td){font:inherit;padding:.12rem 0;border:0;text-align:center;white-space:nowrap}
+#oneGrid th{background:transparent;color:var(--sub);position:static}
+#oneGrid th:first-child{text-align:left;width:6.5ch}
+#oneGrid td{background:#102123;color:var(--sub);border-radius:2px}
+#oneGrid [data-pass="1"]{color:var(--accent);background:#15363d}
+#oneGrid [data-pass="2"]{color:var(--warm);background:#352c23}
+#oneGrid [data-pass="3"]{color:var(--bg);background:var(--accent)}
+#oneGrid tr:last-child :is(td,th){border-top:3px solid var(--bg)}
+@media(max-width:380px){#oneGrid{font-size:.68rem}}

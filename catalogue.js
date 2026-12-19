@@ -18,7 +18,7 @@ const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
 const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e', '#dba4ef'];
 const TABLE_ROWS = 300, DENSE = 4096;
 let page = 0;
-let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, angularData, homeData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
+let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, angularData, homeData, singleData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
 const num = (x, d = 3) => {
@@ -347,6 +347,23 @@ function table(next = 0) {
       : `First ${TABLE_ROWS} of ${int(rows.length)} groups, testable ones first. <button type="button" id="all">Show all</button>`) : '';
 }
 
+function showOne(name) {
+  const row = singleData?.[name];
+  $('oneMove').hidden = !row;
+  if (!row) return;
+  $('oneRecord').href = 'single/' + name + '.json';
+  const far = row.grid[5][4] === 3;
+  $('oneWhere').textContent = 'Write ' + int(row.label) + ' · Homes ' + row.homes.join(' and ') + '. ' +
+    (far ? 'Both meters distinguish the transfer 12 or more steps away.' :
+      'The distant comparison remains open.');
+  const distances = ['0', '1', '2–3', '4–7', '8–11', '12+', 'Home 0'];
+  const marks = ['·', 'E', 'L', 'E+L'];
+  const words = ['Unresolved', 'Electric', 'Loop', 'Electric and loop'];
+  $('oneGrid').tBodies[0].innerHTML = row.grid.map((line, i) =>
+    '<tr><th scope="row">' + distances[i] + '</th>' + line.map(v =>
+      `<td data-pass="${v}" aria-label="${words[v]}">${marks[v]}</td>`).join('') + '</tr>').join('');
+}
+
 function showHome(name) {
   const row = homeData?.[name];
   $('homeForecast').hidden = !row;
@@ -411,6 +428,7 @@ async function show(name) {
     if (mine !== token) return;
     currentGroups = groups;
     readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey, hands?.spheres[name]);
+    showOne(name);
     showHome(name);
     showSource(name);
     readings.transfers(s, transfers, routes, comparisons, fieldData, angularData);
@@ -533,8 +551,9 @@ function start() {
     read('routes.json?v=1').catch(() => null), read('comparisons.json?v=1').catch(() => null),
     read('reach.json?v=1').catch(() => null), read('field.json?v=1').catch(() => null),
     read('source.json?v=1').catch(() => null), read('angular.json?v=1').catch(() => null),
-    read('home.json?v=1').catch(() => null)
-  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source, angular, home]) => {
+    read('home.json?v=1').catch(() => null), read('single.json?v=1').catch(() => null)
+  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source, angular, home, one]) => {
+    singleData = one;
     homeData = home;
     angularData = angular;
     sourceData = source;

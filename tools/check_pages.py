@@ -99,6 +99,15 @@ def check_sphere(page, name, tracks, law, paired):
             assert f'Write {i%32+1} ·' in label and label.startswith(f'{i//32} step')
             if v is not None:
                 assert abs(float(label.split(' ')[-1].replace('−','-')) - v) <= .00501
+    one = json.loads((ROOT / 'single.json').read_text()).get(name)
+    assert page.locator('#oneMove').evaluate('e => e.hidden') == (one is None)
+    if one:
+        assert page.locator('#oneRecord').get_attribute('href') == f'single/{name}.json'
+        label = page.locator('#oneWhere').text_content()
+        assert f"Write {one['label']} · Homes {one['homes'][0]} and {one['homes'][1]}" in label
+        assert ('Both meters' in label) == (one['grid'][5][4] == 3)
+        cells = page.locator('#oneGrid td').all_text_contents()
+        assert cells == [['·','E','L','E+L'][v] for row in one['grid'] for v in row]
     summary = page.inner_text('#lawDifference')
     pair = paired[name]
     assert f"{pair['different']:,} of {pair['signs']:,}" in summary
