@@ -89,7 +89,7 @@ const readings = (() => {
     return panel.tracks.filter(r => resolved(r, 'whole'));
   }
 
-  function transfers(s, data) {
+  function transfers(s, data, routes, comparisons) {
     const here = data?.spheres[s.sphere], level = data?.levels[s.level];
     $('transfers').hidden = !here || !level;
     if (!here || !level) return;
@@ -112,10 +112,43 @@ const readings = (() => {
       $('transferTable').innerHTML = table(['Sample', 'Pairs', 'Home 0', 'Home ' + int(s.homes - 1)], rows);
       $('transferScale').textContent = 'Log likelihood · + steady, − fading. A score of ±3 gives about 20∶1. ' +
         'Late begins ' + int(sample.half_life_writes) + ' writes after write 5, one assumed half-life. Rows overlap.';
-      $('direction').textContent = d.pairs ? 'Return bias test · ' + int(d.pairs) + ' contacts. ' +
-        (d.transactions <= -cutoff ? 'The recorded moves favor even odds over a 60∶40 preference to avoid returning.' :
+      const meter = (pooled ? comparisons?.levels[s.level] : comparisons?.spheres[s.sphere]);
+      const n = 2 ** s.level;
+      const result = (pooled ? routes?.levels[s.level] : routes?.spheres[s.sphere]?.scores)?.[n];
+      const route = $('routeErrors');
+      route.replaceChildren();
+      if (result?.windows) {
+        const largest = Math.max(result.continue, result.stay) || 1;
+        const bar = (label, value) => '<div class="route-bar"><span>' + label +
+          '</span><span><b style="width:' + (100 * value/largest) + '%"></b></span><span>' +
+          value.toFixed(3) + ' rad</span></div>';
+        route.innerHTML = '<p class="note">Position error after ' + int(n) + ' writes · ' +
+          int(result.windows) + (result.windows === 1 ? ' window' : ' windows') + '</p>' +
+          bar('Continue', result.continue) + bar('Stay', result.stay);
+      }
+      const h = meter?.heading, limit = comparisons?.heading_limit;
+      $('headings').textContent = !h ? '' : !h.headings ? 'No eligible headings.' :
+        int(h.headings) + ' heading forecasts · ' +
+          (h.continuation <= -limit && h.reversal <= -limit ? 'Fair choices fit better than either tested turn bias.' :
+           h.continuation >= limit ? 'The tested preference for continuing fits better than fair choices.' :
+           h.reversal >= limit ? 'The tested preference for reversing fits better than fair choices.' :
+           'Direction unresolved.');
+      $('direction').textContent = d.pairs ? 'Single contacts · ' + int(d.pairs) + ' comparisons. ' +
+        (d.transactions <= -cutoff ? 'Even odds fit better than a 60∶40 preference to avoid returning.' :
          d.transactions >= cutoff ? 'The recorded moves favor avoiding returns at 60∶40 over even odds.' :
-         'Even odds and a 60∶40 preference to avoid returning remain unresolved.') : '';
+         'The preference to avoid returning remains unresolved.') : '';
+      const f = meter?.response;
+      $('response').hidden = !f?.n;
+      if (f?.n) {
+        const detected = x => Math.max(x.arrival, x.reverse) >= comparisons.response_limit;
+        $('arrival').textContent = detected(f.prior) || detected(f.earlier) ? 'Control flagged.' :
+          f.remote.arrival >= comparisons.response_limit ? 'Outside contacts detect the signal.' :
+          f.remote.reverse >= comparisons.response_limit ? 'The outside response has reversed sign.' :
+          'Outside response unresolved.';
+        $('responseValues').textContent = int(f.n) + ' launches · Loop estimate ' + f.real.toFixed(4) +
+          ' · Outside reading ' + f.remote.mean.toFixed(4) + ' ± ' + f.remote.scatter.toFixed(4);
+      }
+      $('measures').href = pooled ? 'comparisons.json' : 'comparisons/' + s.sphere + '.json';
     }
     $('pooled').textContent = 'Level ' + s.level + ' · ' + level.seeds.length + ' spheres';
     $('single').onclick = () => show(false);

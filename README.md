@@ -29,6 +29,10 @@ The [moving charge comparison](TRACKS.md) is a separate retrospective test on le
 
 The [transfer test](TRANSFERS.md) compares the signal strength on all eligible contacts with a specified fading control. It also checks for a preference to avoid returning after a move.
 
+The [heading tests](ROUTES.md) ask where the charge goes next. A separate [electrical test](RESPONSE.md) asks whether other contacts respond to an assignment one active write later. The [transport bound](TRANSPORT.md) concerns the unambiguous charge segments under the ideal fair law. These tests leave a collective excitation in a reconstructed third direction open.
+
+The [two-reading theorem](https://github.com/FloatingPragma/observer-patch-holography/blob/r2084/paper/recovering_observer_spacetime_and_einstein_dynamics_from_overlap_consistency.tex#L1147-L1255) gives an example where surface readings at fixed surface momentum span many energies. A third component of momentum resolves them into the massless relation E² = pₓ² + pᵧ² + p_z². The construction needs specific correlations and a long-history limit. [Tested Spindle pairings](https://github.com/FloatingPragma/observer-patch-holography/blob/r2084/paper/recovering_observer_spacetime_and_einstein_dynamics_from_overlap_consistency.tex#L1302-L1314) have yet to supply the required channels. The 3+1D page awaits a verified decoding and a gravity measurement.
+
 ## Surface replay
 
 The [replay](https://universes.floatingpragma.ai/#L5-3806) shows two views of one closed surface. Play advances in complete writes. It draws all transfers in contact order, stopping at cancellation, a meeting of like charges or the end of the observation. The faint trail uses later records. This is a retrospective reconstruction after delivery. The side panels give each home's own three load comparisons and hand answer at the selected write. The symbol ∅ means no hand question was answered.

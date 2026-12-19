@@ -1,0 +1,9 @@
+# Does the last direction predict the next position?
+
+19 December 2026. Descriptive follow-up fixed after inspecting route timings and the one-contact comparison at L0–5, before calculating these errors or receiving paired L6–7 results. Keep earlier tests and their thresholds unchanged.
+
+**2b · Shared records.** Use all the existing [replay paths](../TRACKS.md) on each complete sphere. Each is selected by total moves, so these are retrospective descriptions of long segments. Selection uses later records. Include both signs regardless of electrical success. Check the two named receipts per law, count the common paths once. Close n means the end of active write n at the origin home. Ignore any delivery ticks.
+
+**2a · Prediction.** Let H = 2ᴸ active writes, the same supplied interval √(3/2)/3 in surface time at each level. Use the map's unit sphere. Begin at the close of the first moving write, after all its transfers. On each successive group of 2H writes use the positions A, B and C at the start, middle and end. Require all three within the electrical interval [first, last). Adjacent groups only share an endpoint. Count holds too. Drop incomplete tails.
+
+Compare the angular distance from C to B with that to P = 2(A·B) B − A. P continues the shortest great-circle step from A to B for H more writes at equal speed. At equal or antipodal A and B the result is still unambiguous. Report the root mean square errors in radians, fraction closer to P with ties separate, and the two-window distance from A to C. Pool squared errors by window within level. Check both a straight and a reversing path. Repeat at half and twice H where integral as sensitivity checks. No significance test. Curvature, scattering, selection, and the supplied map can all matter. This asks about one forecast of these routes, leaving collective field propagation and 3+1D motion open.

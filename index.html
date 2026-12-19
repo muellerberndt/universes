@@ -8,12 +8,12 @@
 <meta name="description" content="A particle catalogue for two spatial dimensions. Compare what two observers can detect, how long it lasts and the clock used to time it.">
 <link rel="canonical" href="https://universes.floatingpragma.ai/">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 <link rel="stylesheet" href="motion.css?v=4">
 <script defer src="motion.js?v=4"></script>
 <script defer src="laws.js"></script>
-<script defer src="readings.js?v=5"></script>
-<script defer src="catalogue.js?v=6"></script>
+<script defer src="readings.js?v=6"></script>
+<script defer src="catalogue.js?v=7"></script>
 </head>
 <body data-view="surface">
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
@@ -46,15 +46,24 @@
 <div id="tracks"></div>
 <p class="note" id="lawDifference"></p>
 <details class="checks prose" id="transfers" hidden>
-<summary>Does the signal fade?</summary>
+<summary>Charge motion and field response</summary>
 <div class="interval"><div class="switch" aria-label="Contact sample" role="group">
 <button id="single" type="button">This sphere</button><button id="pooled" type="button">Same level</button>
 </div><button class="info" type="button" aria-label="Transfer test" data-info="Follow every charge present at write 5 until it cancels, meets a like charge or the history ends. Select contacts before revealing which side wins. Compare the measured signal on the same route under two decay assumptions.">i</button></div>
+<h3>Does the signal fade?</h3>
 <p id="transferResult" class="summary"></p>
 <div id="transferTable"></div>
 <p class="note" id="transferScale"></p>
+<h3>Does the direction last? <button class="info" type="button" aria-label="Direction test" data-info="The bars compare two forecasts on the longest replay paths. Each uses one interval to predict the next. Shorter bars mean smaller root mean square errors on the map. The heading test separately follows all eligible marks on the recorded contact schedule, including paths that end early.">i</button></h3>
+<div id="routeErrors"></div>
+<p class="note" id="headings"></p>
 <p class="note" id="direction"></p>
-<p class="note"><a href="TRANSFERS.md">Method</a> · <a href="transfers.json">All readings</a></p>
+<div id="response" hidden>
+<h3>One write later <button class="info" type="button" aria-label="Outside response" data-info="A launch is a choice of which home gets the larger share. The observers compare that choice with the next electric readings on nearby contacts sharing neither home. They remove each listener’s own transfer. Loops give a second estimate. The error is descriptive. This test gives no travel speed.">i</button></h3>
+<p class="summary" id="arrival"></p>
+<p class="note" id="responseValues"></p>
+</div>
+<p class="note"><a href="TRANSFERS.md">Strength</a> · <a href="ROUTES.md">Motion</a> · <a href="RESPONSE.md">Field response</a> · <a id="measures" href="comparisons.json">Readings</a></p>
 </details>
 <details class="checks prose" id="time">
 <summary>Clock comparison</summary>

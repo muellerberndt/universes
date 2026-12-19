@@ -22,10 +22,26 @@ def check_sphere(page, name, tracks, law, paired):
     assert page.locator('#record').get_attribute('href') == f'records/{law}/{name}.json'
     assert page.locator('[data-law][aria-current]').get_attribute('data-law') == law
     stats = json.loads((ROOT / 'transfers.json').read_text())
+    follow = json.loads((ROOT / 'comparisons.json').read_text())
+    errors = json.loads((ROOT / 'routes.json').read_text())
+    level = str(record['level'])
     assert page.locator('#transfers').is_visible()
     for scope, measurements in [('single', stats['spheres'][name]), ('pooled', stats['levels'][str(record['level'])])]:
         page.locator('#' + scope).evaluate('(button) => button.click()')
         assert page.locator('#' + scope).get_attribute('aria-pressed') == 'true'
+        readings = follow['spheres'][name] if scope == 'single' else follow['levels'][level]
+        bars = errors['spheres'][name]['scores'] if scope == 'single' else errors['levels'][level]
+        estimate = bars[str(2 ** int(level))]
+        predicted = page.locator('#routeErrors .route-bar span:last-child').all_text_contents()
+        assert predicted == ([f"{estimate[k]:.3f} rad" for k in ('continue','stay')] if estimate['windows'] else [])
+        heading = readings['heading']
+        if heading['headings']:
+            assert f"{heading['headings']:,} heading forecasts" in page.locator('#headings').text_content()
+        effect = readings['response']
+        assert page.locator('#response').evaluate('e => e.hidden') == (effect['n'] == 0)
+        if effect['n']:
+            text = page.locator('#responseValues').text_content()
+            assert f"{effect['real']:.4f}" in text and f"{effect['remote']['mean']:.4f}" in text
         for i, k in enumerate(('all', 'late', 'swaps', 'late_swaps')):
             fit = measurements['paired']['persistence'][k]
             values = page.locator('#transferTable tbody tr').nth(i).locator('td').all_text_contents()
@@ -175,6 +191,9 @@ def check(url, sample):
             assert page.locator('[data-page][aria-current=page]').get_attribute('data-page') == link
             if path:
                 assert page.inner_text('h2') == 'No data yet'
+                page.click('button.info')
+                assert 'zero sideways speed' in page.inner_text('#explain')
+                page.keyboard.press('Escape')
                 assert not page.locator('table, select, .chart').count()
             else:
                 page.click('#time summary')

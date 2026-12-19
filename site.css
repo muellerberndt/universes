@@ -196,3 +196,10 @@ button.info:hover,button.info:focus-visible,button.info[aria-expanded=true]{colo
   #transferTable :is(td,th){font-size:.69rem;padding:.45rem .2rem}
   #transfers .switch button{font-size:.7rem;padding:.25rem .36rem}
 }
+#transfers h3{margin:1.2rem 0 .25rem}
+#transfers p{margin:.4rem 0 .65rem}
+.route-bar{display:grid;grid-template-columns:8ch minmax(1rem,1fr) 9ch;align-items:center;gap:.9rem;max-width:30rem;font:.82rem/1.9 var(--mono);font-variant-numeric:tabular-nums}
+.route-bar span:nth-child(2){background:var(--line);border-radius:2px}
+.route-bar b{display:block;height:.37rem;background:var(--accent);border-radius:2px}
+.route-bar + .route-bar b{background:var(--sub)}
+.route-bar span:last-child{text-align:right}
