@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Collect the excitation records into the site's data files.
+
+    python tools/build_site.py --roots DIR [DIR ...]
+
+Each DIR holds settled sphere folders named L<level>-<seed>. The script reads
+records/spindle/*.json and records/loom/*.json (written by excitations.py) and
+writes excitations.json and spheres.json in the site root.
+"""
+import argparse
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+
+from excitations import PLANCK_H, PLANCK_TIME, PLAN_SHA, SITE, receive
+
+LOW = math.pi/6
+RHO = (3+5**.5)/2
+LOG20 = math.log(20)
+
+
+def level_of(name):
+    return int(name.split('-')[0][1:])
+
+
+def seed_of(name):
+    return int(name.split('-')[1])
+
+
+def conditional_speed(homes, theta1, theta2):
+    """THERMAL.md: v = a sqrt((theta2^2 - theta1^2)/4), a = sqrt(6 sqrt3 F/(16 pi))."""
+    a = math.sqrt(6*math.sqrt(3)*homes/(16*math.pi))
+    d = theta2**2-theta1**2
+    return a, (a*math.sqrt(d/4) if d > 0 else None)
+
+
+def si(theta):
+    f = theta/(2*math.pi*PLANCK_TIME)
+    return dict(hz=f, joules=PLANCK_H*f)
+
+
+def sphere_summary(rec, loom):
+    out = dict(sphere=rec['sphere'], level=rec['level'], seed=rec['seed'], homes=rec['homes'],
+               corners=rec['corners'], seams=rec['seams'], writes=rec['writes'],
+               receipts=[dict(receiver=r['receiver'], active_sha256=r['active_sha256'],
+                              last_repair=r['last_repair'], seal=r['seal'])
+                         for r in rec['receipts']],
+               files=rec['files'], degrees=rec.get('degrees', {}))
+    a, b, d = rec['A'], rec['B'], rec['D']
+    out['A'] = {k: a.get(k) for k in ('eligible', 'passed', 's_mean', 's_early', 's_late',
+                                       'held_z', 'stability_z', 'native_z', 'speed', 'reason')}
+    for part in ('early', 'held', 'all'):
+        if a.get(part):
+            out['A'][part] = a[part]
+    lines = []
+    for x in b['lines']:
+        row = {k: x.get(k) for k in ('multiplet', 'dim', 'k', 'theta', 'theta_scaled', 'period',
+                                     'lifetime', 'lifetime_periods', 'signal_over_noise',
+                                     'eligible', 'b1', 'b2', 'b3', 'lasting', 'b1_vs_zero',
+                                     'b1_vs_persistence', 'b3_memory', 'q', 'r')}
+        row.update(si(x['theta']))
+        lines.append(row)
+    out['B'] = dict(gain=b.get('gain'), s_eff_mean=b['s_eff_mean'], eligible=b['eligible'],
+                    present=b['present'], long_lived=b['long_lived'], memory=b['memory'],
+                    lasting=b['lasting'], lines=lines)
+    ctl = rec['controls']
+    def tally(rows, key):
+        return dict(runs=len(rows), total=sum(r.get(key) or 0 for r in rows),
+                    eligible=sum(r.get('eligible') or 0 for r in rows))
+    out['controls'] = {name: dict(a_passed=sum(r['a_passed'] for r in rows),
+                                  present=tally(rows, 'present'), memory=tally(rows, 'memory'),
+                                  lasting=tally(rows, 'lasting'))
+                       for name, rows in ctl.items()}
+    out['C'] = dict(spindle=rec['C'], loom=loom['C'] if loom else None)
+    out['D'] = {k: d[k] for k in ('gauss_gain', 'gauss_se', 'gauss_passed', 'defects_initial',
+                                  'defects_final', 'strict_repairs', 'last_count_change',
+                                  'defects_by_write', 'holes_by_write', 'heaps_by_write')}
+    out['series'] = rec['series']
+    # Conditional 3+1D speed of the screen wave (Check A), THERMAL.md formula.
+    deg = {int(k): v for k, v in rec.get('degrees', {}).items()}
+    if a.get('passed') and deg.get(0) == 1 and deg.get(1) == 2:
+        th1, th2 = lines[0]['theta'], lines[1]['theta']
+        radius, v = conditional_speed(rec['homes'], th1, th2)
+        out['conditional_3d'] = dict(shell_radius_periods=radius, speed_light_units=v,
+                                     theta1=th1, theta2=th2)
+    return out
+
+
+def median_life(lines):
+    """Median lifetime in periods over testable lines; None if none or infinite."""
+    vals = sorted(math.inf if v['lifetime_periods'] is None else v['lifetime_periods']
+                  for v in lines)
+    if not vals:
+        return None
+    n = len(vals)
+    m = vals[n//2] if n % 2 else (vals[n//2-1]+vals[n//2])/2
+    return None if math.isinf(m) else m
+
+
+def level_summary(rows):
+    by = {}
+    for r in rows:
+        by.setdefault(r['level'], []).append(r)
+    out = []
+    for level, rs in sorted(by.items()):
+        def mean(vals):
+            vals = [v for v in vals if v is not None]
+            return sum(vals)/len(vals) if vals else None
+        low = []
+        for m in range(8):
+            vals = [r['B']['lines'][m] for r in rs if len(r['B']['lines']) > m]
+            if vals:
+                low.append(dict(multiplet=m, dim=vals[0]['dim'], k_scaled=vals[0]['k']*2**level,
+                                theta_scaled=mean([v['theta_scaled'] for v in vals]),
+                                lifetime_periods=median_life([v for v in vals if v['eligible']]),
+                                signal_over_noise=mean([v['signal_over_noise'] for v in vals]),
+                                eligible=sum(bool(v['eligible']) for v in vals),
+                                lasting=sum(bool(v['lasting']) for v in vals)))
+        counts = {}
+        for r in rs:
+            for x in r['B']['lines']:
+                if x['lasting']:
+                    key = (x['multiplet'], x['dim'])
+                    counts[key] = counts.get(key, 0)+1
+        families = [dict(multiplet=m, dim=dim, seeds=c) for (m, dim), c in sorted(counts.items())
+                    if c >= 3]
+        sl = [r['controls'].get('short_lived', {}).get('lasting', {}) for r in rs]
+        sl_elig = sum(x.get('eligible', 0) for x in sl)
+        out.append(dict(
+            level=level, spheres=len(rs), homes=rs[0]['homes'],
+            families=families, most_seeds=max(counts.values(), default=0),
+            short_lived_rate=(sum(x.get('total', 0) for x in sl)/sl_elig) if sl_elig else None,
+            lasting_resolved=bool(sl_elig and sum(x.get('total', 0) for x in sl)/sl_elig <= .05),
+            writes=[r['writes'] for r in rs],
+            a_passed=sum(bool(r['A']['passed']) for r in rs),
+            gain=mean([(r['A'].get('all') or {}).get('b') for r in rs]),
+            stiffness=mean([r['A']['s_mean'] for r in rs]),
+            speed=mean([r['A'].get('speed') for r in rs]),
+            eligible=sum(r['B']['eligible'] for r in rs),
+            present=sum(r['B']['present'] for r in rs),
+            memory=sum(r['B']['memory'] for r in rs),
+            lasting=sum(r['B']['lasting'] for r in rs),
+            spindle_clock=sum(bool(r['C']['spindle']['spindle_clock']) for r in rs),
+            loom_clock=sum(bool(r['C']['loom'] and r['C']['loom']['loom_clock']) for r in rs),
+            gauss_passed=sum(bool(r['D']['gauss_passed']) for r in rs),
+            low_multiplets=low))
+    return out
+
+
+def globe(roots, names):
+    from model.candidate_laws.unison.round_screen.geometry import chart
+    folders = {}
+    for root in roots:
+        for f in Path(root).glob('L*-*'):
+            if f.name in names and (f/'home.json').exists():
+                folders.setdefault(f.name, f)
+    meshes = {}
+    for name in sorted(folders, key=lambda n: (level_of(n), seed_of(n))):
+        info = receive(folders[name])[0]
+        level = str(info['level'])
+        if level not in meshes:
+            faces = info['faces']
+            xyz = chart(faces).xyz
+            meshes[level] = dict(xyz=[[round(float(v), 5) for v in p] for p in xyz],
+                                 faces=faces, home=0, source=int(faces[0][0]), marker=False,
+                                 loads={})
+        elif meshes[level]['faces'] != info['faces']:
+            raise ValueError('different layouts at one level')
+        meshes[level]['loads'][str(seed_of(name))] = info['final_loads']
+    return meshes
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--roots', nargs='+', type=Path, required=True)
+    ap.add_argument('--release', default='')
+    ap.add_argument('--default', default='', help='sphere shown first')
+    ap.add_argument('--pending', default='', help='plain sentence on runs still to come')
+    args = ap.parse_args()
+    spindle = {p.stem: json.loads(p.read_text())
+               for p in sorted((SITE/'records'/'spindle').glob('L*.json'))}
+    loom = {p.stem: json.loads(p.read_text())
+            for p in sorted((SITE/'records'/'loom').glob('L*.json'))}
+    for name, rec in loom.items():
+        other = spindle.get(name)
+        if other and other['receipts'][0]['active_sha256'] == rec['receipts'][0]['active_sha256']:
+            raise ValueError('Spindle and Loom deliveries should differ in their hand signs')
+    rows = [sphere_summary(rec, loom.get(name)) for name, rec in spindle.items()
+            if 'A' in rec]
+    rows.sort(key=lambda r: (r['level'], r['seed']))
+    plan_versions = sorted({rec['plan_sha256'] for rec in spindle.values()})
+    data = dict(plan_sha256=PLAN_SHA, record_plans=plan_versions, release=args.release,
+                planck_time_s=PLANCK_TIME, spheres=rows, levels=level_summary(rows),
+                default=args.default, pending=args.pending)
+    (SITE/'excitations.json').write_text(json.dumps(data, separators=(',', ':'),
+                                                    allow_nan=False)+'\n')
+    meshes = globe(args.roots, set(spindle))
+    (SITE/'spheres.json').write_text(json.dumps(meshes, separators=(',', ':'))+'\n')
+    digest = sha256((SITE/'excitations.json').read_bytes()).hexdigest()
+    print(len(rows), 'spheres', digest)
+
+
+if __name__ == '__main__':
+    main()
