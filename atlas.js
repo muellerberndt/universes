@@ -54,21 +54,31 @@ function legend(el,items){el.innerHTML=items.map(([c,t,ring])=>'<span><i class="
 const mark=v=>v?'<span class="mark yes" aria-label="pass">✓</span>':'<span class="mark no" aria-label="no">·</span>';
 
 // ------------------------------------------------------------ 00 summary
+// Check A counts on a sphere only where its shuffled and phase-randomized records fail it, as the plan requires.
+const aCtl=s=>(s.controls.time_shuffle?.a_passed||0)+(s.controls.phase_random?.a_passed||0);
+const aRuns=s=>(s.controls.time_shuffle?.present?.runs||0)+(s.controls.phase_random?.present?.runs||0);
 function span(levels){return levels.length>1?'Levels '+levels[0]+' to '+levels.at(-1):levels.length?'Level '+levels[0]:'no level'}
 function findings(){
  const S=data.spheres,tested=data.levels.filter(l=>l.eligible>0).map(l=>l.level);
- const aE=S.filter(s=>s.A.eligible),aP=S.filter(s=>s.A.passed);
+ const aE=S.filter(s=>s.A.eligible),aOK=aE.filter(s=>!aCtl(s)),aP=aOK.filter(s=>s.A.passed),aBad=aE.filter(s=>aCtl(s));
  const sp=aP.map(s=>s.A.speed);
+ const badLv=[...new Set(aBad.map(s=>s.level))];
+ const aMore=aBad.length?' On '+aBad.length+' spheres of '+span(badLv)+' the shuffled or phase-randomized records pass Check A as well ('+aBad.reduce((t,s)=>t+aCtl(s),0)+' of '+aBad.reduce((t,s)=>t+aRuns(s),0)+' control runs), so there the check does not resolve a wave; '+aBad.filter(s=>s.A.passed).length+' of these real records pass it.':'';
  const elig=S.reduce((t,s)=>t+s.B.eligible,0),last=S.reduce((t,s)=>t+s.B.lasting,0);
  const fam=data.levels.reduce((t,l)=>t+l.families.length,0);
  const cS=S.filter(s=>s.C.spindle.spindle_clock).length,cL=S.filter(s=>s.C.loom&&s.C.loom.loom_clock).length,cN=S.filter(s=>s.C.loom).length;
  const g=S.filter(s=>s.D.gauss_passed).length;
  const rows=[
-  [aP.length+' / '+aE.length,'2a','A wave on the screen.','On '+aP.length+' of '+aE.length+' spheres long enough to test, the loop reports follow the electric reports as a wave would. Its speed is '+f(Math.min(...sp),2)+' to '+f(Math.max(...sp),2)+' of the bare law\'s speed. The tangle of the loops slows it, and the measured average trace predicts most of that slowing.'],
+  [aP.length+' / '+aOK.length,'2a','A wave on the screen.','On '+aP.length+' of '+aOK.length+' spheres long enough to test and with controls that fail as required, the loop reports follow the electric reports as a wave would. Its speed is '+f(Math.min(...sp),2)+' to '+f(Math.max(...sp),2)+' of the bare law\'s speed. The tangle of the loops slows it, and the measured average trace predicts most of that slowing.'+aMore],
   [fam+'','2a','No lasting line family.',(fam?fam+' mode families lasted on at least three seeds of a level.':'No mode lasted on three seeds of one level on '+span(tested)+' under these checks.')+' Single lasting lines appeared in '+last+' of '+elig+' tested multiplets'+(nearMesh(S)>last/2?', mostly short waves near the mesh scale':'')+'. The modes are kicked by every load move, and most fade within a period.'],
   [cS+' / '+S.length,'2a','The hand clock is readable.','Fitting the two hand angles to the recorded signs recovers Spindle\'s clock on '+cS+' of '+S.length+' spheres. On the matching Loom records the reader prefers Loom\'s single turn on '+cL+' of '+cN+'. This is the one place the two laws differ.'],
   [g+' / '+S.length,'1 · 2a','Charges leave a field.','Summed around each home, the electric reports equal the load that home gained or lost, within 3 standard errors on '+g+' of '+S.length+' spheres. '+(S.every(s=>s.D.last_count_change===s.writes)?'On every sphere the defect count last changes at the final write, when the last opposite pair meets and the repair stops.':'')]];
  $('findings').innerHTML=rows.map(([n,l,t,d])=>'<div><dt><b>'+n+'</b><small>'+l+'</small></dt><dd><strong>'+t+'</strong> '+d+'</dd></div>').join('');
+}
+
+function aControlWords(){
+ const S=data.spheres.filter(s=>s.A.eligible),bad=S.filter(s=>aCtl(s)),ok=S.filter(s=>!aCtl(s));
+ $('aControlWords').textContent=bad.length?'They fail on '+ok.length+' of '+S.length+' testable spheres ('+span([...new Set(ok.map(s=>s.level))])+'). On the other '+bad.length+' ('+span([...new Set(bad.map(s=>s.level))])+') control runs pass '+bad.reduce((t,s)=>t+aCtl(s),0)+' times in '+bad.reduce((t,s)=>t+aRuns(s),0)+', and Check A is reported as unresolved there.':'They fail on every testable sphere listed below.';
 }
 
 function nearMesh(S){return S.reduce((t,s)=>t+(s.B.lasting_near_mesh||0),0)}
@@ -87,12 +97,13 @@ function speedChart(){
   s+='<path d="M'+x+' '+F.Y(c-cse)+'V'+F.Y(c+cse)+'" stroke="'+AQUA+'" stroke-width="2" stroke-linecap="round"/>';
   tips.push('<b>'+r.sphere+'</b><br>'+r.writes+' writes<br>Predicted from traces '+f(mf));
   s+=dot(x,F.Y(mf),ORANGE,tips.length-1,true,4);
-  tips.push('<b>'+r.sphere+'</b> · '+(r.A.passed?'passes':'does not pass')+'<br>'+r.writes+' writes<br>Gain '+f(b)+' ± '+f(se)+'<br>Stiffness '+f(r.A.s_mean)+'<br>Speed '+f(c)+' ± '+f(cse)+'<br>Held gain '+f(r.A.held?.b)+' ('+f(r.A.held_z,1)+' SE)');
-  s+=dot(x,F.Y(c),AQUA,tips.length-1,!r.A.passed);
+  const bad=aCtl(r)>0;
+  tips.push('<b>'+r.sphere+'</b> · '+(bad?'controls pass too, not resolved':r.A.passed?'passes':'does not pass')+'<br>'+r.writes+' writes<br>Gain '+f(b)+' ± '+f(se)+'<br>Stiffness '+f(r.A.s_mean)+'<br>Speed '+f(c)+' ± '+f(cse)+'<br>Held gain '+f(r.A.held?.b)+' ('+f(r.A.held_z,1)+' SE)'+(bad?'<br>Control runs passing Check A: '+aCtl(r)+' of '+aRuns(r):''));
+  s+=dot(x,F.Y(c),bad?GRAY:AQUA,tips.length-1,bad||!r.A.passed);
  });
  el.innerHTML=s+'</svg>';bindTips(el,tips);
- const P=data.spheres.filter(s=>s.A.passed),gm=P.reduce((t,s)=>t+s.A.all.b,0)/P.length;
- $('speedNote').innerHTML='<i class="key" style="background:'+AQUA+'"></i>Measured speed, √(gain × stiffness). Filled: passes Check A. Open: too short or not stable. <i class="key" style="background:#fff;box-shadow:inset 0 0 0 2px '+ORANGE+'"></i>Prediction from the loop traces alone, √stiffness. Across passing spheres the mean gain is '+f(gm)+', so the measured wave runs about '+f(100*(1-Math.sqrt(gm)),0)+'% slower than the trace prediction.';
+ const P=data.spheres.filter(s=>s.A.passed&&!aCtl(s)),gm=P.reduce((t,s)=>t+s.A.all.b,0)/P.length;
+ $('speedNote').innerHTML='<i class="key" style="background:'+AQUA+'"></i>Measured speed, √(gain × stiffness). Filled: passes Check A. Open: too short or not stable. <i class="key" style="background:#fff;box-shadow:inset 0 0 0 2px '+GRAY+'"></i>Gray: the shuffled or phase-randomized records pass as well, so the check does not resolve a wave on that sphere. <i class="key" style="background:#fff;box-shadow:inset 0 0 0 2px '+ORANGE+'"></i>Prediction from the loop traces alone, √stiffness. Across passing spheres the mean gain is '+f(gm)+', so the measured wave runs about '+f(100*(1-Math.sqrt(gm)),0)+'% slower than the trace prediction.';
 }
 
 // ------------------------------------------------------------ 02 lines of one sphere
@@ -151,8 +162,9 @@ function scaleChart(){
  const fade=lows.filter(l=>l.life.length&&l.life.filter(v=>v<1).length>l.life.length/2).map(l=>l.level);
  $('scaleWords').innerHTML=lv.length>1?'From Level '+a.level+' to Level '+b.level+' the scaled frequency of the lowest eight multiplets changes by a factor between '+f(Math.min(...r),2)+' and '+f(Math.max(...r),2)+'. A frequency fixed on the hand clock would double the scaled value at each level. These frequencies come from the mesh and the measured stiffness. The model that uses them predicts the loop reports of most testable multiplets, so the records are consistent with a gapless screen wave. These checks measure no separate gap.'+(fade.length?' Most of the lowest multiplets fade in less than one period on '+span(fade)+'.':''):'Only one level is available.';
  $('pending').textContent=data.pending||'';
- const head=['Level','Homes','Spheres','Writes','Check A','Speed','Testable multiplets','Present','Lasting','Families','Short-lived false rate','Clock S / L','Charge field'];
- $('levelTable').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+lv.map(l=>'<tr><td>'+l.level+'</td><td class="num">'+number(l.homes)+'</td><td class="num">'+l.spheres+'</td><td>'+Math.min(...l.writes)+'–'+Math.max(...l.writes)+'</td><td class="num">'+l.a_passed+'</td><td class="num">'+f(l.speed,2)+'</td><td class="num">'+l.eligible+'</td><td class="num">'+l.present+'</td><td class="num">'+l.lasting+'</td><td class="num">'+l.families.length+'</td><td class="num">'+(l.short_lived_rate==null?'—':f(100*l.short_lived_rate,1)+'%')+'</td><td class="num">'+l.spindle_clock+' / '+l.loom_clock+'</td><td class="num">'+l.gauss_passed+'</td></tr>').join('')+'</tbody></table>';
+ const head=['Level','Homes','Spheres','Writes','Check A','A controls passing','Speed','Testable multiplets','Present','Lasting','Families','Short-lived false rate','Clock S / L','Charge field'];
+ const ctlA=l=>{const g=data.spheres.filter(s=>s.level===l.level);return g.reduce((t,s)=>t+aCtl(s),0)+' / '+g.reduce((t,s)=>t+aRuns(s),0)};
+ $('levelTable').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+lv.map(l=>'<tr><td>'+l.level+'</td><td class="num">'+number(l.homes)+'</td><td class="num">'+l.spheres+'</td><td>'+Math.min(...l.writes)+'–'+Math.max(...l.writes)+'</td><td class="num">'+l.a_passed+'</td><td class="num">'+ctlA(l)+'</td><td class="num">'+f(l.speed,2)+'</td><td class="num">'+l.eligible+'</td><td class="num">'+l.present+'</td><td class="num">'+l.lasting+'</td><td class="num">'+l.families.length+'</td><td class="num">'+(l.short_lived_rate==null?'—':f(100*l.short_lived_rate,1)+'%')+'</td><td class="num">'+l.spindle_clock+' / '+l.loom_clock+'</td><td class="num">'+l.gauss_passed+'</td></tr>').join('')+'</tbody></table>';
 }
 
 // ------------------------------------------------------------ 04 clock
@@ -241,7 +253,7 @@ async function init(){
  $('seed').onchange=()=>select($('seed').value);
  $('axisUnit').querySelectorAll('button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;linesChart()});
  $('loading').hidden=true;
- findings();speedChart();controlWords();scaleChart();clockChart();records();familyWords();
+ findings();speedChart();controlWords();aControlWords();scaleChart();clockChart();records();familyWords();
  await select(data.default||data.spheres.at(-1).sphere);
  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{speedChart();scaleChart();clockChart();linesChart();defectChart()},150)});
  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -84,7 +84,7 @@ def sphere_summary(rec, loom):
     out['series'] = rec['series']
     # Conditional 3+1D speed of the screen wave (Check A), THERMAL.md formula.
     deg = {int(k): v for k, v in rec.get('degrees', {}).items()}
-    if a.get('passed') and deg.get(0) == 1 and deg.get(1) == 2:
+    if a.get('passed') and not control_a(out) and deg.get(0) == 1 and deg.get(1) == 2:
         th1, th2 = lines[0]['theta'], lines[1]['theta']
         radius, v = conditional_speed(rec['homes'], th1, th2)
         out['conditional_3d'] = dict(shell_radius_periods=radius, speed_light_units=v,
@@ -101,6 +101,11 @@ def median_life(lines):
     n = len(vals)
     m = vals[n//2] if n % 2 else (vals[n//2-1]+vals[n//2])/2
     return None if math.isinf(m) else m
+
+
+def control_a(row):
+    """Check A passes among the shuffled and phase-randomized records; the plan requires none."""
+    return sum(row['controls'].get(name, {}).get('a_passed', 0) for name in ('time_shuffle', 'phase_random'))
 
 
 def level_summary(rows):
@@ -139,9 +144,10 @@ def level_summary(rows):
             lasting_resolved=bool(sl_elig and sum(x.get('total', 0) for x in sl)/sl_elig <= .05),
             writes=[r['writes'] for r in rs],
             a_passed=sum(bool(r['A']['passed']) for r in rs),
-            gain=mean([r['A']['all']['b'] for r in rs if r['A']['passed']]),
+            a_controls_passed=sum(control_a(r) for r in rs),
+            gain=mean([r['A']['all']['b'] for r in rs if r['A']['passed'] and not control_a(r)]),
             stiffness=mean([r['A']['s_mean'] for r in rs]),
-            speed=mean([r['A'].get('speed') for r in rs if r['A']['passed']]),
+            speed=mean([r['A'].get('speed') for r in rs if r['A']['passed'] and not control_a(r)]),
             eligible=sum(r['B']['eligible'] for r in rs),
             present=sum(r['B']['present'] for r in rs),
             memory=sum(r['B']['memory'] for r in rs),
