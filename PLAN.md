@@ -97,3 +97,16 @@ A lasting 2a line may be mapped to a 3+1D mode only as a conditional statement. 
 ## Wording of results
 
 A null excludes one reader on one domain, for example "no line passed B on Levels 0 to 3 under these checks". It never states that Spindle has no particles.
+
+## Amendment of 19 December 2026 · the basis inside a multiplet
+
+This amendment comes from a cross-platform comparison and not from any result. Levels 0 to 3 were first analysed on a Mac (Apple Accelerate). Level 2 was then rerun on the Linux machine that settled the release (OpenBLAS). Both machines returned the same subspace for every multiplet and the same `k`, but different bases inside every multiplet of dimension above one. Checks A, C and D and every singlet agreed to rounding. B3 counts on two spheres and several control tallies did not. Three parts of Check B read the basis inside a multiplet: the per-mode loop-report noise `α_n`, the per-mode reset spread of B3, and the per-mode surrogate draws. On the round mesh the mesh symmetry makes the Euclidean Gram of an irreducible multiplet a multiple of the identity, so no rule that only orders or signs modes can fix its basis. The readings are therefore made independent of it. No record of Levels 4 to 6 had been read when this section was written.
+
+From this amendment on:
+
+* **Basis.** Inside each multiplet the modes are the `M`-orthonormal basis that diagonalises the multiplet's Euclidean Gram `V_gᵀV_g`. The plan's loop-report noise, independent on corners with one variance, then projects to noise that is uncorrelated inside the multiplet, with variance `3α_n`, `α_n = 13/25 · |V_n|²` as before. Every mode of a multiplet shares `k`, `q`, `r`, the stiffness and the detector noise of the electric reports, so the per-mode filter equals the joint filter of the multiplet. Singlets are unchanged.
+* **B3 reset.** The reset state has mean zero and, for every mode of a multiplet, the early filtered spread averaged over the multiplet's modes.
+* **Phase surrogate.** One random phase per frequency and multiplet, shared by all its modes, so the surrogate keeps the cross-spectra inside a multiplet.
+* **Synthetic records.** Every unit normal draw is made on the corners and projected, `u = (√M ⊙ ζ) V` with `ζ` independent standard normals, which gives independent unit normals per mode in any `M`-orthonormal basis. Process noise, the detector noise of the opening and closing reports and the loop-report noise are `u` times `√q`, `√3` and `√(3α_n)`. Draws are taken in blocks of 64 writes, in the order process, opening, loop, closing.
+
+With these four rules a rotation of a multiplet's basis that keeps its Gram diagonal, sign changes included, leaves every reading of Checks A to D unchanged, and it rotates the surrogate draws together with the data. No tie-break is needed, and the controls are the same on every platform up to rounding. The checks, controls, thresholds and decision rules are unchanged. Two tests guard the amendment: random orthogonal rotations of every multiplet leave each record unchanged, and Level 2 gives the same counts on both machines. All levels are rerun under this version, and each record carries its SHA-256.

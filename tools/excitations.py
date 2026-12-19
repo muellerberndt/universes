@@ -67,12 +67,24 @@ def multiplets(k2):
 _MODES = {}
 
 
+def gram_basis(k2, V):
+    """Amendment of 19 Dec 2026: inside each multiplet (constant mode excluded),
+    rotate the M-orthonormal modes to the basis that diagonalises their Euclidean
+    Gram. Works in place and keeps V M-orthonormal."""
+    for g in multiplets(k2[1:]):
+        if len(g) > 1:
+            cols = g+1
+            block = V[:, cols]
+            V[:, cols] = block@np.linalg.eigh(block.T@block)[1]
+    return k2, V
+
+
 def modes(C, M):
     """Mesh modes, cached for the spheres of one level in a single process."""
     key = sha256(C.tobytes()).hexdigest()
     if key not in _MODES:
         _MODES.clear()
-        _MODES[key] = eigh(C.T@C, np.diag(M))
+        _MODES[key] = gram_basis(*eigh(C.T@C, np.diag(M)))
     return _MODES[key]
 
 
@@ -103,10 +115,15 @@ def observe(folder):
     rate = tape['rate']
     z = (2*rate[:, :, 1]-3*rate[:, :, 3])/5
     stiff = ((2/3)*rate[:, :, 0]+1.5*rate[:, :, 2]).mean(axis=1)/5
+    groups = multiplets(k2[1:])
+    group_of = np.empty(len(k), int)
+    for i, g in enumerate(groups):
+        group_of[g] = i
     return dict(
         key=Path(folder).name, info=info, tape=tape, signs=signs, receipts=receipts,
         level=info['level'], homes=n, corners=len(M), seams=C.shape[0], T=T,
-        k=k, groups=multiplets(k2[1:]), alpha=ALPHA*np.einsum('ij,ij->j', V, V),
+        k=k, groups=groups, group_of=group_of, V=V, M=M,
+        alpha=ALPHA*np.einsum('ij,ij->j', V, V),
         O=((tape['lo']+tape['hi'])/2)@P, G=(z*sgn)@V, C=tape['close']@P, J=flux@P,
         x0=np.sqrt(1/3)*(tape['lo'][0]-tape['hi'][0])/2@P,
         s_raw=stiff, s=smooth(stiff), flux=flux, code=code)
@@ -317,6 +334,9 @@ def check_b(d, gain):
         q_best[g], r_best[g] = Q_GRID[i], R_GRID[j]
         fits.append((Q_GRID[i], R_GRID[j]))
     full, states, spread = kalman(d, seff, q_best, r_best, keep=half)
+    for g in groups:
+        # Amendment of 19 Dec 2026: the reset spread of a multiplet is its mean over modes.
+        spread[g] = spread[g].mean(axis=0)
     G, a3 = d['G'], 3*d['alpha']
     theta = 2*np.arcsin(np.minimum(1., np.sqrt(max(s_mean, 0))*k/6))
     seg = np.full(len(k), T, dtype=int)
@@ -372,14 +392,30 @@ def time_shuffle(d, rng):
 
 
 def phase_randomize(d, rng):
+    """One random phase per frequency and multiplet, shared by its modes (amendment of 19 Dec 2026)."""
     e = dict(d)
     f = np.fft.rfft(d['G'], axis=0)
-    phase = np.exp(2j*np.pi*rng.random(f.shape))
+    phase = np.exp(2j*np.pi*rng.random((f.shape[0], len(d['groups']))))
     phase[0] = 1
     if d['T'] % 2 == 0:
         phase[-1] = 1
-    e['G'] = np.fft.irfft(f*phase, n=d['T'], axis=0)
+    e['G'] = np.fft.irfft(f*phase[:, d['group_of']], n=d['T'], axis=0)
     return e
+
+
+DRAW_ROWS = 64
+
+
+def unit_draws(d, rng):
+    """Independent unit normals per mode and write, drawn on the corners and projected:
+    u = (sqrt(M) zeta) V has identity covariance in any M-orthonormal basis, so a
+    rotation of a multiplet rotates the draws with the data (amendment of 19 Dec 2026)."""
+    T, V, root = d['T'], d['V'], np.sqrt(d['M'])
+    out = np.empty((T, V.shape[1]))
+    for start in range(0, T, DRAW_ROWS):
+        rows = min(DRAW_ROWS, T-start)
+        out[start:start+rows] = (rng.normal(size=(rows, len(root)))*root)@V
+    return out
 
 
 def synthetic(d, gain, q, rng, lifetime_periods=None):
@@ -392,17 +428,18 @@ def synthetic(d, gain, q, rng, lifetime_periods=None):
     else:
         theta = 2*np.arcsin(np.minimum(1, np.sqrt(max(seff.mean(), 0))*k/6))
         r = np.exp(-theta/(2*np.pi*lifetime_periods))
+    eta, n_open, n_loop, n_close = (unit_draws(d, rng) for _ in range(4))
     x, p = d['x0'].copy(), np.zeros(len(k))
     O, G, C = (np.empty((T, len(k))) for _ in range(3))
     for t in range(T):
         st = seff[t]
-        eta = rng.normal(size=len(k))*np.sqrt(q)
-        O[t] = p+rng.normal(size=len(k))*np.sqrt(3)
-        force = st*k*x+eta
-        G[t] = force+rng.normal(size=len(k))*np.sqrt(3*d['alpha'])
-        p, x = (r*(p-H*st*k*k*x)+d['J'][t]-H*k*eta,
-                r*((1-H*H*st*k*k)*x+H*p)+H*d['J'][t]-H*H*k*eta)
-        C[t] = p+rng.normal(size=len(k))*np.sqrt(3)
+        et = eta[t]*np.sqrt(q)
+        O[t] = p+n_open[t]*np.sqrt(3)
+        force = st*k*x+et
+        G[t] = force+n_loop[t]*np.sqrt(3*d['alpha'])
+        p, x = (r*(p-H*st*k*k*x)+d['J'][t]-H*k*et,
+                r*((1-H*H*st*k*k)*x+H*p)+H*d['J'][t]-H*H*k*et)
+        C[t] = p+n_close[t]*np.sqrt(3)
     e.update(O=O, G=G, C=C)
     return e
 
