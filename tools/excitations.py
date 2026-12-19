@@ -643,6 +643,10 @@ def run_sphere(folder, law, controls=4, positives=2, field=True, loom_root=None,
         stage('checks A and B')
         record['D'] = check_d(d)
         stage('check D')
+        # The controls read the projected records only, so the delivered tape,
+        # transfers and load codes are released before the control records are drawn.
+        for name in ('tape', 'flux', 'code', 'signs'):
+            d.pop(name)
         # The checks draw nothing from rng, so the control records are drawn first,
         # in the order time shuffle, phases (per control), then positive, short-lived.
         rng = np.random.default_rng([record['seed'], 783])
