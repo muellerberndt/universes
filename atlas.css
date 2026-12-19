@@ -112,8 +112,6 @@ td button{border:none;color:var(--teal);text-decoration:underline;text-underline
 .ratio strong{text-align:right;font-weight:500}
 #trend{margin:24px 0}
 #trend p{font-size:13px;color:var(--slate)}
-#wave{border-radius:13px;background:var(--navy);padding:18px 18px 12px}
-#wave svg{display:block;width:100%;min-height:160px}#wave p{color:#cee2e8;font:12px/1.6 var(--mono);margin:0}
 .key{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 13px}
 .twocol{grid-template-columns:repeat(2,1fr);margin:32px 0 0}
 .empty{position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;color:var(--slate);background:#f7faf9}
@@ -132,6 +130,23 @@ footer .wrap{padding:30px 0 42px;font-size:14px;flex-wrap:wrap}footer span{margi
 .lead{display:block;padding:18px 0 27px}.sky{max-width:370px;margin:auto}#globe{width:min(100%,320px);margin:auto}.intro{padding:12px 0 0}.eyebrow{font-size:10px;letter-spacing:1.3px}h1{font-size:clamp(44px,11.9vw,68px);margin:15px 0 18px}
 .intro p{margin-bottom:18px}.metrics{margin:20px 0 0;padding-top:12px}.metrics strong{font-size:22px}
 .selector{display:grid;grid-template-columns:1fr auto;gap:5px}.selector label:nth-of-type(2){grid-column:2;grid-row:1}.selector button{width:clamp(31px,9vw,39px);height:36px}.selector select{height:36px}#levels{margin-right:0}
-section.wrap{padding:44px 0}.heading{display:block}.seg{width:max-content}#readout{grid-template-columns:1fr 1fr;gap:14px}#readout b{font-size:18px}.halves,.twocol{display:block}.twocol h3{margin-top:24px}.instrument{padding:15px 11px}.pole small{font-size:11px}.bar{font-size:11px}.ratio{grid-template-columns:24px 1fr 126px}.ratio strong{font-size:12px}#lines{height:170px;margin:15px 3px 40px}#lines .axis{font-size:9px}#lines .pole{width:19%}#wave{padding:13px 5px}#wave p{padding-left:8px}.plain{padding:20px}summary{font-size:15px}
+section.wrap{padding:44px 0}.heading{display:block}.seg{width:max-content}#readout{grid-template-columns:1fr 1fr;gap:14px}#readout b{font-size:18px}.halves,.twocol{display:block}.twocol h3{margin-top:24px}.instrument{padding:15px 11px}.pole small{font-size:11px}.bar{font-size:11px}.ratio{grid-template-columns:24px 1fr 126px}.ratio strong{font-size:12px}#lines{height:170px;margin:15px 3px 40px}#lines .axis{font-size:9px}#lines .pole{width:19%}.plain{padding:20px}summary{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Spindle excitation series */
+h1.long{font-size:clamp(38px,4.3vw,58px);line-height:1.06;letter-spacing:-.04em}
+.status{padding:0 0 34px}.status p{margin:0;padding:18px 22px;border:1px solid #2a4556;border-radius:12px;color:#bfd1da;font-size:15px;max-width:none;background:#0b1e2f}
+.status strong{color:#eef6f6;font-weight:500}
+.findings dt small{display:block;font:12px var(--mono);color:var(--slate);margin-top:6px}
+.chart{position:relative;margin:4px 0 6px}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:11px var(--mono);fill:#526673}.chart .lab{font:12px "Helvetica Neue",Arial,sans-serif;fill:#102334}
+.chart .hit{fill:transparent;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:12px var(--mono);color:var(--slate);margin:4px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.ring{background:#fff!important;box-shadow:inset 0 0 0 2px var(--c)}
+.instrument.flat{margin:10px 0 16px}
+#tip{position:fixed;z-index:5;pointer-events:none;max-width:280px;padding:9px 11px;border-radius:8px;background:#071423;color:#eef6f6;font:12px/1.5 var(--mono);box-shadow:0 4px 18px #07142355}
+#tip b{color:#74e6d7;font-weight:500}
+.mark{display:inline-block;min-width:1.4em;text-align:center;font:12px var(--mono)}
+.mark.yes{color:#00695f}.mark.no{color:#9aa9b1}
+td.num{text-align:right;padding-right:18px}

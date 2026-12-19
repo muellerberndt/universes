@@ -1,4 +1,4 @@
-// Orthographic view of the received Arc triangles. Only the camera moves.
+// Orthographic view of the received triangles and settled loads. Only the camera moves.
 (() => {
   const views = new WeakMap();
   const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
@@ -10,7 +10,7 @@
 
   window.drawGlobe = function (canvas, mesh, color = '#6fe7e3') {
     views.get(canvas)?.();
-    const {xyz, faces, loads, source, home = 0} = mesh;
+    const {xyz, faces, loads, source, home = 0, marker = true} = mesh;
     const ctx = canvas.getContext('2d');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const controls = new AbortController();
@@ -130,7 +130,7 @@
       ctx.strokeStyle = '#a4f8f2a8'; ctx.lineWidth = scale; ctx.stroke(rim);
 
       const [x,y,z] = points[source];
-      if (z > 0) {
+      if (marker && z > 0) {
         ctx.save(); ctx.translate(x,y); ctx.scale(scale,scale);
         ctx.globalAlpha = Math.min(1,8*z);
         glow(0,0,36,[[0,'#ffdb8a'],[.21,'#ffa73899'],[1,'#ff963000']]);

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unison Arc · Small universes</title>
-<meta name="description" content="Compare 20 paired Unison Arc simulations with and without an opening pulse. Explore observer records, tests of motion and stability, and a conditional 3+1D scalar spectrum.">
+<title>Unison Spindle · What lasts in a small universe</title>
+<meta name="description" content="Settled Unison Spindle spheres from Level 1 upward. What lasts in the records observers keep, and how it changes with the size of the universe.">
 <meta name="theme-color" content="#071423">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="atlas.css">
@@ -15,121 +15,132 @@
 <header>
 <div class="wrap top">
 <a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="7" ry="15" transform="rotate(36 18 18)"/><path d="M4 13Q18 23 32 23"/><circle fill="#ffb46c" stroke="none" cx="28" cy="7" r="3"/></svg>Small universes</a>
-<nav><a href="#stability">Stability</a><a href="#spectrum">Spectrum</a><a href="#scale">Trends</a><a href="#observer">Observer</a><a href="#records">Records</a></nav>
-<a class="ext" href="https://floatingpragma.ai/experiments/lss202-data.html#data-arc">Data archive ↗</a>
+<nav><a href="#wave">Wave</a><a href="#lines-section">Lines</a><a href="#sizes">Sizes</a><a href="#clock">Clock</a><a href="#charges">Charges</a><a href="#records">Data</a></nav>
+<a class="ext" href="https://floatingpragma.ai/experiments/lss202-data.html#data-spindle">Data archive ↗</a>
 </div>
 </header>
 <main id="top">
 <div class="night">
 <div class="wrap lead">
 <div class="intro">
-<div class="eyebrow mint">Observer Patch Holography &nbsp; / &nbsp; Unison Arc</div>
-<h1>The spectrum of<br>a <i>small universe</i></h1>
-<p>We let 20 spheres settle twice, with and without an opening pulse. Observers could predict later oscillations. They have yet to identify a stable particle.</p>
-<div class="selector"><label>Sphere level</label><div id="levels" role="group" aria-label="Sphere level"></div><label for="seed">Seed</label><select id="seed" aria-label="Run seed"></select></div>
+<div class="eyebrow mint">Observer Patch Holography &nbsp; / &nbsp; Unison Spindle</div>
+<h1 class="long">What lasts in what observers record, and how it changes with the <i>size of the universe</i></h1>
+<p>Each small universe is a sphere of triangular homes. A repair law moves loads between neighbours until the sphere settles. Every home keeps records of what it measured. After the records are delivered, home 0 and the last home hold the same history. Everything on this page is computed from those records.</p>
+<p>We ask one question at every size: which patterns in those records last?</p>
+<div class="selector"><label>Sphere level</label><div id="levels" role="group" aria-label="Sphere level"></div><label for="seed">Seed</label><select id="seed" aria-label="Settled sphere"></select></div>
 <p id="loading" role="status">Reading observer records…</p>
-<noscript><p>For interactive results, enable JavaScript. <a href="spectra.csv">Download the full line table</a>.</p></noscript>
+<noscript><p>For interactive results, enable JavaScript. <a href="excitations.json">Download every result</a>.</p></noscript>
 <div class="metrics" id="metrics" aria-live="polite"></div>
 </div>
 <figure class="sky">
-<canvas width="520" height="520" id="globe" aria-label="Rotate the settled screen by dragging or using arrow keys"></canvas>
-<figcaption><b></b> Observer 0 <span>·</span> Drag to rotate <span>·</span> Double-click to reset</figcaption>
-</figure>
-</div></div>
-<div class="paper"><section class="wrap" id="stability" aria-labelledby="stableTitle">
-<div class="eyebrow"><span>01</span> Without an opening pulse</div>
-<h2 id="stableTitle">What lasts on its own?</h2>
-<p class="copy">Home 0 and the last home agreed on the active records in each settlement. Switching off the pulse leaves the load transfers, meter noise and recoil. The tests below combine eligible runs across seeds.</p>
-<div class="stability-grid">
-<dl class="findings">
-<div><dt><b>38</b> / 41</dt><dd><strong>Oscillations predicted.</strong> A fit to the first half beat four alternatives in both detectors and both later windows. The noisy Arc model already predicts 37.04 passes on average.</dd></div>
-<div><dt><b>0</b> / 34</dt><dd><strong>Stable combinations.</strong> The input forecasts passed for 23 combinations. None also kept the combined phase and amplitude pattern within 25% of its initial value in both windows.</dd></div>
-<div><dt><b>0</b> / 26</dt><dd><strong>Moving signals confirmed.</strong> At Level 3, no selected path passed all the checks for a localized signal continuing in motion, even after correcting for the screen geometry.</dd></div>
-</dl>
-<figure class="growth" aria-labelledby="growthTitle">
-<a class="eyebrow mint" href="https://floatingpragma.ai/experiments/lss202-data.html#arc-unforced-L4-1805">Level 4 &nbsp; / &nbsp; Seed 1805 ↗</a>
-<h3 id="growthTitle">The closest match grew stronger</h3>
-<p>Orison (2, 2) kept the closest alignment in direction and phase. Its amplitude more than quadrupled.</p>
-<div class="growthRow growthLabels"><span>Writes</span><span>Amplitude</span><span>Cosine</span></div>
-<div class="growthRow"><span>1–319</span><span><i style="width:20%"></i>1.00×</span><span>1.000</span></div>
-<div class="growthRow"><span>320–479</span><span><i style="width:66.82%"></i>3.34×</span><span>0.846</span></div>
-<div class="growthRow"><span>480–638</span><span><i style="width:93.13%"></i>4.66×</span><span>0.932</span></div>
-<figcaption>A cosine of 1 means perfect alignment with the first window. In 140 of 199 repeats of the full search on the noisy model, the best match equalled or exceeded the observed minimum cosine of 0.846.</figcaption>
+<canvas width="520" height="520" id="globe" aria-label="Settled loads on the selected sphere. Rotate by dragging or with the arrow keys"></canvas>
+<figcaption><b></b> Home 0 <span>·</span> Bright: load 2 <span>·</span> Dark: load 0 <span>·</span> Drag to rotate</figcaption>
 </figure>
 </div>
-<div class="instrument strengths">
-<div class="heading"><h3>Estimated line strengths without a pulse</h3>
-<div class="seg" id="strengthLevels" role="group" aria-label="Level for the four-run strength estimate" hidden><button data-level="3" aria-pressed="false">Level 3</button><button data-level="4" aria-pressed="true">Level 4</button></div></div>
-<p class="note">The same bearing at a proposed latitude of 30°. Each point combines four runs. The horizontal interval spans one instrument standard deviation on each side.</p>
-<div id="strengthChart" aria-live="polite"><a href="fluctuation.json">Open the strength estimates</a></div>
-<p class="note">These relative strengths depend on the supplied round screen and angular modes, the noise subtraction and Gaussian pairing (Wick’s rule). The families share inputs. The signed fluctuation estimates also assume canonical operator ordering. The intervals omit uncertainty in the field interpretation.</p>
+<div class="wrap status"><p><strong>Unison Spindle is the reference candidate for the repair law of Observer Patch Holography, and Unison Loom is its control; the two differ only in the free turn of each home's five-level clock hand.</strong> The final law, the one that unifies the theory and discharges all premises, has not been found.</p></div>
 </div>
-<details><summary>How the tests could fail</summary>
-<p>The screen model supplies the mode shapes and frequencies. The first half of each record sets phase and amplitude. Each later window must cover at least one cycle. The forecast competes against zero, a constant, the fitted motion played backwards and a 25% faster oscillation.</p>
-<p>The stability test compares each combined angular pattern with its first-half fit. Its error is the norm of the complex difference divided by the original norm. Adding a strong coherent signal to copies of the records gave 34 passes out of 34. Reversing its sign halfway through gave zero passes. The signed input forecasts caught the reversal. The even products alone passed all 34 reversed copies.</p>
-<p>Homes 0 and 1,279 selected a path from the first 16 writes of each 32-write window. The remaining 16 tested the prediction against stopping, a fixed centre and turning back. Other speeds and shapes remain open. The search for a law that yields a stable, moving particle continues.</p>
-<div class="evidence"><a href="coherence.json">Forecasts</a><a href="continuity.json">Phase and amplitude</a><a href="packet.json">Motion</a><a href="matched.json">Geometry controls</a></div>
-</details>
-<div class="evidence"><a href="https://floatingpragma.ai/experiments/lss202-data.html#arc-unforced">No-pulse records ↗</a><a href="fluctuation.json">Strength estimates</a><a href="#spectrum">Compare the pulse runs ↓</a></div>
+
+<div class="paper"><section class="wrap" id="summary" aria-labelledby="summaryTitle">
+<div class="eyebrow"><span>00</span> The short answer</div>
+<h2 id="summaryTitle">A wave, a clock and moving charges</h2>
+<dl class="findings" id="findings"></dl>
+<p class="note">Labels: <b>1</b> is the substrate, the loads on the screen. Cells and defects are not particles. <b>2a</b> is the observers' effective field on the two-dimensional screen. <b>2b</b> is what homes agree on and any 3+1D geometry built from it. No result is carried from one label to another.</p>
 </section></div>
-<section class="wrap" id="spectrum">
-<div class="eyebrow"><span>02</span> With a pulse · conditional 3+1D reconstruction</div>
-<div class="heading"><h2>Five families of lines</h2><div class="seg" id="units" role="group" aria-label="Spectral axis"><button data-u="hz" aria-pressed="true">Frequency · Hz</button><button data-u="joules" aria-pressed="false">Energy · J</button></div></div>
-<p class="copy">Thirteen pulse runs supported a spectral fit. Of 26 angular profiles long enough for a persistence test, 25 passed. One response lasted through 43 observed cycles. The five names group predicted resonances of one scalar field. <a href="persistence.json">Check the driven responses ↗</a></p>
+
+<section class="wrap" id="wave" aria-labelledby="waveTitle">
+<div class="eyebrow"><span>01</span> 2a · Check A</div>
+<h2 id="waveTitle">The screen carries a wave</h2>
+<p class="copy">Each home's loop meter reads how the links around a corner twist. The electric meters read the field on each seam. If the screen holds a wave, the change in the loop reading follows the electric reading, as Faraday's law says. The strength of that link sets the wave's speed. The law predicts it from a third reading, the average real part of the loop traces. That prediction has no free parameter.</p>
 <div class="instrument">
-<div class="bar"><strong id="runTitle"></strong><span id="lineCount"></span></div>
-<div id="lines"></div>
-<div id="readout" aria-live="polite"></div>
+<div class="bar"><strong>Wave speed by sphere</strong><span>Units of the bare law's speed · ±1 standard error</span></div>
+<div id="speedChart" class="chart"></div>
+<p class="note" id="speedNote"></p>
 </div>
-<div class="note" id="bandNote"></div>
-<details id="componentDetails"><summary>Inspect the component frequencies and rejected fits</summary><div id="components" class="scroll"></div></details>
+<details><summary>How Check A could fail</summary>
+<p>For every mesh mode the observer compares the change of the loop report from one write to the next with the electric field in between. The closing report is the regressor. The next opening report measures the same field with independent noise and serves as its instrument. The gain is 1 if the loop traces respond as their measured average predicts.</p>
+<p>The gain is fitted on the first half of the writes and checked on the second half. A pass needs at least 16 writes, a held gain above 5 standard errors and agreement of the two halves within 3. Shuffling the order of the writes, or randomizing the phases of the loop reports, must make it fail. It does on every sphere listed below.</p>
+</details>
 </section>
-<div class="paper"><section id="scale" class="wrap">
-<div class="eyebrow"><span>03</span> Particle search</div>
-<h2>Does a line keep its energy?</h2>
+
+<div class="paper"><section class="wrap" id="lines-section" aria-labelledby="linesTitle">
+<div class="eyebrow"><span>02</span> 2a · Check B</div>
+<div class="heading"><h2 id="linesTitle">Do the waves last?</h2><div class="seg" id="axisUnit" role="group" aria-label="Frequency axis"><button data-u="theta" aria-pressed="true">Per write</button><button data-u="hz" aria-pressed="false">Hz</button></div></div>
+<p class="copy">A wave on a round screen rings in fixed patterns, its normal modes. Each mode has a frequency. The repair keeps kicking the modes while loads move. A mode lasts if what the observers learned about it early still predicts its loop reports one full period later, with nothing but the recorded load moves as new input.</p>
+<div class="instrument">
+<div class="bar"><strong id="linesBar"></strong><span id="linesCount"></span></div>
+<div id="linesChart" class="chart"></div>
+<div class="legend" id="linesLegend"></div>
+<p class="note" id="linesNote"></p>
+</div>
+<details><summary>Every mode of this sphere</summary><div id="linesTable" class="scroll"></div></details>
+<details><summary>How Check B could fail</summary>
+<p>Each multiplet of modes gets a small oscillator model: the measured stiffness, the recorded load moves, an unknown amount of extra noise and a damping time. Those two unknowns are fitted on the first half of the writes. Three tests then run on the second half. <b>B1</b>: the model predicts the loop reports better than silence and better than repeating the last value, by a likelihood ratio of 20. <b>B2</b>: the fitted damping time is at least one period. <b>B3</b>: a forecast from the state learned before, one period ahead, beats the same forecast from a forgotten state by a likelihood ratio of 20.</p>
+<p>Every control keeps the real record's model. Shuffled writes and randomized loop phases must give no lasting line. Synthetic lines that never decay show how often the test finds a real lasting line. Synthetic lines that decay in half a period show how often it is fooled. <span id="controlWords"></span></p>
+</details>
+</section></div>
+
+<section class="wrap" id="sizes" aria-labelledby="sizesTitle">
+<div class="eyebrow"><span>03</span> Size series</div>
+<h2 id="sizesTitle">How the spectrum changes with size</h2>
+<p class="copy">Doubling the level doubles the number of homes across the sphere. A gapless wave then halves its lowest frequencies. A frequency that stays put as the sphere grows would point to a gap, the field signature of a mass.</p>
 <div class="halves"><div>
-<p class="copy">A fixed rest energy would leave a common positive term after allowing for the size of the sphere. The lowest line, Luma, follows the inverse size of the sphere instead. Doubling the optical radius nearly doubles its period.</p>
-<div id="trend"></div>
+<div class="instrument flat">
+<div class="bar"><strong>Lowest modes · frequency × 2<sup>L</sup></strong><span>Mean over spheres</span></div>
+<div id="scaleChart" class="chart"></div>
 </div>
-<div class="plain">
-<h3>What the measurements support</h3>
-<p id="trendWords"></p>
-<p>The 3+1D description combines measured frequencies in pairs and quartets. A single recorded wave can contribute to several different lines. Counting them as separate species would overstate the evidence.</p>
-<a href="spectra.csv" download>Download every component in SI units ↓</a>
-</div></div>
-<details><summary>How we tested a common rest energy</summary>
-<p>For a conformally coupled scalar on the optical cylinder, a candidate extra contribution to squared energy has the form E² = A²(n+1)² + E₀². Compare the square-channel pairs (0,0) and (1,1), at n = 0 and 2. The inferred intercept is (9E₀₀² − E₁₁²)/8. We kept its sign and repeated the fit with the other detector. <span id="gap"></span> A negative value can reflect lattice dispersion or fit error. It does not imply imaginary mass. Species identification would also need independent measurements of motion, spin, charge and interactions.</p>
-<a href="controls.json">Independent fits and controls ↗</a>
-</details></section></div>
-<section class="wrap" id="observer">
-<div class="eyebrow"><span>04</span> From the inbox</div>
-<div class="heading"><h2>What observer 0 recorded</h2><select id="channel" aria-label="Readout"><option value="rate">Rate detector</option><option value="close">Closing pin</option></select></div>
-<p class="copy">The observer sends one impulse at its first active write. Each trace below is the uniform angular projection of reports that reached that observer. The fit uses the first part of the record. The remaining measurements test the prediction.</p>
-<div id="wave"></div><div id="waveStats" class="note"></div>
-<div class="twocol"><div><h3>One shared history</h3><p id="digest"></p></div>
-<div><h3>Control with shuffled time</h3><p id="shuffle"></p></div></div>
+</div>
+<div class="plain"><h3>What the sizes show so far</h3><p id="scaleWords"></p><p id="pending"></p></div></div>
+<div id="levelTable" class="scroll"></div>
 </section>
-<div class="paper"><section id="records" class="wrap">
-<div class="eyebrow"><span>05</span> Data and calibration</div>
-<h2>Replay the settlements</h2>
-<p class="copy">Each of the 20 pulse runs on AWS has a <a href="https://floatingpragma.ai/experiments/lss202-data.html#arc-unforced">local no-pulse counterpart</a> with the same load history. The pair shares random inputs. Select a pulse run below to see its spectrum. A blank frequency means the record was too short or the measurement checks failed.</p>
+
+<div class="paper"><section class="wrap" id="clock" aria-labelledby="clockTitle">
+<div class="eyebrow"><span>04</span> 2a · Check C · Spindle and Loom differ here</div>
+<h2 id="clockTitle">The clock in every home</h2>
+<p class="copy">Each home carries a five-level hand that turns once per write. Spindle turns it at two angles, π/6 and (3+√5)/2 × π/6 per write. Loom turns it at one. The homes record a sign whenever a load moves. From those signs alone, an observer can fit the two angles.</p>
+<div class="instrument">
+<div class="bar"><strong>Fitted hand angles · radians per write</strong><span>Dashed: the Spindle law</span></div>
+<div id="clockChart" class="chart"></div>
+<div class="legend" id="clockLegend"></div>
+<p class="note" id="clockNote"></p>
+</div>
+<p class="note">The angles are written into the law. A pass shows that observers can read them from signs at that size. It is no derived particle property.</p>
+</section></div>
+
+<section class="wrap" id="charges" aria-labelledby="chargesTitle">
+<div class="eyebrow"><span>05</span> 1 and 2a · Check D</div>
+<h2 id="chargesTitle">Moving charges and their field</h2>
+<p class="copy">Homes start with load 0, 1 or 2. A home with load 0 or 2 is a defect on the screen. The repair moves loads one step at a time until no 0 meets a 2. Defects are cells of the substrate, not particles. The electric field the observers read keeps a record of every move: summed around a home, it equals how much load that home gained or lost.</p>
+<div class="halves"><div>
+<div class="instrument flat">
+<div class="bar"><strong id="defectBar"></strong><span>Label 1 · from the shared load records</span></div>
+<div id="defectChart" class="chart"></div>
+<div class="legend" id="defectLegend"></div>
+</div></div>
+<div class="plain"><h3>What the field remembers</h3><p id="gaussWords"></p></div></div>
+</section>
+
+<div class="paper"><section id="records" class="wrap" aria-labelledby="recordsTitle">
+<div class="eyebrow"><span>06</span> Data and method</div>
+<h2 id="recordsTitle">Replay every number</h2>
+<p class="copy">The analysis plan was frozen before the larger spheres were read. Each settled sphere below links its result file. The raw records are on the <a href="https://floatingpragma.ai/experiments/lss202-data.html#data-spindle">Spindle data page</a>. The law and its other readers are in the <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle">law folder</a>.</p>
 <div id="runs" class="scroll"></div>
-<details><summary>How the 3+1D field was reconstructed</summary>
-<p>The repair operates on a round two-dimensional screen. Two receivers independently rebuild the same active history. On each, the detector series comes from delivered packets with the same origin and event identities. Observer 0 uses the recorded pulse and the first five angular patterns of the rate and closing pin. A free-frequency sinusoid is fitted to each detector separately. No catalogued particle frequencies enter.</p>
-<p>Under the ordered quiet Gaussian interpretation, the square channel α gives the value of a conformal scalar at the equator. The fourth-power channel β gives its normal derivative. The assumed round metric and regular latitude profiles extend these to the three-sphere. We display the same-direction spectral weights at a proposed latitude of 30°. Frequencies are sums of measured phase advances. The heights depend on the continuation. There is no detector at the predicted depth.</p>
-<p>The optical cylinder also admits a de Sitter description with a proposed common clock and gain. At dimensionless proper time T a local instantaneous frequency scales by 1/cosh(T) relative to the reference epoch. The data here leave that gain and physical curvature undecided. These spectra are local reference values, without a measured expansion rate.</p>
+<details><summary>Which records enter</summary>
+<p>Every reading comes from the records home 0 holds after delivery. The same reader checks that the last home reconstructs the same active history, and both digests are listed in each result file. Only spheres the law's own repair settled enter. On the same booking, Spindle and Loom produce identical load, loop and electric records; only the hand signs differ. Checks A, B and D therefore run once and hold for both laws. Check C runs on both.</p>
+<p>Modes come from the law's own mesh: the oriented loops around each corner. The round chart is used only to name the two lowest multiplets as degrees 1 and 2.</p>
 </details>
-<details><summary>Clock, units and resolution</summary>
-<p>For these tables we assign one active write of the named observer one Planck time, 5.391247 × 10⁻⁴⁴ s. Delivery and sealing do not add active time. This supplied SI convention fixes reference units. It does not calibrate every later step of a nonlinear modular clock. At the reference epoch a phase advance θ per write gives f = θ/(2πtₚ), energy hf and mass equivalent hf/c². The equivalent mass is an energy conversion, with no claim of rest mass.</p>
-<p>A run of N active writes has Fourier bin spacing 1/(Ntₚ). A sinusoidal model can estimate a frequency from a partial cycle under its waveform assumptions. Closely spaced sums remain predictions even if their separation is below that spacing. Fit errors and detector swaps are diagnostics, not confidence intervals.</p>
-<a href="https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=45">NIST · CODATA physical constants ↗</a>
+<details><summary>Clock and SI units</summary>
+<p>Frequencies are counted per active write of the named observer. For SI values we assign one Planck time, 5.391247 × 10⁻⁴⁴ s, to each active write. Delivery and sealing add no elapsed time. A line at θ radians per write then has frequency θ/(2π t<sub>P</sub>) and energy h times that frequency. This convention is supplied, not measured.</p>
 </details>
-<details><summary>Which tests can reject a line?</summary>
-<p>At least 12 training writes and eight later writes are required. Both detectors must give positive weights, training and held relative errors no greater than 5%, a phase span of at least 0.3 radians during training and agreement within 2% in frequency and 10% in power. Sums must remain below the sampling limit. These are practical screens. Each entry reports its failures.</p>
-<p>The independent control estimates frequencies directly from the recorded time profiles without reading the fitted frequencies or the chart radius. It repeats the timing checks with the training and held windows shuffled separately. It omits the separate power-normalization check.</p>
+<details><summary>Toward 3+1D, conditionally</summary>
+<p id="conditional"></p>
+<p>Spindle has not achieved a holographic decoding of the screen into three-dimensional space. Until it does, a catalogue of 3+1D excitations awaits that decoding.</p>
+</details>
+<details><summary>Plan and code</summary>
+<p>The frozen <a href="PLAN.md">analysis plan</a> fixes every threshold. The <a href="tools/excitations.py">analysis</a> and the <a href="tools/build_site.py">site builder</a> run from this repository next to the theory repository. Each result file carries the SHA-256 of the plan it follows.</p>
 </details>
 </section></div>
 </main>
-<footer><div class="wrap"><span>Unison Arc &nbsp; / &nbsp; 18 December 2026</span><a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen/spectra">Code and reproduction ↗</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/unison/round_screen/BULK.md">Field construction ↗</a><a href="https://floatingpragma.ai/experiments/lss202-data.html">Simulation archive ↗</a></div></footer>
+<div id="tip" role="tooltip" hidden></div>
+<footer><div class="wrap"><span>Unison Spindle &nbsp; / &nbsp; 19 December 2026</span><a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle">Law folder ↗</a><a href="https://floatingpragma.ai/experiments/lss202-data.html#data-spindle">Spindle data ↗</a><a href="PLAN.md">Analysis plan ↗</a></div></footer>
 </body>
 </html>

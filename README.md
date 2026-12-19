@@ -1,19 +1,35 @@
-# Small universes · Unison Arc
+# Small universes · Unison Spindle
 
-[Explore the atlas](https://universes.floatingpragma.ai/) · [Download actual recordings](https://floatingpragma.ai/experiments/lss202-data.html#data-arc) · [Replay the measurements](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen/spectra)
+[Explore the site](https://universes.floatingpragma.ai/) · [Download the settled records](https://floatingpragma.ai/experiments/lss202-data.html#data-spindle) · [Law folder](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle) · [Frozen analysis plan](PLAN.md)
 
-Each of 20 initial configurations settled twice. The AWS runs open with a pulse. The [local comparisons](https://floatingpragma.ai/experiments/lss202-data.html#arc-unforced) omit the pulse and share the original load history and random inputs. Observer 0 and the last home compare active journals after delivery. The 40 records form 20 matched pairs.
+Unison Spindle is the reference candidate for the repair law of Observer Patch Holography, and Unison Loom is its control; the two differ only in the free turn of each home's five-level clock hand. The final law, the one that unifies the theory and discharges all premises, has not been found.
 
-## [What lasts without a pulse?](https://universes.floatingpragma.ai/#stability)
+## What this site asks
 
-* [Mode forecasts](coherence.json) passed 38 of 41 checks, close to the noisy model’s expectation of 37.04. In [34 combinations](continuity.json), 23 passed the input forecasts. None also preserved the complex angular pattern within 25% in both later windows.
-* [Motion tests](packet.json) at Level 3 found no path passing all controls in 26 windows. [Geometry corrections](matched.json) changed which places stood out and left that conclusion unchanged.
-* The Level 3 and 4 [strength estimates](fluctuation.json) pool four no-pulse settlements each. The intervals use one standard deviation predicted by the finite instrument. The inference depends on the supplied angular modes, meter calibration, Gaussian pairing and a proposed field continuation to latitude 30°.
+What lasts in what observers record, and how does it change with the size of the universe? Every number is computed from the records home 0 holds after delivery. The same reader checks that the last home reconstructs the same active history. Only spheres that the law's own repair settled enter.
 
-## With an opening pulse
+Four checks, each with a level label:
 
-Thirteen histories support a spectral fit. Of 26 angular responses long enough to test, [25 persisted](persistence.json) under the specified frequency and amplitude checks. The five names label resonance groups in a conditional 3+1D scalar description. The search for a law yielding stable, moving particle species remains open.
+* **A · 2a.** Does the screen carry a wave, and how fast is it? The change of the loop reports follows the electric reports with a gain set by the measured average loop trace.
+* **B · 2a.** Do the wave's normal modes last? A mode lasts if a forecast from what observers learned earlier still predicts its loop reports a full period later.
+* **C · 2a.** Can observers read the hand clock from their signs? This is where Spindle and Loom differ.
+* **D · 1 and 2a.** Defects on the screen and the electric field that records every load move.
 
-The pulse selector defaults to Level 3, seed 1804. The separate strength plot defaults to Level 4. The globe uses the delivered triangles and settled loads. SI values assume one Planck time per active write. Local delivery and seal versions carry no extra elapsed time.
+Label 1 is the substrate: loads and defects on the screen, which are not particles. Label 2a is the observers' effective field on the two-dimensional screen. Label 2b is what homes agree on and any 3+1D geometry built from it. A 3+1D reading is given only as a conditional statement with its supplied pieces named.
 
-Serve this directory using any local static web server. Source projections and receipts are in records/, with calibration in data.json, screen meshes in spheres.json and individual components in particles.json and spectra.csv. The independent frequency and shuffle checks are in controls.json.
+## Reproduce
+
+Clone the theory repository next to this one, or set `OPH_THEORY` to its path. Use its Python environment.
+
+~~~sh
+python tools/excitations.py PATH/L2-6093 [more sphere folders] --law spindle --out records/spindle
+python tools/excitations.py PATH_TO_LOOM/L2-6093 [...] --law loom --clock-only --out records/loom
+python tools/build_site.py --roots PATH PATH_TO_LOOM
+python -m http.server
+~~~
+
+`records/spindle/` and `records/loom/` hold one result file per sphere with the receipts of both receiving homes and the SHA-256 of every input file. `excitations.json` collects them for the page. `spheres.json` holds the delivered triangles and settled loads for the globe. The round chart used for the globe and for naming the two lowest mode multiplets is a supplied piece.
+
+SI values assume one Planck time per active write. Delivery and seal versions carry no elapsed time.
+
+The previous Unison Arc atlas is in the git history.
