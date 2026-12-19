@@ -169,3 +169,18 @@ ul.analysis{margin:.8rem 0 .3rem}
   .laws a{font-size:.76rem}
   .interval label{min-width:0}
 }
+.finding{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem}
+.finding strong{font-weight:550;font-size:.94rem}
+.finding h2{margin-right:.35rem}
+#consensus,#counts{color:var(--sub);font-size:.9rem}
+#tracks{margin-bottom:.85rem}
+#tracks h3{margin-top:.75rem}
+#time{margin-top:.45rem}
+#time:not([open]) summary{margin-bottom:0}
+#timeLine{margin-bottom:.7rem}
+#groups[open] summary{margin-bottom:.6rem}
+button.info{display:inline-grid;place-content:center;min-height:0;width:1.22rem;height:1.22rem;padding:0;color:var(--sub);background:none;border-radius:50%;font:italic 600 .77rem/1 Georgia,serif;vertical-align:middle}
+button.info:hover,button.info:focus-visible,button.info[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
+#explain{position:fixed;z-index:45;max-width:min(21rem,calc(100vw - 1.5rem));padding:.7rem .85rem;background:#102528;border:1px solid var(--line2);border-radius:.4rem;color:var(--ink);font-size:.88rem;box-shadow:0 .4rem 1.5rem #0008}
+#compare .grid3{margin-bottom:.85rem}
+@media(max-width:600px){.finding h2{width:100%}#hands tbody th{white-space:nowrap}}

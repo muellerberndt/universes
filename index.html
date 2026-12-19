@@ -8,10 +8,12 @@
 <meta name="description" content="A particle catalogue for two spatial dimensions. Compare what two observers can detect, how long it lasts and the clock used to time it.">
 <link rel="canonical" href="https://universes.floatingpragma.ai/">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="motion.css?v=4">
+<script defer src="motion.js?v=4"></script>
 <script defer src="laws.js"></script>
-<script defer src="readings.js?v=3"></script>
-<script defer src="catalogue.js?v=3"></script>
+<script defer src="readings.js?v=4"></script>
+<script defer src="catalogue.js?v=4"></script>
 </head>
 <body data-view="surface">
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
@@ -35,13 +37,17 @@
 <a class="record" id="record">Sphere record ↗</a>
 </div>
 <div class="panel-body" id="reading" hidden>
+<div class="finding">
 <h2>Particle catalogue</h2>
-<p class="result" id="result"></p>
+<strong id="result"></strong> <button type="button" class="info" aria-label="Particle criterion" data-info="A stable species needs a lasting, shared signal with independently measured energies at different surface momenta. The coloured paths show finite charge tests.">i</button>
+</div>
 <p class="summary" id="consensus"></p>
-<p class="note" id="timeLine"></p>
+<section id="motion" aria-label="Observer map" hidden></section>
+<div id="tracks"></div>
 <p class="note" id="lawDifference"></p>
 <details class="checks prose" id="time">
-<summary>Compare clocks and calibrate time</summary>
+<summary>Clock comparison</summary>
+<p class="note" id="timeLine"></p>
 <div id="hands"></div>
 <p class="note" id="signs"></p>
 <p class="note" id="control"></p>
@@ -53,33 +59,33 @@
 </div>
 <p class="note">The surface has two spatial coordinates. Its time coordinate is t = n δ<sub>L</sub> for n local ticks, with δ<sub>L</sub> = √(3/2) 2<sup>−L</sup> / 3. We set the original edge length and the free long-wave speed to one. This is the <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/screen_microphysics_and_observer_synchronization.tex#L906-L944">free field’s continuum scaling</a>. Applying it to these driven measurements is a calibration. Seconds require another standard.</p>
 </details>
-<div id="tracks"></div>
-<h3>Surface waves</h3>
+<h3>Surface spectrum <button type="button" class="info" aria-label="Wave measurements" data-info="K is surface wavenumber. The model assigns angular frequency ω. If quantized the energy spacing is ℏω. The two rows show the lowest bands. The full spectrum is plotted below.">i</button></h3>
 <p class="summary" id="counts"></p>
 <div id="bands"></div>
-<p class="note">These are the two lowest bands of one field. K is surface wavenumber and τ is the fitted lifetime. If quantized, its model frequency ω gives the energy spacing E = ℏω. The detector tests forecasts of loop readings. A model frequency by itself cannot establish a particle.</p>
+
 </div>
 <div class="panel-body plots" hidden>
 <div class="grid2">
 <figure><div class="figtop"><div class="switch" id="yUnit" role="group" aria-label="Vertical axis"><button type="button" data-y="life" aria-pressed="true">τ / period</button><button type="button" data-y="sn" aria-pressed="false">signal / noise</button></div><span id="specCount"></span></div><div id="spec"></div>
-<figcaption>Larger dots contain more modes. The lifetime τ comes from a fit to the early readings.</figcaption></figure>
+<figcaption>Dot size gives the number of modes.</figcaption></figure>
 <figure><div class="figtop"><span>Frequency against surface wavenumber</span></div><div id="disp"></div>
-<figcaption>The dashed curve uses the bare speed. <span id="waveNote"></span></figcaption></figure>
+<figcaption>Dashed curve · bare speed. <span id="waveNote"></span></figcaption></figure>
 </div>
 <div class="legend" id="legend"></div>
-<div class="table-head"><h3>Mode groups</h3>
+<details class="checks" id="groups"><summary>All mode groups</summary>
+<div class="table-head"><h3>Filter</h3>
 <select id="scope" aria-label="Filter mode groups"></select></div>
 <div class="scroll tablewrap"><table id="table" aria-label="Mode group readings"></table></div>
 <p class="more" id="more"></p>
 <p class="note">Period and lifetime τ use continuum time t. The same phase advance is θ per active write, θ/Δu per modular unit and ω per unit of t.</p>
+</details>
 <details class="checks"><summary>Measurements and controls</summary>
 <ul class="analysis" id="analysis"></ul>
 </details>
 </div>
 </section>
-<section hidden class="panel" id="compare" aria-labelledby="compareTitle">
-<div class="panel-head"><h2 id="compareTitle">Comparison</h2><span class="status" id="compareInfo"></span></div>
-<div class="panel-body">
+<details hidden class="methods" id="compare"><summary>Compare spheres</summary>
+<p class="status" id="compareInfo"></p>
 <p class="summary" id="chargeComparison"></p>
 <h3 id="sameTitle">Same level</h3>
 <div id="overlay"></div>
@@ -87,15 +93,14 @@
 <p class="note" id="familyLine"></p>
 <h3>Across levels</h3>
 <div class="grid3">
-<figure><div id="collapse"></div><figcaption>Mean continuum frequency of the lowest 40 groups at each level. Check B assumes a gapless wave at small k. Scaling the assigned frequencies cannot independently test that assumption.</figcaption></figure>
-<figure><div id="speedChart"></div><figcaption>Check A's effective speed per sphere. Filled dots pass with clean controls. Hollow dots also pass a control. Crosses fail A.</figcaption></figure>
+<figure><div id="collapse"></div><figcaption>Lowest 40 model frequencies, assuming a gapless wave.</figcaption></figure>
+<figure><div id="speedChart"></div><figcaption>Filled dots pass. Hollow dots have a control failure. Crosses fail.</figcaption></figure>
 <figure><div id="gainChart"></div><figcaption>Check A's gain b per sphere, same marks. b = 1 is the bare law.</figcaption></figure>
 </div>
 <div class="legend" id="levelLegend"></div>
 <div class="scroll" style="margin-top:.8rem"><table id="levelTable"></table></div>
 <p class="note" id="pending"></p>
-</div>
-</section>
+</details>
 
 <details class="methods"><summary>Methods</summary>
 <p><b>Records.</b> Every reading comes from the records home 0 holds after delivery. The last home reconstructs the same active history. Each sphere record includes both digests. Only spheres the law's own repair settled enter. On matched preparations Spindle and its control Loom give identical loads, loops and electrical readings. We verify that match before sharing Checks A, B and D and the charge tracks. Check C uses each law’s own signs. <a href="hands.json">Paired counts</a> · <a href="tools/compare_hands.py">Comparison code</a></p>
@@ -113,8 +118,9 @@
 <p>If the free rotation of each angular oscillator also follows this flow, its thermal reference must have adjacent weight ratio exp(−θ/Δu) on the principal branch. Its quiet variance relative to vacuum is coth(θ/(2Δu)). These predictions use the model phase at mean stiffness. An independent measurement of fluctuations, with the drive and detector noise separated, could test them. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/model/candidate_laws/unison_spindle/THERMAL.md#measuring-the-thermal-noise">Thermal calculation on separate preparations</a></p>
 <div id="thermal"></div>
 </details>
-<p class="plainline"><a href="README.md">Reproduce</a> · <a href="PLAN.md">Analysis plan</a> · <span id="release"></span> · Spindle is the reference candidate. Loom is its control.</p>
+<p class="plainline"><a href="README.md">Reproduce</a> · <a href="PLAN.md">Analysis plan</a> · <span id="release"></span></p>
 </main>
+<div id="explain" role="tooltip" hidden></div>
 <div id="tip" role="tooltip" hidden></div>
 </body>
 </html>

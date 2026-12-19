@@ -27,6 +27,14 @@ The frozen plan defines four checks.
 
 The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–5. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
 
+## Surface replay
+
+The [replay](https://universes.floatingpragma.ai/#L5-3806) shows two views of one closed surface. Play advances in complete writes. It draws all transfers in contact order, stopping at cancellation, a meeting of like charges or the end of the observation. The faint trail uses later records. This is a retrospective reconstruction after delivery. The side panels give each home's own three load comparisons and hand answer at the selected write. The symbol ∅ means no hand question was answered.
+
+The overhead view uses planar subdivisions of the twenty original faces. The other views use the same positions projected radially onto a supplied unit sphere. Choose A or B as the centre. Radius r is the angular separation from that home. Bearing φ increases counterclockwise from local east. Coordinates x = r cos φ and y = r sin φ describe this same projection. At the opposite pole the bearing is undefined. These display coordinates supply no independent distance measurement.
+
+[Map exporter](tools/map_records.py) · [Charge test](TRACKS.md)
+
 ## The clock on the surface
 
 One local tick groups several recorded answers. After n active writes, a home has made 3n load comparisons. The [free turn of its hand](https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/executable_observer_construction.tex#L629-L701) advances by Δu = π/(6 ln 3) in the modular flow of the supplied reference per version. Delivery also advances the hand. The spectrum uses only the active interval.
@@ -43,6 +51,7 @@ python tools/excitations.py PATH/loom/L[0-5]-* --law loom --clock-only --out rec
 python tools/compare_hands.py PATH --out hands.json
 python tools/build_site.py --release 20261219-settled-v1
 python tools/surface_tracks.py PATH/spindle/manifest.json PATH/spindle/L[0-5]-* --out tracks.json
+python tools/map_records.py PATH --tracks tracks.json --out motion
 python -m http.server
 ~~~
 

@@ -58,6 +58,21 @@ def check_sphere(page, name, tracks, law, paired):
     panel = tracks[name]
     assert {r['active_sha256'] for r in record['receipts']} == {panel['active_sha256']}
     assert [r['receiver'] for r in record['receipts']] == [0, record['homes'] - 1]
+    motion = json.loads((ROOT / 'motion' / f'{name}.json').read_text())
+    assert motion['active_sha256'] == panel['active_sha256']
+    assert motion['loom_active_sha256'] == control['receipts'][0]['active_sha256']
+    assert page.locator('#motion canvas').is_visible()
+    step = int(page.input_value('#motion input'))
+    for i, history in enumerate(motion['local']):
+        assert len(history) == record['writes']
+        frame = history[step-1]
+        local = page.locator('#motion .mo-local').nth(i)
+        assert '→'.join(map(str, frame[:4])) in local.inner_text()
+        sign = {0: '∅', 1: '+', -1: '−'}[frame[5 if law == 'loom' else 4]]
+        assert local.locator('.mo-hand').inner_text().endswith(sign)
+    for path, track in zip(motion['paths'], panel['tracks'], strict=True):
+        assert len(path) == track['moves'] and path[0][0] == track['first']
+        assert path[-1] == [track['last'], track['end']]
     rows = page.locator('#tracks .wide tbody tr')
     assert rows.count() == len(panel['tracks'])
     for i, track in enumerate(panel['tracks']):
@@ -86,12 +101,37 @@ def check(url, sample):
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('response', lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
         page.goto(f'{url}/#{REFERENCE}')
-        page.wait_for_selector('#overlay svg')
+        page.wait_for_selector('#overlay svg', state='attached')
+        page.click('#groups summary')
         assert page.input_value('#pick') == REFERENCE
         assert page.locator('#table tbody tr td:first-child').all_inner_texts() == ['348', '539', '597']
         assert page.locator('#table tbody tr td:last-child').all_inner_texts() == ['no'] * 3
         assert '417 of 643' in page.inner_text('#counts')
         assert 'positive charge' in page.inner_text('#consensus')
+        page.click('.finding .info')
+        assert page.locator('#explain').is_visible()
+        page.keyboard.press('Escape')
+        assert not page.locator('#explain').is_visible()
+        slider = page.locator('#motion input')
+        page.click('.mo-trace button:last-child')
+        assert slider.input_value() == '162'
+        page.click('.mo-next')
+        assert slider.input_value() == '163'
+        page.click('.mo-back')
+        page.click('.mo-play')
+        page.wait_for_function("document.querySelector('#motion input').valueAsNumber > 162")
+        page.click('.mo-play')
+        write = slider.input_value()
+        for mode in ('xy', 'polar'):
+            page.click(f'.mo-mode [data-view={mode}]')
+            assert slider.input_value() == write
+            a = page.inner_text('.mo-values')
+            page.select_option('.mo-origin', '1')
+            assert page.inner_text('.mo-values') != a and slider.input_value() == write
+            page.select_option('.mo-origin', '0')
+        slider.press('End')
+        assert 'Cancelled' in page.inner_text('.mo-where')
+        page.click('.mo-mode [data-view=overhead]')
         page.click('#time summary')
         page.locator('#endWrite').press('Home')
         assert page.inner_text('#clock') == '0 comparisons · u = 0.000 · t = 0.000'
@@ -130,6 +170,7 @@ def check(url, sample):
                 assert 'negative charge in both halves' in page.inner_text('#consensus')
         page.select_option('#pick', REFERENCE)
         page.wait_for_selector('#reading')
+        page.click('#compare summary')
         page.click('#chargeComparison a[href="#L4-41005"]')
         page.wait_for_function("""document.querySelector('#pick').value === 'L4-41005' &&
                                   !document.querySelector('#reading').hidden""", timeout=5000)

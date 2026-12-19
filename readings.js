@@ -65,7 +65,7 @@ const readings = (() => {
 
   function tracks(s, survey) {
     const panel = survey?.spheres[s.sphere];
-    const heading = '<h3>Moving charges</h3>';
+    const heading = '<h3>Charge readings <button class="info" type="button" aria-label="Charge test" data-info="Each home tests the same path against no motion and reversed charge. Home 0 uses closings. The other uses the next openings. Errors are one standard error. Both halves requires agreement in each half and overall.">i</button></h3>';
     if (!panel || !panel.tracks.length) {
       const msg = !survey ? 'Charge comparison unavailable.' : !panel ? 'The two-observer charge comparison is pending for this sphere.' :
         s.writes <= survey.prefix ? 'The history ends before the charge test begins.' : 'No moving segment after the opening window.';
@@ -85,8 +85,7 @@ const readings = (() => {
     const headers = ['Tested sign', 'Interval in t', 'Home 0', 'Home ' + int(s.homes-1), 'Sign agreement', 'End · t'];
     const columns = headers.slice(1).map((h, i) => [h, ...rows.map(r => r[i + 1])]);
     $('tracks').innerHTML = heading + '<div class="wide">' + table(headers, rows) + '</div>' +
-      '<div class="narrow">' + table([headers[0], ...rows.map(r => r[0])], columns) + '</div>' +
-      '<p class="note">Each observer tests the same route against no motion and reversed charge. Home 0 uses electrical readings at closing, the other home at the next opening. Estimates show charge ± one standard error. <a href="TRACKS.md">Test and controls</a></p>';
+      '<div class="narrow">' + table([headers[0], ...rows.map(r => r[0])], columns) + '</div>';
     return panel.tracks.filter(r => resolved(r, 'whole'));
   }
 
@@ -106,10 +105,10 @@ const readings = (() => {
     const match = s.loom_field_identical === true;
     const selected = laws.loom ? c.loom_angles : c.angles;
     const seen = laws.loom ? c.loom_clock : c.spindle_clock;
-    const comparison = match && pair ? 'Same field readings. ' + int(pair.different) + ' of ' +
-      int(pair.signs) + ' clock signs differ between the laws. ' : 'Paired sign counts pending. ';
-    $('lawDifference').textContent = comparison + (seen ? laws.name + ' fits at ' +
-      selected.map(fmt).join(' and ') + ' rad per write.' : 'The signs do not resolve the ' + laws.name + ' clock here.');
+    const comparison = match && pair ? 'Same field · ' + int(pair.different) + ' of ' +
+      int(pair.signs) + ' signs differ · ' : 'Paired sign counts pending. ';
+    $('lawDifference').textContent = comparison + (seen ? laws.name + ' ' +
+      selected.map(fmt).join(' and ') + ' rad per write.' : laws.name + ' clock unresolved');
     function row(law, nominal, angles, passed) {
       const link = '<a href="records/' + law.toLowerCase() + '/' + s.sphere + '.json">' + law + '</a>';
       return [laws.name === law ? '<strong>' + link + '</strong>' : link, nominal.map(fmt).join(' / '),
@@ -136,29 +135,74 @@ const readings = (() => {
     const signs = rows => rows.length > 1 ? 'both signs' : rows[0].sign > 0 ? 'positive charge' : 'negative charge';
     // A–D and the signed paths test finite signals. They supply no independent
     // particle dispersion or enduring species identification.
-    $('result').textContent = persistent.length ? 'Shared charge detected · Stability unconfirmed' :
-      'No stable particle species identified';
+    $('result').textContent = 'No stable species established';
     $('consensus').textContent = persistent.length
-      ? observers + ' detect ' + signs(persistent) + ' in both halves. ' +
-        (persistent.some(r => r.ending.kind === 'stop') ? 'The track remains identifiable through settlement.' :
-          'Their agreement covers this interval of motion.')
+      ? observers + ' detect ' + signs(persistent) + ' in both halves.' +
+        (persistent.some(r => r.ending.kind === 'stop') ? ' Track identifiable through settlement.' : '')
       : shared.length
-        ? observers + ' detect ' + signs(shared) + ' over the full interval. They cannot confirm it in both halves separately.'
-        : observers + ' agree on the active history. Identifying a particle requires a signal both can distinguish over time and a reproducible energy spectrum.';
+        ? observers + ' detect ' + signs(shared) + ' over the full interval only.'
+        : observers + ' agree on the records. No charge sign resolved on both meters.';
+    if (!survey?.spheres[s.sphere]?.tracks.length) {
+      $('consensus').textContent = observers + ' agree on ' + int(s.writes) + ' active writes.';
+    }
     let report;
     if (b.eligible) {
-      report = int(b.present) + ' of ' + int(b.eligible) + ' groups pass the signal test. ' +
-        int(both) + (both === 1 ? ' also passes' : ' also pass') + ' the lifetime test. ' +
-        (b.lasting ? int(b.lasting) + (b.lasting === 1 ? ' passes' : ' pass') + ' all three tests. ' : 'None pass all three tests. ');
-      if (!level.complete) report += 'The level is incomplete.';
-      else if (unresolved(level)) report += 'The controls leave the result unresolved.';
-      else if (level.families.length) report += 'Recurring groups need independent energy measurements.';
-      else report += 'No group lasts on three seeds at this level.';
-    } else report = 'A test needs a full period in each half of the history. No group meets that condition.';
+      report = int(b.present) + ' of ' + int(b.eligible) + ' signals · ' + int(both) +
+        ' also pass lifetime · ' + int(b.lasting) + ' pass all three tests';
+      if (!level.complete) report += ' · Level incomplete';
+      else if (unresolved(level)) report += ' · Controls unresolved';
+      else report += ' · ' + int(level.families.length) + ' recurring families';
+    } else report = 'Too few writes for two periods.';
     $('counts').textContent = report;
     clock(s, du, pair);
     bands(groups, du);
   }
 
-  return {step, units, select, surface, comparison, unresolved};
+  function preferred(panel) {
+    return panel.tracks.find(r => bothHalves(r) && r.ending.kind === 'stop') ||
+      panel.tracks.find(bothHalves) || panel.tracks.find(r => resolved(r, 'whole')) || panel.tracks[0];
+  }
+
+  return {step, units, select, surface, comparison, unresolved, preferred};
+})();
+
+// One explanation at a time. Touch, keyboard and pointer use the same text.
+(() => {
+  const note = document.getElementById('explain');
+  let current, pinned = false;
+  function close() {
+    if (current) current.removeAttribute('aria-describedby');
+    current = null;
+    note.hidden = true;
+    pinned = false;
+  }
+  function show(button) {
+    if (current === button) return;
+    close();
+    current = button;
+    note.textContent = button.dataset.info;
+    button.setAttribute('aria-describedby', note.id);
+    note.hidden = false;
+    const r = button.getBoundingClientRect();
+    note.style.left = Math.max(12, Math.min(innerWidth - note.offsetWidth - 12, r.left-20)) + 'px';
+    note.style.top = (r.top > note.offsetHeight+16 ? r.top - note.offsetHeight-8 : r.bottom+8) + 'px';
+  }
+  document.addEventListener('pointerover', e => {
+    if (!pinned && e.pointerType !== 'touch' && e.target.matches('button.info')) show(e.target);
+  });
+  document.addEventListener('pointerout', e => {
+    if (e.target === current && !pinned && current !== document.activeElement) close();
+  });
+  document.addEventListener('focusin', e => {
+    if (e.target.matches('button.info')) show(e.target);
+    else close();
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button.info');
+    if (!b || (pinned && current === b)) close();
+    else { show(b); pinned = true; }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  window.addEventListener('scroll', close, {passive:true});
+  window.addEventListener('resize', close);
 })();

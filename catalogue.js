@@ -6,10 +6,10 @@ const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const BIT = {eligible: 1, b1: 2, b2: 4, b3: 8, lasting: 16};
 const STATUS = [
-  ['last', '#ffffff', 'lasting (B1 + B2 + B3)'],
-  ['both', '#ffc57c', 'present for ≥1 fitted period (B1 + B2)'],
-  ['long', '#8d98c9', 'lifetime only (B2)'],
-  ['present', '#80e7ee', 'present (B1)'],
+  ['last', '#ffffff', 'lasting'],
+  ['both', '#ffc57c', 'signal + lifetime'],
+  ['long', '#8d98c9', 'lifetime only'],
+  ['present', '#80e7ee', 'signal'],
   ['test', '#5f8a8d', 'testable'],
   ['off', '#2c4649', 'too few writes'],
 ];
@@ -198,8 +198,8 @@ function dispersion(s, groups) {
   const count = aControls(s);
   $('waveNote').textContent = !s.A.speed ? 'Check A provides no speed here.' :
     !s.A.passed ? 'The solid curve is a fit. Check A fails here.' :
-    count ? 'The solid curve is unresolved. ' + count + ' of 8 controls also pass Check A.' :
-    'The solid curve uses the speed from Check A. All eight controls fail.';
+    count ? 'Speed unresolved. ' + count + ' of 8 controls also pass Check A.' :
+    'Fitted speed passes all controls.';
   const kmax = Math.max(1e-3, ...groups.map(g => g.K)) * 1.03;
   const dt = readings.step(s.level);
   const curve = c => Array.from({length: 121}, (_, i) => {
@@ -268,6 +268,7 @@ async function show(name) {
   readings.select(s);
   currentGroups = null;
   $('reading').hidden = true;
+  motion.show(s, null, readings.step(s.level), laws.key);
   document.querySelector('.plots').hidden = true;
   $('compare').hidden = true;
   for (const id of ['overlay', 'seedLegend', 'familyLine']) $(id).replaceChildren();
@@ -282,10 +283,17 @@ async function show(name) {
     if (laws.loom && (s.loom_field_identical !== true || s.C.loom_clock == null)) {
       throw new Error('Loom comparison pending for this preparation.');
     }
-    const groups = await load(name);
+    const [groups, map] = await Promise.all([load(name), fetch('motion/' + name + '.json')
+      .then(response => response.ok ? response.json() : null).catch(() => null)]);
     if (mine !== token) return;
     currentGroups = groups;
     readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey, hands?.spheres[name]);
+    const panel = survey?.spheres[name];
+    if (map && panel && map.active_sha256 === panel.active_sha256 && map.paths.length === panel.tracks.length) {
+      const chosen = readings.preferred(panel);
+      const tracks = panel.tracks.map((r, i) => ({...r, path: map.paths[i], preferred: r === chosen}));
+      motion.show(s, {...panel, tracks, local: map.local}, readings.step(s.level), laws.key);
+    }
     analysis(s);
     spectrum(s, groups);
     dispersion(s, groups);
