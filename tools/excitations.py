@@ -22,7 +22,7 @@ import time
 
 import numpy as np
 from scipy.linalg import eigh
-from scipy.sparse import csr_matrix
+from scipy.sparse import csr_matrix, issparse
 
 SITE = Path(__file__).resolve().parent.parent
 THEORY = Path(os.environ.get('OPH_THEORY', SITE.parent/'reverse-engineering-reality'))
@@ -83,13 +83,34 @@ def gram_basis(k2, V):
 MODES_CACHE = None
 
 
+def large_mesh(info):
+    return len(info['faces'])//2 + 2 >= 32767
+
+
+def mesh(info):
+    # Keep the original implementation at the published small levels.
+    if large_mesh(info):
+        import full_modes
+        return full_modes.oriented(info)
+    return oriented(info)
+
+
+def mode_key(C):
+    if not issparse(C):
+        return sha256(C.tobytes()).hexdigest()
+    h = sha256(b'full-evr-v1')
+    for array in (np.asarray(C.shape, dtype='<i8'), C.indptr, C.indices, C.data):
+        h.update(array.astype('<i8', copy=False).tobytes())
+    return h.hexdigest()
+
+
 def modes(C, M):
     """Mesh modes, cached for the spheres of one level in a single process, and
     in MODES_CACHE if set, so that processes on one mesh share one solve.
 
     C has two entries of +-1 per seam, so the sparse product gives the same
     integer matrix C^T C as the dense one, without an integer triple loop."""
-    key = sha256(C.tobytes()).hexdigest()
+    key = mode_key(C)
     if key not in _MODES:
         _MODES.clear()
         path = None if MODES_CACHE is None else Path(MODES_CACHE)/f'{key}.npz'
@@ -97,8 +118,12 @@ def modes(C, M):
             with np.load(path) as z:
                 _MODES[key] = z['k2'], z['V']
         else:
-            S = csr_matrix(C)
-            _MODES[key] = gram_basis(*eigh((S.T@S).toarray(), np.diag(M)))
+            if issparse(C):
+                import full_modes
+                _MODES[key] = gram_basis(*full_modes.solve(C, M))
+            else:
+                S = csr_matrix(C)
+                _MODES[key] = gram_basis(*eigh((S.T@S).toarray(), np.diag(M)))
             if path is not None:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 part = path.with_name(f'{key}.{os.getpid()}.npz')
@@ -107,21 +132,33 @@ def modes(C, M):
     return _MODES[key]
 
 
+def seam_modes(C, V, k):
+    # Bound CSR offsets on 32-bit sparse kernels. Apply both signed entries
+    # to every column, in the same order as the single dense output.
+    if not issparse(C):
+        return (csr_matrix(C)@V)/k
+    P = np.empty((C.shape[0], len(k)), dtype=V.dtype)
+    for start in range(0, len(k), 1024):
+        cols = slice(start, start+1024)
+        P[:, cols] = (C @ V[:, cols])/k[cols]
+    return P
+
+
 def observe(folder):
     """Project home 0's delivered reports on the law's own mesh modes."""
     info, tape, signs, receipts = receive(Path(folder))
     loads = info['final_loads']
     if 0 in loads and 2 in loads:
         raise ValueError('not settled')
-    C, sgn = oriented(info)
-    M = abs(C).sum(axis=0)/6
+    C, sgn = mesh(info)
+    M = np.asarray(abs(C).sum(axis=0)).ravel()/6
     k2, V = modes(C, M)
     if abs(k2[0]) > 1e-9 or k2[1] < 1e-6:
         raise ValueError('unexpected constant mode')
     k = np.sqrt(k2[1:])
     V = V[:, 1:]
     # Two entries of +-1 per row: each element is one sum of two values, as in the dense product.
-    P = (csr_matrix(C)@V)/k
+    P = seam_modes(C, V, k)
     # Signed transfers on seams, from the shared load tuples.
     slots, side = endpoints(info)
     n, T = len(info['faces']), info['passes']
@@ -556,14 +593,18 @@ def check_c(folder, received=None):
 
 def check_d(d):
     info, T, n = d['info'], d['T'], d['homes']
-    D, _ = design(info)
     code = d['code']
     start, end = code[:, :, 0]//27, code[:, :, -1]//3 % 3
     if not np.array_equal(start[0], info['initial_loads']) \
             or not np.array_equal(end[-1], info['final_loads']):
         raise ValueError('load records disagree')
     shift = np.cumsum(end-start, axis=0)
-    div = d['tape']['close']@D.T
+    if large_mesh(info):
+        import full_modes
+        div = full_modes.outward_sums(info, d['tape']['close'])
+    else:
+        D, _ = design(info)
+        div = d['tape']['close']@D.T
     x, y = shift.ravel(), div.ravel()
     g = float((x*y).sum()/(x*x).sum())
     se = float('nan')
@@ -608,8 +649,14 @@ def jsonable(x):
 
 
 def receipt_digest(folder):
-    return {name: sha256((Path(folder)/name).read_bytes()).hexdigest()
-            for name in ('home.json', 'pass.npz', 'versions.npz')}
+    out = {}
+    for name in ('home.json', 'pass.npz', 'versions.npz'):
+        h = sha256()
+        with (Path(folder)/name).open('rb') as stream:
+            for chunk in iter(lambda: stream.read(4 << 20), b''):
+                h.update(chunk)
+        out[name] = h.hexdigest()
+    return out
 
 
 def same_field(a, b):
@@ -630,7 +677,7 @@ def export_loads(info, name, out):
         final_loads=[int(x) for x in info['final_loads']]), separators=(',', ':'))+'\n')
 
 
-def run_sphere(folder, law, controls=4, positives=2, field=True, loom_root=None, loads_out=None):
+def run_sphere(folder, law, controls=4, positives=2, field=True, loom_root=None, loads_out=None, tracks_out=None):
     t0 = time.time()
     def stage(name):
         print(f'  {Path(folder).name} {name} {time.time()-t0:.0f} s', file=sys.stderr, flush=True)
@@ -657,6 +704,20 @@ def run_sphere(folder, law, controls=4, positives=2, field=True, loom_root=None,
         stage('checks A and B')
         record['D'] = check_d(d)
         stage('check D')
+        if tracks_out is not None:
+            # The independent signed-path comparison uses this exact delivered
+            # history before its arrays are released. It never selects a mode.
+            from surface_tracks import measure
+            if law != 'spindle' or not record.get('loom_field_identical'):
+                raise ValueError('paired Spindle and Loom inputs required for the track supplement')
+            panel = measure(d['info'], d['tape'], d['receipts'], record)
+            path = Path(tracks_out)/(d['key']+'.json')
+            path.parent.mkdir(exist_ok=True, parents=True)
+            tmp = path.with_suffix('.tmp')
+            tmp.write_text(json.dumps(dict(files=record['files'], receipts=d['receipts'],
+                                           panel=panel), allow_nan=False)+'\n')
+            tmp.replace(path)
+            stage('surface tracks')
         # The controls read the projected records only, so the delivered tape,
         # transfers and load codes are released before the control records are drawn.
         for name in ('tape', 'flux', 'code', 'signs'):
@@ -702,6 +763,7 @@ def main():
                     help='folder where processes on one mesh share its mode solve')
     ap.add_argument('--clock-only', action='store_true',
                     help='Check C only, for records whose field channels match the other law')
+    ap.add_argument('--tracks-out', type=Path, help='also test paths on the same paired deliveries')
     ap.add_argument('--loads-out', type=Path,
                     help='also write the delivered triangles and settled loads for the globe')
     args = ap.parse_args()
@@ -713,7 +775,7 @@ def main():
     for folder in args.folders:
         rec = run_sphere(folder, args.law, args.controls, args.positives,
                          field=not args.clock_only, loom_root=args.loom_root,
-                         loads_out=args.loads_out)
+                         loads_out=args.loads_out, tracks_out=args.tracks_out)
         path = args.out/f"{rec['sphere']}.json"
         path.write_text(json.dumps(rec, separators=(',', ':'), allow_nan=False)+'\n')
         print(rec['sphere'], rec['writes'], rec['seconds'], 's', flush=True)

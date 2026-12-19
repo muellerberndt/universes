@@ -18,6 +18,10 @@ from scipy.sparse.linalg import eigsh
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(os.environ.get('OPH_THEORY', ROOT.parent / 'reverse-engineering-reality')))
 from model.candidate_laws.chime import sphere
+from model.candidate_laws import unison
+# The release generator predates the two retrospective path readers.
+if os.environ.get('OPH_TRACKS'):
+    unison.__path__.append(str(Path(os.environ['OPH_TRACKS'])/'model/candidate_laws/unison'))
 from model.candidate_laws.unison import charge_modes, charge_paths
 from model.candidate_laws.unison_dwell.read import receive
 
@@ -119,6 +123,12 @@ def check(folder, manifest):
     info, tape, _, receipts = receive(folder)
     if receipts != run['receipts'] or receipts != record['receipts']:
         raise ValueError(f'receipt mismatch for {key}')
+    return measure(info, tape, receipts, record)
+
+
+def measure(info, tape, receipts, record):
+    if info['passes'] != record['writes'] or receipts != record['receipts']:
+        raise ValueError('different observer history')
     output = dict(active_sha256=receipts[0]['active_sha256'], tracks=[])
     if info['passes'] <= PREFIX:
         return output

@@ -43,6 +43,8 @@ Set the parent edge and the bare long-wave speed to one. At level L the [free fi
 
 ## Reproduce
 
+[Large sphere reader and numerical checks](FULL_MODES.md) · [Paired solver test](tools/test_full_modes.py)
+
 Clone the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/43072edd049d2304172a01a640fa20a64c781974) as `reverse-engineering-reality` next to this one or set `OPH_THEORY` to its path. Use its Python environment. Keep the released folders under their sphere names. To regenerate the charge results, supply the Spindle manifest and the same 24 sphere folders after generating the sphere records.
 
 ~~~sh
