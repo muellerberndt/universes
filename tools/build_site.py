@@ -12,6 +12,7 @@ settled loads of one level) in the site root. The page loads lines and globes
 when a sphere is selected.
 """
 import argparse
+from collections import Counter
 from hashlib import sha256
 import json
 import math
@@ -193,11 +194,20 @@ def main():
     ap.add_argument('--loom-root', type=Path, help='Loom spheres on the same bookings')
     ap.add_argument('--default', default='', help='sphere shown first')
     ap.add_argument('--pending', default='', help='plain sentence on runs still to come')
+    ap.add_argument('--full', type=int, default=4,
+                    help='spheres per level; a level with fewer Spindle records stays off the page')
     args = ap.parse_args()
     spindle = {p.stem: json.loads(p.read_text())
                for p in sorted((SITE/'records'/'spindle').glob('L*.json'))}
     loom = {p.stem: json.loads(p.read_text())
             for p in sorted((SITE/'records'/'loom').glob('L*.json'))}
+    count = Counter(rec['level'] for rec in spindle.values() if 'A' in rec)
+    partial = sorted(level for level, n in count.items() if n < args.full)
+    if partial:
+        print('left out until complete: Level', ', '.join(f'{level} ({count[level]} of {args.full})'
+                                                         for level in partial))
+        spindle = {k: v for k, v in spindle.items() if v['level'] not in partial}
+        loom = {k: v for k, v in loom.items() if v['level'] not in partial}
     for name, rec in loom.items():
         other = spindle.get(name)
         if other and other['receipts'][0]['active_sha256'] == rec['receipts'][0]['active_sha256']:

@@ -1,5 +1,5 @@
 {
- "plan_sha256": "93b1da940df84aec2e00a05bc42e4dd8c106c9f4a2b40f43a711e4c2040d83fc",
+ "plan_sha256": "39f833d0b1377f5822789f83ca63c2219a281ea1d227867cec2cf311420140f0",
  "law": "spindle",
  "sphere": "L0-2801",
  "level": 0,
@@ -46,20 +46,20 @@
   "signs": 22,
   "writes": 3,
   "angles": [
-   0.145353037835697,
-   0.7467400694267181
+   0.14535304825015666,
+   0.7467400744973499
   ],
   "nominal_angles": [
    0.5235987755982988,
    1.3707993909841754
   ],
-  "spindle_vs_loom": -0.861783641300109,
-  "spindle_vs_stopped": 1.7317100725117545,
+  "spindle_vs_loom": -0.8617836413001072,
+  "spindle_vs_stopped": 1.7317100725117562,
   "loom_vs_stopped": 2.5934937138118634,
   "spindle_clock": false,
   "loom_clock": false
  },
- "loom_field_identical": null,
+ "loom_field_identical": true,
  "A": {
   "writes": 3,
   "eligible": false,
@@ -75,29 +75,29 @@
    {
     "multiplet": 0,
     "dim": 3,
-    "k": 1.8211859946200584,
-    "theta": 0.5216999507527766,
-    "theta_scaled": 0.5216999507527766,
-    "period": 12.043676251288481,
+    "k": 1.8211859946200581,
+    "theta": 0.5216999507527765,
+    "theta_scaled": 0.5216999507527765,
+    "period": 12.043676251288483,
     "q": 0.001,
     "r": 1.0,
     "lifetime": null,
     "lifetime_periods": null,
-    "signal_over_noise": 0.7870455101300493,
+    "signal_over_noise": 0.7870455101300504,
     "eligible": false
    },
    {
     "multiplet": 1,
     "dim": 5,
-    "k": 2.6832815729997477,
-    "theta": 0.7795601199754437,
-    "theta_scaled": 0.7795601199754437,
+    "k": 2.683281572999747,
+    "theta": 0.7795601199754436,
+    "theta_scaled": 0.7795601199754436,
     "period": 8.059911155251898,
     "q": 0.001,
     "r": 1.0,
     "lifetime": null,
     "lifetime_periods": null,
-    "signal_over_noise": 0.07783217433230134,
+    "signal_over_noise": 0.07783217433230041,
     "eligible": false
    },
    {
@@ -111,7 +111,7 @@
     "r": 1.0,
     "lifetime": null,
     "lifetime_periods": null,
-    "signal_over_noise": 1.1266019905317968,
+    "signal_over_noise": 1.1266019905317963,
     "eligible": false
    }
   ],
@@ -263,10 +263,10 @@
    0.6689562113861185
   ],
   "transfer_power": [
-   2.3666666666666663,
-   3.833333333333332,
+   2.366666666666665,
+   3.833333333333333,
    0.36666666666666675
   ]
  },
- "seconds": 0.3
+ "seconds": 0.4
 }

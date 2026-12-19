@@ -1,5 +1,5 @@
 {
- "plan_sha256": "93b1da940df84aec2e00a05bc42e4dd8c106c9f4a2b40f43a711e4c2040d83fc",
+ "plan_sha256": "39f833d0b1377f5822789f83ca63c2219a281ea1d227867cec2cf311420140f0",
  "law": "spindle",
  "sphere": "L0-3801",
  "level": 0,
@@ -46,20 +46,20 @@
   "signs": 25,
   "writes": 3,
   "angles": [
-   5.878243860725595,
-   0.6532091629926234
+   5.87824383797814,
+   0.6532091416823733
   ],
   "nominal_angles": [
    0.5235987755982988,
    1.3707993909841754
   ],
-  "spindle_vs_loom": 0.2783820121695655,
-  "spindle_vs_stopped": 2.479904567022192,
+  "spindle_vs_loom": 0.2783820121695637,
+  "spindle_vs_stopped": 2.4799045670221904,
   "loom_vs_stopped": 2.2015225548526267,
   "spindle_clock": false,
   "loom_clock": false
  },
- "loom_field_identical": null,
+ "loom_field_identical": true,
  "A": {
   "writes": 3,
   "eligible": false,
@@ -75,10 +75,10 @@
    {
     "multiplet": 0,
     "dim": 3,
-    "k": 1.8211859946200584,
-    "theta": 0.4192186950326839,
-    "theta_scaled": 0.4192186950326839,
-    "period": 14.987846156740995,
+    "k": 1.8211859946200581,
+    "theta": 0.41921869503268383,
+    "theta_scaled": 0.41921869503268383,
+    "period": 14.987846156740996,
     "q": 0.001,
     "r": 1.0,
     "lifetime": null,
@@ -89,15 +89,15 @@
    {
     "multiplet": 1,
     "dim": 5,
-    "k": 2.6832815729997477,
-    "theta": 0.6231867976592422,
-    "theta_scaled": 0.6231867976592422,
-    "period": 10.082346626693502,
+    "k": 2.683281572999747,
+    "theta": 0.623186797659242,
+    "theta_scaled": 0.623186797659242,
+    "period": 10.082346626693505,
     "q": 0.40536004644211043,
     "r": 1.0,
     "lifetime": null,
     "lifetime_periods": null,
-    "signal_over_noise": 0.32652690325218847,
+    "signal_over_noise": 0.32652690325218875,
     "eligible": false
    },
    {
@@ -111,7 +111,7 @@
     "r": 1.0,
     "lifetime": null,
     "lifetime_periods": null,
-    "signal_over_noise": -0.6077461670237462,
+    "signal_over_noise": -0.6077461670237453,
     "eligible": false
    }
   ],
@@ -123,7 +123,7 @@
   "gain": 1.0
  },
  "D": {
-  "gauss_gain": 0.9991449881036218,
+  "gauss_gain": 0.9991449881036214,
   "gauss_se": null,
   "gauss_passed": false,
   "defects_initial": 9,
@@ -263,10 +263,10 @@
    0.6302911680072331
   ],
   "transfer_power": [
-   2.8666666666666663,
-   2.9666666666666646,
-   2.499999999999999
+   2.866666666666666,
+   2.966666666666665,
+   2.5000000000000013
   ]
  },
- "seconds": 0.3
+ "seconds": 0.4
 }

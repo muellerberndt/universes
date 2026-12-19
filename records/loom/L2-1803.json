@@ -1,5 +1,5 @@
 {
- "plan_sha256": "93b1da940df84aec2e00a05bc42e4dd8c106c9f4a2b40f43a711e4c2040d83fc",
+ "plan_sha256": "39f833d0b1377f5822789f83ca63c2219a281ea1d227867cec2cf311420140f0",
  "law": "loom",
  "sphere": "L2-1803",
  "level": 2,
@@ -81,18 +81,18 @@
   "signs": 1953,
   "writes": 47,
   "angles": [
-   6.213493302058572,
-   0.4833042457397894
+   6.213493293112149,
+   0.4833042402476134
   ],
   "nominal_angles": [
    0.5235987755982988,
    1.3707993909841754
   ],
-  "spindle_vs_loom": -201.6188778897149,
-  "spindle_vs_stopped": 5.379227395058706,
-  "loom_vs_stopped": 206.9981052847736,
+  "spindle_vs_loom": -201.6188778897258,
+  "spindle_vs_stopped": 5.379227395061889,
+  "loom_vs_stopped": 206.9981052847877,
   "spindle_clock": false,
   "loom_clock": true
  },
- "seconds": 1.2
+ "seconds": 0.7
 }
