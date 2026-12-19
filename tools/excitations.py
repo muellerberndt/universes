@@ -170,8 +170,13 @@ def observe_p(m, S, y, var):
     return m, S
 
 
-def kalman(d, seff, q, r, keep=False):
-    """Loop-report log predictive density per write and mode, all detectors used."""
+def kalman(d, seff, q, r, keep=None):
+    """Loop-report log predictive density per write and mode, all detectors used.
+
+    With keep = h, also return the states at the start of every write t >= h
+    and the spread of the states over writes t < h (mean outer product of the
+    centred filtered means plus the mean filter covariance).
+    """
     k, a3 = d['k'], 3*d['alpha']
     n, T = len(k), d['T']
     q = np.broadcast_to(q, (n,)).astype(float)
@@ -182,9 +187,15 @@ def kalman(d, seff, q, r, keep=False):
     S[:, 0, 0] = 1.
     out = np.empty((T, n))
     states = []
+    sums = [np.zeros((n, 2)), np.zeros((n, 2, 2)), np.zeros((n, 2, 2))]
     for t in range(T):
-        if keep:
-            states.append((m.copy(), S.copy()))
+        if keep is not None:
+            if t >= keep:
+                states.append((m.copy(), S.copy()))
+            else:
+                sums[0] += m
+                sums[1] += m[:, :, None]*m[:, None, :]
+                sums[2] += S
         m, S = observe_p(m, S, d['O'][t], 3.)
         A = np.concatenate([m, np.zeros((n, 1))], axis=1)
         SA = np.zeros((n, 3, 3))
@@ -194,45 +205,89 @@ def kalman(d, seff, q, r, keep=False):
         Hg = np.zeros((n, 3))
         Hg[:, 0], Hg[:, 2] = st*k, 1
         mu = (Hg*A).sum(1)
-        SH = np.einsum('nij,nj->ni', SA, Hg)
+        SH = (SA @ Hg[:, :, None])[:, :, 0]
         var = (SH*Hg).sum(1)+a3
         res = d['G'][t]-mu
         out[t] = -0.5*(np.log(2*np.pi*var)+res*res/var)
         A = A+SH*(res/var)[:, None]
         SA = SA-SH[:, :, None]*SH[:, None, :]/var[:, None, None]
         F = transition(r, st, k)
-        m = np.einsum('nij,nj->ni', F, A)
+        m = (F @ A[:, :, None])[:, :, 0]
         m[:, 0] += H*d['J'][t]
         m[:, 1] += d['J'][t]
-        S = np.einsum('nij,njk,nlk->nil', F, SA, F)
+        S = F @ SA @ F.transpose(0, 2, 1)
         m, S = observe_p(m, S, d['C'][t], 3.)
-    return (out, states) if keep else out
+    if keep is None:
+        return out
+    mean = sums[0]/keep
+    spread = sums[1]/keep-mean[:, :, None]*mean[:, None, :]+sums[2]/keep
+    return out, states, spread
 
 
-def forecast(d, sel, m, S, t0, length, st, q, r):
-    """Joint log density of loop reports t0..t0+length-1, updating on them only."""
-    k, a3 = d['k'][sel], 3*d['alpha'][sel]
-    n = len(sel)
-    total = 0.
-    for t in range(t0, t0+length):
-        A = np.concatenate([m, np.zeros((n, 1))], axis=1)
-        SA = np.zeros((n, 3, 3))
-        SA[:, :2, :2] = S
-        SA[:, 2, 2] = q
-        Hg = np.zeros((n, 3))
-        Hg[:, 0], Hg[:, 2] = st*k, 1
-        SH = np.einsum('nij,nj->ni', SA, Hg)
-        var = (SH*Hg).sum(1)+a3
-        res = d['G'][t, sel]-(Hg*A).sum(1)
-        total += float((-0.5*(np.log(2*np.pi*var)+res*res/var)).sum())
-        A = A+SH*(res/var)[:, None]
-        SA = SA-SH[:, :, None]*SH[:, None, :]/var[:, None, None]
-        F = transition(r, st, k)
-        m = np.einsum('nij,nj->ni', F, A)
-        m[:, 0] += H*d['J'][t, sel]
-        m[:, 1] += d['J'][t, sel]
-        S = np.einsum('nij,njk,nlk->nil', F, SA, F)
-    return total
+def memory_scores(d, seff, q, r, seg, half, states, spread):
+    """B3 for all modes at once. Each mode restarts every seg[mode] writes from half.
+
+    At each restart the carried forecast takes the filtered state at that write,
+    the reset forecast takes mean zero and the early spread. Both use the
+    stiffness frozen at its causal mean and update on the mode's own loop
+    reports only, which gives the joint density of the segment's reports.
+    Returns the per-mode log densities (carried, reset) summed over held writes.
+    """
+    k, a3, T = d['k'], 3*d['alpha'], d['T']
+    n = len(k)
+    total = {'carried': np.zeros(n), 'reset': np.zeros(n)}
+    state = {'carried': [np.zeros((n, 2)), np.zeros((n, 2, 2))],
+             'reset': [np.zeros((n, 2)), np.zeros((n, 2, 2))]}
+    st = np.zeros(n)
+    for t in range(half, T):
+        start = (t-half) % seg == 0
+        if start.any():
+            m_t, S_t = states[t-half]
+            state['carried'][0][start], state['carried'][1][start] = m_t[start], S_t[start]
+            state['reset'][0][start], state['reset'][1][start] = 0., spread[start]
+            st[start] = seff[max(0, t-SMOOTH):t].mean()
+        for name, (m, S) in state.items():
+            A = np.concatenate([m, np.zeros((n, 1))], axis=1)
+            SA = np.zeros((n, 3, 3))
+            SA[:, :2, :2] = S
+            SA[:, 2, 2] = q
+            Hg = np.zeros((n, 3))
+            Hg[:, 0], Hg[:, 2] = st*k, 1
+            SH = (SA @ Hg[:, :, None])[:, :, 0]
+            var = (SH*Hg).sum(1)+a3
+            res = d['G'][t]-(Hg*A).sum(1)
+            total[name] += -0.5*(np.log(2*np.pi*var)+res*res/var)
+            A = A+SH*(res/var)[:, None]
+            SA = SA-SH[:, :, None]*SH[:, None, :]/var[:, None, None]
+            F = transition(r, st, k)
+            m = (F @ A[:, :, None])[:, :, 0]
+            m[:, 0] += H*d['J'][t]
+            m[:, 1] += d['J'][t]
+            state[name] = [m, F @ SA @ F.transpose(0, 2, 1)]
+    return total['carried'], total['reset']
+
+
+WORKERS = 1
+_SHARED = {}
+
+
+def _grid_point(qr):
+    d, seff, half = _SHARED['job']
+    return kalman(d, seff, *qr)[:half].sum(axis=0)
+
+
+def grid_scores(d, seff, half):
+    """Early log likelihood per mode at every (q, r). Forks workers on Linux if asked."""
+    points = [(q, r) for q in Q_GRID for r in R_GRID]
+    _SHARED['job'] = (d, seff, half)
+    if WORKERS > 1:
+        import multiprocessing
+        with multiprocessing.get_context('fork').Pool(WORKERS) as pool:
+            rows = pool.map(_grid_point, points)
+    else:
+        rows = [_grid_point(p) for p in points]
+    _SHARED.clear()
+    return np.array(rows).reshape(len(Q_GRID), len(R_GRID), -1)
 
 
 def check_b(d, gain):
@@ -241,10 +296,7 @@ def check_b(d, gain):
     seff = gain*d['s']
     s_mean = float(seff.mean())
     groups = d['groups']
-    early = np.zeros((len(Q_GRID), len(R_GRID), len(k)))
-    for i, q in enumerate(Q_GRID):
-        for j, r in enumerate(R_GRID):
-            early[i, j] = kalman(d, seff, q, r)[:half].sum(axis=0)
+    early = grid_scores(d, seff, half)
     q_best, r_best = np.empty(len(k)), np.empty(len(k))
     fits = []
     for g in groups:
@@ -252,16 +304,22 @@ def check_b(d, gain):
         i, j = np.unravel_index(np.argmax(score), score.shape)
         q_best[g], r_best[g] = Q_GRID[i], R_GRID[j]
         fits.append((Q_GRID[i], R_GRID[j]))
-    full, states = kalman(d, seff, q_best, r_best, keep=True)
+    full, states, spread = kalman(d, seff, q_best, r_best, keep=half)
     G, a3 = d['G'], 3*d['alpha']
+    theta = 2*np.arcsin(np.minimum(1., np.sqrt(max(s_mean, 0))*k/6))
+    seg = np.full(len(k), T, dtype=int)
+    for g in groups:
+        if theta[g[0]] > 0:
+            seg[g] = min(T, int(np.ceil(2*np.pi/theta[g[0]])))
+    carried, reset = memory_scores(d, seff, q_best, r_best, seg, half, states, spread)
     lines = []
     for idx, (g, (q, r)) in enumerate(zip(groups, fits)):
         kk = float(k[g[0]])
-        theta = float(2*np.arcsin(min(1., np.sqrt(max(s_mean, 0))*kk/6)))
-        period = 2*np.pi/theta if theta > 0 else np.inf
+        th = float(theta[g[0]])
+        period = 2*np.pi/th if th > 0 else np.inf
         life = np.inf if r == 1 else float(-1/np.log(r))
         noise = float(a3[g].mean())
-        row = dict(multiplet=idx, dim=len(g), k=kk, theta=theta, theta_scaled=theta*2**d['level'],
+        row = dict(multiplet=idx, dim=len(g), k=kk, theta=th, theta_scaled=th*2**d['level'],
                    period=float(period), q=float(q), r=float(r), lifetime=life,
                    lifetime_periods=float(life/period),
                    signal_over_noise=float(((G[:, g]**2).mean()-noise)/noise),
@@ -274,21 +332,8 @@ def check_b(d, gain):
             dg = G[1:half, g]-G[:half-1, g]
             vp = float((dg**2).mean())
             pers = float((-0.5*(np.log(2*np.pi*vp)+(G[half:, g]-G[half-1:-1, g])**2/vp)).sum())
-            # Reset state: early filtered spread.
-            means = np.array([s[0][g] for s in states[:half]])
-            covs = np.array([s[1][g] for s in states[:half]])
-            spread = np.einsum('tni,tnj->nij', means-means.mean(0), means-means.mean(0))/half \
-                + covs.mean(0)
-            seg = int(np.ceil(period))
-            carried = reset = 0.
-            for t0 in range(half, T, seg):
-                length = min(seg, T-t0)
-                st = float(seff[max(0, t0-SMOOTH):t0].mean())
-                m, S = states[t0]
-                carried += forecast(d, g, m[g], S[g], t0, length, st, q, r)
-                reset += forecast(d, g, np.zeros((len(g), 2)), spread, t0, length, st, q, r)
             row.update(b1_vs_zero=model-zero, b1_vs_persistence=model-pers,
-                       b3_memory=carried-reset)
+                       b3_memory=float(carried[g].sum()-reset[g].sum()))
             row['b1'] = bool(row['b1_vs_zero'] >= LOG20 and row['b1_vs_persistence'] >= LOG20)
             row['b2'] = bool(life >= period)
             row['b3'] = bool(row['b3_memory'] >= LOG20)
@@ -454,7 +499,16 @@ def receipt_digest(folder):
             for name in ('home.json', 'pass.npz', 'versions.npz')}
 
 
-def run_sphere(folder, law, controls=4, positives=2, field=True):
+def same_field(a, b):
+    """Byte identity of load, loop and electric records on one booking."""
+    ha, hb = (json.loads((Path(f)/'home.json').read_text()) for f in (a, b))
+    with np.load(Path(a)/'pass.npz') as za, np.load(Path(b)/'pass.npz') as zb:
+        tape = all(za[k].tobytes() == zb[k].tobytes() for k in ('lo', 'hi', 'rate', 'close'))
+    return bool(tape and ha['records_sha256'] == hb['records_sha256']
+                and ha['final_loads'] == hb['final_loads'])
+
+
+def run_sphere(folder, law, controls=4, positives=2, field=True, loom_root=None):
     t0 = time.time()
     d = observe(folder)
     record = dict(plan_sha256=PLAN_SHA, law=law, sphere=d['key'], level=d['level'],
@@ -464,6 +518,9 @@ def run_sphere(folder, law, controls=4, positives=2, field=True):
                   multiplets=[len(g) for g in d['groups']],
                   degrees={str(k): v for k, v in degree_labels(d).items()})
     record['C'] = check_c(folder)
+    if loom_root is not None:
+        other = Path(loom_root)/Path(folder).name
+        record['loom_field_identical'] = same_field(folder, other) if other.exists() else None
     if field:
         a, b, fitted = run_checks(d)
         gain = model_gain(a)
@@ -494,13 +551,19 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--controls', type=int, default=4)
     ap.add_argument('--positives', type=int, default=2)
+    ap.add_argument('--loom-root', type=Path,
+                    help='folder of the Loom spheres on the same bookings, for the identity check')
+    ap.add_argument('--workers', type=int, default=1,
+                    help='parallel grid workers (fork, Linux only)')
     ap.add_argument('--clock-only', action='store_true',
                     help='Check C only, for records whose field channels match the other law')
     args = ap.parse_args()
+    global WORKERS
+    WORKERS = args.workers
     args.out.mkdir(parents=True, exist_ok=True)
     for folder in args.folders:
         rec = run_sphere(folder, args.law, args.controls, args.positives,
-                         field=not args.clock_only)
+                         field=not args.clock_only, loom_root=args.loom_root)
         path = args.out/f"{rec['sphere']}.json"
         path.write_text(json.dumps(rec, indent=1, allow_nan=False)+'\n')
         print(rec['sphere'], rec['writes'], rec['seconds'], 's', flush=True)
