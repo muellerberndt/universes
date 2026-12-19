@@ -150,3 +150,7 @@ h1.long{font-size:clamp(38px,4.3vw,58px);line-height:1.06;letter-spacing:-.04em}
 .mark{display:inline-block;min-width:1.4em;text-align:center;font:12px var(--mono)}
 .mark.yes{color:#00695f}.mark.no{color:#9aa9b1}
 td.num{text-align:right;padding-right:18px}
+
+table.labels td{white-space:normal;vertical-align:top;line-height:1.45}
+table.labels td:first-child{font-weight:600}
+table.labels td:nth-child(2){width:52%}

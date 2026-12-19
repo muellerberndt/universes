@@ -10,7 +10,8 @@ const sci=(x,u='',n=3)=>{
 const f=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—';
 const get=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
 const AQUA='#00a888',ORANGE='#e76624',BLUE='#257de0',GRAY='#9aa9b1',INK='#102334',SUB='#526673',GRID='#e2ecec';
-let data,mesh,run,unit='theta';
+let data,mesh,run,unit='mod';
+const UW=Math.PI/(6*Math.log(3)); // modular units of the hand clock per active write
 
 // ------------------------------------------------------------ tooltip
 const tip=()=>$('tip');
@@ -96,19 +97,19 @@ function speedChart(){
 function lineClass(l){return !l.eligible?['Too short to test',GRAY,true]:l.lasting?['Lasting',ORANGE,false]:l.b1?['Present, fades',AQUA,false]:['Not resolved',AQUA,true]}
 function linesChart(){
  const L=run.B.lines,el=$('linesChart'),hz=unit==='hz';
- const xv=l=>hz?l.hz:l.theta,xmax=Math.max(...L.map(xv))*1.05;
+ const xv=l=>hz?l.hz:l.theta/UW,xmax=Math.max(...L.map(xv))*1.05;
  const exp=hz?Math.floor(Math.log10(xmax)):0,sc=10**exp;
  const top=20,y=l=>l.lifetime_periods==null?top:Math.max(.05,l.lifetime_periods);
  const step=xmax/sc>4?1:xmax/sc>2?.5:.2,ticks=[];for(let v=0;v<=xmax/sc+1e-9;v+=step)ticks.push({v:v*sc,label:+v.toFixed(2)});
  const F=frame(el,{h:320,x:[0,xmax],y:[.05,top],ylog:true,yTicks:[.1,.3,1,3,10],yFmt:v=>v>=1?v:v.toFixed(1),
-  xTicks:ticks,xLabel:hz?'Frequency (× 10'+String(exp).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻')+' Hz at one Planck time per write)':'Frequency (radians per write)',
+  xTicks:ticks,xLabel:hz?'Frequency (× 10'+String(exp).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻')+' Hz at one Planck time per write)':'Frequency (radians per modular unit of the hand clock)',
   yLabel:'Lifetime in periods',refs:[{y:1,label:'One period'}],label:'Lifetime against frequency for every multiplet',right:86});
  let s=F.s;const tips=[];
  const deg=run.degrees||{};
  [...L].sort((a,b)=>(a.lasting-b.lasting)||(a.eligible-b.eligible)).forEach(l=>{
   const [name,c,ring]=lineClass(l);
   const lab=deg[l.multiplet]?'degree ℓ = '+deg[l.multiplet]:'multiplet '+l.multiplet;
-  tips.push('<b>'+lab+'</b> · '+l.dim+' modes · '+name+'<br>θ = '+f(l.theta)+' per write<br>f = '+sci(l.hz,'Hz',2)+'<br>E = '+sci(l.joules,'J',2)+'<br>Lifetime '+(l.lifetime==null?'∞':f(l.lifetime,1)+' writes')+' = '+(l.lifetime_periods==null?'∞':f(l.lifetime_periods,2))+' periods'+(l.eligible?'<br>B1 '+f(l.b1_vs_zero,1)+' · B3 '+f(l.b3_memory,1):''));
+  tips.push('<b>'+lab+'</b> · '+l.dim+' modes · '+name+'<br>ω = '+f(l.theta/UW)+' per modular unit<br>θ = '+f(l.theta)+' per write<br>f = '+sci(l.hz,'Hz',2)+'<br>E = '+sci(l.joules,'J',2)+'<br>Lifetime '+(l.lifetime==null?'∞':f(l.lifetime,1)+' writes')+' = '+(l.lifetime_periods==null?'∞':f(l.lifetime_periods,2))+' periods'+(l.eligible?'<br>B1 '+f(l.b1_vs_zero,1)+' · B3 '+f(l.b3_memory,1):''));
   s+=dot(F.X(xv(l)),F.Y(y(l)),c,tips.length-1,ring,l.eligible?5:4);
  });
  s+='<text x="'+(F.w-F.m.r+6)+'" y="'+(F.Y(top)+4)+'">No decay</text>';
@@ -118,8 +119,8 @@ function linesChart(){
  $('linesBar').textContent='Level '+run.level+'  /  Seed '+run.seed;
  $('linesCount').textContent=B.eligible+' testable multiplets · '+B.present+' present · '+B.lasting+' lasting';
  $('linesNote').innerHTML='Each dot is one multiplet of modes that share a frequency. Its frequency uses the measured stiffness '+f(B.s_eff_mean)+'. Lifetime is the fitted damping time divided by the period. '+(B.eligible?'':'This record is shorter than two periods of every mode, so no multiplet can be tested.');
- const head=['Multiplet','Modes','θ per write','f (Hz)','E (J)','Lifetime (writes)','Periods','Signal / noise','B1','B2','B3','Lasting'];
- $('linesTable').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+L.map(l=>'<tr><td>'+(deg[l.multiplet]?'ℓ = '+deg[l.multiplet]:l.multiplet)+'</td><td class="num">'+l.dim+'</td><td class="num">'+f(l.theta)+'</td><td>'+sci(l.hz,'',3)+'</td><td>'+sci(l.joules,'',3)+'</td><td class="num">'+(l.lifetime==null?'∞':f(l.lifetime,1))+'</td><td class="num">'+(l.lifetime_periods==null?'∞':f(l.lifetime_periods,2))+'</td><td class="num">'+f(l.signal_over_noise,2)+'</td><td>'+(l.eligible?mark(l.b1):'')+'</td><td>'+(l.eligible?mark(l.b2):'')+'</td><td>'+(l.eligible?mark(l.b3):'')+'</td><td>'+(l.eligible?mark(l.lasting):'too short')+'</td></tr>').join('')+'</tbody></table>';
+ const head=['Multiplet','Modes','ω per modular unit','θ per write','f (Hz)','E (J)','Lifetime (writes)','Periods','Signal / noise','B1','B2','B3','Lasting'];
+ $('linesTable').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+L.map(l=>'<tr><td>'+(deg[l.multiplet]?'ℓ = '+deg[l.multiplet]:l.multiplet)+'</td><td class="num">'+l.dim+'</td><td class="num">'+f(l.theta/UW)+'</td><td class="num">'+f(l.theta)+'</td><td>'+sci(l.hz,'',3)+'</td><td>'+sci(l.joules,'',3)+'</td><td class="num">'+(l.lifetime==null?'∞':f(l.lifetime,1))+'</td><td class="num">'+(l.lifetime_periods==null?'∞':f(l.lifetime_periods,2))+'</td><td class="num">'+f(l.signal_over_noise,2)+'</td><td>'+(l.eligible?mark(l.b1):'')+'</td><td>'+(l.eligible?mark(l.b2):'')+'</td><td>'+(l.eligible?mark(l.b3):'')+'</td><td>'+(l.eligible?mark(l.lasting):'too short')+'</td></tr>').join('')+'</tbody></table>';
  document.querySelectorAll('#axisUnit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===unit));
 }
 function controlWords(){
@@ -130,22 +131,22 @@ function controlWords(){
 // ------------------------------------------------------------ 03 size series
 function scaleChart(){
  const lv=data.levels,el=$('scaleChart');
- const maxM=Math.max(...lv.map(l=>l.low_multiplets.length)),vals=lv.flatMap(l=>l.low_multiplets.map(m=>m.theta_scaled));
+ const maxM=Math.max(...lv.map(l=>l.low_multiplets.length)),vals=lv.flatMap(l=>l.low_multiplets.map(m=>m.theta_scaled/UW));
  const ymax=Math.ceil(Math.max(...vals)*1.15*2)/2;
  const F=frame(el,{h:300,x:[lv[0].level-.4,lv.at(-1).level+.4],y:[0,ymax],yTicks:Array.from({length:Math.floor(ymax/.5)+1},(_,i)=>+(i*.5).toFixed(1)),
-  xTicks:lv.map(l=>({v:l.level,label:'Level '+l.level})),xLabel:'Sphere level',yLabel:'θ × 2^L',label:'Scaled frequency of the lowest multiplets by level',right:44});
+  xTicks:lv.map(l=>({v:l.level,label:'Level '+l.level})),xLabel:'Sphere level',yLabel:'ω × 2^L',label:'Scaled frequency of the lowest multiplets by level',right:44});
  let s=F.s;const tips=[];
  for(let m=0;m<maxM;m++){
   const pts=lv.map(l=>[l,l.low_multiplets[m]]).filter(([,x])=>x);
-  if(pts.length>1)s+='<polyline fill="none" stroke="'+AQUA+'" stroke-width="2" stroke-linejoin="round" points="'+pts.map(([l,x])=>F.X(l.level)+','+F.Y(x.theta_scaled)).join(' ')+'"/>';
-  pts.forEach(([l,x])=>{tips.push('<b>Level '+l.level+' · '+(m<2?'ℓ = '+(m+1):'multiplet '+m)+'</b><br>'+x.dim+' modes<br>θ × 2^L = '+f(x.theta_scaled)+'<br>Lifetime '+f(x.lifetime_periods,2)+' periods<br>Lasting on '+x.lasting+' of '+x.eligible+' testable spheres');s+=dot(F.X(l.level),F.Y(x.theta_scaled),AQUA,tips.length-1,!x.lasting,4)});
-  const [l,x]=pts.at(-1);if(m<3)s+='<text class="lab" x="'+(F.X(l.level)+10)+'" y="'+(F.Y(x.theta_scaled)+4)+'">'+(m<2?'ℓ'+(m+1):'#'+m)+'</text>';
+  if(pts.length>1)s+='<polyline fill="none" stroke="'+AQUA+'" stroke-width="2" stroke-linejoin="round" points="'+pts.map(([l,x])=>F.X(l.level)+','+F.Y(x.theta_scaled/UW)).join(' ')+'"/>';
+  pts.forEach(([l,x])=>{tips.push('<b>Level '+l.level+' · '+(m<2?'ℓ = '+(m+1):'multiplet '+m)+'</b><br>'+x.dim+' modes<br>ω × 2^L = '+f(x.theta_scaled/UW)+' per modular unit'+'<br>Lifetime '+f(x.lifetime_periods,2)+' periods<br>Lasting on '+x.lasting+' of '+x.eligible+' testable spheres');s+=dot(F.X(l.level),F.Y(x.theta_scaled/UW),AQUA,tips.length-1,!x.lasting,4)});
+  const [l,x]=pts.at(-1);if(m<3)s+='<text class="lab" x="'+(F.X(l.level)+10)+'" y="'+(F.Y(x.theta_scaled/UW)+4)+'">'+(m<2?'ℓ'+(m+1):'#'+m)+'</text>';
  }
  el.innerHTML=s+'</svg>';bindTips(el,tips);
  const tl=lv.filter(l=>l.eligible>0),a=tl[0]||lv[0],b=lv.at(-1),r=a.low_multiplets.map((m,i)=>b.low_multiplets[i]?b.low_multiplets[i].theta_scaled/m.theta_scaled:null).filter(Boolean);
  const lows=lv.filter(l=>l.eligible>0).map(l=>({level:l.level,life:l.low_multiplets.map(m=>m.lifetime_periods).filter(v=>v!=null)}));
  const fade=lows.filter(l=>l.life.length&&l.life.filter(v=>v<1).length>l.life.length/2).map(l=>l.level);
- $('scaleWords').innerHTML=lv.length>1?'From Level '+a.level+' to Level '+b.level+' the scaled frequency of the lowest eight multiplets changes by a factor between '+f(Math.min(...r),2)+' and '+f(Math.max(...r),2)+'. A frequency fixed per write would double the scaled value at each level. These frequencies come from the mesh and the measured stiffness. The model that uses them predicts the loop reports of most testable multiplets, so the records are consistent with a gapless screen wave. These checks measure no separate gap.'+(fade.length?' Most of the lowest multiplets fade in less than one period on '+span(fade)+'.':''):'Only one level is available.';
+ $('scaleWords').innerHTML=lv.length>1?'From Level '+a.level+' to Level '+b.level+' the scaled frequency of the lowest eight multiplets changes by a factor between '+f(Math.min(...r),2)+' and '+f(Math.max(...r),2)+'. A frequency fixed on the hand clock would double the scaled value at each level. These frequencies come from the mesh and the measured stiffness. The model that uses them predicts the loop reports of most testable multiplets, so the records are consistent with a gapless screen wave. These checks measure no separate gap.'+(fade.length?' Most of the lowest multiplets fade in less than one period on '+span(fade)+'.':''):'Only one level is available.';
  $('pending').textContent=data.pending||'';
  const head=['Level','Homes','Spheres','Writes','Check A','Speed','Testable multiplets','Present','Lasting','Families','Short-lived false rate','Clock S / L','Charge field'];
  $('levelTable').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+lv.map(l=>'<tr><td>'+l.level+'</td><td class="num">'+number(l.homes)+'</td><td class="num">'+l.spheres+'</td><td>'+Math.min(...l.writes)+'–'+Math.max(...l.writes)+'</td><td class="num">'+l.a_passed+'</td><td class="num">'+f(l.speed,2)+'</td><td class="num">'+l.eligible+'</td><td class="num">'+l.present+'</td><td class="num">'+l.lasting+'</td><td class="num">'+l.families.length+'</td><td class="num">'+(l.short_lived_rate==null?'—':f(100*l.short_lived_rate,1)+'%')+'</td><td class="num">'+l.spindle_clock+' / '+l.loom_clock+'</td><td class="num">'+l.gauss_passed+'</td></tr>').join('')+'</tbody></table>';
@@ -204,8 +205,6 @@ function records(){
  const head=['Sphere','Homes','Writes','Receivers agree','Check A','Lasting lines','Clock','Charge field','Result'];
  $('runs').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+data.spheres.map(r=>'<tr data-key="'+r.sphere+'"><td><button data-key="'+r.sphere+'">'+r.sphere+'</button></td><td class="num">'+number(r.homes)+'</td><td class="num">'+r.writes+'</td><td>'+r.receipts.map(x=>x.receiver).join(' and ')+' · '+r.receipts[0].active_sha256.slice(0,10)+'…</td><td>'+mark(r.A.passed)+'</td><td class="num">'+r.B.lasting+' / '+r.B.eligible+'</td><td>'+mark(r.C.spindle.spindle_clock)+'</td><td>'+mark(r.D.gauss_passed)+'</td><td><a href="records/spindle/'+r.sphere+'.json">Spindle</a>'+(r.C.loom?'<a href="records/loom/'+r.sphere+'.json">Loom</a>':'')+'</td></tr>').join('')+'</tbody></table>';
  $('runs').querySelectorAll('button').forEach(b=>b.onclick=()=>{select(b.dataset.key);$('top').scrollIntoView()});
- const c=[...data.spheres].reverse().find(s=>s.conditional_3d);
- $('conditional').innerHTML=c?'Take the round chart and its area calibration, a shell of radius a = √(6√3 F/(16π)) proper periods for F homes (SHELL.md). Take the local Klein–Gordon reading of THERMAL.md, one write per proper period of that shell, and the names ℓ = 1 and 2 for the two lowest multiplets. Under all of these supplied pieces the screen wave of '+c.sphere+' (a = '+f(c.conditional_3d.shell_radius_periods,2)+') would read as a 3+1D field moving at <b>'+f(c.conditional_3d.speed_light_units,2)+'</b> of the speed of light, from v = a √((θ₂² − θ₁²)/4). This maps the field, not a particle'+(data.levels.some(l=>l.families.length)?'.':': no mode family lasted, so there is no lasting line to map.'):'No sphere passes Check A with both lowest multiplets named, so no conditional speed is given.';
 }
 
 // ------------------------------------------------------------ selection

@@ -201,7 +201,13 @@ def main():
     rows.sort(key=lambda r: (r['level'], r['seed']))
     plan_versions = sorted({rec['plan_sha256'] for rec in spindle.values()})
     data = dict(plan_sha256=PLAN_SHA, record_plans=plan_versions, release=args.release,
-                planck_time_s=PLANCK_TIME, spheres=rows, levels=level_summary(rows),
+                planck_time_s=PLANCK_TIME,
+                clock=dict(name="hand clock of the receiving home",
+                           modular_units_per_write=math.pi/(6*math.log(3)),
+                           standing="write count recorded; uniform turn measured (Check C); "
+                                    "modular unit calibrated on the supplied reference 3^-G; "
+                                    "SI by the declared Planck time per active write"),
+                spheres=rows, levels=level_summary(rows),
                 default=args.default, pending=args.pending)
     (SITE/'excitations.json').write_text(json.dumps(data, separators=(',', ':'),
                                                     allow_nan=False)+'\n')
