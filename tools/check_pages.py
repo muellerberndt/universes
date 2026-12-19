@@ -99,6 +99,20 @@ def check_sphere(page, name, tracks, law, paired):
     dt = math.sqrt(1.5) / (3 * 2**record['level'])
     n = record['writes']
     assert page.text_content('#clock') == f'{3*n:,} comparisons · u = {n*du:.3f} · t = {n*dt:.3f}'
+    bands = json.loads((ROOT / 'source.json').read_text())['spheres'][name]
+    seen = [k for k, v in bands.items() if v['all'] and v['all']['resolved']]
+    expected = ('in both bands.' if len(seen) == 2 else f'in the {seen[0]} only.' if seen else 'unresolved.')
+    assert page.locator('#bands + #source').is_visible()
+    assert page.inner_text('#sourceResult') == expected
+    assert page.locator('#source a').get_attribute('href') == 'SOURCE.md'
+    hint = page.locator('#sourceInfo').get_attribute('data-info')
+    for k, group in bands.items():
+        fit = group['all']
+        value = (f"{fit['gain']:.3f} ± {fit['se']:.3f}".replace('-', '−')
+                 if fit and fit['gain'] is not None else 'unavailable')
+        assert f'{k} {value}' in hint.lower(), (name, hint)
+    assert ('in each half' in hint) == all(
+        fit and fit['resolved'] for group in bands.values() for fit in group.values())
     for i, g in enumerate(lines[:2]):
         rate = g['theta'] / du
         for section, values in [('bands', [g['dim'], g['k'] / (3*dt), g['theta'] / dt]),
@@ -163,6 +177,11 @@ def check(url, sample):
         assert page.locator('#table tbody tr td:last-child').all_inner_texts() == ['no'] * 3
         assert '417 of 643' in page.inner_text('#counts')
         assert 'positive charge' in page.inner_text('#consensus')
+        page.click('#sourceInfo')
+        assert page.inner_text('#explain') == page.locator('#sourceInfo').get_attribute('data-info')
+        assert 'electric term cancels' in page.inner_text('#explain')
+        page.keyboard.press('Escape')
+        assert page.request.get(f'{url}/SOURCE.md').ok
         page.click('.finding .info')
         assert page.locator('#explain').is_visible()
         page.keyboard.press('Escape')
@@ -226,7 +245,7 @@ def check(url, sample):
                     assert div.evaluate('d => d.scrollWidth <= d.clientWidth+1'), (path, width, div.inner_text())
         names = page.locator('#pick option').evaluate_all('xs => xs.map(x => x.value)')
         if sample:
-            names = [REFERENCE, 'L0-1801', 'L2-41003', 'L4-41005']
+            names = [REFERENCE, 'L0-1801', 'L2-3803', 'L2-41003', 'L4-41005']
         for name in names:
             check_sphere(page, name, tracks, 'spindle', paired)
             if name == 'L4-41005':
@@ -257,13 +276,13 @@ def check(url, sample):
         page.wait_for_selector('#reading')
         assert page.url == f'{url}/#{names[-1]}'
         assert not errors, errors
-        print(f'Both pages, both laws and {len(names)} spheres passed. Checked navigation, widths, clocks, bands, filters and charges.')
+        print(f'Both pages, both laws and {len(names)} spheres passed. Checked navigation, widths, clocks, bands, sources, filters and charges.')
         browser.close()
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--url', default='http://127.0.0.1:8000')
-    parser.add_argument('--sample', action='store_true', help='Check four representative spheres')
+    parser.add_argument('--sample', action='store_true', help='Check five representative spheres')
     args = parser.parse_args()
     check(args.url.rstrip('/'), args.sample)

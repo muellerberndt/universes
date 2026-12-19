@@ -18,7 +18,7 @@ const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
 const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e', '#dba4ef'];
 const TABLE_ROWS = 300, DENSE = 4096;
 let page = 0;
-let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
+let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
 const num = (x, d = 3) => {
@@ -347,6 +347,23 @@ function table(next = 0) {
       : `First ${TABLE_ROWS} of ${int(rows.length)} groups, testable ones first. <button type="button" id="all">Show all</button>`) : '';
 }
 
+function showSource(name) {
+  const row = sourceData?.spheres[name];
+  $('source').hidden = !row;
+  if (!row) return;
+  const bands = ['dipole', 'quadrupole'];
+  const seen = bands.filter(b => row[b].all?.resolved);
+  $('sourceResult').textContent = seen.length === 2 ? 'in both bands.' :
+    seen.length ? 'in the ' + seen[0] + ' only.' : 'unresolved.';
+  const gain = ({all}) => all?.gain == null ? 'unavailable' :
+    all.gain.toFixed(3).replace('-', '−') + ' ± ' + all.se.toFixed(3);
+  const halves = seen.length === 2 && bands.every(b => row[b].early?.resolved && row[b].late?.resolved);
+  $('sourceInfo').dataset.info = 'Full record, gain ± one standard error. Dipole ' + gain(row.dipole) +
+    ', quadrupole ' + gain(row.quadrupole) + '. A gain of 1 matches the predicted electric response.' +
+    (halves ? ' Both bands also pass in each half.' : '') +
+    ' The electric term cancels in the load comparison.';
+}
+
 function aControls(s) {
   return ['time_shuffle', 'phase_random'].reduce((a, n) => a + (s.controls[n] ? s.controls[n].a_passed : 0), 0);
 }
@@ -378,6 +395,7 @@ async function show(name) {
     if (mine !== token) return;
     currentGroups = groups;
     readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey, hands?.spheres[name]);
+    showSource(name);
     readings.transfers(s, transfers, routes, comparisons, fieldData);
     showReach(s, reachData);
     const panel = survey?.spheres[name];
@@ -496,8 +514,10 @@ function start() {
   Promise.all([read('excitations.json?v=3'), read('tracks.json?v=3').catch(() => null),
     read('hands.json?v=3').catch(() => null), read('transfers.json?v=1').catch(() => null),
     read('routes.json?v=1').catch(() => null), read('comparisons.json?v=1').catch(() => null),
-    read('reach.json?v=1').catch(() => null), read('field.json?v=1').catch(() => null)
-  ]).then(([d, tracks, paired, tests, movement, results, reach, field]) => {
+    read('reach.json?v=1').catch(() => null), read('field.json?v=1').catch(() => null),
+    read('source.json?v=1').catch(() => null)
+  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source]) => {
+    sourceData = source;
     fieldData = field;
     reachData = reach;
     routes = movement;
