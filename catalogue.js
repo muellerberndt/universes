@@ -4,7 +4,7 @@
 (() => {
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
-const BIT = {eligible: 1, b1: 2, b2: 4, b3: 8, lasting: 16};
+const BIT = Object.entries({eligible: 1, b1: 2, b2: 4, b3: 8, lasting: 16});
 const STATUS = [
   ['last', '#ffffff', 'lasting'],
   ['both', '#ffc57c', 'signal + lifetime'],
@@ -15,8 +15,9 @@ const STATUS = [
 ];
 const COLOR = Object.fromEntries(STATUS.map(s => [s[0], s[1]]));
 const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
-const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e'];
-const TABLE_ROWS = 300;
+const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e', '#dba4ef'];
+const TABLE_ROWS = 300, DENSE = 4096;
+let page = 0;
 let data, survey, hands, transfers, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
@@ -32,9 +33,12 @@ const pct = (a, b) => b ? `${(100 * a / b).toFixed(a && a / b < .1 ? 1 : 0)}%` :
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
 function span(vals, lo, hi, pad = 1.5) {
-  const v = vals.filter(x => x > 0 && x < Infinity);
-  if (!v.length) return [lo, hi];
-  return [Math.max(lo, Math.min(...v) / pad), Math.max(hi, Math.max(...v) * pad)];
+  let min = Infinity, max = 0;
+  for (const x of vals) if (x > 0 && x < Infinity) {
+    min = Math.min(min, x);
+    max = Math.max(max, x);
+  }
+  return max ? [Math.max(lo, min / pad), Math.max(hi, max * pad)] : [lo, hi];
 }
 
 async function load(name) {
@@ -52,7 +56,7 @@ function expand(t, s) {
     const g = {m, dim, K: k / (3 * dt), omega: theta / dt, theta, rate: theta / data.clock.modular_units_per_write,
       tau: tau == null ? null : tau * dt, sn, period,
       life: tau == null ? Infinity : tau * dt / period, ell: s.degrees[String(m)] ?? null};
-    for (const [key, bit] of Object.entries(BIT)) g[key] = !!(f & bit);
+    for (const [key, bit] of BIT) g[key] = !!(f & bit);
     g.status = g.lasting ? 'last' : g.eligible && g.b1 && g.b2 ? 'both' : g.eligible && g.b2 ? 'long' : g.eligible && g.b1 ? 'present'
       : g.eligible ? 'test' : 'off';
     return g;
@@ -77,6 +81,74 @@ function ticksLin(lo, hi, n = 5) {
   const out = [];
   for (let v = Math.ceil(lo / m) * m; v <= hi + 1e-12; v += m) out.push(+v.toPrecision(6));
   return out;
+}
+
+// Retain every point and the SVG axes. Reuse a small canvas stamp for
+// identical markers and look up nearby groups only when a hint is requested.
+function drawPoints(el, points, W, H, x, y) {
+  const canvas = document.createElement('canvas');
+  canvas.width = W * 2; canvas.height = H * 2;
+  canvas.hidden = true;
+  canvas.setAttribute('aria-hidden', 'true');
+  const ctx = canvas.getContext('2d', {willReadFrequently: true}), stamps = new Map();
+  const size = 12, cols = Math.ceil(W / size), bins = new Map();
+  // Yield between batches. A new selection detaches the obsolete layer.
+  let cursor = 0;
+  function batch() {
+    if (!canvas.isConnected) return;
+    const end = Math.min(cursor + 8192, points.length);
+    for (; cursor < end; cursor++) {
+      const p = points[cursor];
+      const key = [p.r, p.color, p.opacity, p.ring].join('/');
+      let dot = stamps.get(key);
+      if (!dot) {
+        dot = document.createElement('canvas');
+        dot.width = dot.height = 4 * Math.ceil(p.r + 1);
+        const brush = dot.getContext('2d', {willReadFrequently: true});
+        brush.beginPath();
+        brush.arc(dot.width / 2, dot.height / 2, 2 * p.r, 0, 2 * Math.PI);
+        brush.fillStyle = p.color; brush.globalAlpha = p.opacity; brush.fill();
+        brush.strokeStyle = p.ring || p.color;
+        brush.lineWidth = p.ring ? 3.6 : 1.2;
+        brush.globalAlpha = 1; brush.stroke();
+        stamps.set(key, dot);
+      }
+      p.x = Math.round(x(p.x) * 10) / 10;
+      p.y = Math.round(y(p.y) * 10) / 10;
+      ctx.drawImage(dot, Math.round(2 * p.x) - dot.width / 2, Math.round(2 * p.y) - dot.height / 2);
+      const bin = Math.floor(p.y / size) * cols + Math.floor(p.x / size);
+      if (!bins.has(bin)) bins.set(bin, []);
+      bins.get(bin).push(p);
+    }
+    if (cursor < points.length) requestAnimationFrame(batch);
+    else {
+      canvas.dataset.count = cursor;
+      canvas.hidden = false;
+    }
+  }
+  canvas.onpointermove = canvas.onpointerdown = e => {
+    const rect = canvas.getBoundingClientRect();
+    const u = (e.clientX - rect.left) * W / rect.width;
+    const v = (e.clientY - rect.top) * H / rect.height;
+    const col = Math.floor(u / size), row = Math.floor(v / size);
+    let best = null, distance = Infinity;
+    for (let j = row - 1; j <= row + 1; j++) {
+      for (let i = col - 1; i <= col + 1; i++) {
+        for (const p of bins.get(j * cols + i) || []) {
+          const d = (p.x - u) ** 2 + (p.y - v) ** 2;
+          if (d <= distance && d <= (e.pointerType === 'touch' ? size : p.r + 1) ** 2) {
+            best = p; distance = d;
+          }
+        }
+      }
+    }
+    canvas.style.cursor = best ? 'pointer' : '';
+    showTip(e, best && groupTip(best.group, best.sphere));
+  };
+  canvas.onpointerleave = e => { if (e.pointerType !== 'touch') tip.hidden = true; };
+  canvas.onpointercancel = () => { tip.hidden = true; };
+  el.append(canvas);
+  requestAnimationFrame(batch);
 }
 
 function chart(el, o) {
@@ -104,8 +176,10 @@ function chart(el, o) {
   }
   const clipY = v => Math.min(o.y.max, Math.max(o.y.min, v));
   const clipX = v => Math.min(o.x.max, Math.max(o.x.min, v));
-  for (const p of o.points || []) {
-    const x = sx(clipX(p.x)).toFixed(1), y = sy(clipY(p.y)).toFixed(1), tip = p.tip ? ` data-tip="${esc(p.tip)}"` : '';
+  const dense = o.points?.length > DENSE;
+  for (const p of dense ? [] : o.points || []) {
+    const text = p.group ? groupTip(p.group, p.sphere) : p.tip;
+    const x = sx(clipX(p.x)).toFixed(1), y = sy(clipY(p.y)).toFixed(1), tip = text ? ` data-tip="${esc(text)}"` : '';
     if (p.shape === 'x') {
       const r = p.r || 4;
       parts.push(`<path d="M${x - r} ${y - r}L${+x + r} ${+y + r}M${x - r} ${+y + r}L${+x + r} ${y - r}" stroke="${p.color}" stroke-width="1.6"/><circle class="hit" cx="${x}" cy="${y}" r="${r + 2}" fill="transparent"${tip}/>`);
@@ -116,18 +190,22 @@ function chart(el, o) {
   }
   parts.push('</svg>');
   el.innerHTML = parts.join('');
+  if (dense) drawPoints(el, o.points, W, H, v => sx(clipX(v)), v => sy(clipY(v)));
 }
 
 const tip = $('tip');
 document.addEventListener('pointerover', e => {
   const t = e.target.closest && e.target.closest('[data-tip]');
-  if (!t) { tip.hidden = true; return; }
-  tip.textContent = t.dataset.tip;
+  showTip(e, t?.dataset.tip);
+});
+function showTip(e, text) {
+  if (!text) { tip.hidden = true; return; }
+  tip.textContent = text;
   tip.hidden = false;
   const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
   tip.style.left = `${Math.max(4, x)}px`;
   tip.style.top = `${Math.max(4, e.clientY - tip.offsetHeight - 10)}px`;
-});
+}
 
 function groupTip(g, s) {
   const flag = v => g.eligible ? (v ? 'yes' : 'no') : '—';
@@ -188,7 +266,7 @@ function spectrum(s, groups) {
   const order = ['off', 'test', 'present', 'long', 'both', 'last'];
   const pts = [...groups].sort((p, q) => order.indexOf(p.status) - order.indexOf(q.status))
     .filter(g => g.omega > 0).map(g => ({x: g.omega, y: val(g), r: 1.6 + 1.1 * Math.sqrt(g.dim),
-      color: COLOR[g.status], opacity: g.status === 'off' ? .5 : .9, ring: g.lasting ? '#80e7ee' : null, tip: groupTip(g, s)}));
+      color: COLOR[g.status], opacity: g.status === 'off' ? .5 : .9, ring: g.lasting ? '#80e7ee' : null, group: g, sphere: s}));
   chart($('spec'), {x, y, points: pts, label: `Spectrum of ${s.sphere}`,
     hlines: yMode === 'life' ? [{y: 1, label: 'τ = one period (B2)'}] : []});
   $('specCount').textContent = `${int(groups.length)} groups`;
@@ -200,7 +278,7 @@ function dispersion(s, groups) {
     !s.A.passed ? 'The solid curve is a fit. Check A fails here.' :
     count ? 'Speed unresolved. ' + count + ' of 8 controls also pass Check A.' :
     'Fitted speed passes all controls.';
-  const kmax = Math.max(1e-3, ...groups.map(g => g.K)) * 1.03;
+  const kmax = groups.reduce((high, g) => Math.max(high, g.K), 1e-3) * 1.03;
   const dt = readings.step(s.level);
   const curve = c => Array.from({length: 121}, (_, i) => {
     const K = kmax * i / 120;
@@ -210,8 +288,8 @@ function dispersion(s, groups) {
   if (s.A.speed) lines.push({pts: curve(s.A.speed), color: s.A.passed && !aControls(s) ? '#80e7ee' : '#5f8a8d', width: 1.8});
   const order = ['off', 'test', 'present', 'long', 'both', 'last'];
   const pts = [...groups].sort((p, q) => order.indexOf(p.status) - order.indexOf(q.status))
-    .map(g => ({x: g.K, y: g.omega, r: 1.3 + .8 * Math.sqrt(g.dim), color: COLOR[g.status], opacity: .9, tip: groupTip(g, s)}));
-  const ymax = 1.15 * Math.max(...groups.map(g => g.omega), ...lines.map(l => l.pts[l.pts.length - 1][1]));
+    .map(g => ({x: g.K, y: g.omega, r: 1.3 + .8 * Math.sqrt(g.dim), color: COLOR[g.status], opacity: .9, group: g, sphere: s}));
+  const ymax = 1.15 * Math.max(groups.reduce((high, g) => Math.max(high, g.omega), 0), ...lines.map(l => l.pts[l.pts.length - 1][1]));
   chart($('disp'), {x: {min: 0, max: kmax, label: 'K, surface wavenumber'}, y: {min: 0, max: ymax, label: 'ω, radians per unit of t'},
     points: pts, lines, label: `Dispersion of ${s.sphere}`});
 }
@@ -238,13 +316,15 @@ function setupTable(groups) {
   table();
 }
 
-function table() {
+function table(next = 0) {
   if (!currentGroups) return;
   const groups = currentGroups.filter(filters.find(([key]) => key === $('scope').value)[2]);
   const key = sortKey, dir = sortDir;
   const v = g => { const x = g[key]; return x == null ? -Infinity : typeof x === 'boolean' ? +x : x; };
   const rows = [...groups].sort((p, q) => (q.eligible - p.eligible) || dir * (v(p) - v(q)) || p.m - q.m);
-  const shown = showAll ? rows : rows.slice(0, TABLE_ROWS);
+  const pages = Math.ceil(rows.length / TABLE_ROWS);
+  page = rows.length > DENSE ? Math.max(0, Math.min(next, pages - 1)) : 0;
+  const shown = showAll && rows.length <= DENSE ? rows : rows.slice(page * TABLE_ROWS, (page + 1) * TABLE_ROWS);
   const head = '<thead><tr>' + COLS.map(([k, l]) =>
     `<th scope="col" data-k="${k}"${k === key ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}>${l}${k === key ? (dir > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('') + '</tr></thead>';
   const flag = (g, x) => g.eligible ? (x ? '<td class="y">yes</td>' : '<td>no</td>') : '<td class="n">—</td>';
@@ -253,6 +333,15 @@ function table() {
     `<td>${g.tau == null ? '∞' : num(g.tau, 4)}</td><td>${num(g.life, 3)}</td><td>${num(g.sn, 3)}</td>` +
     `${flag(g, g.b1)}${flag(g, g.b2)}${flag(g, g.b3)}${flag(g, g.lasting)}</tr>`).join('');
   $('table').innerHTML = head + '<tbody>' + body + '</tbody>';
+  $('table').parentElement.scrollTop = 0;
+  if (rows.length > DENSE) {
+    const options = Array.from({length: pages}, (_, i) =>
+      `<option value="${i}"${i === page ? ' selected' : ''}>${int(i * TABLE_ROWS + 1)}–${int(Math.min((i + 1) * TABLE_ROWS, rows.length))} of ${int(rows.length)}</option>`);
+    $('more').innerHTML = `<button type="button" id="prev" aria-label="Previous rows" ${page ? '' : 'disabled'}>‹</button>
+      <select aria-label="Rows to show">${options.join('')}</select>
+      <button type="button" id="next" aria-label="Next rows" ${page + 1 < pages ? '' : 'disabled'}>›</button>`;
+    return;
+  }
   $('more').innerHTML = rows.length > TABLE_ROWS
     ? (showAll ? `All ${int(rows.length)} groups shown. <button type="button" id="less">Show the first ${TABLE_ROWS}</button>`
       : `First ${TABLE_ROWS} of ${int(rows.length)} groups, testable ones first. <button type="button" id="all">Show all</button>`) : '';
@@ -265,6 +354,7 @@ function aControls(s) {
 async function show(name) {
   const s = spheres[name];
   if (!s) return;
+  tip.hidden = true;
   readings.select(s);
   currentGroups = null;
   $('reading').hidden = true;
@@ -322,16 +412,16 @@ async function sameLevel(level, mine) {
   }
   if (mine !== token) return;
   const fam = new Set((lv.complete && !readings.unresolved(lv) ? lv.families : []).map(f => f.multiplet + '/' + f.dim));
-  const pts = [], lives = [], ths = [];
+  const pts = [];
   all.forEach((groups, i) => groups.forEach(g => {
     if (!(g.omega > 0)) return;
-    lives.push(g.life); ths.push(g.omega);
     pts.push({x: g.omega, y: g.life, r: g.lasting ? 3.4 : 1.8, color: SEEDS[i % 4], opacity: g.eligible ? .85 : .25,
-      ring: fam.has(g.m + '/' + g.dim) ? '#ffffff' : null, tip: groupTip(g, spheres[names[i]])});
+      ring: fam.has(g.m + '/' + g.dim) ? '#ffffff' : null, group: g, sphere: spheres[names[i]]});
   }));
-  const [lo, hi] = span(lives, 1e-4, 10);
-  chart($('overlay'), {w: 900, h: 340, label: `Spectra of the seeds of Level ${level}`,
-    x: {log: true, min: span(ths, 1e-6, 1e-6, 1.4)[0], max: span(ths, 1e-6, 1e-6, 1.4)[1], label: 'ω, radians per unit of t'},
+  const [lo, hi] = span(pts.map(p => p.y), 1e-4, 10);
+  const [left, right] = span(pts.map(p => p.x), 1e-6, 1e-6, 1.4);
+  chart($('overlay'), {w: innerWidth < 640 ? 560 : 900, h: 340, label: `Spectra of the seeds of Level ${level}`,
+    x: {log: true, min: left, max: right, label: 'ω, radians per unit of t'},
     y: {log: true, min: lo, max: hi, label: 'τ / period'},
     points: pts, hlines: [{y: 1, label: 'τ = one period (B2)'}]});
   $('seedLegend').innerHTML = names.map((n, i) => `<span><i style="background:${SEEDS[i % 4]}"></i>${n} · ${int(spheres[n].B.lasting)} lasting</span>`).join('') +
@@ -443,9 +533,19 @@ function start() {
     sortKey = k;
     table();
   });
+  $('more').addEventListener('change', e => {
+    table(Number(e.target.value));
+    $('more').querySelector('select')?.focus({preventScroll: true});
+  });
   $('more').addEventListener('click', e => {
     if (!e.target.closest('button')) return;
-    showAll = e.target.id === 'all';
+    const id = e.target.id;
+    if (id === 'prev' || id === 'next') {
+      table(page + (id === 'prev' ? -1 : 1));
+      $(id).focus({preventScroll: true});
+      return;
+    }
+    showAll = id === 'all';
     table();
   });
 }

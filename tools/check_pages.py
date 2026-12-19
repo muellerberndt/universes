@@ -51,7 +51,11 @@ def check_sphere(page, name, tracks, law, paired):
     lines = record['B']['lines']
     both = [g for g in lines if g.get('eligible') and g.get('b1') and g.get('b2')]
     assert page.input_value('#scope') == ('both' if both else 'all')
-    assert page.locator('#spec circle').count() == len(lines)
+    layer = page.locator('#spec canvas')
+    if layer.count():
+        page.wait_for_selector('#spec canvas[data-count]', state='attached')
+    plotted = int(layer.get_attribute('data-count')) if layer.count() else page.locator('#spec circle').count()
+    assert plotted == len(lines)
     assert page.locator('#table tbody tr').count() == min(300, len(both or lines))
     assert page.locator('#table th').count() == page.locator('#table tbody tr').first.locator('td').count()
     du = math.pi / (6 * math.log(3))

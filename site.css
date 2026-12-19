@@ -60,6 +60,8 @@ svg.chart text{fill:var(--sub);font:10px var(--mono)}
 svg.chart .grid{stroke:#16302f;stroke-width:1}
 svg.chart .axis{stroke:var(--line2);stroke-width:1}
 svg.chart circle.hit{cursor:pointer}
+#spec,#disp,#overlay{position:relative}
+#spec canvas,#disp canvas,#overlay canvas{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px)}
 .legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.6rem 0 .2rem;color:var(--sub);font:.78rem var(--mono)}
 .legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem;vertical-align:-.05rem}
 .note{color:var(--sub);font-size:.88rem;margin:.5rem 0 0}
@@ -78,6 +80,9 @@ td.n{color:var(--dim)}
 tr.off td{color:var(--dim)}
 tr.last td{background:#10302f}
 .more{margin:.5rem 0 0}
+.more:has(select){display:flex;align-items:center;gap:.4rem}
+.more select{font-size:.76rem;min-width:0}
+.more button:disabled{opacity:.45;cursor:default}
 #levelTable th,#levelTable td{padding:.32rem .4rem}
 #levelTable th{cursor:help}
 .scroll{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
