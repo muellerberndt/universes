@@ -307,14 +307,20 @@ function acrossLevels() {
     y: {min: Math.min(0, ...gb.map(p => p.y)), max: Math.max(1.5, ...gb.map(p => p.y)) * 1.05, label: 'gain b'}, points: gb,
     hlines: [{y: 1, label: 'b = 1'}]});
   $('levelLegend').innerHTML = levels.map(lv => `<span><i style="background:${LEVELS[lv.level % LEVELS.length]}"></i>Level ${lv.level}${lv.complete ? '' : ` · <span class="incomplete">${lv.spheres} of ${lv.full} spheres</span>`}</span>`).join('');
-  const head = ['Level', 'Spheres', 'Homes', 'Writes', 'A passes', 'A controls passing', 'Speed', 'Gain b', 'Testable', 'Present', 'Long-lived',
-    'Lasting', 'Families', 'Sensitivity', 'False lasting', 'Shuffled lasting', 'Clock S', 'Clock L', 'Gauss'];
-  const body = levels.map(lv => `<tr><td>${lv.level}</td><td class="${lv.complete ? '' : 'w'}">${lv.spheres} of ${lv.full}</td><td>${int(lv.homes)}</td>` +
-    `<td>${int(lv.writes[0])}–${int(lv.writes[1])}</td><td>${lv.a_passed} (${lv.a_clean} clean)</td><td>${lv.a_controls[0]} of ${lv.a_controls[1]}</td>` +
+  const head = [['Level', 'level'], ['Spheres', 'spheres read of the level'], ['Homes', 'homes per sphere'],
+    ['Writes', 'active writes on the receiver\'s hand clock'], ['A', 'Check A passes (with failing controls)'],
+    ['A ctl', 'shuffled or phase-randomized records passing Check A'], ['Speed', 'mean effective speed where A passes with failing controls'],
+    ['b', 'mean gain b, same spheres'], ['Testable', 'testable groups'], ['B1', 'present groups'], ['B2', 'long-lived groups'],
+    ['Lasting', 'lasting groups (B1 + B2 + B3)'], ['Fam.', 'families: a group lasting on 3 of 4 seeds'],
+    ['Sens.', 'never-decaying synthetic lines found lasting'], ['False', 'half-period synthetic lines found lasting (false-lasting rate)'],
+    ['Shuf.', 'shuffled and phase-randomized records with a lasting group'], ['Clock S / L', 'Spindle clock read / Loom clock read'],
+    ['Gauss', 'Check D passes']];
+  const body = levels.map(lv => `<tr><td>${lv.level}</td><td class="${lv.complete ? '' : 'w'}">${lv.spheres}/${lv.full}</td><td>${int(lv.homes)}</td>` +
+    `<td>${int(lv.writes[0])}–${int(lv.writes[1])}</td><td>${lv.a_passed} (${lv.a_clean})</td><td>${lv.a_controls[0]}/${lv.a_controls[1]}</td>` +
     `<td>${num(lv.speed, 3)}</td><td>${num(lv.gain, 3)}</td><td>${int(lv.eligible)}</td><td>${int(lv.present)}</td><td>${int(lv.long_lived)}</td>` +
     `<td>${int(lv.lasting)}</td><td>${lv.complete ? lv.families.length : '—'}</td><td>${pct(...lv.positive)}</td><td>${pct(...lv.short_lived)}</td>` +
-    `<td>${int(lv.shuffled[0])} of ${int(lv.shuffled[1])}</td><td>${lv.spindle_clock} of ${lv.spheres}</td><td>${lv.loom_read ? `${lv.loom_clock} of ${lv.loom_read}` : '—'}</td><td>${lv.gauss_passed} of ${lv.spheres}</td></tr>`).join('');
-  $('levelTable').innerHTML = `<thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
+    `<td>${int(lv.shuffled[0])}/${int(lv.shuffled[1])}</td><td>${lv.spindle_clock}/${lv.spheres} · ${lv.loom_read ? `${lv.loom_clock}/${lv.loom_read}` : '—'}</td><td>${lv.gauss_passed}/${lv.spheres}</td></tr>`).join('');
+  $('levelTable').innerHTML = `<thead><tr>${head.map(([h, t]) => `<th scope="col" title="${esc(t)}">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
   $('pending').textContent = data.pending || '';
 }
 

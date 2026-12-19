@@ -78,6 +78,9 @@ td.n{color:var(--dim)}
 tr.off td{color:var(--dim)}
 tr.last td{background:#10302f}
 .more{margin:.5rem 0 0}
+#levelTable th,#levelTable td{padding:.32rem .4rem}
+#levelTable th{cursor:help}
+.scroll{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 
 .plainline{color:var(--sub);margin:.2rem 0 1.2rem;font-size:.92rem}
 details.methods{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:.7rem 1rem;margin:0 0 1rem}
