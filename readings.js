@@ -89,6 +89,40 @@ const readings = (() => {
     return panel.tracks.filter(r => resolved(r, 'whole'));
   }
 
+  function transfers(s, data) {
+    const here = data?.spheres[s.sphere], level = data?.levels[s.level];
+    $('transfers').hidden = !here || !level;
+    if (!here || !level) return;
+    const signed = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+    const cutoff = Math.log(20);
+    function show(pooled) {
+      $('single').setAttribute('aria-pressed', String(!pooled));
+      $('pooled').setAttribute('aria-pressed', String(pooled));
+      const sample = pooled ? level : here;
+      const p = sample.paired.persistence, d = sample.paired.directional.all;
+      const scores = [p.all.closing, p.all.next_opening];
+      const verdict = !p.all.pairs ? 'No eligible contacts on both meters.' :
+        scores.every(x => x >= cutoff) ? 'Both meters favor a steady signal.' :
+        scores.every(x => x <= -cutoff) ? 'Both meters favor fading.' :
+        'The two meters leave fading unresolved.';
+      $('transferResult').textContent = verdict;
+      const rows = [['All', p.all], ['Late', p.late], ['Moves', p.swaps], ['Late moves', p.late_swaps]]
+        .map(([label, r]) => [label, int(r.pairs), ...[r.closing, r.next_opening].map(x =>
+          !r.pairs ? '—' : Math.abs(x) >= cutoff ? '<strong>' + signed(x) + '</strong>' : signed(x))]);
+      $('transferTable').innerHTML = table(['Sample', 'Pairs', 'Home 0', 'Home ' + int(s.homes - 1)], rows);
+      $('transferScale').textContent = 'Log likelihood · + steady, − fading. A score of ±3 gives about 20∶1. ' +
+        'Late begins ' + int(sample.half_life_writes) + ' writes after write 5, one assumed half-life. Rows overlap.';
+      $('direction').textContent = d.pairs ? 'Return bias test · ' + int(d.pairs) + ' contacts. ' +
+        (d.transactions <= -cutoff ? 'The recorded moves favor even odds over a 60∶40 preference to avoid returning.' :
+         d.transactions >= cutoff ? 'The recorded moves favor avoiding returns at 60∶40 over even odds.' :
+         'Even odds and a 60∶40 preference to avoid returning remain unresolved.') : '';
+    }
+    $('pooled').textContent = 'Level ' + s.level + ' · ' + level.seeds.length + ' spheres';
+    $('single').onclick = () => show(false);
+    $('pooled').onclick = () => show(true);
+    show($('pooled').getAttribute('aria-pressed') === 'true');
+  }
+
   function clock(s, du, pair) {
     const c = s.C, dt = step(s.level);
     $('timeLine').textContent = 'Continuum time t = 0 to ' + fmt(s.writes * dt) +
@@ -163,7 +197,7 @@ const readings = (() => {
       panel.tracks.find(bothHalves) || panel.tracks.find(r => resolved(r, 'whole')) || panel.tracks[0];
   }
 
-  return {step, units, select, surface, comparison, unresolved, preferred};
+  return {step, units, select, surface, comparison, unresolved, preferred, transfers};
 })();
 
 // One explanation at a time. Touch, keyboard and pointer use the same text.

@@ -8,12 +8,12 @@
 <meta name="description" content="A particle catalogue for two spatial dimensions. Compare what two observers can detect, how long it lasts and the clock used to time it.">
 <link rel="canonical" href="https://universes.floatingpragma.ai/">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 <link rel="stylesheet" href="motion.css?v=4">
 <script defer src="motion.js?v=4"></script>
 <script defer src="laws.js"></script>
-<script defer src="readings.js?v=4"></script>
-<script defer src="catalogue.js?v=4"></script>
+<script defer src="readings.js?v=5"></script>
+<script defer src="catalogue.js?v=5"></script>
 </head>
 <body data-view="surface">
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
@@ -45,6 +45,17 @@
 <section id="motion" aria-label="Observer map" hidden></section>
 <div id="tracks"></div>
 <p class="note" id="lawDifference"></p>
+<details class="checks prose" id="transfers" hidden>
+<summary>Does the signal fade?</summary>
+<div class="interval"><div class="switch" aria-label="Contact sample" role="group">
+<button id="single" type="button">This sphere</button><button id="pooled" type="button">Same level</button>
+</div><button class="info" type="button" aria-label="Transfer test" data-info="Follow every charge present at write 5 until it cancels, meets a like charge or the history ends. Select contacts before revealing which side wins. Compare the measured signal on the same route under two decay assumptions.">i</button></div>
+<p id="transferResult" class="summary"></p>
+<div id="transferTable"></div>
+<p class="note" id="transferScale"></p>
+<p class="note" id="direction"></p>
+<p class="note"><a href="TRANSFERS.md">Method</a> · <a href="transfers.json">All readings</a></p>
+</details>
 <details class="checks prose" id="time">
 <summary>Clock comparison</summary>
 <p class="note" id="timeLine"></p>
@@ -104,10 +115,10 @@
 
 <details class="methods"><summary>Methods</summary>
 <p><b>Records.</b> Every reading comes from the records home 0 holds after delivery. The last home reconstructs the same active history. Each sphere record includes both digests. Only spheres the law's own repair settled enter. On matched preparations Spindle and its control Loom give identical loads, loops and electrical readings. We verify that match before sharing Checks A, B and D and the charge tracks. Check C uses each law’s own signs. <a href="hands.json">Paired counts</a> · <a href="tools/compare_hands.py">Comparison code</a></p>
-<p><b>Modes.</b> The detector combines loop and electric reports on the sphere. Groups of equal frequency are multiplets. Check B assigns θ = 2 asin(k√⟨s′⟩ / 6) from the mesh wavenumber k, the measured stiffness and the early gain (or a fallback gain of one). These frequencies are model values. The uniform mode is excluded, so the fit cannot measure a rest gap.</p>
+<p><b>Modes.</b> The detector combines loop and electric reports on the sphere. Modes within the specified frequency tolerance form a multiplet. Check B assigns θ = 2 asin(k√⟨s′⟩ / 6) from the mesh wavenumber k, the measured stiffness and the early gain (or a fallback gain of one). These frequencies are model values. The uniform mode is excluded, so the fit cannot measure a rest gap.</p>
 <p><b>Check A</b> tests whether changes in loop reports follow electric reports. The gain b in the second half must exceed five standard errors. The two halves must agree within three combined standard errors. The fitted speed is √(b s̄) in units of the bare speed. <b>Check B</b> needs a period in each half. B1 requires the filter to beat zero field and persistence by ln 20 each on later writes. B2 requires a fitted lifetime of at least one period. B3 requires the earlier history to beat a reset by ln 20 over the later segments. These are retrospective tests. A lasting line passes all three. A family requires the same group and dimension to last on at least 3 of the 4 seeds of a level. <b>Check C</b> fits the Spindle hand angles to the signs through write 52 or the earlier stop. It compares Spindle with the Loom turn and a stopped hand. <b>Check D</b> compares the electric reports with load moves and counts defects.</p>
 <p><b>Controls.</b> Four time-shuffled and four phase-randomized records must give no lasting group and no Check A pass. Two synthetic records with lines that never decay give the sensitivity. Two with lines that live half a period give the false-lasting rate. Above 5% across a level, its lasting groups count as unresolved. Where the shuffled controls pass Check A, the page reports A as unresolved on that sphere.</p>
-<p><b>Amendment of 19 December.</b> After a comparison of two machines and before reading Levels 4 to 6, the method was revised to make readings independent of the basis inside each multiplet. <a href="tools/test_basis.py">Random rotations</a> inside every multiplet leave each record unchanged, and <a href="tools/compare_records.py">Level 2 on both machines</a> gives the same counts.</p>
+<p><b>Amendment of 19 December.</b> After a comparison of two machines and before reading Levels 4 to 6, the method was revised to make readings independent of the basis inside each multiplet. The <a href="tools/test_basis.py">rotation test</a> and <a href="tools/compare_records.py">Level 2 comparison</a> check this on small spheres. Modes with very close but distinct frequencies require a separate <a href="FULL_MODES.md">numerical check</a>.</p>
 <p><b>Detector agreement.</b> Home 0 and the last home verify identical active reports. This checks shared records once. The <a href="TRACKS.md">charge comparison</a> also separates the two electrical readings on the lowest two spatial bands. The shared contact reports supply the proposed paths. Each must resolve the same sign over the full track and in each half to support a persistent charge on that interval. Cancellation ends a track. A meeting of like charges leaves its continuation ambiguous. A track reaching the stop says nothing about its later life.</p>
 <p><b>Observer time.</b> A home orders its answers in local writes. One write can hold several answers. The hand takes one free step per version, including delivery. Only active writes enter this spectrum. On the supplied reference each step advances the modular parameter u by π/(6 ln 3). The signs test the angles. Assigning a Planck time per write is optional and unused here.</p>
 <p><b>Particle interpretation.</b> The surface wavenumber K = k / (√(3/2) 2<sup>−L</sup>) uses a finite approximation to the Laplacian on the faceted sphere. The model rate ω = θ/δ<sub>L</sub> uses the same time coordinate as the charge readings. The free-field theorem concerns fixed modes under refinement. It does not prove that the driven fits converge. The round chart only names the two lowest bands. A particle species needs a signal both observers can distinguish over time, with reproducible energies at different surface momenta and measurable detector response. A track can end at an interaction even for a stable species. These data alone do not establish stability in free motion. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1224-L1229">Particle criterion</a></p>

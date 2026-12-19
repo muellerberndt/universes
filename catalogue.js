@@ -17,7 +17,7 @@ const COLOR = Object.fromEntries(STATUS.map(s => [s[0], s[1]]));
 const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
 const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e'];
 const TABLE_ROWS = 300;
-let data, survey, hands, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
+let data, survey, hands, transfers, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
 const num = (x, d = 3) => {
@@ -288,6 +288,7 @@ async function show(name) {
     if (mine !== token) return;
     currentGroups = groups;
     readings.surface(s, groups, lv, data.clock.modular_units_per_write, survey, hands?.spheres[name]);
+    readings.transfers(s, transfers);
     const panel = survey?.spheres[name];
     if (map && panel && map.active_sha256 === panel.active_sha256 && map.paths.length === panel.tracks.length) {
       const chosen = readings.preferred(panel);
@@ -402,7 +403,8 @@ function start() {
     return response.json();
   };
   Promise.all([read('excitations.json?v=3'), read('tracks.json?v=3').catch(() => null),
-    read('hands.json?v=3').catch(() => null)]).then(([d, tracks, paired]) => {
+    read('hands.json?v=3').catch(() => null), read('transfers.json?v=1').catch(() => null)]).then(([d, tracks, paired, tests]) => {
+    transfers = tests;
     survey = tracks;
     hands = paired;
     data = d;

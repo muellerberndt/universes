@@ -35,3 +35,23 @@ python tools/excitations.py PATH/spindle/L6-* --law spindle --loom-root PATH/loo
 python tools/excitations.py PATH/loom/L6-* --law loom --clock-only --out records/loom --modes-cache cache
 python tools/join_tracks.py PATH/spindle/manifest.json panels --records records/spindle --previous earlier/tracks.json --previous-manifest earlier/spindle/manifest.json --out tracks.json
 ~~~
+
+## Close frequencies at Level 5
+
+The grouping tolerance puts two triplets with slightly different wavenumbers together in group 1637. This can make the forecast depend on the orientation chosen for the six columns, even after the Gram rotation. We tested whether any allowed rotation could give the group a fitted lifetime of at least a period on the four real histories. The [reader](tools/audit_rotations.py) reproduces the measured early fit and bounds every one of the 108 settings over rotations. It bounds how much the log likelihood of a long fit could exceed the fitted maximum, including numerical padding. The four upper bounds are all negative.
+
+| Level 5 seed | Upper bound in nats |
+|---|---:|
+| [1806](checks/rotations/L5-1806.json) | −112.3075 |
+| [2806](checks/rotations/L5-2806.json) | −26.2439 |
+| [3806](checks/rotations/L5-3806.json) | −21.7004 |
+| [41006](checks/rotations/L5-41006.json) | −3.7647 |
+
+The lifetime test B2 therefore still fails on these four records within the numerical bounds. This is a floating-point check on one group. It does not assess the controls or larger meshes. The results cite the original generator's files and the analysis records as serialized on the generating machine. File formatting can differ in this repository. Compare the decoded fields as well as the archive hashes.
+
+~~~sh
+python tools/audit_rotations.py --tools tools --manifest PATH/spindle/manifest.json \
+  --records records/spindle --cache L5_CACHE PATH/spindle/L5-*
+~~~
+
+Use the post-rotation cache of the original analysis or use `--rebuild-basis` with its BLAS build and thread count. A mismatch with the published early fit stops the test.

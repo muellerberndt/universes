@@ -21,6 +21,20 @@ def check_sphere(page, name, tracks, law, paired):
     assert page.url.endswith('#' + name)
     assert page.locator('#record').get_attribute('href') == f'records/{law}/{name}.json'
     assert page.locator('[data-law][aria-current]').get_attribute('data-law') == law
+    stats = json.loads((ROOT / 'transfers.json').read_text())
+    assert page.locator('#transfers').is_visible()
+    for scope, measurements in [('single', stats['spheres'][name]), ('pooled', stats['levels'][str(record['level'])])]:
+        page.locator('#' + scope).evaluate('(button) => button.click()')
+        assert page.locator('#' + scope).get_attribute('aria-pressed') == 'true'
+        for i, k in enumerate(('all', 'late', 'swaps', 'late_swaps')):
+            fit = measurements['paired']['persistence'][k]
+            values = page.locator('#transferTable tbody tr').nth(i).locator('td').all_text_contents()
+            assert values[0] == f"{fit['pairs']:,}"
+            for text, key in zip(values[1:], ('closing', 'next_opening'), strict=True):
+                if fit['pairs']:
+                    assert abs(float(text.replace('−', '-')) - fit[key]) <= .00501
+                else:
+                    assert text == '—'
     summary = page.inner_text('#lawDifference')
     pair = paired[name]
     assert f"{pair['different']:,} of {pair['signs']:,}" in summary
@@ -132,6 +146,11 @@ def check(url, sample):
         slider.press('End')
         assert 'Cancelled' in page.inner_text('.mo-where')
         page.click('.mo-mode [data-view=overhead]')
+        page.click('#transfers summary')
+        page.click('#pooled')
+        page.hover('#transfers .info')
+        assert 'Select contacts' in page.inner_text('#explain')
+        page.keyboard.press('Escape')
         page.click('#time summary')
         page.locator('#endWrite').press('Home')
         assert page.inner_text('#clock') == '0 comparisons · u = 0.000 · t = 0.000'

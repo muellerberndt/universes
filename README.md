@@ -27,6 +27,8 @@ The frozen plan defines four checks.
 
 The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–5. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
 
+The [transfer test](TRANSFERS.md) compares the signal strength on all eligible contacts with a specified fading control. It also checks for a preference to avoid returning after a move.
+
 ## Surface replay
 
 The [replay](https://universes.floatingpragma.ai/#L5-3806) shows two views of one closed surface. Play advances in complete writes. It draws all transfers in contact order, stopping at cancellation, a meeting of like charges or the end of the observation. The faint trail uses later records. This is a retrospective reconstruction after delivery. The side panels give each home's own three load comparisons and hand answer at the selected write. The symbol ∅ means no hand question was answered.
