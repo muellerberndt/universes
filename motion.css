@@ -7,6 +7,8 @@
 #motion .mo-head {flex-wrap:wrap;gap:.5rem .9rem;margin-bottom:.55rem}
 #motion .mo-head h3 {margin:0 auto 0 0}
 #motion .mo-trace button[aria-pressed=true] {background:var(--trace)}
+#motion .mo-returns:not([hidden]) {display:flex;align-items:center;gap:.35rem}
+#motion .mo-returns select {font:inherit;font-size:.78rem;padding:.3rem;max-width:10rem}
 #motion .mo-frame {
   display:grid;grid-template-columns:minmax(0,1fr) 16.5rem;
   background:#071416;border:1px solid var(--line);border-radius:4px;

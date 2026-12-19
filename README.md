@@ -41,6 +41,8 @@ The [two-reading theorem](https://github.com/FloatingPragma/observer-patch-holog
 
 ## Surface replay
 
+The [return test](RETURNS.md) follows all 22 recorded round trips from home 0 on the twelve Level 3–5 surveys. On [L4-3805](https://universes.floatingpragma.ai/#L4-3805) choose **Returns → + 1184–1213 ×3** and **x, y** to see the three journeys of one charge up close.
+
 The [replay](https://universes.floatingpragma.ai/#L5-3806) shows two views of one closed surface. Play advances in complete writes. It draws all transfers in contact order, stopping at cancellation, a meeting of like charges or the end of the observation. The faint trail uses later records. This is a retrospective reconstruction after delivery. The side panels give each home's own three load comparisons and hand answer at the selected write. The symbol ∅ means no hand question was answered.
 
 The overhead view uses planar subdivisions of the twenty original faces. The other views use the same positions projected radially onto a supplied unit sphere. Choose A or B as the centre. Radius r is the angular separation from that home. Bearing φ increases counterclockwise from local east. Coordinates x = r cos φ and y = r sin φ describe this same projection. At the opposite pole the bearing is undefined. These display coordinates supply no independent distance measurement.

@@ -21,6 +21,24 @@ def check_sphere(page, name, tracks, law, paired):
     assert page.url.endswith('#' + name)
     assert page.locator('#record').get_attribute('href') == f'records/{law}/{name}.json'
     assert page.locator('[data-law][aria-current]').get_attribute('data-law') == law
+    returns = json.loads((ROOT / 'returns/scores.json').read_text())['results']
+    trips = next((r['trips'] for r in returns if r['sphere'] == name), [])
+    assert page.locator('.mo-returns').is_visible() == bool(trips), name
+    if trips:
+        picker = page.locator('.mo-returns select')
+        starts = list(dict.fromkeys(t['lineage'] for t in trips))
+        assert picker.locator('option').count() == len(starts) + 1
+        for index, origin in enumerate(starts):
+            sequence = [t for t in trips if t['lineage'] == origin]
+            picker.select_option(str(index))
+            slider = page.locator('#motion input')
+            assert slider.input_value() == str(sequence[0]['departure'])
+            assert slider.get_attribute('max') == str(sequence[-1]['arrival'])
+            slider.press('End')
+            assert 'back at A' in page.inner_text('.mo-where')
+            assert ' + '.join(str(t['elapsed']) for t in sequence) + ' ticks at A' in page.inner_text('.mo-where')
+        picker.select_option('')
+        assert page.locator('#motion input').get_attribute('min') == '1'
     home = json.loads((ROOT / 'home.json').read_text()).get(name)
     assert page.locator('#homeForecast').evaluate('e => e.hidden') == (home is None)
     if home:
@@ -279,6 +297,19 @@ def check(url, sample):
                 assert page.evaluate('document.body.scrollWidth <= innerWidth'), (path, width)
                 for div in page.locator('#reading .scroll:visible').all():
                     assert div.evaluate('d => d.scrollWidth <= d.clientWidth+1'), (path, width, div.inner_text())
+        page.select_option('#pick', 'L4-3805')
+        page.wait_for_selector('.mo-returns select')
+        page.select_option('.mo-returns select', '1')
+        page.click('.mo-mode [data-view=xy]')
+        page.select_option('.mo-bar select', '60')
+        for width in (320, 1280):
+            page.set_viewport_size({'width':width, 'height':900})
+            page.click('.mo-play')
+            page.wait_for_function("document.querySelector('#motion input').value === '1213' && document.querySelector('.mo-play').innerText === 'Play'")
+            assert '16 + 4 + 9 ticks at A' in page.inner_text('.mo-where')
+            assert 'x 0.000 · y 0.000' in page.inner_text('.mo-values')
+            assert page.evaluate('document.body.scrollWidth <= innerWidth')
+        assert page.request.get(f'{url}/RETURNS.md').ok
         names = page.locator('#pick option').evaluate_all('xs => xs.map(x => x.value)')
         if sample:
             names = [REFERENCE, 'L0-1801', 'L2-3803', 'L2-41003', 'L4-41005']

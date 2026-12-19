@@ -18,7 +18,7 @@ const SEEDS = ['#80e7ee', '#ffc57c', '#8d98c9', '#3fd1b1'];
 const LEVELS = ['#5b6f9c', '#8d98c9', '#3fd1b1', '#80e7ee', '#c9f27a', '#ffc57c', '#f4a85e', '#dba4ef'];
 const TABLE_ROWS = 300, DENSE = 4096;
 let page = 0;
-let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, angularData, homeData, singleData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
+let data, survey, hands, transfers, routes, comparisons, reachData, fieldData, sourceData, angularData, homeData, singleData, returnData, currentGroups, spheres = Object.create(null), levelOf = {}, cache = {}, cur = null, yMode = 'life';
 let sortKey = 'm', sortDir = 1, showAll = false, token = 0;
 
 const num = (x, d = 3) => {
@@ -437,7 +437,9 @@ async function show(name) {
     if (map && panel && map.active_sha256 === panel.active_sha256 && map.paths.length === panel.tracks.length) {
       const chosen = readings.preferred(panel);
       const tracks = panel.tracks.map((r, i) => ({...r, path: map.paths[i], preferred: r === chosen}));
-      motion.show(s, {...panel, tracks, local: map.local}, readings.step(s.level), laws.key);
+      const trips = returnData?.results.find(r => r.sphere === name && r.writes === s.writes &&
+        r.receipts.spindle[0].active_sha256 === map.active_sha256)?.trips;
+      motion.show(s, {...panel, tracks, trips, local: map.local}, readings.step(s.level), laws.key);
     }
     analysis(s);
     spectrum(s, groups);
@@ -551,8 +553,10 @@ function start() {
     read('routes.json?v=1').catch(() => null), read('comparisons.json?v=1').catch(() => null),
     read('reach.json?v=1').catch(() => null), read('field.json?v=1').catch(() => null),
     read('source.json?v=1').catch(() => null), read('angular.json?v=1').catch(() => null),
-    read('home.json?v=1').catch(() => null), read('single.json?v=1').catch(() => null)
-  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source, angular, home, one]) => {
+    read('home.json?v=1').catch(() => null), read('single.json?v=1').catch(() => null),
+    read('returns/scores.json?v=1').catch(() => null)
+  ]).then(([d, tracks, paired, tests, movement, results, reach, field, source, angular, home, one, returns]) => {
+    returnData = returns;
     singleData = one;
     homeData = home;
     angularData = angular;

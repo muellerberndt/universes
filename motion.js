@@ -82,8 +82,9 @@ window.motion = (() => {
     };
   }
 
-  function grid(ctx, mode, w, h, scale) {
-    const radius = Math.PI*scale, polar = mode === 'polar';
+  function grid(ctx, mode, w, h, scale, limit) {
+    const radius = limit*scale, polar = mode === 'polar';
+    const step = limit === Math.PI ? 1 : limit/4;
     ctx.save();
     ctx.translate(w/2,h/2);
     ctx.beginPath();
@@ -93,8 +94,8 @@ window.motion = (() => {
     ctx.beginPath();
     if (polar) {
       for (let i=1; i<=3; i++) {
-        ctx.moveTo(i*scale,0);
-        ctx.arc(0,0,i*scale,0,2*Math.PI);
+        ctx.moveTo(i*step*scale,0);
+        ctx.arc(0,0,i*step*scale,0,2*Math.PI);
       }
       for (let i=0; i<6; i++) {
         const theta = i*Math.PI/6;
@@ -103,7 +104,7 @@ window.motion = (() => {
       }
     } else {
       for (let i=-3; i<=3; i++) {
-        const a = i*scale, b = Math.sqrt(radius*radius-a*a);
+        const a = i*step*scale, b = Math.sqrt(radius*radius-a*a);
         ctx.moveTo(a,b); ctx.lineTo(a,-b);
         ctx.moveTo(b,a); ctx.lineTo(-b,a);
       }
@@ -118,9 +119,10 @@ window.motion = (() => {
     const axes = polar ? ['0°','90°','180°','270°'] : ['+x','+y','−x','−y'];
     ctx.fillText(axes[0],radius+15,0); ctx.fillText(axes[1],0,-radius-11);
     ctx.fillText(axes[2],-radius-17,0); ctx.fillText(axes[3],0,radius+11);
-    for (const i of polar ? [1,2] : [-2,-1,1,2]) {
-      ctx.fillText(i,i*scale,10);
-      if (!polar) ctx.fillText(i,-11,-i*scale);
+    for (const i of limit < Math.PI ? (polar ? [2] : [-2,2]) : polar ? [1,2] : [-2,-1,1,2]) {
+      const label = Number((i*step).toFixed(3));
+      ctx.fillText(label,i*step*scale,10);
+      if (!polar) ctx.fillText(label,-14,-i*step*scale);
     }
     ctx.restore();
   }
@@ -131,11 +133,12 @@ window.motion = (() => {
     const ratio = Math.min(devicePixelRatio || 1, 3);
     const narrow = w < 440, size = Math.min(w / 4, h / 2 - 13) - (narrow ? 6 : 10);
     const flat = mode !== 'overhead';
-    const scale = Math.max(1,Math.min(w/2-34,h/2-21))/Math.PI;
+    const limit = flat && path.focus && coords(observers[0].point).r===0 ? path.focus : Math.PI;
+    const scale = Math.max(1,Math.min(w/2-34,h/2-21))/limit;
     const project = (point, s) => {
       if (flat) {
-        const {x,y} = coords(point);
-        return x === null ? null : [w/2+scale*x,h/2-scale*y];
+        const {x,y,r} = coords(point);
+        return x === null || r>limit ? null : [w/2+scale*x,h/2-scale*y];
       }
       return [
         w * (s ? .75 : .25) + (s ? -1 : 1) * size * dot(point,east),
@@ -152,7 +155,7 @@ window.motion = (() => {
       setUp(ctx);
       const base = document.createElement('canvas').getContext('2d');
       setUp(base);
-      if (flat) grid(base,mode,w,h,scale);
+      if (flat) grid(base,mode,w,h,scale,limit);
       else for (const f of faces) {
         const s = side(f), [a,b,c] = f.map(p => project(p,s));
         const normal = unit(centre(f));
@@ -217,7 +220,7 @@ window.motion = (() => {
       if (ink) {ctx.lineWidth=thickness;ctx.strokeStyle=ink;ctx.stroke();}
     };
     const dark = '#051012';
-    const pos = count ? hops[count-1].next : null;
+    const pos = count ? hops[count-1].next : path.focus ? start : null;
     if (start) {
       stroke(count,hops.length,narrow ? 1 : 1.6,.32);
       stroke(0,count,narrow ? 1.2 : 1.9,.85);
@@ -257,6 +260,25 @@ window.motion = (() => {
     }
   }
 
+  function returns(trips = []) {
+    // Join excursions only across a common close of the very same mark.
+    const groups=[];
+    for (const trip of trips) {
+      const last=groups.at(-1);
+      if (last && trip.lineage===last.lineage && trip.departure===last.ending.write) {
+        last.ending.write=trip.arrival;
+        last.trips.push(trip);
+      } else {
+        groups.push({lineage:trip.lineage,sign:trip.sign,start:0,first:trip.departure,
+          ending:{kind:'return',write:trip.arrival},trips:[trip]});
+      }
+    }
+    for (const group of groups) {
+      group.path=group.trips.flatMap(r=>r.moves.map(([w,,h])=>[w,h]));
+    }
+    return groups;
+  }
+
   function show(s,panel,dt,law) {
     dispose();
     const box = document.getElementById('motion');
@@ -264,6 +286,7 @@ window.motion = (() => {
     box.hidden=true;
     box.replaceChildren();
     const tracks = panel?.tracks?.filter(r => r.path?.length) || [];
+    const trips=returns(panel?.trips);
     if (!tracks.length && !panel?.local) return;
     const last = s.homes-1, homes = [0,last], observers = homes.map(h => cell(h,s.level));
     const name = law === 'loom' ? 'Loom' : 'Spindle';
@@ -279,10 +302,16 @@ window.motion = (() => {
           <div class="switch mo-mode" role="group" aria-label="Map coordinates">${Object.entries(maps).map(([key,label]) =>
             '<button type="button" data-view="'+key+'" aria-pressed="'+(key==='overhead')+'">'+label+'</button>').join('')}</div>
           <select class="mo-origin" hidden aria-label="Map centre"><option value="0">From A</option><option value="1">From B</option></select>
-          ${info('About map coordinates','Overhead shows both sides of one closed icosahedron. The other views project home centres onto a supplied unit sphere. Radius is angular separation in radians, with π at the rim. Bearing runs counterclockwise from local east (+x). x = r cos φ and y = r sin φ. These are map coordinates, not measured ranges.')}
+          ${info('About map coordinates','Overhead shows both sides of one closed icosahedron. The other views project home centres onto a supplied unit sphere. Radius is angular separation in radians. The rim is π except when zoomed in on a return from A. Bearing runs counterclockwise from local east (+x). x = r cos φ and y = r sin φ. These are map coordinates, not measured ranges.')}
         </div>
         <div class="switch mo-trace" role="group" aria-label="Proposed charge path">${tracks.map(r =>
           '<button type="button" aria-pressed="false">' + (r.sign>0 ? '+ Positive' : '− Negative') + '</button>').join('')}</div>
+        <div class="mo-returns" ${trips.length?'':'hidden'}>
+          <select aria-label="Returns to observer 0"><option value="">Returns</option>${trips.map((r,i)=>
+            '<option value="'+i+'">'+(r.sign>0?'+':'−')+' '+r.first+'–'+r.ending.write+
+            (r.trips.length>1?' ×'+r.trips.length:'')+'</option>').join('')}</select>
+          ${info('About returns','A follows one charge through every contact until it comes back. Both observers agree on the contacts. The two electric meters could not confirm any complete route against reversal. ×3 marks three trips by the same charge. Select x, y or r, φ from A to zoom in.')}
+        </div>
       </div>
       <div class="mo-frame">
         <div class="mo-map">
@@ -312,6 +341,7 @@ window.motion = (() => {
     const get = selector => box.querySelector(selector);
     const canvas=get('canvas'), play=get('.mo-play'), back=get('.mo-back'), next=get('.mo-next');
     const scrub=get('input'), rate=get('.mo-bar select'), output=get('output');
+    const pick=get('.mo-returns select');
     const choices=[...box.querySelectorAll('.mo-trace button')];
     const modes=[...box.querySelectorAll('.mo-mode button')], origin=get('.mo-origin');
     const locate=get('.mo-where span'), progress=get('.mo-where span:last-child'), values=get('.mo-values');
@@ -342,14 +372,18 @@ window.motion = (() => {
       let count=0;
       while (count<path.hops.length && path.hops[count].write<=t) count++;
       const ended=track && t>=track.ending.write ? track.ending.kind : '';
-      const at=path.hops[count-1];
+      const at=path.hops[count-1] || (track?.trips && {home:0,next:path.start});
       if (!track) locate.textContent='No proposed route';
+      else if (track.trips) locate.textContent='Contact record · '+(t===track.first?'start at A':at.home===0?'back at A':'home '+int(at.home));
       else if (!at) locate.textContent='First move at write '+int(track.first);
       else if (ended==='cancellation') locate.textContent='Cancelled · last home '+int(at.home);
       else if (ended==='meeting') locate.textContent='Same sign · identity lost';
       else if (ended==='stop') locate.textContent='Record ends · home '+int(at.home);
       else locate.textContent='Proposed path · home '+int(at.home);
-      progress.textContent=!track ? '' : ended && track.ending.contact != null ?
+      progress.textContent=!track ? '' : track.trips ?
+        track.trips.filter(r=>r.departure<t || t===track.first && r===track.trips[0])
+          .map(r=>Math.min(t,r.arrival)-r.departure).join(' + ')+' ticks at A' :
+        ended && track.ending.contact != null ?
         'Write '+int(track.ending.write)+' · contact '+int(track.ending.contact) :
         int(count)+' / '+int(path.hops.length)+' moves';
       values.textContent='';
@@ -362,11 +396,11 @@ window.motion = (() => {
       }
       canvas.setAttribute('aria-label', maps[mode]+'. '+locate.textContent+'. '+values.textContent+' '+progress.textContent+'.');
       drawMap(canvas,s.level,observers,path,count,ended,color,mode,coords);
-      output.value='Write '+int(t)+' / '+int(s.writes);
+      output.value='Write '+int(t)+' / '+int(Number(scrub.max));
       scrub.value=t;
       scrub.setAttribute('aria-valuetext',output.value);
-      back.disabled=t===1;
-      next.disabled=t===s.writes;
+      back.disabled=t===Number(scrub.min);
+      next.disabled=t===Number(scrub.max);
       for (const update of locals) update(t);
     }
     function stop() {
@@ -374,16 +408,25 @@ window.motion = (() => {
       timer=null;
       play.textContent='Play';
     }
-    function seek(w) {stop();t=Math.max(1,Math.min(s.writes,w));paint();}
+    function seek(w) {stop();t=Math.max(Number(scrub.min),Math.min(Number(scrub.max),w));paint();}
     function choose(i) {
-      track=tracks[i];
+      if (i>=0) pick.value='';
+      track=i<0 ? trips[Number(pick.value)] : tracks[i];
       path=track ? route(track,s.level) : {hops:[]};
+      scrub.min=track?.trips ? track.first : 1;
+      scrub.max=track?.trips ? track.ending.write : s.writes;
+      if (track?.trips) {
+        const fromA=chart(observers[0]);
+        const extent=Math.max(...path.hops.map(h=>fromA(h.next.point).r));
+        path.focus=[.08,.16,.4,.8,1.6].find(r=>r>=extent*1.15) || Math.PI;
+      }
       color=track?.sign>0 ? '#ffc57c' : '#b8b1ff';
       box.style.setProperty('--trace',color);
       choices.forEach((b,j) => b.setAttribute('aria-pressed',String(i===j)));
       seek(track?.first || 1);
     }
     choices.forEach((b,i) => b.onclick=()=>choose(i));
+    pick.onchange=()=>choose(pick.value==='' ? Math.max(0,tracks.findIndex(r=>r.preferred)) : -1);
     if (!tracks.length) get('.mo-trace').hidden=true;
     function redraw() {
       modes.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
