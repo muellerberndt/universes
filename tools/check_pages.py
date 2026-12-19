@@ -264,6 +264,11 @@ def check(url, sample):
         page.click('[data-page=depth]')
         page.wait_for_selector('.empty')
         assert page.url == f'{url}/3d.html?law=loom#L4-41005'
+        assert page.locator('a[href="WAVE.md"]').is_visible()
+        assert page.request.get(f'{url}/WAVE.md').ok
+        page.get_by_role('button', name='Test of a 3D wave model').click()
+        assert 'No constant clock step' in page.inner_text('#explain')
+        page.keyboard.press('Escape')
         assert page.locator('[data-law=loom]').get_attribute('aria-current') == 'page'
         assert not page.locator('table, select, .chart').count()
         page.click('[data-page=surface]')
