@@ -80,16 +80,30 @@ def gram_basis(k2, V):
     return k2, V
 
 
+MODES_CACHE = None
+
+
 def modes(C, M):
-    """Mesh modes, cached for the spheres of one level in a single process.
+    """Mesh modes, cached for the spheres of one level in a single process, and
+    in MODES_CACHE if set, so that processes on one mesh share one solve.
 
     C has two entries of +-1 per seam, so the sparse product gives the same
     integer matrix C^T C as the dense one, without an integer triple loop."""
     key = sha256(C.tobytes()).hexdigest()
     if key not in _MODES:
         _MODES.clear()
-        S = csr_matrix(C)
-        _MODES[key] = gram_basis(*eigh((S.T@S).toarray(), np.diag(M)))
+        path = None if MODES_CACHE is None else Path(MODES_CACHE)/f'{key}.npz'
+        if path is not None and path.exists():
+            with np.load(path) as z:
+                _MODES[key] = z['k2'], z['V']
+        else:
+            S = csr_matrix(C)
+            _MODES[key] = gram_basis(*eigh((S.T@S).toarray(), np.diag(M)))
+            if path is not None:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                part = path.with_name(f'{key}.{os.getpid()}.npz')
+                np.savez(part, k2=_MODES[key][0], V=_MODES[key][1])
+                part.replace(path)
     return _MODES[key]
 
 
@@ -684,14 +698,17 @@ def main():
     ap.add_argument('--held-workers', type=int, default=None,
                     help='cap on processes for the held-write tests of the controls '
                          '(default: --workers); each holds a record\'s filter states')
+    ap.add_argument('--modes-cache', type=Path,
+                    help='folder where processes on one mesh share its mode solve')
     ap.add_argument('--clock-only', action='store_true',
                     help='Check C only, for records whose field channels match the other law')
     ap.add_argument('--loads-out', type=Path,
                     help='also write the delivered triangles and settled loads for the globe')
     args = ap.parse_args()
-    global WORKERS, HELD_WORKERS
+    global WORKERS, HELD_WORKERS, MODES_CACHE
     WORKERS = args.workers
     HELD_WORKERS = args.held_workers
+    MODES_CACHE = args.modes_cache
     args.out.mkdir(parents=True, exist_ok=True)
     for folder in args.folders:
         rec = run_sphere(folder, args.law, args.controls, args.positives,
