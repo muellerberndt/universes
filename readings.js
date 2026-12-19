@@ -89,7 +89,49 @@ const readings = (() => {
     return panel.tracks.filter(r => resolved(r, 'whole'));
   }
 
-  function transfers(s, data, routes, comparisons) {
+  function turn(s, pooled, fields) {
+    const row = pooled ? fields?.levels[s.level] : fields?.spheres[s.sphere];
+    $('turn').hidden = !row;
+    if (!row) return;
+    const p = row.phase, v = p.stats, f = row.flux.integrated['1'];
+    const alternatives = [['-1', 'Reverse'], ['0', 'None'], ['0.5', 'Half'], ['1', 'Full'],
+      ['1.5', '1½'], ['lag', 'Delayed'], ['omit', 'Omit']];
+    const cut = fields.cut, chart = $('turnChart');
+    const max = Math.max(2 * cut, ...alternatives.map(([key]) => Math.abs(v[key].z)));
+    $('turnResult').textContent = v['1'].rejected ? 'The predicted turn fails this check.' :
+      !p.direction_resolved ? 'Turn direction unresolved.' :
+      v.lag.rejected && v.omit.rejected ?
+        'The next turn tracks the electric reading, including this write’s net charge transfer.' :
+      v.omit.rejected ? 'Dropping this write’s net transfer fails. A one-write delay still fits.' :
+      'The electric reading predicts the direction of the next turn.';
+    chart.replaceChildren();
+    chart.style.setProperty('--limit', (cut / max * 100) + '%');
+    const buttons = [];
+    const choose = i => {
+      const [key, name] = alternatives[i], a = v[key];
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      $('turnValue').textContent = name + ' · ' + (a.z == null ? 'Too few readings' :
+        'Score ' + a.z.toFixed(2).replace('-', '−') + ' · Limit ±' + cut.toFixed(2) +
+        ' · ' + (a.rejected ? 'Rejected' : 'Compatible'));
+    };
+    alternatives.forEach(([key, label], i) => {
+      const a = v[key], b = document.createElement('button');
+      b.type = 'button';
+      b.className = a.rejected ? 'outside' : '';
+      b.setAttribute('aria-label', label + ' · ' + (a.z == null ? 'Unresolved' : a.z.toFixed(2)));
+      b.innerHTML = '<span><i></i></span>' + label;
+      b.style.setProperty('--score', (100 * Math.abs(a.z || 0) / max) + '%');
+      b.onfocus = b.onclick = () => choose(i);
+      chart.append(b);
+      buttons.push(b);
+    });
+    choose(3);
+    $('fluxResult').textContent = f.linear?.over ? 'No uniform linear combination fits magnetic flux.' :
+      f.central?.over ? 'The standard loop sum varies beyond noise.' : 'Magnetic flux unresolved.';
+    $('fieldRecord').href = pooled ? 'field.json' : 'field/' + s.sphere + '.json';
+  }
+
+  function transfers(s, data, routes, comparisons, fields) {
     const here = data?.spheres[s.sphere], level = data?.levels[s.level];
     $('transfers').hidden = !here || !level;
     if (!here || !level) return;
@@ -148,6 +190,7 @@ const readings = (() => {
         $('responseValues').textContent = int(f.n) + ' launches · Loop estimate ' + f.real.toFixed(4) +
           ' · Outside reading ' + f.remote.mean.toFixed(4) + ' ± ' + f.remote.scatter.toFixed(4);
       }
+      turn(s, pooled, fields);
       $('measures').href = pooled ? 'comparisons.json' : 'comparisons/' + s.sphere + '.json';
     }
     $('pooled').textContent = 'Level ' + s.level + ' · ' + level.seeds.length + ' spheres';

@@ -220,3 +220,14 @@ button.info:hover,button.info:focus-visible,button.info[aria-expanded=true]{colo
  #reachGrid{column-gap:1px;grid-template-columns:2rem repeat(32,minmax(0,1fr))}
 }
 #reach .interval{font-size:.8rem;gap:.45rem}
+
+#turnChart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:35rem;margin-top:.8rem}
+#turnChart button{padding:.2rem 0;font-size:.75rem;color:var(--sub);border:0;background:none;display:grid;gap:.35rem;min-width:0}
+#turnChart button span{height:4.6rem;border-bottom:1px solid var(--line2);position:relative;display:flex;align-items:flex-end;justify-content:center}
+#turnChart button span:before{position:absolute;inset-inline:0;bottom:var(--limit);border-top:1px dashed var(--warm);content:"";z-index:1}
+#turnChart i{display:block;width:38%;height:var(--score);min-height:2px;background:var(--accent);border-radius:2px 2px 0 0}
+#turnChart .outside i{background:#728f92}
+#turnChart button[aria-pressed=true]{color:var(--accent);background:#102528}
+#turnChart button:hover{color:var(--ink)}
+#turnValue{font: .78rem/1.5 var(--mono)}
+@media(max-width:470px){#turnChart button{font-size:clamp(.55rem,2.45vw,.72rem)}}

@@ -30,6 +30,15 @@ def check_sphere(page, name, tracks, law, paired):
         page.locator('#' + scope).evaluate('(button) => button.click()')
         assert page.locator('#' + scope).get_attribute('aria-pressed') == 'true'
         readings = follow['spheres'][name] if scope == 'single' else follow['levels'][level]
+        fields = json.loads((ROOT / 'field.json').read_text())
+        meter = fields['spheres'][name] if scope == 'single' else fields['levels'][level]
+        assert not page.locator('#turn').evaluate('e => e.hidden')
+        choices = page.locator('#turnChart button').evaluate_all('a=>a.map(b=>b.getAttribute("aria-label"))')
+        assert len(choices)==7
+        for label, k in zip(choices, ('-1','0','0.5','1','1.5','lag','omit'), strict=True):
+            z=meter['phase']['stats'][k]['z']
+            assert (label.endswith('Unresolved') if z is None else abs(float(label.split(' · ')[1])-z)<=.00501)
+        assert page.locator('#fieldRecord').get_attribute('href')==('field.json' if scope=='pooled' else 'field/'+name+'.json')
         bars = errors['spheres'][name]['scores'] if scope == 'single' else errors['levels'][level]
         estimate = bars[str(2 ** int(level))]
         predicted = page.locator('#routeErrors .route-bar span:last-child').all_text_contents()

@@ -8,13 +8,13 @@
 <meta name="description" content="A particle catalogue for two spatial dimensions. Compare what two observers can detect, how long it lasts and the clock used to time it.">
 <link rel="canonical" href="https://universes.floatingpragma.ai/">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 <link rel="stylesheet" href="motion.css?v=4">
 <script defer src="motion.js?v=4"></script>
 <script defer src="laws.js"></script>
-<script defer src="readings.js?v=6"></script>
+<script defer src="readings.js?v=7"></script>
 <script defer src="reach.js?v=1"></script>
-<script defer src="catalogue.js?v=8"></script>
+<script defer src="catalogue.js?v=9"></script>
 </head>
 <body data-view="surface">
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
@@ -63,6 +63,13 @@
 <h3>One write later <button class="info" type="button" aria-label="Outside response" data-info="A launch is a choice of which home gets the larger share. The observers compare that choice with the next electric readings on nearby contacts sharing neither home. They remove each listener’s own transfer. Loops give a second estimate. The error is descriptive. This test gives no travel speed.">i</button></h3>
 <p class="summary" id="arrival"></p>
 <p class="note" id="responseValues"></p>
+</div>
+<div id="turn" hidden>
+<h3>What turns the field? <button class="info" type="button" aria-label="Loop turn test" data-info="Two electric readings predict the change of phase around a loop. Bars show the size of the disagreement score. The line marks the rejection threshold. A short bar means that model remains possible. Delayed uses the previous closing field. Omit drops this write’s net transfer around the loop.">i</button></h3>
+<p id="turnResult"></p>
+<div id="turnChart" role="group" aria-label="Turn comparisons"></div>
+<p class="note" id="turnValue"></p>
+<p class="note"><span id="fluxResult"></span> <button class="info" type="button" aria-label="Closed sphere flux test" data-info="If the signed loop readings were magnetic flux, their total over a closed sphere should stay fixed. We allow any fixed linear mixture of both channels, the same at every corner. Direction-dependent sensitivity and nonlinear phases remain possible.">i</button> <a href="FIELD.md">Method</a> · <a id="fieldRecord">Field data</a></p>
 </div>
 <p class="note"><a href="TRANSFERS.md">Strength</a> · <a href="ROUTES.md">Motion</a> · <a href="RESPONSE.md">Field response</a> · <a id="measures" href="comparisons.json">Readings</a></p>
 </details>
