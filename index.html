@@ -3,161 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unison Spindle · What lasts in a small universe</title>
-<meta name="description" content="Settled Unison Spindle spheres from Level 1 upward. What lasts in the records observers keep, and how it changes with the size of the universe.">
-<meta name="theme-color" content="#071423">
+<meta name="theme-color" content="#050c0d">
+<title>Universes · excitation catalogue of Unison Spindle</title>
+<meta name="description" content="Every mode group of the 2+1D screen field of settled Unison Spindle spheres, as the receiving homes record it on their own hand clock, sphere by sphere and level by level.">
+<link rel="canonical" href="https://universes.floatingpragma.ai/">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="atlas.css">
-<script defer src="globe.js"></script>
-<script defer src="atlas.js"></script>
+<link rel="stylesheet" href="site.css">
+<script defer src="catalogue.js"></script>
 </head>
 <body>
-<header>
-<div class="wrap top">
-<a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="7" ry="15" transform="rotate(36 18 18)"/><path d="M4 13Q18 23 32 23"/><circle fill="#ffb46c" stroke="none" cx="28" cy="7" r="3"/></svg>Small universes</a>
-<nav><a href="#field2d">2+1D</a><a href="#lines-section">Lines</a><a href="#sizes">Sizes</a><a href="#clock">Clock</a><a href="#field3d">3+1D</a><a href="#records">Data</a></nav>
-<a class="ext" href="https://floatingpragma.ai/experiments/lss202-data.html#data-spindle">Data archive ↗</a>
-</div>
-</header>
-<main id="top">
-<div class="night">
-<div class="wrap lead">
-<div class="intro">
-<div class="eyebrow mint">Observer Patch Holography &nbsp; / &nbsp; Unison Spindle</div>
-<h1 class="long">What lasts in what observers record, and how it changes with the <i>size of the universe</i></h1>
-<p>Each small universe is a sphere of triangular homes. A repair law moves loads between neighbours until the sphere settles. Every home keeps records of what it measured. After the records are delivered, home 0 and the last home hold the same history. Everything on this page is computed from those records.</p>
-<p>We ask one question at every size: which patterns in those records last?</p>
-<div class="selector"><label>Sphere level</label><div id="levels" role="group" aria-label="Sphere level"></div><label for="seed">Seed</label><select id="seed" aria-label="Settled sphere"></select></div>
-<p id="loading" role="status">Reading observer records…</p>
-<noscript><p>For interactive results, enable JavaScript. <a href="excitations.json">Download every result</a>.</p></noscript>
-<div class="metrics" id="metrics" aria-live="polite"></div>
-</div>
-<figure class="sky">
-<canvas width="520" height="520" id="globe" aria-label="Settled loads on the selected sphere. Rotate by dragging or with the arrow keys"></canvas>
-<figcaption><b></b> Home 0 <span>·</span> Bright: load 2 <span>·</span> Dark: load 0 <span>·</span> Drag to rotate</figcaption>
-</figure>
-</div>
-<div class="wrap status"><p><strong>Unison Spindle is the reference candidate for the repair law of Observer Patch Holography, and Unison Loom is its control; the two differ only in the free turn of each home's five-level clock hand.</strong> The final law, the one that unifies the theory and discharges all premises, has not been found.</p></div>
-</div>
+<header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
+<main class="page" id="main">
+<h1>Unison Spindle · excitation catalogue</h1>
+<p class="lede">Every mode group of the 2+1D screen field, as receiving homes 0 and n−1 record it on their own hand clock (one tick per active write), sphere by sphere and level by level.</p>
 
-<div class="paper"><section class="wrap" id="field2d" aria-labelledby="summaryTitle">
-<div class="eyebrow"><span>00</span> Catalogue 1 · 2+1D field excitations</div>
-<h2 id="summaryTitle">2+1D field excitations: a wave, a clock and moving charges</h2>
-<p class="copy">This catalogue lists what observers find when they describe their records as a field on the two-dimensional screen, timed by their own clock. Every check was fixed in the <a href="PLAN.md">frozen plan</a> before the release was read. A dated amendment of 19 December, made after the same Level 2 records gave different counts on two machines, fixes the basis inside each multiplet; no threshold changed.</p>
-<p class="copy"><b>The clock.</b> Each receiving home keeps time with its own hand. The law turns the hand by the same step at every active write, and Check C reads that step back from the recorded signs. In units of the modular flow of the hand's reference state, one write is π/(6 ln 3) ≈ 0.4766. Frequencies are given in radians per modular unit of this hand clock. <a href="#units">What is measured and what is supplied</a></p>
-<dl class="findings" id="findings"></dl>
-<p class="note"><b>Another reading of the same field.</b> A separate fit in the <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle">law folder</a> treats the sixteen archived Spindle spheres of 80 and 320 homes as a relativistic Klein–Gordon field in its two lowest angular bands, on the same clock. It predicts 24,888 withheld readings within the instruments' uncertainty, and 4,936 electric readings from measured impulses alone. It keeps the law's bare wave speed and replays the nonlinear part of the interaction as an input; Check A below measures the resulting slower wave directly. A classical field fits equally well, and the next band misses.</p>
-<p class="note">Labels: <b>1</b> is the substrate, the loads on the screen. Cells and defects are not particles. <b>2a</b> is the observers' effective field on the two-dimensional screen. <b>2b</b> is what homes agree on and any 3+1D geometry built from it. No result is carried from one label to another.</p>
-</section></div>
-
-<section class="wrap" id="wave" aria-labelledby="waveTitle">
-<div class="eyebrow"><span>01</span> 2a · Check A</div>
-<h2 id="waveTitle">The screen carries a wave</h2>
-<p class="copy">Each home's loop meter reads how the links around a corner twist. The electric meters read the field on each seam. If the screen holds a wave, the change in the loop reading follows the electric reading, as Faraday's law says. The strength of that link sets the wave's speed. The law predicts it from a third reading, the average real part of the loop traces. That prediction has no free parameter.</p>
-<div class="instrument">
-<div class="bar"><strong>Wave speed by sphere</strong><span>Units of the bare law's speed · ±1 standard error</span></div>
-<div id="speedChart" class="chart"></div>
-<p class="note" id="speedNote"></p>
+<section class="panel" id="sphere" aria-labelledby="sphereTitle">
+<div class="panel-head"><h2 id="sphereTitle">Sphere</h2><select id="pick" aria-label="Settled sphere"></select><span class="status" id="sphereInfo">Reading the records…</span></div>
+<div class="panel-body">
+<ul class="analysis" id="analysis" aria-live="polite"></ul>
+<div class="grid2">
+<figure><div class="figtop"><div class="switch" id="yUnit" role="group" aria-label="Vertical axis"><button type="button" data-y="life" aria-pressed="true">τ / period</button><button type="button" data-y="sn" aria-pressed="false">signal / noise</button></div><span id="specCount"></span></div><div id="spec"></div>
+<figcaption>Each dot is one mode group at its frequency θ, in radians per active write of the receiver's hand clock; dot area grows with the group's dimension.</figcaption></figure>
+<figure><div class="figtop"><span>θ against the mesh wavenumber k</span></div><div id="disp"></div>
+<figcaption>Solid: the screen wave measured by Check A on this sphere. Dashed: the bare law's speed.</figcaption></figure>
 </div>
-<details><summary>How Check A could fail</summary>
-<p>For every mesh mode the observer compares the change of the loop report from one write to the next with the electric field in between. The closing report is the regressor. The next opening report measures the same field with independent noise and serves as its instrument. The gain is 1 if the loop traces respond as their measured average predicts.</p>
-<p>The gain is fitted on the first half of the writes and checked on the second half. A pass needs at least 16 writes, a held gain above 5 standard errors and agreement of the two halves within 3. Shuffling the order of the writes, or randomizing the phases of the loop reports, must make it fail. <span id="aControlWords"></span></p>
-</details>
+<div class="legend" id="legend"></div>
+<h3>Mode groups</h3>
+<div class="scroll tablewrap"><table id="table"></table></div>
+<p class="more" id="more"></p>
+</div>
 </section>
 
-<div class="paper"><section class="wrap" id="lines-section" aria-labelledby="linesTitle">
-<div class="eyebrow"><span>02</span> 2a · Check B</div>
-<div class="heading"><h2 id="linesTitle">Do the waves last?</h2><div class="seg" id="axisUnit" role="group" aria-label="Frequency axis"><button data-u="mod" aria-pressed="true">Hand clock</button><button data-u="hz" aria-pressed="false">Hz</button></div></div>
-<p class="copy">A wave on a round screen rings in fixed patterns, its normal modes. Each mode has a frequency. The repair keeps kicking the modes while loads move. A mode lasts if what the observers learned about it early still predicts its loop reports one full period later, with nothing but the recorded load moves as new input.</p>
-<div class="instrument">
-<div class="bar"><strong id="linesBar"></strong><span id="linesCount"></span></div>
-<div id="linesChart" class="chart"></div>
-<div class="legend" id="linesLegend"></div>
-<p class="note" id="linesNote"></p>
+<section class="panel" id="compare" aria-labelledby="compareTitle">
+<div class="panel-head"><h2 id="compareTitle">Comparison</h2><span class="status" id="compareInfo"></span></div>
+<div class="panel-body">
+<h3 id="sameTitle">Same level</h3>
+<div id="overlay"></div>
+<div class="legend" id="seedLegend"></div>
+<p class="note" id="familyLine"></p>
+<h3>Across levels</h3>
+<div class="grid3">
+<figure><div id="collapse"></div><figcaption>θ·2<sup>L</sup> of the lowest 40 groups, mean over each level's seeds. A gapless screen wave keeps it fixed as L grows; a frequency fixed per write doubles it per level.</figcaption></figure>
+<figure><div id="speedChart"></div><figcaption>Check A's effective speed per sphere. Filled: A passes and its shuffled controls fail; hollow: the controls pass as well; cross: A fails.</figcaption></figure>
+<figure><div id="gainChart"></div><figcaption>Check A's gain b per sphere, same marks. b = 1 is the bare law.</figcaption></figure>
 </div>
-<details><summary>Every mode of this sphere</summary><div id="linesTable" class="scroll"></div></details>
-<details><summary>How Check B could fail</summary>
-<p>Each multiplet of modes gets a small oscillator model: the measured stiffness, the recorded load moves, an unknown amount of extra noise and a damping time. Those two unknowns are fitted on the first half of the writes. Three tests then run on the second half. <b>B1</b>: the model predicts the loop reports better than silence and better than repeating the last value, by a likelihood ratio of 20. <b>B2</b>: the fitted damping time is at least one period. <b>B3</b>: a forecast from the state learned before, one period ahead, beats the same forecast from a forgotten state by a likelihood ratio of 20.</p>
-<p>Every control keeps the real record's model. Shuffled writes and randomized loop phases must give no lasting line. Synthetic lines that never decay show how often the test finds a real lasting line. Synthetic lines that decay in half a period show how often it is fooled. <span id="controlWords"></span></p>
-</details>
-</section></div>
-
-<section class="wrap" id="sizes" aria-labelledby="sizesTitle">
-<div class="eyebrow"><span>03</span> Size series</div>
-<h2 id="sizesTitle">How the spectrum changes with size</h2>
-<p class="copy">Doubling the level doubles the number of homes across the sphere. A gapless wave then halves its lowest frequencies. A frequency that stays put as the sphere grows would point to a gap, the field signature of a mass.</p>
-<div class="halves"><div>
-<div class="instrument flat">
-<div class="bar"><strong>Lowest modes · frequency × 2<sup>L</sup></strong><span>Mean over spheres</span></div>
-<div id="scaleChart" class="chart"></div>
+<div class="legend" id="levelLegend"></div>
+<div class="scroll" style="margin-top:.8rem"><table id="levelTable"></table></div>
+<p class="note" id="pending"></p>
 </div>
-</div>
-<div class="plain"><h3>What the sizes show so far</h3><p id="scaleWords"></p><p id="pending"></p></div></div>
-<div id="levelTable" class="scroll"></div>
 </section>
 
-<div class="paper"><section class="wrap" id="clock" aria-labelledby="clockTitle">
-<div class="eyebrow"><span>04</span> 2a · Check C · Spindle and Loom differ here</div>
-<h2 id="clockTitle">The clock in every home</h2>
-<p class="copy">Each home carries a five-level hand that turns once per write. Spindle turns it at two angles, π/6 and (3+√5)/2 × π/6 per write. Loom turns it at one. The homes record a sign whenever a load moves. From those signs alone, an observer can fit the two angles.</p>
-<div class="instrument">
-<div class="bar"><strong>Fitted hand angles · radians per write</strong><span>Dashed: the Spindle law</span></div>
-<div id="clockChart" class="chart"></div>
-<div class="legend" id="clockLegend"></div>
-<p class="note" id="clockNote"></p>
-</div>
-<p class="note">The angles are written into the law. A pass shows that observers can read them from signs at that size. It is no derived particle property.</p>
-</section></div>
-
-<section class="wrap" id="charges" aria-labelledby="chargesTitle">
-<div class="eyebrow"><span>05</span> 1 and 2a · Check D</div>
-<h2 id="chargesTitle">Moving charges and their field</h2>
-<p class="copy">Homes start with load 0, 1 or 2. A home with load 0 or 2 is a defect on the screen. The repair moves loads one step at a time until no 0 meets a 2. Defects are cells of the substrate, not particles. The electric field the observers read keeps a record of every move: summed around a home, it equals how much load that home gained or lost.</p>
-<div class="halves"><div>
-<div class="instrument flat">
-<div class="bar"><strong id="defectBar"></strong><span>Label 1 · from the shared load records</span></div>
-<div id="defectChart" class="chart"></div>
-<div class="legend" id="defectLegend"></div>
-</div></div>
-<div class="plain"><h3>What the field remembers</h3><p id="gaussWords"></p></div></div>
+<section class="panel" id="field3d" aria-labelledby="field3dTitle">
+<div class="panel-head"><h2 id="field3dTitle">3+1D catalogue</h2></div>
+<div class="panel-body"><p class="note" style="margin:0">No entries. It stays gated until a holographic decoding exists: observers reading depth from their own signal returns and predicting a withheld distance from another home's frame.</p></div>
 </section>
 
-<div class="paper"><section class="wrap" id="field3d" aria-labelledby="field3dTitle">
-<div class="eyebrow"><span>06</span> Catalogue 2 · 3+1D field excitations</div>
-<h2 id="field3dTitle">3+1D field excitations</h2>
-<p class="copy"><b>No entries.</b> This catalogue opens once observers can read depth from their own records, a holographic decoding of the screen into three-dimensional space. Spindle has not achieved it yet.</p>
-<div class="halves"><div class="plain"><h3>What it waits for</h3>
-<p>Depth measured on its own. A home sends a signal and records its return, and the round trip on the home's clock gives a range. Together with bearings, the ranges place sources in depth. The test is a withheld distance: from one home's ranges and bearings, predict a distance that another home measures in its own frame, before that record is read. Until such a prediction holds, any 3+1D statement on Spindle stays conditional and nothing is listed here.</p></div>
-<div class="plain"><h3>What would make an entry</h3>
-<p>A family of lines: one multiplet that passes Check B on at least three of four spheres of a level. <span id="familyWords"></span> Each label of an entry would name the pieces it uses, and no result passes from 2a or 2b without that step.</p></div></div>
-<div class="scroll"><table class="labels"><thead><tr><th scope="col">Label</th><th scope="col">What observers would read</th><th scope="col">Supplied pieces</th></tr></thead><tbody>
-<tr><td>Mass</td><td>The lowest frequency of a lasting family that stays fixed as the spheres grow, read on the hand clock, then the rest energy it carries in the decoded space.</td><td>One Planck time per active write (declared). The decoded ruler that sets the signal speed.</td></tr>
-<tr><td>Spin</td><td>How the members of the family turn into one another when the decoded three-dimensional view is rotated.</td><td>The decoded frame and its rotations. The screen degree ℓ is a two-dimensional label and does not give spin.</td></tr>
-<tr><td>Charge</td><td>The field the family leaves on a closed surface around it, read from the electric reports as in Check D.</td><td>The law's charge direction. The surface in the decoded space that encloses the source.</td></tr>
-</tbody></table></div>
-</section></div>
+<p class="plainline">Records: <a href="https://github.com/muellerberndt/universes/tree/main/records">one result file per sphere</a>, read by the <a href="PLAN.md">frozen plan and its amendment of 19 December</a>, on the settled release <span id="release">20261219-settled-v1</span> (<a href="https://floatingpragma.ai/experiments/lss202-data.html#data-spindle">raw records</a>).</p>
 
-<section id="records" class="wrap" aria-labelledby="recordsTitle">
-<div class="eyebrow"><span>07</span> Data and method</div>
-<h2 id="recordsTitle">Replay every number</h2>
-<p class="copy">The analysis plan was frozen before the larger spheres were read. Each settled sphere below links its result file. The raw records are on the <a href="https://floatingpragma.ai/experiments/lss202-data.html#data-spindle">Spindle data page</a>. The law and its other readers are in the <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle">law folder</a>.</p>
-<div id="runs" class="scroll"></div>
-<details><summary>Which records enter</summary>
-<p>Every reading comes from the records home 0 holds after delivery. The same reader checks that the last home reconstructs the same active history, and both digests are listed in each result file. Only spheres the law's own repair settled enter. On the same booking, Spindle and Loom produce identical load, loop and electric records; only the hand signs differ. Checks A, B and D therefore run once and hold for both laws. Check C runs on both.</p>
-<p>Modes come from the law's own mesh: the oriented loops around each corner. The round chart is used only to name the two lowest multiplets as degrees 1 and 2.</p>
-<p>The method was built on a development set before the plan was frozen: the eight archived Spindle spheres of Levels 1 and 2 and eight clock replicas at Level 2. Their results are in <a href="https://github.com/muellerberndt/universes/tree/main/records/development">records/development</a> and stay out of the series shown here, which uses only the settled release of 19 December.</p>
+<details class="methods"><summary>Methods</summary>
+<p><b>Records.</b> Every reading comes from the records home 0 holds after delivery; the last home reconstructs the same active history, and both digests sit in each result file. Only spheres the law's own repair settled enter. On one booking Spindle and its control Loom write identical load, loop and electric records and differ only in the hand signs, so Checks A, B and D run once and Check C runs on both.</p>
+<p><b>Modes.</b> The normal modes of the law's own mesh (the oriented loops around each corner); groups of equal frequency are multiplets. The round chart is used only to name the two lowest groups as degrees ℓ = 1 and 2.</p>
+<p><b>Check A</b> (screen wave): the change of the loop reports follows the electric reports with gain b, fitted on the first half of the writes and held on the second (held gain above 5 standard errors, halves within 3). Effective speed √(b s̄) in units of the bare law's speed. <b>Check B</b> per testable group (one period fits in each half): B1 present, the filter beats a zero field and persistence by log 20 on held writes; B2 long-lived, τ at least one period; B3 lasting memory, a state carried from earlier writes beats a reset one by log 20. Lasting means B1, B2 and B3. A family is one group lasting on at least 3 of the 4 seeds of a level. <b>Check C</b>: the two Spindle hand angles fitted to the recorded signs, against the Loom turn and a stopped hand, by log 20. <b>Check D</b>: Gauss gain of the electric reports against the recorded load moves, and the defect census.</p>
+<p><b>Controls</b> on every sphere: four time-shuffled and four phase-randomized records must give no lasting group and no Check A pass; two synthetic records with lines that never decay give the sensitivity; two with lines that live half a period give the false-lasting rate, and above 5% a level's lasting groups count as unresolved. Where the shuffled controls pass Check A, the page reports A as unresolved on that sphere.</p>
+<p><b>Amendment of 19 December.</b> From a comparison of two machines, before Levels 4 to 6 were read: every reading is made independent of the basis an eigensolver picks inside a multiplet (Gram basis, multiplet-mean reset spread, one phase per multiplet in the surrogate, synthetic noise drawn on the corners and projected). <a href="tools/test_basis.py">Random rotations</a> inside every multiplet leave each record unchanged, and <a href="tools/compare_records.py">Level 2 on both machines</a> gives the same counts.</p>
+<p><b>Clock and units.</b> The clock is the receiving home's hand: its count of active writes is a record, delivery and sealing add no time. Check C measures that the hand turns by the same step each write. One write is π/(6 ln 3) ≈ 0.4766 modular units of the hand's supplied reference. SI values assign one Planck time to each active write, a declared convention. <a href="README.md">Reproduce</a> with the <a href="tools/excitations.py">analysis</a> and the <a href="tools/build_site.py">site builder</a>.</p>
 </details>
-<details id="units"><summary>Clock and SI units</summary>
-<p>The clock is the hand of the receiving home. Its count of active writes is a record; delivery and sealing add no elapsed time. That the hand turns by the same step at every write is measured: Check C recovers both Spindle angles from the signs, and Loom's records pick Loom's single turn. Converting writes into modular units uses the hand's reference state, proportional to 3<sup>−G</sup>, which is supplied: one write is π/(6 ln 3) ≈ 0.4766 units. A line that advances θ radians per write has ω = θ/0.4766 radians per modular unit.</p>
-<p>The wave speed is measured against this clock and is no part of it. On every Level 3 sphere the wave runs slower in the second half of the history than in the first, while the hand keeps its step; the change belongs to the medium. Whether the hand clock equals the modular flow of the field itself on a patch, the flow of Bisognano and Wichmann, is open.</p>
-<p>For SI values one Planck time, 5.391247 × 10⁻⁴⁴ s, is assigned to each active write. A line at θ radians per write then has frequency θ/(2π t<sub>P</sub>) and energy h times that frequency. This convention is declared, not measured.</p>
-</details>
-<details><summary>Plan and code</summary>
-<p>The frozen <a href="PLAN.md">analysis plan</a> fixes every threshold. Its amendment of 19 December makes every reading independent of the basis the eigensolver picks inside a multiplet of equal frequencies: the modes diagonalise the multiplet's Euclidean Gram, the reset spread of B3 is the multiplet's mean, the phase surrogate shares one phase per multiplet, and synthetic noise is drawn on the corners and projected. Two tests guard it: <a href="tools/test_basis.py">random rotations</a> of every multiplet leave each record unchanged, and <a href="tools/compare_records.py">Level 2 on two machines</a> gives the same counts. The <a href="tools/excitations.py">analysis</a> and the <a href="tools/build_site.py">site builder</a> run from this repository next to the theory repository. Each result file carries the SHA-256 of the plan it follows.</p>
-</details>
-</section>
 </main>
 <div id="tip" role="tooltip" hidden></div>
-<footer><div class="wrap"><span>Unison Spindle &nbsp; / &nbsp; 19 December 2026</span><a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle">Law folder ↗</a><a href="https://floatingpragma.ai/experiments/lss202-data.html#data-spindle">Spindle data ↗</a><a href="PLAN.md">Analysis plan ↗</a></div></footer>
 </body>
 </html>

@@ -22,9 +22,9 @@ Label 1 is the substrate: loads and defects on the screen, which are not particl
 Clone the theory repository next to this one, or set `OPH_THEORY` to its path. Use its Python environment.
 
 ~~~sh
-python tools/excitations.py PATH/L2-1803 [more sphere folders] --law spindle --out records/spindle --loads-out GLOBE
+python tools/excitations.py PATH/L2-1803 [more sphere folders] --law spindle --out records/spindle --loom-root PATH_TO_LOOM
 python tools/excitations.py PATH_TO_LOOM/L2-1803 [...] --law loom --clock-only --out records/loom
-python tools/build_site.py --globe GLOBE
+python tools/build_site.py --release 20261219-settled-v1
 python -m http.server
 ~~~
 
@@ -35,8 +35,8 @@ python tools/test_basis.py PATH/L2-1803 [...]          # random rotations inside
 python tools/compare_records.py RECORDS_A RECORDS_B     # two runs of the same spheres give the same counts
 ~~~
 
-`records/spindle/` and `records/loom/` hold one result file per sphere of the settled release `20261219-settled-v1`, with the receipts of both receiving homes and the SHA-256 of every input file. `records/development/` holds the development set used before the plan was frozen (the archived Level 1 and 2 spheres and eight Level 2 clock replicas); it stays out of the series. `tools/release.sh` runs a release level by level. `excitations.json` collects the summaries and the size series for the page, `lines/` holds every multiplet of each sphere and `globe/` the delivered triangles and settled loads of each level. The plan's dated amendment of 19 December makes every reading independent of the basis inside a multiplet of equal frequencies; every record of the release follows the amended plan. The round chart used for the globe and for naming the two lowest mode multiplets is a supplied piece.
+`records/spindle/` and `records/loom/` hold one result file per sphere of the settled release `20261219-settled-v1`, with the receipts of both receiving homes and the SHA-256 of every input file. `records/development/` holds the development set used before the plan was frozen (the archived Level 1 and 2 spheres and eight Level 2 clock replicas); it stays out of the series. `tools/release.sh` runs a release level by level; on large spheres `--workers`, `--held-workers` and `--modes-cache` share the work without changing any reading. `excitations.json` holds one summary per sphere and per level for the page, and `lines/<sphere>.json` one row per multiplet of that sphere (dimension, k, θ, τ, signal over noise and the B flags, rounded to 5 significant digits; the records keep full precision). A level with fewer than four settled spheres is marked incomplete on the page and no line family is counted on it. The plan's dated amendment of 19 December makes every reading independent of the basis inside a multiplet of equal frequencies; every record of the release follows the amended plan. The round chart used for naming the two lowest mode multiplets as degrees ℓ = 1 and 2 is a supplied piece.
 
-Frequencies are quoted on the hand clock of the receiving home: its count of active writes, in units of the modular flow of the hand's supplied reference, π/(6 ln 3) per write. SI values assume one Planck time per active write (a declared convention). Delivery and seal versions carry no elapsed time. The page has two catalogues: 2+1D field excitations (Checks A to D) and 3+1D field excitations, which stays empty until observers read depth from signal returns and a withheld distance is predicted from another home's frame.
+Frequencies are quoted on the hand clock of the receiving home: its count of active writes, in units of the modular flow of the hand's supplied reference, π/(6 ln 3) per write. SI values assume one Planck time per active write (a declared convention). Delivery and seal versions carry no elapsed time. The page has one catalogue per sphere (every multiplet on the receiver's hand clock, its table and the readings of Checks A to D), a comparison of the seeds of one level and of the levels, and a 3+1D catalogue that stays empty until observers read depth from signal returns and a withheld distance is predicted from another home's frame.
 
 The previous Unison Arc atlas is in the git history.
