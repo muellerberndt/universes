@@ -21,7 +21,7 @@ What lasts in what observers record, and how does it change with the size of the
 The frozen plan defines four checks.
 
 * **A · 2a.** Does the screen carry a wave, and how fast is it? The change of the loop reports follows the electric reports with a gain set by the measured average loop trace.
-* **B · 2a.** Do the wave's normal modes last? A mode lasts if a forecast from what observers learned earlier still predicts its loop reports a full period later.
+* **B · 2a.** Which wave patterns show memory in the recorded history? The [retrospective fit](MEMORY.md) compares carrying the earlier signal with resetting it, using segments of one model period.
 * **C · 2a.** Can observers read the hand clock from their signs? This is where Spindle and Loom differ.
 * **D · 1 and 2a.** Defects on the screen and the electric field that records every load move.
 
