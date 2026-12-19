@@ -205,13 +205,15 @@ def observe_p(m, S, y, var):
     return m, S
 
 
-def kalman(d, seff, q, r, keep=None, stop=None):
+def kalman(d, seff, q, r, keep=None, stop=None, total=False):
     """Loop-report log predictive density per write and mode, all detectors used.
 
     With keep = h, also return the states at the start of every write t >= h
     and the spread of the states over writes t < h (mean outer product of the
     centred filtered means plus the mean filter covariance). With stop = s, only
-    writes t < s are filtered; the filter is causal, so they are unchanged.
+    writes t < s are filtered; the filter is causal, so they are unchanged. With
+    total, return the sum over writes, added row by row in write order as
+    numpy's sum over the first axis does, without keeping every write.
     """
     k, a3 = d['k'], 3*d['alpha']
     n, T = len(k), d['T'] if stop is None else stop
@@ -221,7 +223,7 @@ def kalman(d, seff, q, r, keep=None, stop=None):
     m[:, 0] = d['x0']
     S = np.zeros((n, 2, 2))
     S[:, 0, 0] = 1.
-    out = np.empty((T, n))
+    out = np.empty((1 if total else T, n))
     states = []
     sums = [np.zeros((n, 2)), np.zeros((n, 2, 2)), np.zeros((n, 2, 2))]
     for t in range(T):
@@ -244,7 +246,13 @@ def kalman(d, seff, q, r, keep=None, stop=None):
         SH = (SA @ Hg[:, :, None])[:, :, 0]
         var = (SH*Hg).sum(1)+a3
         res = d['G'][t]-mu
-        out[t] = -0.5*(np.log(2*np.pi*var)+res*res/var)
+        row = -0.5*(np.log(2*np.pi*var)+res*res/var)
+        if not total:
+            out[t] = row
+        elif t == 0:
+            out[0] = row
+        else:
+            out[0] += row
         A = A+SH*(res/var)[:, None]
         SA = SA-SH[:, :, None]*SH[:, None, :]/var[:, None, None]
         F = transition(r, st, k)
@@ -304,13 +312,14 @@ def memory_scores(d, seff, q, r, seg, half, states, spread):
 
 
 WORKERS = 1
+HELD_WORKERS = None
 _SHARED = {}
 
 
 def _grid_task(task):
     j, q, r = task
     d, seff, half = _SHARED['jobs'][j]
-    return kalman(d, seff, q, r, stop=half).sum(axis=0)
+    return kalman(d, seff, q, r, stop=half, total=True)[0]
 
 
 def _pool_map(fn, items, workers):
@@ -491,7 +500,7 @@ def control_checks(datas, gain):
     grids = grid_many([(e, gain*e['s'], e['T']//2) for e in datas])
     _SHARED['controls'] = (datas, grids, gain)
     try:
-        b = _pool_map(_control_task, list(range(len(datas))), WORKERS)
+        b = _pool_map(_control_task, list(range(len(datas))), HELD_WORKERS or WORKERS)
     finally:
         _SHARED.clear()
     return list(zip(a, b))
@@ -668,13 +677,17 @@ def main():
                     help='folder of the Loom spheres on the same bookings, for the identity check')
     ap.add_argument('--workers', type=int, default=1,
                     help='parallel grid workers (fork, Linux only)')
+    ap.add_argument('--held-workers', type=int, default=None,
+                    help='cap on processes for the held-write tests of the controls '
+                         '(default: --workers); each holds a record\'s filter states')
     ap.add_argument('--clock-only', action='store_true',
                     help='Check C only, for records whose field channels match the other law')
     ap.add_argument('--loads-out', type=Path,
                     help='also write the delivered triangles and settled loads for the globe')
     args = ap.parse_args()
-    global WORKERS
+    global WORKERS, HELD_WORKERS
     WORKERS = args.workers
+    HELD_WORKERS = args.held_workers
     args.out.mkdir(parents=True, exist_ok=True)
     for folder in args.folders:
         rec = run_sphere(folder, args.law, args.controls, args.positives,
