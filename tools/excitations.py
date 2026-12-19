@@ -715,7 +715,7 @@ def main():
                          field=not args.clock_only, loom_root=args.loom_root,
                          loads_out=args.loads_out)
         path = args.out/f"{rec['sphere']}.json"
-        path.write_text(json.dumps(rec, indent=1, allow_nan=False)+'\n')
+        path.write_text(json.dumps(rec, separators=(',', ':'), allow_nan=False)+'\n')
         print(rec['sphere'], rec['writes'], rec['seconds'], 's', flush=True)
 
 
