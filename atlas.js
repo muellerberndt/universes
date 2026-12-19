@@ -1,5 +1,5 @@
 'use strict';
-// Unison Spindle excitation series. Reads excitations.json and spheres.json.
+// Unison Spindle excitation series. Reads excitations.json, then lines/<sphere>.json and globe/L<level>.json on selection.
 const $=id=>document.getElementById(id);
 const number=x=>x.toLocaleString('en-US');
 const sci=(x,u='',n=3)=>{
@@ -10,7 +10,8 @@ const sci=(x,u='',n=3)=>{
 const f=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—';
 const get=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
 const AQUA='#00a888',ORANGE='#e76624',BLUE='#257de0',GRAY='#9aa9b1',INK='#102334',SUB='#526673',GRID='#e2ecec';
-let data,mesh,run,unit='mod';
+let data,run,lines=[],unit='mod';
+const cache=new Map(),load=p=>{if(!cache.has(p))cache.set(p,get(p));return cache.get(p)};
 const UW=Math.PI/(6*Math.log(3)); // modular units of the hand clock per active write
 
 // ------------------------------------------------------------ tooltip
@@ -20,12 +21,13 @@ function showTip(e,html){const t=tip();t.innerHTML=html;t.hidden=false;
  t.style.left=x+'px';t.style.top=y+'px'}
 function hideTip(){tip().hidden=true}
 function bindTips(el,tips){
- el.querySelectorAll('[data-tip]').forEach(n=>{
-  const h=tips[+n.dataset.tip];
-  n.addEventListener('pointerenter',e=>showTip(e,h));n.addEventListener('pointermove',e=>showTip(e,h));
-  n.addEventListener('pointerleave',hideTip);n.addEventListener('focus',()=>{const r=n.getBoundingClientRect();showTip({clientX:r.right,clientY:r.top},h)});
-  n.addEventListener('blur',hideTip);
- });
+ el._tips=tips;
+ if(el._bound)return;el._bound=true;
+ const at=e=>e.target.closest&&e.target.closest('[data-tip]');
+ el.addEventListener('pointermove',e=>{const n=at(e);n?showTip(e,el._tips[+n.dataset.tip]):hideTip()});
+ el.addEventListener('pointerleave',hideTip);
+ el.addEventListener('focusin',e=>{const n=at(e);if(n){const r=n.getBoundingClientRect();showTip({clientX:r.right,clientY:r.top},el._tips[+n.dataset.tip])}});
+ el.addEventListener('focusout',hideTip);
 }
 
 // ------------------------------------------------------------ chart frame
@@ -69,7 +71,7 @@ function findings(){
  $('findings').innerHTML=rows.map(([n,l,t,d])=>'<div><dt><b>'+n+'</b><small>'+l+'</small></dt><dd><strong>'+t+'</strong> '+d+'</dd></div>').join('');
 }
 
-function nearMesh(S){return S.reduce((t,s)=>t+s.B.lines.filter(l=>l.lasting&&l.k>=2).length,0)}
+function nearMesh(S){return S.reduce((t,s)=>t+(s.B.lasting_near_mesh||0),0)}
 
 // ------------------------------------------------------------ 01 wave speed
 function speedChart(){
@@ -96,7 +98,8 @@ function speedChart(){
 // ------------------------------------------------------------ 02 lines of one sphere
 function lineClass(l){return !l.eligible?['Too short to test',GRAY,true]:l.lasting?['Lasting',ORANGE,false]:l.b1?['Present, fades',AQUA,false]:['Not resolved',AQUA,true]}
 function linesChart(){
- const L=run.B.lines,el=$('linesChart'),hz=unit==='hz';
+ const L=lines,el=$('linesChart'),hz=unit==='hz';
+ if(!L.length){el.innerHTML='';return}
  const xv=l=>hz?l.hz:l.theta/UW,xmax=Math.max(...L.map(xv))*1.05;
  const exp=hz?Math.floor(Math.log10(xmax)):0,sc=10**exp;
  const top=20,y=l=>l.lifetime_periods==null?top:Math.max(.05,l.lifetime_periods);
@@ -200,7 +203,13 @@ function defectChart(){
  $('gaussWords').innerHTML='On this sphere the electric reports summed around each home follow its load change with gain <b>'+f(D.gauss_gain)+' ± '+f(D.gauss_se)+'</b> (label 2a). The law predicts 1. '+(D.gauss_passed?'This passes Check D.':'This misses the 3 standard error window of Check D.')+' The sphere started with '+D.defects_initial+' defects and settled with '+D.defects_final+' after '+D.strict_repairs+' strict repairs (label 1). The defect count last changed at write '+D.last_count_change+' of '+run.writes+'. The field marks where load moved from the random start, not where the remaining defects sit.';
 }
 
-// ------------------------------------------------------------ 06 records
+// ------------------------------------------------------------ 06 3+1D gate
+function familyWords(){
+ const lv=data.levels,fam=lv.filter(l=>l.families.length),tested=lv.filter(l=>l.eligible>0).map(l=>l.level);
+ $('familyWords').textContent=fam.length?'Families formed on '+fam.map(l=>'Level '+l.level+' ('+l.families.length+')').join(', ')+'.':'No family has formed on '+span(tested)+'.';
+}
+
+// ------------------------------------------------------------ 07 records
 function records(){
  const head=['Sphere','Homes','Writes','Receivers agree','Check A','Lasting lines','Clock','Charge field','Result'];
  $('runs').innerHTML='<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+data.spheres.map(r=>'<tr data-key="'+r.sphere+'"><td><button data-key="'+r.sphere+'">'+r.sphere+'</button></td><td class="num">'+number(r.homes)+'</td><td class="num">'+r.writes+'</td><td>'+r.receipts.map(x=>x.receiver).join(' and ')+' · '+r.receipts[0].active_sha256.slice(0,10)+'…</td><td>'+mark(r.A.passed)+'</td><td class="num">'+r.B.lasting+' / '+r.B.eligible+'</td><td>'+mark(r.C.spindle.spindle_clock)+'</td><td>'+mark(r.D.gauss_passed)+'</td><td><a href="records/spindle/'+r.sphere+'.json">Spindle</a>'+(r.C.loom?'<a href="records/loom/'+r.sphere+'.json">Loom</a>':'')+'</td></tr>').join('')+'</tbody></table>';
@@ -208,26 +217,32 @@ function records(){
 }
 
 // ------------------------------------------------------------ selection
-function select(key){
+async function select(key){
  run=data.spheres.find(s=>s.sphere===key)||data.spheres[0];
+ const mine=run;
  document.querySelectorAll('#levels button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===run.level));
  $('seed').innerHTML=data.spheres.filter(s=>s.level===run.level).map(s=>'<option value="'+s.sphere+'" '+(s===run?'selected':'')+'>'+s.seed+'</option>').join('');
  $('runs').querySelectorAll('tr[data-key]').forEach(t=>t.classList.toggle('active',t.dataset.key===run.sphere));
  $('metrics').innerHTML=[['Homes',number(run.homes)],['Active writes',number(run.writes)],['Lasting lines',run.B.lasting+' / '+run.B.eligible]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
- const m=mesh[run.level];
+ defectChart();
+ $('linesBar').textContent='Level '+run.level+'  /  Seed '+run.seed;
+ $('linesCount').textContent='Reading '+number(run.B.eligible)+' testable multiplets…';
+ const [L,m]=await Promise.all([load('lines/'+run.sphere+'.json'),load('globe/L'+run.level+'.json').catch(()=>null)]);
+ if(run!==mine)return;
+ lines=L;
  if(m)window.drawGlobe($('globe'),{...m,loads:m.loads[run.seed]});
- linesChart();defectChart();
+ linesChart();
 }
 async function init(){
- [data,mesh]=await Promise.all(['excitations.json','spheres.json'].map(get));
+ data=await get('excitations.json');
  const levels=[...new Set(data.spheres.map(s=>s.level))];
  $('levels').innerHTML=levels.map(l=>'<button data-l="'+l+'" aria-label="Level '+l+'">'+l+'</button>').join('');
  $('levels').querySelectorAll('button').forEach(b=>b.onclick=()=>select(data.spheres.find(s=>s.level===+b.dataset.l).sphere));
  $('seed').onchange=()=>select($('seed').value);
  $('axisUnit').querySelectorAll('button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;linesChart()});
  $('loading').hidden=true;
- findings();speedChart();controlWords();scaleChart();clockChart();records();
- select(data.default||data.spheres.at(-1).sphere);
+ findings();speedChart();controlWords();scaleChart();clockChart();records();familyWords();
+ await select(data.default||data.spheres.at(-1).sphere);
  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{speedChart();scaleChart();clockChart();linesChart();defectChart()},150)});
  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

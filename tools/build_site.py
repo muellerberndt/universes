@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Collect the excitation records into the site's data files.
 
-    python tools/build_site.py --roots DIR [DIR ...]
+    python tools/build_site.py --globe DIR
 
-Each DIR holds settled sphere folders named L<level>-<seed>. The script reads
+DIR holds the delivered triangles and settled loads of each sphere, written by
+excitations.py --loads-out or tools/globe_export.py. The script reads
 records/spindle/*.json and records/loom/*.json (written by excitations.py) and
-writes excitations.json and spheres.json in the site root.
+writes excitations.json (summaries and the size series), lines/<sphere>.json
+(every multiplet of one sphere) and globe/L<level>.json (delivered triangles and
+settled loads of one level) in the site root. The page loads lines and globes
+when a sphere is selected.
 """
 import argparse
 from hashlib import sha256
@@ -13,7 +17,7 @@ import json
 import math
 from pathlib import Path
 
-from excitations import PLANCK_H, PLANCK_TIME, PLAN_SHA, SITE, receive, same_field
+from excitations import PLANCK_H, PLANCK_TIME, PLAN_SHA, SITE, same_field
 
 LOW = math.pi/6
 RHO = (3+5**.5)/2
@@ -63,7 +67,8 @@ def sphere_summary(rec, loom):
         lines.append(row)
     out['B'] = dict(gain=b.get('gain'), s_eff_mean=b['s_eff_mean'], eligible=b['eligible'],
                     present=b['present'], long_lived=b['long_lived'], memory=b['memory'],
-                    lasting=b['lasting'], lines=lines)
+                    lasting=b['lasting'], lines=lines,
+                    lasting_near_mesh=sum(bool(x['lasting']) and x['k'] >= 2 for x in lines))
     ctl = rec['controls']
     def tally(rows, key):
         return dict(runs=len(rows), total=sum(r.get(key) or 0 for r in rows),
@@ -148,16 +153,18 @@ def level_summary(rows):
     return out
 
 
-def globe(roots, names):
+def globe(folder, names):
+    """Delivered triangles of each level in the round chart (supplied), with settled loads.
+
+    Reads the files written by excitations.py --loads-out or tools/globe_export.py."""
     from model.candidate_laws.unison.round_screen.geometry import chart
-    folders = {}
-    for root in roots:
-        for f in Path(root).glob('L*-*'):
-            if f.name in names and (f/'home.json').exists():
-                folders.setdefault(f.name, f)
     meshes = {}
-    for name in sorted(folders, key=lambda n: (level_of(n), seed_of(n))):
-        info = receive(folders[name])[0]
+    for name in sorted(names, key=lambda n: (level_of(n), seed_of(n))):
+        path = Path(folder)/f'{name}.json'
+        if not path.exists():
+            print('no globe record for', name)
+            continue
+        info = json.loads(path.read_text())
         level = str(info['level'])
         if level not in meshes:
             faces = info['faces']
@@ -173,7 +180,8 @@ def globe(roots, names):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--roots', nargs='+', type=Path, required=True)
+    ap.add_argument('--globe', type=Path, required=True,
+                    help='folder of <sphere>.json files with delivered triangles and loads')
     ap.add_argument('--release', default='')
     ap.add_argument('--spindle-root', type=Path, help='Spindle spheres, for the Loom identity check')
     ap.add_argument('--loom-root', type=Path, help='Loom spheres on the same bookings')
@@ -200,6 +208,15 @@ def main():
             print('WARNING: Spindle and Loom field records differ on', row['sphere'])
     rows.sort(key=lambda r: (r['level'], r['seed']))
     plan_versions = sorted({rec['plan_sha256'] for rec in spindle.values()})
+    levels = level_summary(rows)
+    lines_dir, globe_dir = SITE/'lines', SITE/'globe'
+    for folder in (lines_dir, globe_dir):
+        folder.mkdir(exist_ok=True)
+        for old in folder.glob('*.json'):
+            old.unlink()
+    for row in rows:
+        (lines_dir/f"{row['sphere']}.json").write_text(
+            json.dumps(row['B'].pop('lines'), separators=(',', ':'), allow_nan=False)+'\n')
     data = dict(plan_sha256=PLAN_SHA, record_plans=plan_versions, release=args.release,
                 planck_time_s=PLANCK_TIME,
                 clock=dict(name="hand clock of the receiving home",
@@ -207,12 +224,12 @@ def main():
                            standing="write count recorded; uniform turn measured (Check C); "
                                     "modular unit calibrated on the supplied reference 3^-G; "
                                     "SI by the declared Planck time per active write"),
-                spheres=rows, levels=level_summary(rows),
+                spheres=rows, levels=levels,
                 default=args.default, pending=args.pending)
     (SITE/'excitations.json').write_text(json.dumps(data, separators=(',', ':'),
                                                     allow_nan=False)+'\n')
-    meshes = globe(args.roots, set(spindle))
-    (SITE/'spheres.json').write_text(json.dumps(meshes, separators=(',', ':'))+'\n')
+    for level, mesh in globe(args.globe, set(spindle)).items():
+        (globe_dir/f'L{level}.json').write_text(json.dumps(mesh, separators=(',', ':'))+'\n')
     digest = sha256((SITE/'excitations.json').read_bytes()).hexdigest()
     print(len(rows), 'spheres', digest)
 

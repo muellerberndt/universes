@@ -22,6 +22,7 @@ import time
 
 import numpy as np
 from scipy.linalg import eigh
+from scipy.sparse import csr_matrix
 
 SITE = Path(__file__).resolve().parent.parent
 THEORY = Path(os.environ.get('OPH_THEORY', SITE.parent/'reverse-engineering-reality'))
@@ -80,11 +81,15 @@ def gram_basis(k2, V):
 
 
 def modes(C, M):
-    """Mesh modes, cached for the spheres of one level in a single process."""
+    """Mesh modes, cached for the spheres of one level in a single process.
+
+    C has two entries of +-1 per seam, so the sparse product gives the same
+    integer matrix C^T C as the dense one, without an integer triple loop."""
     key = sha256(C.tobytes()).hexdigest()
     if key not in _MODES:
         _MODES.clear()
-        _MODES[key] = gram_basis(*eigh(C.T@C, np.diag(M)))
+        S = csr_matrix(C)
+        _MODES[key] = gram_basis(*eigh((S.T@S).toarray(), np.diag(M)))
     return _MODES[key]
 
 
@@ -101,7 +106,8 @@ def observe(folder):
         raise ValueError('unexpected constant mode')
     k = np.sqrt(k2[1:])
     V = V[:, 1:]
-    P = (C@V)/k
+    # Two entries of +-1 per row: each element is one sum of two values, as in the dense product.
+    P = (csr_matrix(C)@V)/k
     # Signed transfers on seams, from the shared load tuples.
     slots, side = endpoints(info)
     n, T = len(info['faces']), info['passes']
@@ -199,15 +205,16 @@ def observe_p(m, S, y, var):
     return m, S
 
 
-def kalman(d, seff, q, r, keep=None):
+def kalman(d, seff, q, r, keep=None, stop=None):
     """Loop-report log predictive density per write and mode, all detectors used.
 
     With keep = h, also return the states at the start of every write t >= h
     and the spread of the states over writes t < h (mean outer product of the
-    centred filtered means plus the mean filter covariance).
+    centred filtered means plus the mean filter covariance). With stop = s, only
+    writes t < s are filtered; the filter is causal, so they are unchanged.
     """
     k, a3 = d['k'], 3*d['alpha']
-    n, T = len(k), d['T']
+    n, T = len(k), d['T'] if stop is None else stop
     q = np.broadcast_to(q, (n,)).astype(float)
     r = np.broadcast_to(r, (n,)).astype(float)
     m = np.zeros((n, 2))
@@ -300,32 +307,46 @@ WORKERS = 1
 _SHARED = {}
 
 
-def _grid_point(qr):
-    d, seff, half = _SHARED['job']
-    return kalman(d, seff, *qr)[:half].sum(axis=0)
+def _grid_task(task):
+    j, q, r = task
+    d, seff, half = _SHARED['jobs'][j]
+    return kalman(d, seff, q, r, stop=half).sum(axis=0)
+
+
+def _pool_map(fn, items, workers):
+    """Map in forked workers on Linux if asked, else in order in this process."""
+    if workers > 1 and len(items) > 1:
+        import multiprocessing
+        with multiprocessing.get_context('fork').Pool(min(workers, len(items))) as pool:
+            return pool.map(fn, items, chunksize=1)
+    return [fn(x) for x in items]
+
+
+def grid_many(jobs):
+    """Early log likelihood per mode at every (q, r), for each (record, seff, half) job."""
+    tasks = [(j, q, r) for j in range(len(jobs)) for q in Q_GRID for r in R_GRID]
+    _SHARED['jobs'] = jobs
+    try:
+        rows = _pool_map(_grid_task, tasks, WORKERS)
+    finally:
+        _SHARED.clear()
+    size = len(Q_GRID)*len(R_GRID)
+    return [np.array(rows[j*size:(j+1)*size]).reshape(len(Q_GRID), len(R_GRID), -1)
+            for j in range(len(jobs))]
 
 
 def grid_scores(d, seff, half):
-    """Early log likelihood per mode at every (q, r). Forks workers on Linux if asked."""
-    points = [(q, r) for q in Q_GRID for r in R_GRID]
-    _SHARED['job'] = (d, seff, half)
-    if WORKERS > 1:
-        import multiprocessing
-        with multiprocessing.get_context('fork').Pool(WORKERS) as pool:
-            rows = pool.map(_grid_point, points)
-    else:
-        rows = [_grid_point(p) for p in points]
-    _SHARED.clear()
-    return np.array(rows).reshape(len(Q_GRID), len(R_GRID), -1)
+    return grid_many([(d, seff, half)])[0]
 
 
-def check_b(d, gain):
+def check_b(d, gain, early=None):
     """Per multiplet: fit (q, r) early, then B1, B2 and B3 on held writes."""
     T, half, k = d['T'], d['T']//2, d['k']
     seff = gain*d['s']
     s_mean = float(seff.mean())
     groups = d['groups']
-    early = grid_scores(d, seff, half)
+    if early is None:
+        early = grid_scores(d, seff, half)
     q_best, r_best = np.empty(len(k)), np.empty(len(k))
     fits = []
     for g in groups:
@@ -457,6 +478,25 @@ def run_checks(d, gain=None):
     return a, b, fitted
 
 
+def _control_task(j):
+    datas, grids, gain = _SHARED['controls']
+    return check_b(datas[j], gain, early=grids[j])[0]
+
+
+def control_checks(datas, gain):
+    """run_checks(e, gain) for each control record, with the grids of all records in one
+    pool and the held-write tests of all records in a second one. Each record's
+    arithmetic is the same as in run_checks."""
+    a = [check_a(e) for e in datas]
+    grids = grid_many([(e, gain*e['s'], e['T']//2) for e in datas])
+    _SHARED['controls'] = (datas, grids, gain)
+    try:
+        b = _pool_map(_control_task, list(range(len(datas))), WORKERS)
+    finally:
+        _SHARED.clear()
+    return list(zip(a, b))
+
+
 def brief(a, b):
     out = dict(a_passed=a['passed'], a_held_b=(a.get('held') or {}).get('b'))
     if b is not None:
@@ -467,9 +507,10 @@ def brief(a, b):
 
 # ---------------------------------------------------------------- checks C and D
 
-def check_c(folder):
+def check_c(folder, received=None):
+    """Check C on the delivered records, read here unless already read by observe()."""
     from model.candidate_laws.unison_spindle import clock
-    info, tape, signs, _ = receive(Path(folder))
+    info, tape, signs = received if received is not None else receive(Path(folder))[:3]
     stop = min(info['passes'], clock.STOP)
     data = clock.design(info, tape['lo'][:stop]-tape['hi'][:stop], signs[:stop])
     if len(data) == 0:
@@ -557,16 +598,31 @@ def same_field(a, b):
                 and ha['final_loads'] == hb['final_loads'])
 
 
-def run_sphere(folder, law, controls=4, positives=2, field=True, loom_root=None):
+def export_loads(info, name, out):
+    """Delivered triangles and settled loads of one sphere, for the globe on the page."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out/f'{name}.json').write_text(json.dumps(dict(
+        sphere=name, level=int(info['level']), faces=[list(map(int, f)) for f in info['faces']],
+        final_loads=[int(x) for x in info['final_loads']]), separators=(',', ':'))+'\n')
+
+
+def run_sphere(folder, law, controls=4, positives=2, field=True, loom_root=None, loads_out=None):
     t0 = time.time()
+    def stage(name):
+        print(f'  {Path(folder).name} {name} {time.time()-t0:.0f} s', file=sys.stderr, flush=True)
     d = observe(folder)
+    stage('observed')
+    if loads_out is not None:
+        export_loads(d['info'], d['key'], loads_out)
     record = dict(plan_sha256=PLAN_SHA, law=law, sphere=d['key'], level=d['level'],
                   seed=json.loads((Path(folder)/'home.json').read_text())['seed'],
                   homes=d['homes'], corners=d['corners'], seams=d['seams'], writes=d['T'],
                   receipts=d['receipts'], files=receipt_digest(folder),
                   multiplets=[len(g) for g in d['groups']],
                   degrees={str(k): v for k, v in degree_labels(d).items()})
-    record['C'] = check_c(folder)
+    record['C'] = check_c(folder, (d['info'], d['tape'], d['signs']))
+    stage('check C')
     if loom_root is not None:
         other = Path(loom_root)/Path(folder).name
         record['loom_field_identical'] = same_field(folder, other) if other.exists() else None
@@ -575,17 +631,25 @@ def run_sphere(folder, law, controls=4, positives=2, field=True, loom_root=None)
         gain = model_gain(a)
         record['A'], record['B'] = a, b
         record['B']['gain'] = gain
+        stage('checks A and B')
         record['D'] = check_d(d)
+        stage('check D')
+        # The checks draw nothing from rng, so the control records are drawn first,
+        # in the order time shuffle, phases (per control), then positive, short-lived.
         rng = np.random.default_rng([record['seed'], 783])
-        ctl = dict(time_shuffle=[], phase_random=[], positive=[], short_lived=[])
+        made = []
         for _ in range(controls):
-            ctl['time_shuffle'].append(brief(*run_checks(time_shuffle(d, rng), gain)[:2]))
-            ctl['phase_random'].append(brief(*run_checks(phase_randomize(d, rng), gain)[:2]))
+            made.append(('time_shuffle', time_shuffle(d, rng)))
+            made.append(('phase_random', phase_randomize(d, rng)))
         for _ in range(positives):
-            syn = synthetic(d, gain, fitted[0], rng)
-            ctl['positive'].append(brief(*run_checks(syn, gain)[:2]))
-            syn = synthetic(d, gain, fitted[0], rng, lifetime_periods=0.5)
-            ctl['short_lived'].append(brief(*run_checks(syn, gain)[:2]))
+            made.append(('positive', synthetic(d, gain, fitted[0], rng)))
+            made.append(('short_lived', synthetic(d, gain, fitted[0], rng, lifetime_periods=0.5)))
+        stage('controls drawn')
+        ctl = dict(time_shuffle=[], phase_random=[], positive=[], short_lived=[])
+        for (name, _), (a_c, b_c) in zip(made, control_checks([e for _, e in made], gain)):
+            ctl[name].append(brief(a_c, b_c))
+        stage('controls checked')
+        del made
         record['controls'] = ctl
         record['series'] = dict(stiffness=d['s_raw'].tolist(),
                                 transfer_power=(d['J']**2).sum(axis=1).tolist())
@@ -606,13 +670,16 @@ def main():
                     help='parallel grid workers (fork, Linux only)')
     ap.add_argument('--clock-only', action='store_true',
                     help='Check C only, for records whose field channels match the other law')
+    ap.add_argument('--loads-out', type=Path,
+                    help='also write the delivered triangles and settled loads for the globe')
     args = ap.parse_args()
     global WORKERS
     WORKERS = args.workers
     args.out.mkdir(parents=True, exist_ok=True)
     for folder in args.folders:
         rec = run_sphere(folder, args.law, args.controls, args.positives,
-                         field=not args.clock_only, loom_root=args.loom_root)
+                         field=not args.clock_only, loom_root=args.loom_root,
+                         loads_out=args.loads_out)
         path = args.out/f"{rec['sphere']}.json"
         path.write_text(json.dumps(rec, indent=1, allow_nan=False)+'\n')
         print(rec['sphere'], rec['writes'], rec['seconds'], 's', flush=True)
