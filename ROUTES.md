@@ -14,10 +14,13 @@
 | 3 | 8 | 82 | 0.560 | 0.407 | 29 | 1 |
 | 4 | 16 | 172 | 0.415 | 0.279 | 40 | 1 |
 | 5 | 32 | 129 | 0.280 | 0.206 | 38 | 1 |
+| 6 | 64 | 265 | 0.206 | 0.147 | 76 | 1 |
+
+**Held Level 6 prediction.** Over 64 writes the measured root mean square displacement was **0.14692 rad**. The [rule fixed from Levels 1–5](tools/ROUTE_PREDICTION.md) predicted 1.1281033357/√H = 0.14101 rad. Its absolute error was 0.0059 rad, compared with 0.0594 rad for keeping the Level 5 displacement of 0.20633 rad.
 
 The straight forecast has the larger pooled error at each level with data. That result also holds with half and twice the interval. Individual routes can differ. On [L5-3806](https://universes.floatingpragma.ai/#L5-3806) the positive route gives 0.222 versus 0.235 over 16 windows. The two meters identify the positive sign separately in both halves of that track.
 
-The stay error measures how far the route moves over H writes. At L5 it is 0.206 rad. From the start to the end of the same windows, twice as long, it is 0.291 rad. Their ratio of 1.41 is close to the square-root scaling of an unbiased random walk. The routes were selected using their eventual length. Repeated windows on the same routes can be dependent. These retrospective errors alone do not establish diffusion.
+From start to end of the same Level 6 windows, displacement over 128 writes was 1.40 times that over 64. The ratio is close to √2, as for an unbiased random walk. The routes were selected using their eventual length. Repeated windows on the same routes can be dependent. These errors alone do not establish diffusion.
 
 The [finite bound](TRANSPORT.md) explains why a single identifiable mark has difficulty covering a fixed distance as the mesh gets finer on this clock. Motion of a collective signal is a different question.
 
@@ -29,7 +32,9 @@ Start fresh at close 5 and every H writes thereafter. Enrol all vacancies and do
 
 To calculate the fair prediction, start with each possible endpoint on the map and average backwards over every scheduled pair. Score the changes in the predicted endpoint along the incoming heading, in units of the fair endpoint standard deviation. Two alternatives favour continuing or reversing that heading. Each tilts the swap probability according to whether the offered move would help its prediction. The likelihood accounts for the actual order of appointments. The first and repeated windows overlap. Read their scores separately.
 
-Every L3–5 sphere separately favours fair choices over both specified biases on repeated windows. At L5, 18,315 headings give 12,504 complete forecasts. The rest stop at 4,692 like meetings, 899 cancellations and 220 ends of record. A single early window is less informative. For instance, on L4-1805 the first 43 headings leave both alternatives unresolved. A log advantage beyond ±8.541 is the per-sphere descriptive threshold. Level totals show the pooled comparison. The test leaves weaker biases and collective signals open.
+On repeated windows, every Level 3–6 sphere separately favours fair choices over both specified biases. At Level 6, 105,430 headings give 77,813 complete forecasts. Of the rest, 24,816 stop at like meetings, 2,422 at cancellations and 379 at the end of the record.
+
+The first window alone leaves both biases unresolved on each Level 6 sphere. The descriptive threshold is a log advantage beyond ±8.541 per sphere. Level totals show the pooled comparison. The test leaves weaker biases and collective signals open.
 
 ## Reproduction
 

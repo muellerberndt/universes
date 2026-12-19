@@ -44,7 +44,15 @@ def check_sphere(page, name, tracks, law, paired):
     if home:
         assert page.locator('#homeRecord').get_attribute('href') == f'home/{name}.json'
         forecast = page.locator('#homeResult').text_content()
-        assert ('Both meters' in forecast) == home['all']['better']
+        assert ('Both meters favor the forecast' in forecast) == home['all']['better']
+        detail = json.loads((ROOT / 'home' / f'{name}.json').read_text())
+        for label, row in zip(('all', 'quiet'), detail['rows']):
+            expected = [1 if row[k]['lower'] > 0 else -1 if row[k]['upper'] < 0 else 0
+                        for k in ('electric', 'magnetic')]
+            assert home[label]['meters'] == expected
+            if -1 in expected:
+                message = forecast if label == 'all' else page.locator('#homeInfo').get_attribute('data-info')
+                assert ('both meters favor zero' if expected == [-1, -1] else 'favors zero') in message.lower()
         more = page.locator('#homeInfo').get_attribute('data-info')
         assert f"{home['all']['n']:,} windows" in more
         assert more.count('two response directions resolved') == sum(bool(t['two']) for t in home.values())
@@ -55,6 +63,8 @@ def check_sphere(page, name, tracks, law, paired):
     follow = json.loads((ROOT / 'comparisons.json').read_text())
     errors = json.loads((ROOT / 'routes.json').read_text())
     level = str(record['level'])
+    assert page.locator('#sensitivity').is_visible() == (level == '6')
+    assert page.locator('#rotationCheck').evaluate('e => e.hidden') == (level != '6')
     assert page.locator('#transfers').is_visible()
     for scope, measurements in [('single', stats['spheres'][name]), ('pooled', stats['levels'][str(record['level'])])]:
         page.locator('#' + scope).evaluate('(button) => button.click()')
@@ -107,6 +117,10 @@ def check_sphere(page, name, tracks, law, paired):
                     assert text == '—'
     radius = json.loads((ROOT / 'reach.json').read_text())['levels'].get(level)
     assert page.locator('#reach').is_visible() == bool(radius)
+    assert page.locator('#matchedLaunch').evaluate('e => e.hidden') == (level != '6')
+    if level == '6':
+        assert page.locator('#matchedLaunch a').get_attribute('href') == 'LOCATION.md'
+        assert page.locator('#rotationCheck a').last.get_attribute('href') == 'audit.json'
     if radius:
         cells = page.locator('#reachGrid button')
         expected = [v for g in radius['distances'] for v in g['scores']]
@@ -311,8 +325,31 @@ def check(url, sample):
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
         assert page.request.get(f'{url}/RETURNS.md').ok
         names = page.locator('#pick option').evaluate_all('xs => xs.map(x => x.value)')
+        assert len(names) == len(set(names)) and set(names) == set(tracks) == set(paired)
+        if 'L6-41007' in tracks:
+            page.select_option('#pick', 'L6-41007')
+            page.wait_for_selector('#reading')
+            page.locator('#reach > summary').click()
+            assert page.locator('#matchedLaunch').is_visible()
+            assert page.request.get(f'{url}/LOCATION.md').ok
+            assert page.request.get(f'{url}/audit.json').ok
+            assert page.request.get(f'{url}/checks/positive6.json').ok
+            page.locator('#sensitivity button').click()
+            assert 'A family needs three' in page.inner_text('#explain')
+            page.keyboard.press('Escape')
+            for w in (320, 390, 768, 1280):
+                page.set_viewport_size({'width':w, 'height':900})
+                page.locator('#matchedLaunch button').click()
+                assert page.inner_text('#explain') == page.locator('#matchedLaunch button').get_attribute('data-info')
+                assert page.evaluate('document.body.scrollWidth <= innerWidth')
+                page.keyboard.press('Escape')
+            page.locator('#reach > summary').click()
+            page.locator('#motion input').press('Home')
+            page.locator('.mo-play').click()
+            page.wait_for_function("document.querySelector('#motion input').valueAsNumber > 1")
+            page.locator('.mo-play').click()
         if sample:
-            names = [REFERENCE, 'L0-1801', 'L2-3803', 'L2-41003', 'L4-41005']
+            names = [REFERENCE, 'L0-1801', 'L2-3803', 'L2-41003', 'L4-41005', 'L6-41007']
         for name in names:
             check_sphere(page, name, tracks, 'spindle', paired)
             if name == 'L4-41005':
@@ -355,6 +392,6 @@ def check(url, sample):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--url', default='http://127.0.0.1:8000')
-    parser.add_argument('--sample', action='store_true', help='Check five representative spheres')
+    parser.add_argument('--sample', action='store_true', help='Check six representative spheres')
     args = parser.parse_args()
     check(args.url.rstrip('/'), args.sample)

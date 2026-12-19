@@ -1,6 +1,6 @@
 # Does the field respond differently over time?
 
-**Every Level 4 and Level 5 survey shows a weaker response at the end.**
+**Every survey on Levels 4–6 shows a weaker response at the end.**
 Even the lowest first-quarter bound exceeds the highest last-quarter
 bound for all mixtures of the 15 smoothest nonconstant patterns.
 This is an estimate from real loop reports using a calibrated potential.
@@ -11,13 +11,16 @@ It tests a different property from [the direction of the phase turn](FIELD.md).
 | 3 | 16/16 | 16/16 | 3/4 | 0/4 | 4/4 |
 | 4 | 16/16 | 16/16 | 4/4 | 4/4 | 4/4 |
 | 5 | 16/16 | 15/16 | 4/4 | 4/4 | 4/4 |
+| 6 | 8/16 | 5/16 | 4/4 | 4/4 | 4/4 |
 
 At [L4-1805](angular/L4-1805.json), the 15-mode range falls from
 0.0587–0.0853 to 0.0182–0.0585. Bounds include detector uncertainty
-and are rounded outwards. At [L5-1806](angular/L5-1806.json) the last
-range straddles zero, leaving its sign unresolved. The four bars show
-these ranges for the selected sphere. The level view counts successes
-without averaging different histories.
+and are rounded outwards. The last range straddles zero at
+[L5-1806](angular/L5-1806.json) and on all four Level 6 surveys,
+leaving the sign unresolved. At [L6-1807](angular/L6-1807.json)
+the range falls from 0.0192–0.0328 to −0.00042–0.00042.
+The four bars show these ranges for the selected sphere. The level
+view counts successes without averaging different histories.
 
 **2b · Agreement.** Home 0 and the last home reconstruct the same
 reports after seal. Count the common Spindle and Loom field once.

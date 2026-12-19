@@ -1,13 +1,12 @@
 # What turns the field?
 
-**2a · All four Level 5 spheres tell the same story.** The electric
-reading around a loop predicts how its phase turns on the next write.
-Using the previous closing field fails, as does leaving out the newest
-net transfer around the loop. Even the shortest of the four histories
-distinguishes both alternatives. This is a repeatable relation between
-different meters. It gives neither a particle trajectory nor a speed.
+**2a · On each of the four Level 6 spheres, only the full turn survives.**
+The electric reading around a loop predicts how its phase turns on the
+next write. Each sphere rules out the other six choices, including a
+one-write delay and omission of the latest net transfer. This comparison
+between meters gives neither a particle trajectory nor a speed.
 
-[All results](field.json) · [Level 5 example](field/L5-3806.json) · [Turn plan](tools/phase/PLAN.md) · [Flux plan](tools/flux/PLAN.md)
+[All results](field.json) · [Level 6 example](field/L6-2807.json) · [Turn plan](tools/phase/PLAN.md) · [Flux plan](tools/flux/PLAN.md)
 
 **1 and 2b · Records.** Home 0 reads the sealed survey after delivery.
 The last home verifies the same records. A write is a local report with
@@ -33,6 +32,7 @@ or measurements of the size of a turn.
 | 3 | 77,598 | −15.68 | −12.98 | −6.94 | −0.89 | 2.87 | −5.25 | −4.70 |
 | 4 | 1,740,462 | −49.44 | −41.86 | −21.29 | −0.07 | 12.85 | −7.66 | −11.25 |
 | 5 | 10,283,868 | −96.19 | −86.45 | −44.58 | −0.99 | 24.92 | −15.40 | −22.41 |
+| 6 | 247,549,140 | −110.01 | −104.40 | −54.85 | −0.48 | 32.79 | −18.38 | −31.14 |
 
 At L4-1805, dropping the latest net transfer fails while a one-write
 delay remains compatible. At Level 3 only the pooled timing tests cross
@@ -85,15 +85,20 @@ ask a weaker question. Is there any fixed linear combination of the
 two imaginary loop reports, common to every corner, whose oriented
 sum stays constant within noise?
 
-At Level 5 the best possible constant mixtures give **1.118 times the
-expected noise power** on individual writes, above the 1.068 limit.
-The test even allows different mixtures on different spheres.
-The pooled Level 4 comparison also fails. At Level 5 only L5-1806
-clears that particular threshold individually. On the same level,
-averaging over groups of 8 or 32 writes leaves some mixtures unresolved.
-So does allowing angular response through degree two. A nonlinear phase
-can pass its own test even when the raw trace fails as additive flux.
-There is no evidence of a magnetic charge in this comparison.
+At Level 6 the best uniform mixtures give **1.155 times the expected
+noise power** on individual writes, above the pooled limit of 1.027.
+Each sphere also rules out a uniform mixture on its own. Allowing the
+mixture to vary with angle through degree two still gives 1.084 in the
+pool. Only [L6-2807](field/L6-2807.json) leaves that possibility open
+individually. The fits allow different mixtures on different spheres.
+
+At Level 5 the pooled test rejected uniform mixtures on individual
+writes but left the angular response open. At Level 6 pooled eight-write
+averages rule out uniform mixtures and leave angular mixtures open.
+At 32 writes only the prescribed central mixture fails. Both weightings
+give the same decisions. A nonlinear phase can pass its own test even
+when the raw trace fails as additive flux. This comparison gives no
+evidence of magnetic charge.
 
 Use the coherent orientation of [every corner](tools/full_modes.py).
 Sum both imaginary channels with equal weights for integrated reports,
@@ -112,7 +117,7 @@ is 0.01/720. A rank-deficient minimum has no resolving power alone.
 
 The standards subtract the following mean opening from each closing,
 using separate seams for the two channels. Their signal cancels.
-On all 16 Level 2–5 spheres no blank fails, adding one oscillating
+On all 20 Level 2–6 spheres no blank fails, adding one oscillating
 leak leaves one mixture, and adding two distinct leaks rejects every
 uniform linear mixture. The short histories can miss a planted signal.
 The [test suite](tools/flux/test_flux.py) also injects a zero-sum curl.

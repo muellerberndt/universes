@@ -222,7 +222,7 @@ function analysis(s) {
   const d = s.D;
   out.push(['1', `${int(d.defects_initial)} defects at the first write, ${int(d.defects_final)} at write ${int(s.writes)}. The count last changes at write ${int(d.last_count_change)}. ${int(d.strict_repairs)} strict repairs.`]);
   const b = s.B;
-  const sens = c.positive ? `never-decaying synthetic lines last in ${int(c.positive.lasting)} of ${int(c.positive.eligible)} (${pct(c.positive.lasting, c.positive.eligible)})` : '';
+  const sens = c.positive ? `synthetic lines with damping off pass in ${int(c.positive.lasting)} of ${int(c.positive.eligible)} (${pct(c.positive.lasting, c.positive.eligible)})` : '';
   const fl = c.short_lived ? `half-period ones in ${int(c.short_lived.lasting)} of ${int(c.short_lived.eligible)} (false lasting ${pct(c.short_lived.lasting, c.short_lived.eligible)})` : '';
   const sh = ['time_shuffle', 'phase_random'].filter(n => c[n]);
   const shl = sh.reduce((a, n) => a + c[n].lasting, 0), she = sh.reduce((a, n) => a + c[n].eligible, 0);
@@ -370,13 +370,22 @@ function showHome(name) {
   if (!row) return;
   const {all, quiet} = row;
   $('homeRecord').href = 'home/' + name + '.json';
-  $('homeResult').textContent = all.better ? 'Both meters favor the forecast over zero change.' :
-    (all.n ? 'Forecast advantage unresolved.' : 'Too few ticks.');
+  function verdict(group) {
+    if (!group.n) return 'too few ticks';
+    if (group.better) return 'both meters favor the forecast';
+    const [e, l] = group.meters || [0, 0];
+    if (e === -1 && l === -1) return 'both meters favor zero';
+    if (!e && !l) return 'forecast advantage unresolved';
+    const choice = v => v > 0 ? 'favors forecast' : v < 0 ? 'favors zero' : 'unresolved';
+    return 'electric meter ' + choice(e) + ' · Loop ' + choice(l);
+  }
+  const sentence = verdict(all);
+  $('homeResult').textContent = sentence[0].toUpperCase() + sentence.slice(1) + '.';
   const rank = x => x.two ? 'two response directions resolved' : 'second direction unresolved';
-  $('homeInfo').dataset.info = 'Using only earlier local answers, observer 0 predicts the field change beyond direct transfers. ' +
+  $('homeInfo').dataset.info = 'Observer 0 uses earlier local answers to predict the change beyond direct transfers. Zero means no extra change. ' +
     int(all.n) + ' windows, ' + rank(all) + '. ' +
     (quiet.n ? 'Restricting to ' + int(quiet.n) + ' locally quiet windows, ' +
-      (quiet.better ? 'both meters favor the forecast' : 'advantage unresolved') + ', ' + rank(quiet) + '.' :
+      verdict(quiet) + ', ' + rank(quiet) + '.' :
       'No locally quiet windows.');
 }
 
@@ -441,6 +450,8 @@ async function show(name) {
         r.receipts.spindle[0].active_sha256 === map.active_sha256)?.trips;
       motion.show(s, {...panel, tracks, trips, local: map.local}, readings.step(s.level), laws.key);
     }
+    $('rotationCheck').hidden = s.level !== 6;
+    $('sensitivity').hidden = s.level !== 6;
     analysis(s);
     spectrum(s, groups);
     dispersion(s, groups);
@@ -520,8 +531,8 @@ function acrossLevels() {
     ['A ctl', 'shuffled or phase-randomized records passing Check A'], ['Speed', 'mean effective speed where A passes with failing controls'],
     ['b', 'mean gain b, same spheres'], ['Testable', 'testable groups'], ['B1', 'present groups'], ['B2', 'long-lived groups'],
     ['Lasting', 'lasting groups (B1 + B2 + B3)'], ['Fam.', 'families lasting on 3 of 4 seeds'],
-    ['Sens.', 'never-decaying synthetic lines found lasting'], ['False', 'half-period synthetic lines found lasting (false-lasting rate)'],
-    ['Shuf.', 'shuffled and phase-randomized records with a lasting group'], ['Clock S / L', 'Spindle clock read / Loom clock read'],
+    ['Sens.', 'eligible synthetic groups passing all three checks with damping off'], ['False', 'half-period synthetic lines found lasting (false-lasting rate)'],
+    ['Shuf.', 'lasting group trials among eligible shuffled and phase-randomized trials'], ['Clock S / L', 'Spindle clock read / Loom clock read'],
     ['Gauss', 'Check D passes']];
   const body = levels.map(lv => `<tr><td>${lv.level}</td><td class="${lv.complete ? '' : 'w'}">${lv.spheres}/${lv.full}</td><td>${int(lv.homes)}</td>` +
     `<td>${int(lv.writes[0])}–${int(lv.writes[1])}</td><td>${lv.a_passed} (${lv.a_clean})</td><td>${lv.a_controls[0]}/${lv.a_controls[1]}</td>` +
@@ -548,12 +559,12 @@ function start() {
     if (!response.ok) throw new Error(file + ' (' + response.status + ')');
     return response.json();
   };
-  Promise.all([read('excitations.json?v=3'), read('tracks.json?v=3').catch(() => null),
-    read('hands.json?v=3').catch(() => null), read('transfers.json?v=1').catch(() => null),
-    read('routes.json?v=1').catch(() => null), read('comparisons.json?v=1').catch(() => null),
-    read('reach.json?v=1').catch(() => null), read('field.json?v=1').catch(() => null),
-    read('source.json?v=1').catch(() => null), read('angular.json?v=1').catch(() => null),
-    read('home.json?v=1').catch(() => null), read('single.json?v=1').catch(() => null),
+  Promise.all([read('excitations.json?v=4'), read('tracks.json?v=4').catch(() => null),
+    read('hands.json?v=4').catch(() => null), read('transfers.json?v=2').catch(() => null),
+    read('routes.json?v=2').catch(() => null), read('comparisons.json?v=2').catch(() => null),
+    read('reach.json?v=2').catch(() => null), read('field.json?v=2').catch(() => null),
+    read('source.json?v=2').catch(() => null), read('angular.json?v=2').catch(() => null),
+    read('home.json?v=2').catch(() => null), read('single.json?v=1').catch(() => null),
     read('returns/scores.json?v=1').catch(() => null)
   ]).then(([d, tracks, paired, tests, movement, results, reach, field, source, angular, home, one, returns]) => {
     returnData = returns;

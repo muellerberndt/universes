@@ -1,6 +1,6 @@
 # Can observer 0 predict the next four ticks?
 
-**Yes, on five of the first twelve spheres tested.** Earlier answers
+**Yes, on five of the sixteen spheres tested.** Earlier answers
 improved the prediction of a local field change on two different meters.
 Three of the five also passed when all twelve contacts during those
 four ticks were quiet at home 0. Other homes could still exchange loads.
@@ -10,11 +10,17 @@ four ticks were quiet at home 0. Other homes could still exchange loads.
 | 3 | 0/4 | 0/4 | 0/4 | 0/4 |
 | 4 | 3/4 | 1/4 | 0/4 | 0/4 |
 | 5 | 2/4 | 2/4 | 0/4 | 0/4 |
+| 6 | 0/4 | 0/4 | 0/4 | 0/4 |
 
-Each cell counts spheres passing on **both** meters. Remaining cases
-are unresolved. The quiet windows are a subset selected after the forecast.
+Each cell counts spheres passing on **both** meters. The quiet windows
+are a subset selected after the forecast.
 The three quiet successes are [L4-3805](home/L4-3805.json),
 [L5-1806](home/L5-1806.json) and [L5-2806](home/L5-2806.json).
+
+At Level 6, predicting zero beat the fixed forecast on the electric
+meter in all four surveys, both overall and during quiet windows.
+On the loop meter, zero also won both comparisons at
+[L6-1807](home/L6-1807.json). The other three loop results were unresolved.
 
 At [L4-1805](home/L4-1805.json) the electric and loop gains were
 4.612 and 4.09866 standard errors above zero across 580 windows.

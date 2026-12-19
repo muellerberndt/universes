@@ -194,6 +194,7 @@ def panel(row, quiet):
         "bad count or norm",
     )
     gain_tests, axes_tests = [], []
+    signs = []
     for name in ("electric", "magnetic"):
         m = row[name]
         C, se = m["contrast"], m["se"]
@@ -210,6 +211,8 @@ def panel(row, quiet):
         better = bool(gain > width) if weight else None
         check(m["beats_zero"] is better, "single meter decision")
         gain_tests.append(better)
+        # Resolve a loss only when the full interval is below zero.
+        signs.append(1 if better else -1 if gain + width < 0 else 0)
         d = m["axes"]
         if d is not None:
             check(count >= 2 and weight > 0, "insufficient starts")
@@ -219,7 +222,7 @@ def panel(row, quiet):
     check(row["both_gain"] is better and row["both_axes"] is two, "joint decision")
     # Catalogue booleans mean resolved on both meters. Null remains in the
     # detailed scores and is never treated as evidence for the rival.
-    return dict(n=count, better=better is True, two=two is True)
+    return dict(n=count, better=better is True, two=two is True, meters=signs)
 
 
 def inspect(key, r, files):
@@ -233,7 +236,7 @@ def inspect(key, r, files):
             x["first"] is x["last"] is x["sample"] is None and not x["rows"],
             "short history",
         )
-        return {k: dict(n=0, better=False, two=False) for k in ("all", "quiet")}
+        return {k: dict(n=0, better=False, two=False, meters=[0, 0]) for k in ("all", "quiet")}
     check((x["first"], x["last"]) == (65, t - 4), "wrong start range")
     norm = example(x["sample"], x["level"])
     a, q = x["rows"]

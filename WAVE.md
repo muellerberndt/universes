@@ -1,7 +1,7 @@
 # Can one clock step explain these waves?
 
-**No constant step works for this particular 3D model.** All twelve
-paired surveys on Levels 3–5 exclude it separately. At each level the
+**No constant step works for this particular 3D model.** All sixteen
+paired surveys on Levels 3–6 exclude it separately. At each level the
 charge transfers [drive the surface field](SOURCE.md). The
 [loop phase](FIELD.md) also follows a repeatable rule. A proposed
 interpretation of those records as a wave inside a ball makes an extra
@@ -12,6 +12,7 @@ prediction about the next electric reading. That prediction fails.
 | [Level 3](wave/L3.json) | 4/4 | 112–316 |
 | [Level 4](wave/L4.json) | 4/4 | 648–1,943 |
 | [Level 5](wave/L5.json) | 4/4 | 814–3,922 |
+| [Level 6](wave/L6.json) | 4/4 | 8,373–14,929 |
 
 **2b · What the observers agree on.** Home 0 and the last home recover
 the same active reports after delivery. Use one common electric history
@@ -58,8 +59,8 @@ and stopping. Opening means and the final closing still have independent
 errors of variance 3 under the Gaussian meter calibration. A real step g
 must give |A + gB| within 4.17529 √3 ‖P + gQ‖ for each contrast,
 where the norm sums squared entries before taking the square root.
-The two-sided 1% family allowance covers 16 histories and 21 directions
-including four reserved Level 6 histories. This follow-up uses earlier
+The two-sided 1% family allowance covers 16 histories and up to 21
+directions per history. This follow-up uses earlier
 surface findings. The [reader and geometry digests](wave/freeze.json)
 were fixed after the first Level 3 check.
 

@@ -1,14 +1,16 @@
-# Small universes · Unison Spindle
+# Small universes · Unison Spindle and Loom
 
 [Explore the site](https://universes.floatingpragma.ai/) · [Settled release manifest](https://dovybzrnzxfo1.cloudfront.net/local-replays/unison-spindle/20261219-settled-v1/spindle/manifest.json) · [Law folder](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle) · [Frozen analysis plan](PLAN.md)
 
-The [2+1D continuum](https://universes.floatingpragma.ai/#L4-1805) shows what observers can detect on a two-dimensional surface. The [3+1D continuum with gravity](https://universes.floatingpragma.ai/3d.html#L4-1805) has no data yet. Switching pages preserves the selected sphere and law. [Spindle](https://universes.floatingpragma.ai/#L4-1805) and [Loom](https://universes.floatingpragma.ai/?law=loom#L4-1805) have separate clock records.
+The [release](https://floatingpragma.ai/experiments/#data-spindle) covers four starts at each level from 0 through 6, with up to 81,920 homes. The [2+1D continuum](https://universes.floatingpragma.ai/#L4-1805) shows what observers can detect on a two-dimensional surface. The [3+1D continuum with gravity](https://universes.floatingpragma.ai/3d.html#L4-1805) has no data yet. Switching pages preserves the selected sphere and law. [Spindle](https://universes.floatingpragma.ai/#L4-1805) and [Loom](https://universes.floatingpragma.ai/?law=loom#L4-1805) have separate clock records.
 
 Unison Spindle is a candidate repair law for Observer Patch Holography. Its control, Unison Loom, changes the free turn of each home’s five-level clock hand. The random stream for the signs also differs. The final law remains open.
 
 ## What changes between the laws?
 
 The common contact decisions, loop and electric reports are verified for each pair before sharing the field measurements. Only the clock signs change in the active reports. On L4-1805 the same homes answer on the same writes. Of 112,658 signs, 34,248 differ. The clock fits use the first 52 writes. Their two fitted angles are 0.5276 and 1.373 radians per write for Spindle, 0.00262 and 0.5284 for Loom. Those angles are inferred from the signs. Counting sign differences alone cannot isolate the free turn.
+
+On the four Level 6 starts, 8,284,300 of 27,489,938 hand answers differ. The clock test identifies the corresponding law on each of the eight deliveries. The identical field readings count once per pair.
 
 [All paired counts](hands.json) · [Reader](tools/compare_hands.py) · [Spindle record](records/spindle/L4-1805.json) · [Loom record](records/loom/L4-1805.json)
 
@@ -25,15 +27,19 @@ The frozen plan defines four checks.
 * **C · 2a.** Can observers read the hand clock from their signs? This is where Spindle and Loom differ.
 * **D · 1 and 2a.** Defects on the screen and the electric field that records every load move.
 
+At Level 6, none of 41,972 measured groups reached one model period of fitted lifetime. The [sensitivity check](FULL_MODES.md#sensitivity) found that even with damping switched off, the model produced detectable lasting lines on only two of four starts. A recurring family needs three. This search leaves other persistent signals open.
+
+None of the four Level 6 surveys passes the wave gain test A. Three pass the electric gain test D. On [L6-1807](records/spindle/L6-1807.json) the gain of 0.999773 ± 0.000061 is 3.75 standard errors below one, outside the three-error window. The moving charge test below uses a different comparison.
+
 The [single transfer test](SINGLE.md) asks which later readings change if observers omit, reverse, mistime or relocate one measured contribution while keeping all other transfers fixed.
 
 The [four-tick forecast](HOME.md) uses only observer 0’s earlier local answers. It compares the next field change with a prediction of zero residual impulse on two meters, including a separate check during locally quiet intervals.
 
-The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–5. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
+The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–6. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
 
 The [transfer test](TRANSFERS.md) compares the signal strength on all eligible contacts with a specified fading control. It also checks for a preference to avoid returning after a move.
 
-The [heading tests](ROUTES.md) ask where the charge goes next. A separate [electrical test](RESPONSE.md) asks whether other contacts respond to an assignment one active write later. The [distance comparison](REACH.md) follows a field signal while the entire charge history stays fixed. The [transport bound](TRANSPORT.md) concerns the unambiguous charge segments under the ideal fair law. These tests leave a collective excitation in a reconstructed third direction open.
+The [heading tests](ROUTES.md) ask where the charge goes next. A separate [electrical test](RESPONSE.md) asks whether other contacts respond to an assignment one active write later. The [distance comparison](REACH.md) follows a field signal while the entire charge history stays fixed. The [two-distance test](LOCATION.md) uses the same starting signs at both distances on four separate Level 6 surveys. The [transport bound](TRANSPORT.md) concerns the unambiguous charge segments under the ideal fair law. These tests leave a collective excitation in a reconstructed third direction open.
 
 The [loop comparison](FIELD.md) tests whether the electric meters predict the next phase change. It separately checks the total over a closed sphere for a possible magnetic reading. The [quarter comparison](ANGULAR.md) measures how the response to a small turn changes. The [source comparison](SOURCE.md) asks whether the circulating part of the signed transfers drives the two lowest bands.
 
@@ -59,14 +65,14 @@ Set the parent edge and the bare long-wave speed to one. At level L the [free fi
 
 [Large sphere reader and numerical checks](FULL_MODES.md) · [Paired solver test](tools/test_full_modes.py)
 
-Clone the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/43072edd049d2304172a01a640fa20a64c781974) as `reverse-engineering-reality` next to this one or set `OPH_THEORY` to its path. Use its Python environment. Keep the released folders under their sphere names. To regenerate the charge results, supply the Spindle manifest and the same 24 sphere folders after generating the sphere records.
+Clone the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/43072edd049d2304172a01a640fa20a64c781974) as `reverse-engineering-reality` next to this one or set `OPH_THEORY` to its path. Use its Python environment. Keep the released folders under their sphere names. To regenerate the charge results, supply the Spindle manifest and the same 28 sphere folders after generating the sphere records.
 
 ~~~sh
-python tools/excitations.py PATH/spindle/L[0-5]-* --law spindle --out records/spindle --loom-root PATH/loom
-python tools/excitations.py PATH/loom/L[0-5]-* --law loom --clock-only --out records/loom
+python tools/excitations.py PATH/spindle/L[0-6]-* --law spindle --out records/spindle --loom-root PATH/loom
+python tools/excitations.py PATH/loom/L[0-6]-* --law loom --clock-only --out records/loom
 python tools/compare_hands.py PATH --out hands.json
 python tools/build_site.py --release 20261219-settled-v1
-python tools/surface_tracks.py PATH/spindle/manifest.json PATH/spindle/L[0-5]-* --out tracks.json
+python tools/surface_tracks.py PATH/spindle/manifest.json PATH/spindle/L[0-6]-* --out tracks.json
 python tools/map_records.py PATH --tracks tracks.json --out motion
 python -m http.server
 ~~~

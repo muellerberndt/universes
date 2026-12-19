@@ -55,3 +55,57 @@ python tools/audit_rotations.py --tools tools --manifest PATH/spindle/manifest.j
 ~~~
 
 Use the post-rotation cache of the original analysis or use `--rebuild-basis` with its BLAS build and thread count. A mismatch with the published early fit stops the test.
+
+## Level 6
+
+**Measured records.** Homes 0 and 81,919 reconstruct the same active reports on each start. The Spindle and Loom field reports also agree across each pair. This gives four field histories, each with two clock readings. We tested 40,961 nonconstant modes in 10,493 groups on each history. Six groups passed B1 across the four starts. None reached the one-period lifetime in B2.
+
+**Calculation.** The [block solver](tools/block/block_modes.py) uses the mesh symmetries to diagonalize the same operator in smaller matrices. Every copy is restored. We project the full reports without averaging them across symmetries. The [filter](tools/block/block_checks.py) fits all 108 early settings and evaluates every held interval for the measured reports and twelve controls. Independent groups can run in parallel. The [kernel](tools/block/filters.cpp) and [numerical checks](tools/block/filter_tile.py) retain the order of writes in each group.
+
+The streamed reader and the published results gave identical decisions for all twelve Level 0–2 starts. On L2-3803 the largest absolute difference from the reference over 226,044 early scores was below 6 × 10⁻¹³. The final random stream matched. Reproduce this comparison with a C++17 compiler and the [analysis environment](README.md#reproduce).
+
+~~~sh
+python tools/block/test_checks.py PATH/spindle --levels 0 1 2
+~~~
+
+### Close frequencies
+
+Ten groups contain slightly different frequencies within the grouping tolerance. For each start the [audit](tools/block/robust/audit.py) bounds the effects of rotating axes within each group, splitting at gaps above 10⁻¹⁰ between sorted noise factors. It holds the assigned frequencies and detector factors fixed and regenerates the synthetic responses from the original projected draws. Its [bounds](tools/block/robust/bounds.py) include numerical allowances. They cover these groups and rotations only. A bound straddling a threshold leaves the decision open.
+
+The [rotation summary](audit.json) covers 40 measured cases and 480 synthetic or scrambled cases. All 40 measured fits and decisions held. **18 synthetic memory decisions remain unresolved under rotation.** These are nine groups in both positive repeats on [41007](audits/L6-41007.json). The numerical audit failed to reproduce the memory score within tolerance or failed to enclose its own result in the proposed interval. The [original audit](tools/block/robust/original/audit.py) stopped. A [follow-up](tools/block/robust/audit.py) replayed each affected group from its captured inputs and original draws. The 108 settings per mode and the [original line](checks/replay6.json) matched exactly. We kept the tolerance, withheld the rotational claim for B3 and the combined decision, and left the recorded scores unchanged.
+
+[1807](audits/L6-1807.json) · [2807](audits/L6-2807.json) · [3807](audits/L6-3807.json) · [41007](audits/L6-41007.json)
+
+## Sensitivity
+
+**At Level 6 the detector recovered no recurring family even with damping switched off.** A family needs one group of the same dimension to last on at least three of four starts. Only two starts produced any lasting synthetic groups across either repeat. The frozen tests tell us which lines passed. An empty catalogue cannot exclude persistent signals.
+
+| Start | Groups per repeat | Passing in repeat 1 | Passing in repeat 2 | Negative stiffness, active writes |
+|---|---:|---:|---:|---:|
+| [1807](records/spindle/L6-1807.json) | 10,493 | 0 | 0 | 3,711 / 11,883 |
+| [2807](records/spindle/L6-2807.json) | 10,493 | 4,368 | 4,357 | 979 / 8,373 |
+| [3807](records/spindle/L6-3807.json) | 10,493 | 12 | 12 | 4,120 / 13,158 |
+| [41007](records/spindle/L6-41007.json) | 10,493 | 0 | 0 | 5,711 / 14,929 |
+
+The two synthetic records per start use the measured transfers, changing stiffness and noise model, with the explicit damping factor set to r = 1. Sensitivity fell from 20,845 of 20,846 eligible trials at Level 5 to **8,749 of 83,944** at Level 6. These counts pool related groups and repeats. They cannot be treated as independent draws. The family comparison is a follow-up. All registered scores are unchanged.
+
+**The two failures differ.** No measured group at Level 6 had a fitted lifetime of one period (B2). In both synthetic repeats on 1807 and 41007, every group cleared B2 but none cleared the [memory comparison](MEMORY.md) against resetting the fit (B3). The control tests one particular driven model. It leaves the power to find other stable excitations unknown.
+
+### Why check the controls?
+
+Removing explicit damping does not guarantee a bounded oscillator. In the model take the difference between two solutions with identical forcing. At each active write apply
+
+~~~
+P′ = P − s′ k² X / 3
+X′ = X + P′ / 3
+~~~
+
+Here s′ is the smoothed stiffness times the positive gain used in the fit. The matrix has determinant one. When s′ is negative and k is positive its trace exceeds two, so one direction expands. The full product matters because the directions can change.
+
+As a diagnostic take the last group's representative wavenumber (k ≈ 3). In model coordinates (X, P), the largest singular value of the product over the measured schedule was about 1.9 × 10²¹, 2.2 × 10³, 5.9 × 10¹⁸ and 1.5 × 10²² in table order. Replacing the stiffness by its own mean for this calculation gives values below 3 on all four. The largest synthetic loop power above noise in noise units exceeded 10⁴⁷ on 41007. The corresponding measured statistic was below 0.22. This is a warning about the model and numerical scale. It neither identifies the cause of any individual failure nor implies growth in the observers' measured field.
+
+[Control counts and numerical checks](checks/positive6.json) · [Reproduce totals and matrix products](tools/check_sensitivity.py) · [Model](PLAN.md)
+
+Run `python tools/check_sensitivity.py` with NumPy. The sphere records suffice to count recoveries and starts and recompute the matrix products. The extra counts by test come from the full fits, indexed by the same input digests as the rotation checks. They use the published orientation.
+
+The [summary reader](tools/block/response_controls.py) counts each passing group once per start for a recurrence check. In the published orientation only one group passes on two starts even if either repeat can qualify. The 18 unresolved rotation cases limit that statement to the chosen axes.

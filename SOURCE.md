@@ -1,10 +1,10 @@
 # Do charge transfers drive the lowest bands?
 
-**2a · Both bands register signed transfers on all eight Level 4 and 5
-spheres.** Each half also passes separately. On [L4-1805](source/L4-1805.json)
-the dipole gain is **1.072 ± 0.055** and the quadrupole gain is
-**0.969 ± 0.053**. Errors are one standard error. The electric balance
-predicts a gain of one.
+**2a · Both bands register signed transfers on all twelve spheres at
+Levels 4–6.** Each half also passes separately. The electric balance
+predicts a gain of one. At Level 6 the pooled gains are **1.002 ± 0.007**
+for the dipole and **0.999 ± 0.007** for the quadrupole. Errors are one
+standard error.
 
 The line below the bands uses the selected sphere’s full record.
 The table combines four preparations per level.
@@ -17,6 +17,12 @@ The table combines four preparations per level.
 | 3 | 0.947 ± 0.047 | 1.015 ± 0.052 | 4/4 |
 | 4 | 1.007 ± 0.023 | 1.006 ± 0.022 | 4/4 |
 | 5 | 0.988 ± 0.016 | 0.987 ± 0.016 | 4/4 |
+| 6 | 1.002 ± 0.007 | 0.999 ± 0.007 | 4/4 |
+
+Both bands rule out a one-write delay at unit gain on every full
+Level 6 record. In the separate halves only the late dipole on
+[L6-41007](source/L6-41007.json) leaves that delay open. Its score
+is 4.03, below the 4.4564 cutoff.
 
 **2b · Records.** Observer 0 and the last home agree on the delivered
 reports. Align the origins’ active write numbers and count the common

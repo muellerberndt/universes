@@ -2,7 +2,7 @@
 
 [Plan](tools/REACH_PLAN.md) · [Scores](reach.json) · [Reader](tools/reach.py) · [Independent geometry checks](tools/test_reach.py) · [Larger sphere predictions](tools/REACH_FOLLOWUP.md)
 
-**2a · The reading.** At Level 5 the loop detector one step away carries information about the initial comparison signs at active write 7. The pooled signed score is **−5.75**. Each preparation contributes with the same sign. The sign refers to the chosen orientation. No further ring clears the threshold in this sample.
+**2a · The reading.** The one-step signal recurs at Level 6. At write 7 the signed loop score is **−7.38**, in the direction predicted from Level 5. Each of the four new preparations contributes with that sign. Two steps away, the predicted score at write 11 stays below threshold. A [second test on the same sources](LOCATION.md) resolves electric circulation at one step and leaves two steps open.
 
 **2b · Whose records?** Observer 0 can compute this from the common reports after delivery. The last home verifies the same history. Use the origin homes' active labels starting with 1, independently of when their reports arrive. Each level pools four preparations. Matching fields under the two hand laws count once. Each map tile combines many comparisons. A detection does not identify an individual source, a time of arrival or a speed.
 
@@ -12,6 +12,7 @@
 | 3 | +5.60 | Quiet | None |
 | 4 | +13.64 | Quiet | None |
 | 5 | +27.29 | Quiet | One step at write 7 |
+| 6 | +52.58 | Quiet | One step at writes 3, 4, 6, 7, 8 and 12 |
 
 **1 · How to separate the field from charge motion.** On the first write, conceal which opening report was larger at contacts with even entering total. Either choice gives the same outgoing loads. The first difference also sets a turn in the [field update](https://github.com/FloatingPragma/observer-patch-holography/blob/ad0be4a676dfa995d58907dda97a70cce3b62c97/model/candidate_laws/unison_loom/law.py#L80-L113). In unpulsed Spindle and Loom the same electric contribution enters both opening reports. It cancels in the comparison. With fresh symmetric errors and no ties, changing those first signs leaves all later load assignments and the stop unchanged. This reasoning requires a fixed contact schedule.
 
@@ -24,6 +25,21 @@ Form A at each target by summing the oriented hidden signs and let n be their co
 The fixed absolute threshold **5.0331** allows for six levels, eight distances and up to 33 comparisons per distance at 1%. A dot marks a crossing. Cyan and amber show the sign and saturate at the threshold. The separate four-write sum is in the data. The first d writes must precede any influence at distance d under the local field update. A crossing there or a failed initial control withholds a reach claim.
 
 At Level 5 the one-step measurement uses 29,212 first comparisons at 2,568 targets across four preparations. The one-step first write scores +0.79. No early control exceeds 2.38 in absolute value at this level. The planned four-write sum at distance one gives +2.33, below threshold. Only the individual write 7 clears the threshold away from the source ring. The three-step gap from the strong negative reading at the original ring on write 4 is a lead to test on larger spheres. It cannot by itself distinguish propagation from a local phase change.
+
+## Did the prediction hold at Level 6?
+
+At the source ring, one step and two steps, the three predicted dips score −42.71, −7.38 and −2.18. At one step 116,388 first comparisons contribute at 10,248 targets. The four-write sum scores +8.98. It covers writes 2–5, before the dip. The largest absolute early control at any distance is 3.28 or less.
+
+The [timing test](tools/REACH_FOLLOWUP.md) compares three-write averages. It keeps the same target within each row. The blank substitutes even signs on the second write, when signs no longer initialize links.
+
+| Distance | Later minus earlier | Predicted sign | Score | Blank |
+|---|---|---|---:|---:|
+| Source | 6–8 minus 3–5 | + | +31.07 | +0.44 |
+| One | 6–8 minus 3–5 | − | −13.35 | +1.63 |
+| One | 10–12 minus 6–8 | + | +11.01 | −0.75 |
+| Two | 10–12 minus 6–8 | − | −1.63 | +0.22 |
+
+Both rows for the first comparison pass the separate cutoff of 4.018. Only the nearer row passes for the second comparison. The first dip shifts between the groups of rings. A shared change of phase or a mixture of responses remains possible. The reserved Level 7 comparison has no score.
 
 ## Reproduce
 

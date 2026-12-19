@@ -5,6 +5,7 @@ function showReach(s, data) {
   const el = id => document.getElementById(id);
   const root = el('reach'), r = data?.levels[s.level];
   root.hidden = !r;
+  el('matchedLaunch').hidden = !r || s.level !== 6;
   if (!r) return;
   const grid = el('reachGrid'), fmt = x => x == null ? '—' :
     (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2);
@@ -64,15 +65,17 @@ function showReach(s, data) {
   }
   const last = hits.at(-1);
   const display = r.usable && last;
-  choose(display ? last.k : 0);
+  const predicted = s.level === 6 && hits.find(x => x.d === 1 && x.t === 7);
+  choose(display ? (predicted || last).k : 0);
   el('reachResult').textContent = r.early_flag ? 'An early control crossed the threshold.' :
     !r.usable ? 'The detector could not resolve the initial signal.' :
     !last ? 'Only the launch ring clears the threshold.' :
     hits.length === 1 ? 'Signal detected ' + label(last.d) + ' away at write ' + last.t + '.' :
-    'Signal detected up to ' + label(last.d) + ' away in the tested rings.';
+    'Signal detected ' + (last.d > 1 ? 'up to ' : '') + label(last.d) + ' away.';
   const timing = r.followup;
   el('reachCheck').textContent = !timing ? '' :
     !timing.usable ? 'Timing controls unresolved.' :
     timing.opposite.every(Boolean) ? 'Both predicted changes of sign appear in the timing comparisons.' :
-    timing.opposite.some(Boolean) ? 'One of two timing comparisons passes.' : 'Timing unresolved.';
+    timing.opposite[0] ? 'The first timing comparison passes. The second is unresolved.' :
+    timing.opposite[1] ? 'Only the second timing comparison passes.' : 'Timing unresolved.';
 }
