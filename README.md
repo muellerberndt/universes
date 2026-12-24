@@ -8,7 +8,7 @@
 
 [Browse the chart](https://universes.floatingpragma.ai/standard-model.html) or [read all entries](https://universes.floatingpragma.ai/standard-model.html#all). Each entry gives a proposed OPH origin, the scope of the Janus measurements and a distinguishing test. The charges, spins and particle names are Standard Model targets. Antiparticles are included with their partners, W⁺ and W⁻ have separate entries and the eight gluon directions share one entry.
 
-The selector in [standard-model.js](standard-model.js) reads the [HTML articles](standard-model.html). Use each article’s ID to link directly to it, for example [the electron](https://universes.floatingpragma.ai/standard-model.html#electron). Keep the published measurements separate from hypotheses and link a primary source for each change.
+The [list](standard-model.html) shows each proposed mapping at a glance. Open a specific entry using its ID, for example [the electron](https://universes.floatingpragma.ai/standard-model.html#electron). Keep the published measurements separate from hypotheses and link a primary source for each change.
 
 ## Large spheres and the Standard Model search
 

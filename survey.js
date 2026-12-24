@@ -1,4 +1,4 @@
-import {repo} from "./text.js"
+import {repo,external} from "./text.js"
 import {tests} from "./tests.js"
 const $=id=>document.getElementById(id)
 const fmt=v=>v.toLocaleString("en-US")
@@ -15,13 +15,12 @@ export async function survey(read){
   const archives=names.map(n=>{
     const runs=all.filter(r=>r.run===n)
     const tracks=runs.flatMap(r=>r.centres.map(c=>c.stats.longest))
-    return `<tr><td><button data-name="${n}">${labels(n)} ↗</button></td><td>${runs[0].receivers}</td><td>${fmt(runs[0].last)}</td><td>${fmt(runs.reduce((v,r)=>v+r.events,0))}</td><td>${Math.max(...tracks)}</td><td>${runs.reduce((v,r)=>v+r.hits.length,0)}</td></tr>`
+    return `<tr><td><button data-name="${n}">${labels(n)} →</button></td><td>${runs[0].receivers}</td><td>${fmt(runs[0].last)}</td><td>${fmt(runs.reduce((v,r)=>v+r.events,0))}</td><td>${Math.max(...tracks)}</td><td>${runs.reduce((v,r)=>v+r.hits.length,0)}</td></tr>`
   })
-  $("large").innerHTML=`<div class="tag">L4–L12 &amp; Level 202 · three seeds per archive</div>
-    <h2>Inside the larger spheres</h2>
-    <p>Every released version of all 132 named journals, from each observer’s own seal to its last delivery. The archives cover 12 receivers per sphere and four per slice. Only L0–L3 record every receiver’s journal.</p>
-    <div class="metrics"><div><b>422,901</b>receiver readings</div><div><b>19,662</b>fixed peak tracks</div><div><b>0</b>exact rank-3 or rank-8 hits</div></div>
-    <div class="quick"><button data-pick="l9">L9 · ten readings</button><button data-pick="deep">L9 · v501–503</button><button data-pick="l202">Level 202 · observer 0</button><button data-pick="l8">L8 · positive winding</button></div>
+  $("large").innerHTML=`<div class="tag">132 named journals · Three seeds</div>
+    <h2>L4–L12 &amp; Level 202</h2>
+    <div class="metrics"><div><b>422,901</b>receiver readings</div><div><b>19,662</b>fixed peak tracks</div><div><b>0</b>rank-3 or rank-8 hits</div></div>
+    <div class="quick"><button data-pick="l9">L9 · peak</button><button data-pick="deep">L9 · winding</button><button data-pick="l202">Level 202 · observer 0</button><button data-pick="l8">L8 · winding</button></div>
     <div class="toolbar" id="sample"><div>
     <select aria-label="Larger run" id="archive">${opts(names,labels)}</select>
     <select aria-label="Larger run seed" id="otherSeed">${opts([321,881,20261224],s=>"Seed "+s)}</select>
@@ -33,14 +32,16 @@ export async function survey(read){
     <div class="seek"><button id="earlier" aria-label="Earlier reading">−</button><input type="range" min="4" max="35" id="sampleV" aria-label="Larger run record"><button id="later" aria-label="Later reading">+</button><output id="sampleClock" for="sampleV"></output></div>
     <div id="readout" aria-live="polite"></div>
     <p class="selection" id="selected"></p>
-    <div class="row"><h3>Three surrounding loops</h3><span id="pathScope" class="tiny"></span></div>
-    <button id="sync">Centre loops on selected reading</button><div id="ringchart"></div><div class="key"><span class="plus">+ Positive</span><span class="minus">− Negative</span><span>· Zero</span><span>? Unresolved</span></div>
+    <div class="row"><h3>Loop windings</h3><span id="pathScope" class="tiny"></span></div>
+    <button id="sync">Show selected reading</button><div id="ringchart"></div><div class="key"><span class="plus">+ Positive</span><span class="minus">− Negative</span><span>· Zero</span><span>? Unresolved</span></div>
     <p id="ringtext"></p>
-    <p>Each row shows a 65-reading window on one spatial loop. Select a cell to read its signed winding. The observer reconstructs its surroundings from delivered seals using the released chart and the Janus delivery rule. The reconstruction matches the four stored histories where checked. A white underline marks a winding protected through the next interval under the convex boundary assumption.</p>
+    <details><summary>Loop reconstruction</summary>
+    <p>Each row shows 65 readings reconstructed from delivered seals and the contact chart. The underline marks an interval protected under the convex boundary assumption.</p>
     <p id="spokes"></p>
+    ${external(repo+"/blob/main/LARGE.md","Methods and controls")}</details>
     <details><summary>Coverage by archive</summary><div class="tablebox"><table aria-label="Larger archive coverage"><thead><tr><th>Archive</th><th>Receivers</th><th>Last v</th><th>Readings</th><th>Longest peak</th><th>Exact hits</th></tr></thead><tbody>${archives.join("")}</tbody></table></div>
-    <p>Totals include nested Level 202 slices and the shared L9 history. Removing those prefixes leaves 349,158 readings and 16,144 peak tracks. Last v is the latest version of any named receiver. The chart stops when the first of its four journals ends.</p></details>
-    <a href="${repo}/blob/main/LARGE.md">Methods and controls ↗</a> &nbsp; <a href="data/survey.json" download>Readings and peak counts ↓</a>`
+    <p>Totals include nested Level 202 slices and the shared L9 history. Removing those prefixes leaves 349,158 readings and 16,144 peak tracks. Last v is the latest version of any named receiver. The chart stops when the first of its four journals ends.</p><a href="data/survey.json" download>Readings and peak counts ↓</a></details>
+    `
   $("tests").innerHTML=tests()
   const svg=$("trace")
   let run,c,peaks
@@ -85,7 +86,7 @@ export async function survey(read){
     const long=depth.runs.find(match)
     const history=(long??rings.runs.find(match)).stars.find(a=>a.home===c.home)
     const last=Math.min(...history.history.map(r=>r.w.length))+3
-    $("sync").textContent=long?"Centre loops on selected reading":"Loop coverage ends at v68"
+    $("sync").textContent=long?"Show selected reading":"Loop coverage ends at v68"
     $("sync").disabled=!long
     function drawLoops(at){
       const index=Math.max(0,Math.min(last-68,(at??history.best?.start??4)-36))
@@ -116,8 +117,8 @@ export async function survey(read){
     $("sync").onclick=()=>drawLoops(+$("sampleV").value)
     const top=c.example
     $("selected").textContent=run.level===9&&seed===321&&c.home===262143&&name==="sphere-L9"
-      ?"At v2706–2715 the centre is lower than every neighbour. Each neighbour already has the centre’s next reading. A one-record delay explains this ten-reading peak."
-      :top?`The longest fixed peak lasts from v${top.start} through v${top.start+top.length-1}. Freshly delivered evidence supports its sign at ${top.fresh.filter(a=>a===top.sign).length} of those ${top.length} readings.`:"No fixed peak in this window."
+      ?"v2706–2715 · A one-record delivery delay explains the ten-reading peak."
+      :top?`Longest peak · v${top.start}–${top.start+top.length-1} · Fresh arrivals agree on ${top.fresh.filter(a=>a===top.sign).length} of ${top.length} readings.`:"No fixed peak in this window."
     plot()
   }
   $("sampleV").oninput=plot

@@ -1,10 +1,9 @@
 import {globe} from "./globe.js"
-import {findings,methods} from "./text.js"
+import {external,findings,methods,repo} from "./text.js"
 import {survey} from "./survey.js"
 
 const $=id=>document.getElementById(id)
 const curved=document.body.dataset.view==="3d"
-$(curved?"curved":"surface").setAttribute("aria-current","page")
 const fmt=n=>n.toLocaleString("en-US")
 const seeds=[321,881,20261224]
 const options=(values,name)=>values.map(v=>`<option value="${v}">${name}${v}</option>`).join("")
@@ -14,11 +13,11 @@ const read=async file=>{
   return res.json()
 }
 const modes={
-  wind:["Windings","winding tracks","Follow the same nonzero integer around a fixed loop. Either sign counts. Unresolved loops break the track."],
-  pair:["Opposite pairs","pair tracks","Follow adjacent +1 and −1 loops that keep their signs. One loop can participate in several pairs."],
-  peak:["Scalar peaks","fixed peak tracks","A positive high or negative low must stay at the same receiver and exceed all three neighbours in its direction."],
-  move:["Moving peaks","peak segments","Allow one contact or a stay. Join readings only when both ends have a unique match and all alternatives were observed. Singletons are included."],
-  zero:["Rank-3 zeros","rank-3 zeros","Look for nonzero orthogonal commands of equal length. Every hit occurs at v5. None continues at v6, even allowing a move to a causal neighbour."]
+  wind:["Windings","winding tracks","A track keeps the same nonzero winding on one loop."],
+  pair:["Opposite pairs","pair tracks","Adjacent loops retain opposite signs. A loop may belong to several pairs."],
+  peak:["Scalar peaks","fixed peak tracks","A positive high or negative low stays at the same receiver for consecutive readings."],
+  move:["Moving peaks","peak segments","Unique matches at the same home or one contact away, including singletons."],
+  zero:["Rank-3 zeros","rank-3 zeros","Nonzero orthogonal commands of equal length. All hits end at v5."]
 }
 const examples={
   wind:[3,321,7,[101,103,102,108,111,109]],
@@ -63,13 +62,11 @@ async function start(){
       <p id="meaning"></p>
     </aside>
   </section>
-  <p class="meta" style="margin-top:13px">${curved?"The sphere locates receivers. White marks the selected address. The curved spatial interior is one compatible construction.":"The mesh points are observers. A white outline marks the selected example."} Equal local record numbers align comparisons. One reading spans zero intervals.</p>
+  <section class="small" aria-label="Complete journal comparisons">
   ${findings(curved,hits)}
-  <section class="block">
-  <div class="tag">L0–L3 · All homes</div><h2>Four spheres, three seeds each</h2>
-  <details><summary>Compare all 12 cases</summary><div class="tablebox"><table aria-label="Full-journal cases">
-  <thead><tr><th>Load case</th><th>Homes</th><th>Last v²</th>${tab.map(t=>`<th>${t}</th>`).join("")}</tr></thead>
-  <tbody>${runs.map((r,i)=>`<tr id="r${i}"><td><button data-run="${i}">L${r.level} · ${r.seed} ↗</button></td><td>${fmt(r.homes)}</td><td>${r.last}</td>${(curved?[r.events,r.hits.length,+!!r.hits.length,r.events-2*r.homes]:[r.tracks,r.pairs,r.s.tracks,r.m.isolated.length]).map(v=>`<td>${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <details><summary>Compare 12 runs · L0–L3</summary><div class="tablebox"><table aria-label="Full-journal cases">
+  <thead><tr><th>Run</th><th>Homes</th><th>Last v²</th>${tab.map(t=>`<th>${t}</th>`).join("")}</tr></thead>
+  <tbody>${runs.map((r,i)=>`<tr id="r${i}"><td><button data-run="${i}">L${r.level} · ${r.seed} →</button></td><td>${fmt(r.homes)}</td><td>${r.last}</td>${(curved?[r.events,r.hits.length,+!!r.hits.length,r.events-2*r.homes]:[r.tracks,r.pairs,r.s.tracks,r.m.isolated.length]).map(v=>`<td>${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
   <p>${curved?"“After v5” counts the records checked against the pooled forecast.":"¹ Longest path of uniquely matched peaks, in readings."} ² Latest recorded version in that sphere. Some receivers stop earlier.</p></details>
   </section>
   <section class="block panel survey" id="large"><p>Loading L4–L12 and Level 202…</p></section><section class="block" id="tests"></section>${methods()}`
@@ -209,5 +206,5 @@ async function start(){
 }
 start().catch(err=>{
   console.error(err)
-  $("app").innerHTML='<p>Could not load the analysis. <a href="https://github.com/muellerberndt/universes">Read the tables and methods on GitHub.</a></p>'
+  $("app").innerHTML=`<p>Could not load the analysis. ${external(repo,"Tables and methods on GitHub")}</p>`
 })
