@@ -1,6 +1,9 @@
 export const repo="https://github.com/muellerberndt/universes"
 const law="https://github.com/FloatingPragma/observer-patch-holography/blob/ce9af6416fa61418ca6238bc0e4b4abfb52d02f6/model/candidate_laws/janus"
 const data="https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/"
+function norm([a,b]){
+  return b===0 ? String(a) : a+(b<0?" − ":" + ")+Math.abs(b)+"/√5"
+}
 export function findings(curved,hits){
   if(curved)return `
   <section class="block">
@@ -8,9 +11,9 @@ export function findings(curved,hits){
     <h2>Eight readings, one record each</h2>
     <p class="text">At these receivers the two measured command vectors have the same nonzero length and meet at right angles. Select a receiver to locate it, then advance one record. Every allowed successor at v6 fails the same test.</p>
     <div class="tablebox"><table aria-label="Exact nontrivial detector zeros">
-    <thead><tr><th>Locate hit</th><th>Level</th><th>Seed</th><th>Received seals including own</th><th>Next hit</th></tr></thead>
-    <tbody>${hits.map((h,i)=>`<tr><td><button data-hit="${i}">Home ${h.receiver} ↗</button></td><td>L${h.level}</td><td>${h.seed}</td><td>${h.seals.join(" · ")}</td><td>None</td></tr>`).join("")}</tbody></table></div>
-    <p class="text">At seed 881, home 263 receives identical signed reports on L2 and L3. Both readings count. They share the same input and provide no independent repeat over time.</p>
+    <thead><tr><th>Locate hit</th><th>Level</th><th>Seed</th><th>Received seals including own</th><th>Squared length</th><th>Next hit</th></tr></thead>
+    <tbody>${hits.map((h,i)=>`<tr><td><button data-hit="${i}">Home ${h.receiver} ↗</button></td><td>L${h.level}</td><td>${h.seed}</td><td>${h.seals.join(" · ")}</td><td>${norm(h.squared_norm)}</td><td>None</td></tr>`).join("")}</tbody></table></div>
+    <p class="text">The two commands have four distinct squared lengths across the eight hits, in unit port directions. These amplitudes have no mass calibration. At seed 881, home 263 receives identical signed reports on L2 and L3. Both readings count. They share the same input and provide no independent repeat over time.</p>
   </section>
   <section class="block">
     <div class="tag">Compatibility control</div><h2>Can short pulses explain the records?</h2>
