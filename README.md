@@ -6,9 +6,9 @@
 
 ## Standard Model Candidates
 
-[Browse the chart](https://universes.floatingpragma.ai/standard-model.html) or [read all entries](https://universes.floatingpragma.ai/standard-model.html#all). Each entry gives a proposed OPH origin, the scope of the Janus measurements and a distinguishing test. The charges, spins and particle names are Standard Model targets. Antiparticles are included with their partners, W⁺ and W⁻ have separate entries and the eight gluon directions share one entry.
+[Table](https://universes.floatingpragma.ai/standard-model.html) · [Five questions per entry](https://universes.floatingpragma.ai/standard-model.html#scoring) · [Experiments and reproduction](CANDIDATES.md) · [Table data](data/candidates.json)
 
-The [list](standard-model.html) shows each proposed mapping at a glance. Open a specific entry using its ID, for example [the electron](https://universes.floatingpragma.ai/standard-model.html#electron). Keep the published measurements separate from hypotheses and link a primary source for each change.
+Filter the 30 particle and conjugate channels by family. Each row gives the OPH hypothesis, the proposed measurement and the current evidence score. Open a row for its tests, observer records and sources. Links such as [the electron](https://universes.floatingpragma.ai/standard-model.html#electron) and [all entries](https://universes.floatingpragma.ai/standard-model.html#all) preserve the selected view. No Janus measurement yet earns an identification point. The indirect checks narrow specific detector proposals.
 
 ## Compare seeds and reconstructions
 

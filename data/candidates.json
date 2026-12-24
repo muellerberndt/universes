@@ -1,0 +1,1338 @@
+{
+  "questions": [
+    "Source",
+    "Receiver",
+    "Response",
+    "Spin or field",
+    "Species"
+  ],
+  "observations": {
+    "cores": [
+      "Single cores",
+      "189 of 371 protected stretches have one simple core at every reading under the tested fillings.",
+      "./?level=2&seed=20261224&v=16&mode=wind&loop=86"
+    ],
+    "fresh": [
+      "New arrivals",
+      "Three stretches keep their sign under both arrival filters. Boundary crossings prevent a continuity certificate in all six filtered cases.",
+      "#experiments"
+    ],
+    "probe": [
+      "Source reversal",
+      "Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.",
+      "#experiments"
+    ],
+    "charge": [
+      "Central sums",
+      "No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.",
+      "#experiments"
+    ],
+    "colour": [
+      "Joint cores",
+      "No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.",
+      "#experiments"
+    ],
+    "half": [
+      "Axis reversal",
+      "A classical ellipse also reverses its axis after one circuit. An exchange phase remains unmeasured.",
+      "https://github.com/muellerberndt/universes/blob/main/CHARGE.md#the-half-angle-sign-on-a-surface"
+    ],
+    "neutral": [
+      "Cancellation",
+      "Both central sums vanish at 3,094 joint quadratic hits. That cancellation leaves electric neutrality and flavour unresolved.",
+      "3d.html#early"
+    ],
+    "sector": [
+      "Eight directions",
+      "The eight-dimensional detector gives one isolated zero in the small spheres. It measures no matter representation.",
+      "https://github.com/muellerberndt/universes/blob/main/CHARGE.md"
+    ],
+    "pulse": [
+      "Report arrival",
+      "The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.",
+      "3d.html"
+    ],
+    "peak": [
+      "Delay control",
+      "One-version offsets explain all 12 long fixed peaks at the named centres on L4–L9.",
+      "./?large=l9#large"
+    ],
+    "links": [
+      "Linked hits",
+      "All 49 distinct links reuse earlier reports. None preserves both projected length and central totals.",
+      "3d.html#early"
+    ],
+    "three": [
+      "Three modes",
+      "A real cyclic average has at most two distinct rates in the proposed three-direction construction.",
+      "#framework"
+    ],
+    "interpolate": [
+      "Interpolation",
+      "Changing the spatial interpolation removes the second negative winding at Level 202 v93.",
+      "./?large=negative#large"
+    ]
+  },
+  "families": [
+    {
+      "name": "Charged leptons",
+      "tone": "lepton",
+      "entries": [
+        {
+          "id": "electron",
+          "name": "Electron",
+          "symbol": "e⁻",
+          "charge": "−1",
+          "branch": "Lepton · Generation I",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Stable charged spin-½ defect",
+          "hypothesis": "In OPH’s proposed weak pair the lower member has no colour and carries one negative unit of charge. If a moving Janus defect kept that response, the lightest stable mode with spin ½ would be the electron lead.",
+          "record": "L3 loop 420 connects four readings. L2 loop 86 has a single negative core in two seeds under the same interpolation. Neither sign establishes charge or spin.",
+          "links": [
+            [
+              "Loop 420",
+              "./?level=3&seed=321&v=7&mode=wind"
+            ],
+            [
+              "Loop 86",
+              "./?level=2&seed=881&v=16&mode=wind&loop=86"
+            ],
+            [
+              "Charge and spin",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Reverse the field and track −1 charge",
+          "tests": [
+            "Isolate a persistent colourless source with calibrated charge −1.",
+            "Follow the same negative unit to a second observer and balance both records.",
+            "Reverse the probe field. Check opposite deflection and a blank with no deflection.",
+            "Compare interference with and without exchange of two identical particles. Test for a relative minus sign.",
+            "Resolve the lightest charged lepton mass in recoil and predict the electron energy in pair production."
+          ],
+          "controls": {
+            "0": "cores",
+            "1": "fresh",
+            "2": "probe",
+            "3": "half"
+          },
+          "passes": {},
+          "partner": "positron"
+        },
+        {
+          "id": "positron",
+          "name": "Positron",
+          "symbol": "e⁺",
+          "charge": "+1",
+          "branch": "Lepton · Generation I",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Stable positive spin-½ defect",
+          "hypothesis": "The conjugate mode would have the electron mass and the opposite electric response. Both signs need a separate calibration against a blank.",
+          "record": "Loop 420 has negative winding, and the L8 example has positive winding. The apparent sign can reverse while the same central pulses arrive. A positron needs a measured positive charge.",
+          "links": [
+            [
+              "Loop 420",
+              "./?level=3&seed=321&v=7&mode=wind"
+            ],
+            [
+              "Loop 86",
+              "./?level=2&seed=881&v=16&mode=wind&loop=86"
+            ],
+            [
+              "Charge and spin",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Reverse the field and track +1 charge",
+          "tests": [
+            "Isolate a persistent colourless source with calibrated charge +1.",
+            "Follow the same positive unit to a second observer and balance both records.",
+            "Reverse the probe field. Check opposite deflection and a blank with no deflection.",
+            "Compare interference with and without exchange of two identical particles. Test for a relative minus sign.",
+            "Resolve the lightest charged lepton mass in recoil and predict the positron energy in pair production."
+          ],
+          "controls": {
+            "0": "cores",
+            "1": "fresh",
+            "2": "probe",
+            "3": "half"
+          },
+          "passes": {},
+          "partner": "electron"
+        },
+        {
+          "id": "muon",
+          "name": "Muon",
+          "symbol": "μ⁻",
+          "charge": "−1",
+          "branch": "Lepton · Generation II",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Heavier mode of the charged defect",
+          "hypothesis": "A second mode of the same charged lepton pattern could have the electron’s charge and spin but a faster phase rotation at rest. OPH allows different couplings to the same weak doublet. Their strengths remain free.",
+          "record": "The L8 winding lasts four readings under both interpolations. A longer record alone gives no rest frequency or lepton family.",
+          "links": [
+            [
+              "L8 records",
+              "./?large=l8#large"
+            ],
+            [
+              "Family couplings",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Reconstruct e⁻ + ν̄ₑ + νμ",
+          "tests": [
+            "Resolve a second mode at charge −1 above the electron rest energy.",
+            "Match the incoming track to a displaced decay using independent detector clocks.",
+            "Compare stopping and through-going tracks at equal momentum. Reject relay delays with a blank.",
+            "Measure the dependence of the decay angle on parent polarization. Test the spin-½ distribution.",
+            "Close the energy and momentum balance of e⁻ + ν̄ₑ + νμ with two independently tagged neutral flavours."
+          ],
+          "controls": {
+            "0": "charge",
+            "1": "links",
+            "2": "probe"
+          },
+          "passes": {},
+          "partner": "antimuon"
+        },
+        {
+          "id": "antimuon",
+          "name": "Antimuon",
+          "symbol": "μ⁺",
+          "charge": "+1",
+          "branch": "Lepton · Generation II",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Heavier positive lepton mode",
+          "hypothesis": "The conjugate mode would have the muon mass and the opposite electric response. Both signs need a separate calibration against a blank.",
+          "record": "The L8 winding lasts four readings under both interpolations. A longer record alone gives no rest frequency or lepton family.",
+          "links": [
+            [
+              "L8 records",
+              "./?large=l8#large"
+            ],
+            [
+              "Family couplings",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Reconstruct e⁺ + νₑ + ν̄μ",
+          "tests": [
+            "Resolve a second mode at charge +1 above the electron rest energy.",
+            "Match the incoming track to a displaced decay using independent detector clocks.",
+            "Compare stopping and through-going tracks at equal momentum. Reject relay delays with a blank.",
+            "Measure the dependence of the decay angle on parent polarization. Test the spin-½ distribution.",
+            "Close the energy and momentum balance of e⁺ + νₑ + ν̄μ with two independently tagged neutral flavours."
+          ],
+          "controls": {
+            "0": "charge",
+            "1": "links",
+            "2": "probe"
+          },
+          "passes": {},
+          "partner": "muon"
+        },
+        {
+          "id": "tau",
+          "name": "Tau",
+          "symbol": "τ⁻",
+          "charge": "−1",
+          "branch": "Lepton · Generation III",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Third mode with a faster rest phase",
+          "hypothesis": "A third charged lepton would require a third distinct rate at the same charge. OPH explores whether an oriented response of the ports could split three modes. A purely real cyclic average gives at most two rates.",
+          "record": "Janus provides the three directions used in that proposal. No three lepton masses have been measured. A separate conditional relation between the three masses was motivated by known data.",
+          "links": [
+            [
+              "Two-rate bound",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1320-L1353"
+            ],
+            [
+              "Conditional mass test",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/docs/FROZEN_PREDICTION_LADDER.md#L96-L109"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Match τ⁻ masses in two decay channels",
+          "tests": [
+            "Find a third colourless charged mode with charge −1 and rest energy above the muon.",
+            "Join the production and decay records using an independently measured flight distance.",
+            "Compare genuine daughter groups with time-shuffled groups and quantify false matches.",
+            "Test spin-½ correlations with the opposite tau channel using the decay angles.",
+            "Reconstruct the same parent in a hadronic decay and a decay to e⁻ with the expected two neutral flavours."
+          ],
+          "controls": {
+            "0": "three",
+            "1": "links"
+          },
+          "passes": {},
+          "partner": "antitau"
+        },
+        {
+          "id": "antitau",
+          "name": "Antitau",
+          "symbol": "τ⁺",
+          "charge": "+1",
+          "branch": "Lepton · Generation III",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Third positive lepton mode",
+          "hypothesis": "The conjugate mode would have the tau mass and the opposite electric response. Both signs need a separate calibration against a blank.",
+          "record": "Janus provides the three directions used in that proposal. No three lepton masses have been measured. A separate conditional relation between the three masses was motivated by known data.",
+          "links": [
+            [
+              "Two-rate bound",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1320-L1353"
+            ],
+            [
+              "Conditional mass test",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/docs/FROZEN_PREDICTION_LADDER.md#L96-L109"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Match τ⁺ masses in two decay channels",
+          "tests": [
+            "Find a third colourless charged mode with charge +1 and rest energy above the muon.",
+            "Join the production and decay records using an independently measured flight distance.",
+            "Compare genuine daughter groups with time-shuffled groups and quantify false matches.",
+            "Test spin-½ correlations with the opposite tau channel using the decay angles.",
+            "Reconstruct the same parent in a hadronic decay and a decay to e⁺ with the expected two neutral flavours."
+          ],
+          "controls": {
+            "0": "three",
+            "1": "links"
+          },
+          "passes": {},
+          "partner": "tau"
+        }
+      ]
+    },
+    {
+      "name": "Neutrinos",
+      "tone": "lepton",
+      "entries": [
+        {
+          "id": "electron-neutrino",
+          "name": "Electron neutrino",
+          "symbol": "ν<sub>e</sub>",
+          "charge": "0",
+          "branch": "Lepton · Generation I",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Neutral weak partner of the electron",
+          "hypothesis": "The upper member of the electron’s weak pair has zero electric charge. In OPH a neutral excitation would earn this flavour label through a reproducible weak conversion to an electron.",
+          "record": "A zero of the reconstructed field says nothing about the electric charge of a source. Even a neutral response can come from an unresolved pair of opposite charges.",
+          "links": [
+            [
+              "Neutral detector",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38"
+            ],
+            [
+              "Janus charge tests",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Tag e⁻ production at a second target",
+          "tests": [
+            "Tag neutral production beside e⁺. Check charge and missing momentum at the source.",
+            "At a separate target, identify a e⁻ from the neutral channel above threshold.",
+            "Resolve smaller distances to rule out an unresolved pair of opposite charges. Reverse the production tag.",
+            "Compare polarized target rates with the left-helicity weak prediction in the relativistic limit.",
+            "Predict the e⁻ yield and wrong-sign background in a second target material from the first measurement."
+          ],
+          "controls": {
+            "0": "neutral",
+            "1": "pulse"
+          },
+          "passes": {},
+          "partner": "electron-antineutrino"
+        },
+        {
+          "id": "electron-antineutrino",
+          "name": "Electron antineutrino",
+          "symbol": "ν̄<sub>e</sub>",
+          "charge": "0",
+          "branch": "Lepton · Generation I",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Neutral channel tagged by e⁺",
+          "hypothesis": "The conjugate weak response would be tagged by the positive charged lepton in a charged-current detector. This operational label leaves the Majorana question open.",
+          "record": "A zero of the reconstructed field says nothing about the electric charge of a source. Even a neutral response can come from an unresolved pair of opposite charges.",
+          "links": [
+            [
+              "Neutral detector",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38"
+            ],
+            [
+              "Janus charge tests",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Tag e⁺ production at a second target",
+          "tests": [
+            "Tag neutral production beside e⁻. Check charge and missing momentum at the source.",
+            "At a separate target, identify a e⁺ from the neutral channel above threshold.",
+            "Resolve smaller distances to rule out an unresolved pair of opposite charges. Reverse the production tag.",
+            "Compare polarized target rates with the right-helicity weak prediction in the relativistic limit.",
+            "Predict the e⁺ yield and wrong-sign background in a second target material from the first measurement."
+          ],
+          "controls": {
+            "0": "neutral",
+            "1": "pulse"
+          },
+          "passes": {},
+          "partner": "electron-neutrino"
+        },
+        {
+          "id": "muon-neutrino",
+          "name": "Muon neutrino",
+          "symbol": "ν<sub>μ</sub>",
+          "charge": "0",
+          "branch": "Lepton · Generation II",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Neutral weak partner of the muon",
+          "hypothesis": "Observers would label a neutral weak response by its link to a muon. If several propagation modes acquire different phases, the same preparation could give different lepton flavours at different ranges.",
+          "record": "Observers can compare delivery order in the curved reconstruction. They still need a measured range, a neutrino energy and a flavour detector to test an oscillation.",
+          "links": [
+            [
+              "Curved reconstruction",
+              "3d.html"
+            ],
+            [
+              "Mixing constraint",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1347-L1353"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Compare νμ yields at two ranges",
+          "tests": [
+            "Tag neutral production beside μ⁺. Check charge and missing momentum at the source.",
+            "At a separate target, identify a μ⁻ from the neutral channel above threshold.",
+            "Compare near and far detectors at equal energy. Repeat with the source off.",
+            "Compare polarized target rates with the left-helicity weak prediction in the relativistic limit.",
+            "Predict the μ⁻ deficit and electron-flavour appearance at another calibrated distance."
+          ],
+          "controls": {
+            "0": "neutral",
+            "1": "pulse"
+          },
+          "passes": {},
+          "partner": "muon-antineutrino"
+        },
+        {
+          "id": "muon-antineutrino",
+          "name": "Muon antineutrino",
+          "symbol": "ν̄<sub>μ</sub>",
+          "charge": "0",
+          "branch": "Lepton · Generation II",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Neutral channel tagged by μ⁺",
+          "hypothesis": "The conjugate weak response would be tagged by the positive charged lepton in a charged-current detector. This operational label leaves the Majorana question open.",
+          "record": "Observers can compare delivery order in the curved reconstruction. They still need a measured range, a neutrino energy and a flavour detector to test an oscillation.",
+          "links": [
+            [
+              "Curved reconstruction",
+              "3d.html"
+            ],
+            [
+              "Mixing constraint",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1347-L1353"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Compare ν̄μ yields at two ranges",
+          "tests": [
+            "Tag neutral production beside μ⁻. Check charge and missing momentum at the source.",
+            "At a separate target, identify a μ⁺ from the neutral channel above threshold.",
+            "Compare near and far detectors at equal energy. Repeat with the source off.",
+            "Compare polarized target rates with the right-helicity weak prediction in the relativistic limit.",
+            "Predict the μ⁺ deficit and electron-flavour appearance at another calibrated distance."
+          ],
+          "controls": {
+            "0": "neutral",
+            "1": "pulse"
+          },
+          "passes": {},
+          "partner": "muon-neutrino"
+        },
+        {
+          "id": "tau-neutrino",
+          "name": "Tau neutrino",
+          "symbol": "ν<sub>τ</sub>",
+          "charge": "0",
+          "branch": "Lepton · Generation III",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Neutral weak partner of the tau",
+          "hypothesis": "The third neutral weak channel would be the one that produces a tau. For mixed propagation, a tau tag could appear downstream of a source initially tagged by a different lepton.",
+          "record": "The records include no calibrated source of muon neutrinos and no daughter tau. In the OPH detector calculation, missing arrivals and a weakly invisible component can produce identical counts.",
+          "links": [
+            [
+              "Delivery histories",
+              "3d.html"
+            ],
+            [
+              "Neutral detector",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Detect τ⁻ above threshold",
+          "tests": [
+            "Tag neutral production beside τ⁺. Check charge and missing momentum at the source.",
+            "At a separate target, identify a τ⁻ from the neutral channel above threshold.",
+            "Compare tau tags above and below production threshold and use a near detector to measure false tags.",
+            "Compare polarized target rates with the left-helicity weak prediction in the relativistic limit.",
+            "Reconstruct τ⁻ daughters in a muon-flavour beam at held-out range and test the opposite-sign background."
+          ],
+          "controls": {
+            "0": "neutral",
+            "1": "pulse"
+          },
+          "passes": {},
+          "partner": "tau-antineutrino"
+        },
+        {
+          "id": "tau-antineutrino",
+          "name": "Tau antineutrino",
+          "symbol": "ν̄<sub>τ</sub>",
+          "charge": "0",
+          "branch": "Lepton · Generation III",
+          "spin": "½",
+          "colour": "singlet",
+          "proposal": "Neutral channel tagged by τ⁺",
+          "hypothesis": "The conjugate weak response would be tagged by the positive charged lepton in a charged-current detector. This operational label leaves the Majorana question open.",
+          "record": "The records include no calibrated source of muon neutrinos and no daughter tau. In the OPH detector calculation, missing arrivals and a weakly invisible component can produce identical counts.",
+          "links": [
+            [
+              "Delivery histories",
+              "3d.html"
+            ],
+            [
+              "Neutral detector",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf"
+            ]
+          ],
+          "next": "Detect τ⁺ above threshold",
+          "tests": [
+            "Tag neutral production beside τ⁻. Check charge and missing momentum at the source.",
+            "At a separate target, identify a τ⁺ from the neutral channel above threshold.",
+            "Compare tau tags above and below production threshold and use a near detector to measure false tags.",
+            "Compare polarized target rates with the right-helicity weak prediction in the relativistic limit.",
+            "Reconstruct τ⁺ daughters in a muon-flavour beam at held-out range and test the opposite-sign background."
+          ],
+          "controls": {
+            "0": "neutral",
+            "1": "pulse"
+          },
+          "passes": {},
+          "partner": "tau-neutrino"
+        }
+      ]
+    },
+    {
+      "name": "Up-type quarks",
+      "tone": "quark",
+      "entries": [
+        {
+          "id": "up",
+          "name": "Up quark",
+          "symbol": "u",
+          "charge": "+⅔",
+          "branch": "Quark · Generation I",
+          "spin": "½",
+          "colour": "triplet",
+          "proposal": "Anticolour pair + upper weak level",
+          "hypothesis": "Combining two anticolour levels in the five-level model gives a colour triplet. The pair describes how the response transforms under colour rotations. The upper weak choice adds zero charge, leaving +⅔. The lightest such response inside a colour-neutral composite is the up-quark hypothesis.",
+          "record": "An eight-dimensional command comparison vanishes at L3 home 411 for one reading. This tests the colour apparatus. The proposed matter response would transform as a triplet.",
+          "links": [
+            [
+              "Eight-direction test",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare"
+            ],
+            [
+              "Five levels",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1401-L1428"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Resolve +⅔ in two composites",
+          "tests": [
+            "Resolve the +⅔ constituent response inside a colour-neutral system.",
+            "Infer the same up quark from independent scattering on a neutron and a proton.",
+            "Change momentum transfer. Check whether the same constituent charges predict the second distribution.",
+            "Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.",
+            "Predict the proton charge from two up quarks and one down quark. Test the neutron separately."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "anti-up"
+        },
+        {
+          "id": "anti-up",
+          "name": "Up antiquark",
+          "symbol": "ū",
+          "charge": "−⅔",
+          "branch": "Quark · Generation I",
+          "spin": "½",
+          "colour": "antitriplet",
+          "proposal": "Conjugate up mode · colour antitriplet",
+          "hypothesis": "The conjugate of the proposed up response would transform as a colour antitriplet and carry charge −⅔. A detector must resolve it inside a colour-neutral event.",
+          "record": "The colour detector has an isolated zero on L3. That reading cannot separate a colour triplet from its conjugate.",
+          "links": [
+            [
+              "Eight-direction test",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare"
+            ],
+            [
+              "Five levels",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1401-L1428"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Resolve −⅔ in two composites",
+          "tests": [
+            "Resolve the −⅔ constituent response inside a colour-neutral system.",
+            "Infer the same up antiquark from independent scattering on a antineutron and a antiproton.",
+            "Change momentum transfer. Check whether the same constituent charges predict the second distribution.",
+            "Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.",
+            "Predict the antiproton charge from two up antiquarks and one down antiquark. Test the antineutron separately."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "up"
+        },
+        {
+          "id": "charm",
+          "name": "Charm quark",
+          "symbol": "c",
+          "charge": "+⅔",
+          "branch": "Quark · Generation II",
+          "spin": "½",
+          "colour": "triplet",
+          "proposal": "Second mode of the up pattern",
+          "hypothesis": "A second up-type mode could couple more strongly to the settled doublet and leave a higher rest energy. Its weak transitions should connect it predominantly to the strange channel.",
+          "record": "The port algebra allows colour comparisons. Observers have yet to distinguish even one moving colour triplet. A second up-type mode would require a second energy at the same charge and spin.",
+          "links": [
+            [
+              "Apparatus and matter",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606"
+            ],
+            [
+              "Family couplings",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Compare strange and down daughters",
+          "tests": [
+            "Resolve the +⅔ constituent response inside a colour-neutral system.",
+            "Tag a displaced weak decay of a hadron containing a charm quark. Match its charge at production and decay.",
+            "Compare genuine charm pairs with mixed events and sidebands at the same energy.",
+            "Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.",
+            "Match open charm and hidden charm with one mass convention. Predict the ratio of strange to down daughter rates."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "anti-charm"
+        },
+        {
+          "id": "anti-charm",
+          "name": "Charm antiquark",
+          "symbol": "c̄",
+          "charge": "−⅔",
+          "branch": "Quark · Generation II",
+          "spin": "½",
+          "colour": "antitriplet",
+          "proposal": "Conjugate charm mode · colour antitriplet",
+          "hypothesis": "The conjugate of the proposed charm response would transform as a colour antitriplet and carry charge −⅔. A detector must resolve it inside a colour-neutral event.",
+          "record": "The port algebra allows colour comparisons. Observers have yet to distinguish even one moving colour triplet. A second up-type mode would require a second energy at the same charge and spin.",
+          "links": [
+            [
+              "Apparatus and matter",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606"
+            ],
+            [
+              "Family couplings",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Compare antistrange and antidown yields",
+          "tests": [
+            "Resolve the −⅔ constituent response inside a colour-neutral system.",
+            "Tag a displaced weak decay of a hadron containing a charm antiquark. Match its charge at production and decay.",
+            "Compare genuine charm pairs with mixed events and sidebands at the same energy.",
+            "Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.",
+            "Match open charm and hidden charm with one mass convention. Predict the ratio of strange to down daughter rates."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "charm"
+        },
+        {
+          "id": "top",
+          "name": "Top quark",
+          "symbol": "t",
+          "charge": "+⅔",
+          "branch": "Quark · Generation III",
+          "spin": "½",
+          "colour": "triplet",
+          "proposal": "Short-lived third up-type mode",
+          "hypothesis": "The heaviest up-type mode might decay before forming a bound hadron. A repeatable resonance in correlated daughter records could identify it even without a long-lived track.",
+          "record": "The small-sphere zeros disappear by v6. The larger reconstruction gives 49 distinct links to v6. No event has a measured decay time or identified products.",
+          "links": [
+            [
+              "Early links",
+              "3d.html#early"
+            ],
+            [
+              "Mass and clocks",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1368-L1374"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Reconstruct a W⁺ + b resonance",
+          "tests": [
+            "Resolve a short-lived parent with charge +⅔ from the daughter momentum and charge balance.",
+            "Match the W⁺ + b products to one production event in separate detectors.",
+            "Mix daughters across events. Require the resonance to disappear and recover it in the conjugate channel.",
+            "Test the spin correlations of the top quark pair and colour transfer into the bottom channel.",
+            "Recover a common mass peak in independent leptonic and hadronic W decays from W⁺ + b."
+          ],
+          "controls": {
+            "0": "links",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "anti-top"
+        },
+        {
+          "id": "anti-top",
+          "name": "Top antiquark",
+          "symbol": "t̄",
+          "charge": "−⅔",
+          "branch": "Quark · Generation III",
+          "spin": "½",
+          "colour": "antitriplet",
+          "proposal": "Conjugate top mode · colour antitriplet",
+          "hypothesis": "The conjugate of the proposed top response would transform as a colour antitriplet and carry charge −⅔. A detector must resolve it inside a colour-neutral event.",
+          "record": "The small-sphere zeros disappear by v6. The larger reconstruction gives 49 distinct links to v6. No event has a measured decay time or identified products.",
+          "links": [
+            [
+              "Early links",
+              "3d.html#early"
+            ],
+            [
+              "Mass and clocks",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1368-L1374"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Reconstruct a W⁻ + b̄ resonance",
+          "tests": [
+            "Resolve a short-lived parent with charge −⅔ from the daughter momentum and charge balance.",
+            "Match the W⁻ + b̄ products to one production event in separate detectors.",
+            "Mix daughters across events. Require the resonance to disappear and recover it in the conjugate channel.",
+            "Test the spin correlations of the top antiquark pair and colour transfer into the bottom channel.",
+            "Recover a common mass peak in independent leptonic and hadronic W decays from W⁻ + b̄."
+          ],
+          "controls": {
+            "0": "links",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "top"
+        }
+      ]
+    },
+    {
+      "name": "Down-type quarks",
+      "tone": "quark",
+      "entries": [
+        {
+          "id": "down",
+          "name": "Down quark",
+          "symbol": "d",
+          "charge": "−⅓",
+          "branch": "Quark · Generation I",
+          "spin": "½",
+          "colour": "triplet",
+          "proposal": "Anticolour pair + lower weak level",
+          "hypothesis": "The lower weak choice subtracts one unit from the same +⅔ colour triplet, leaving −⅓. Weak conversion to the upper choice could explain why a neutral neutron can yield a charged proton.",
+          "record": "On L4, the two winding signals have separate cores. At four other receivers the three tests vanish together, but port symmetry forces the cubic zero. No colour charge follows.",
+          "links": [
+            [
+              "L4 records",
+              "./?large=both#large"
+            ],
+            [
+              "Four zeros",
+              "3d.html#early"
+            ],
+            [
+              "Coincidence test",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Balance neutron decay",
+          "tests": [
+            "Resolve the −⅓ constituent response inside a colour-neutral system.",
+            "Infer the same down quark from independent scattering on a neutron and a proton.",
+            "Change momentum transfer. Check whether the same constituent charges predict the second distribution.",
+            "Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.",
+            "Check the down-to-up conversion in a neutron decay to a proton, e⁻ and ν̄ₑ. Test the reflected decay angles."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "anti-down"
+        },
+        {
+          "id": "anti-down",
+          "name": "Down antiquark",
+          "symbol": "d̄",
+          "charge": "+⅓",
+          "branch": "Quark · Generation I",
+          "spin": "½",
+          "colour": "antitriplet",
+          "proposal": "Conjugate down mode · colour antitriplet",
+          "hypothesis": "The conjugate of the proposed down response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.",
+          "record": "On L4, the two winding signals have separate cores. At four other receivers the three tests vanish together, but port symmetry forces the cubic zero. No colour charge follows.",
+          "links": [
+            [
+              "L4 records",
+              "./?large=both#large"
+            ],
+            [
+              "Four zeros",
+              "3d.html#early"
+            ],
+            [
+              "Coincidence test",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Balance antineutron decay",
+          "tests": [
+            "Resolve the +⅓ constituent response inside a colour-neutral system.",
+            "Infer the same down antiquark from independent scattering on a antineutron and a antiproton.",
+            "Change momentum transfer. Check whether the same constituent charges predict the second distribution.",
+            "Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.",
+            "Check the anti-down to anti-up change in antineutron decay to an antiproton, e⁺ and νₑ. Test the reflected decay angles."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "down"
+        },
+        {
+          "id": "strange",
+          "name": "Strange quark",
+          "symbol": "s",
+          "charge": "−⅓",
+          "branch": "Quark · Generation II",
+          "spin": "½",
+          "colour": "triplet",
+          "proposal": "Second mode of the down pattern",
+          "hypothesis": "A second down-type mode could share the down quark’s colour and charge yet have a larger mass. The mismatch between the up-type and down-type mass bases would let weak interactions change flavour.",
+          "record": "Janus has yet to distinguish two down-type modes. Two windings of opposite sign can arise from the same central pulse history, so those signs cannot supply a strange–antistrange tag.",
+          "links": [
+            [
+              "Sign control",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge"
+            ],
+            [
+              "Family couplings",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Match kaon and hyperon decays",
+          "tests": [
+            "Resolve the −⅓ constituent response inside a colour-neutral system.",
+            "Follow a hadron containing a strange quark alongside the opposite strangeness in another hadron.",
+            "Compare pair production under strong interactions with weak decays that change strangeness.",
+            "Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.",
+            "Use the kaon tag to predict the strangeness of independently identified hyperon decays."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "anti-strange"
+        },
+        {
+          "id": "anti-strange",
+          "name": "Strange antiquark",
+          "symbol": "s̄",
+          "charge": "+⅓",
+          "branch": "Quark · Generation II",
+          "spin": "½",
+          "colour": "antitriplet",
+          "proposal": "Conjugate strange mode · colour antitriplet",
+          "hypothesis": "The conjugate of the proposed strange response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.",
+          "record": "Janus has yet to distinguish two down-type modes. Two windings of opposite sign can arise from the same central pulse history, so those signs cannot supply a strange–antistrange tag.",
+          "links": [
+            [
+              "Sign control",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge"
+            ],
+            [
+              "Family couplings",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Compare antikaon and antihyperon decays",
+          "tests": [
+            "Resolve the +⅓ constituent response inside a colour-neutral system.",
+            "Follow a hadron containing a strange antiquark alongside the opposite strangeness in another hadron.",
+            "Compare pair production under strong interactions with weak decays that change strangeness.",
+            "Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.",
+            "Use the kaon tag to predict the strangeness of independently identified hyperon decays."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "strange"
+        },
+        {
+          "id": "bottom",
+          "name": "Bottom quark",
+          "symbol": "b",
+          "charge": "−⅓",
+          "branch": "Quark · Generation III",
+          "spin": "½",
+          "colour": "triplet",
+          "proposal": "Third mode of the down pattern",
+          "hypothesis": "The third down-type response would couple to the same weak field as the lighter modes. Observers could infer it from the repeated formation and decay of heavy colour-neutral composites.",
+          "record": "The longest fixed scalar peak lasts ten readings. Exact one-version delivery delays account for it. The survey has no independent decay clock or heavy-flavour tag.",
+          "links": [
+            [
+              "Delivery control",
+              "./?large=l9#large"
+            ],
+            [
+              "Family couplings",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Tag displaced charm and ℓ⁻",
+          "tests": [
+            "Resolve the −⅓ constituent response inside a colour-neutral system.",
+            "Resolve the production point and two successive decay vertices with independent clocks and ranges.",
+            "Compare reconstructed decay lengths with a prompt background at the same boost.",
+            "Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.",
+            "Identify charm, a negative lepton and an antineutrino. Check the conjugate rate after accounting for mixing."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "anti-bottom"
+        },
+        {
+          "id": "anti-bottom",
+          "name": "Bottom antiquark",
+          "symbol": "b̄",
+          "charge": "+⅓",
+          "branch": "Quark · Generation III",
+          "spin": "½",
+          "colour": "antitriplet",
+          "proposal": "Conjugate bottom mode · colour antitriplet",
+          "hypothesis": "The conjugate of the proposed bottom response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.",
+          "record": "The longest fixed scalar peak lasts ten readings. Exact one-version delivery delays account for it. The survey has no independent decay clock or heavy-flavour tag.",
+          "links": [
+            [
+              "Delivery control",
+              "./?large=l9#large"
+            ],
+            [
+              "Family couplings",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+            ]
+          ],
+          "next": "Tag displaced anticharm and ℓ⁺",
+          "tests": [
+            "Resolve the +⅓ constituent response inside a colour-neutral system.",
+            "Resolve the production point and two successive decay vertices with independent clocks and ranges.",
+            "Compare reconstructed decay lengths with a prompt background at the same boost.",
+            "Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.",
+            "Identify anticharm, a positive lepton and a neutrino. Check the conjugate rate after accounting for mixing."
+          ],
+          "controls": {
+            "0": "charge",
+            "3": "colour"
+          },
+          "passes": {},
+          "partner": "bottom"
+        }
+      ]
+    },
+    {
+      "name": "Gauge bosons",
+      "tone": "gauge",
+      "entries": [
+        {
+          "id": "photon",
+          "name": "Photon",
+          "symbol": "γ",
+          "charge": "0",
+          "branch": "Gauge boson",
+          "spin": "1",
+          "colour": "singlet",
+          "proposal": "Transverse wave in the unbroken U(1)",
+          "hypothesis": "If a weak doublet settles, the combination Q = T₃ + Y leaves it unchanged. A freely propagating quantum of that unbroken electromagnetic field could be the photon. The common port signal alone cannot select Q.",
+          "record": "Observers can predict when signed reports arrive. The measured scalar front has a hexagonal shape in the screen limit. No transverse electromagnetic wave has been identified.",
+          "links": [
+            [
+              "Arrival field",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/FIELDS.md#continuum-limit"
+            ],
+            [
+              "Light test",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1355-L1366"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf"
+            ]
+          ],
+          "next": "Resolve two transverse polarizations",
+          "tests": [
+            "Vary a calibrated charge and detect an outgoing electromagnetic signal at the source.",
+            "Match emission to energy deposited at another observer using an independent light clock.",
+            "Reverse or remove the charge. Separate the predicted field change from the arrival of copied reports.",
+            "Resolve two transverse polarizations and reject a longitudinal scalar signal.",
+            "Test massless dispersion at several frequencies and discrete energy transfer proportional to frequency."
+          ],
+          "controls": {
+            "1": "pulse",
+            "2": "probe"
+          },
+          "passes": {},
+          "conjugation": "The photon is its own antiparticle."
+        },
+        {
+          "id": "gluon",
+          "name": "Gluon",
+          "symbol": "g",
+          "charge": "0",
+          "branch": "Gauge boson",
+          "spin": "1",
+          "colour": "octet",
+          "proposal": "Quantum of colour transport",
+          "hypothesis": "An excitation of the field that transports colour between observers could be a gluon. One field has eight components, g₁, g₂, g₃, g₄, g₅, g₆, g₇ and g₈. Their names depend on the colour basis.",
+          "record": "The port response has eight colour directions. A zero in this sector at home 411 disappears by v6. Counting apparatus directions alone cannot establish radiation.",
+          "links": [
+            [
+              "Loop prediction",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1235-L1267"
+            ],
+            [
+              "Colour detector",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf"
+            ]
+          ],
+          "next": "Reverse the order of colour transport",
+          "tests": [
+            "Establish a source of colour radiation within a colour-neutral system.",
+            "Match energy and colour flow at a second detector inside the same system.",
+            "Interchange two colour transports and compare with commuting paths and a blank.",
+            "Test a transverse spin-one octet against scalar radiation and a colour singlet.",
+            "Predict an independent three-jet radiation pattern. In the quiet Gaussian limit also test the OPH colour correlation ratio of eight."
+          ],
+          "controls": {
+            "0": "sector",
+            "3": "colour"
+          },
+          "passes": {},
+          "conjugation": "Conjugation stays within the same colour octet."
+        },
+        {
+          "id": "w-plus",
+          "name": "W⁺ boson",
+          "symbol": "W⁺",
+          "charge": "+1",
+          "branch": "Gauge boson",
+          "spin": "1",
+          "colour": "singlet",
+          "proposal": "Weak mode carrying positive charge",
+          "hypothesis": "Two of the weak directions combine into a mode that raises electric charge by one unit when absorbed. A settled weak doublet would give this mode a mass. Its emitted quantum carries positive charge.",
+          "record": "The three weak command directions can be compared. A positive winding, including the one at L8, has no demonstrated link to the transfer of a positive unit of charge.",
+          "links": [
+            [
+              "L8 control",
+              "./?large=l8#large"
+            ],
+            [
+              "Electroweak proof",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf"
+            ]
+          ],
+          "next": "Balance e⁺ + νₑ against the source",
+          "tests": [
+            "Measure a one-unit loss of electric charge at emission.",
+            "Measure the opposite change at absorption. Match the transfer to the source event.",
+            "Reverse the source and test the opposite sign with an uncharged control.",
+            "Test the spin-one angular distribution and handedness of the W⁺ decay.",
+            "Reconstruct e⁺ + νₑ and compare its parent mass with the muon channel and the opposite W sign."
+          ],
+          "controls": {
+            "0": "cores",
+            "1": "charge",
+            "2": "probe"
+          },
+          "passes": {},
+          "partner": "w-minus"
+        },
+        {
+          "id": "w-minus",
+          "name": "W⁻ boson",
+          "symbol": "W⁻",
+          "charge": "−1",
+          "branch": "Gauge boson",
+          "spin": "1",
+          "colour": "singlet",
+          "proposal": "Weak mode carrying negative charge",
+          "hypothesis": "The conjugate combination of weak directions lowers electric charge by one unit when absorbed. It could link a change of weak partner at a source to the opposite charge change at a receiver.",
+          "record": "At Level 202, observer 0 gets two negative windings from interpolated commands and only one from the interpolated field. Neither measures electric charge transfer.",
+          "links": [
+            [
+              "Level 202 control",
+              "./?large=negative#large"
+            ],
+            [
+              "Electroweak proof",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf"
+            ]
+          ],
+          "next": "Balance e⁻ + ν̄ₑ against the source",
+          "tests": [
+            "Measure a one-unit gain of electric charge at emission.",
+            "Measure the opposite change at absorption. Match the transfer to the source event.",
+            "Reverse the source and test the opposite sign with an uncharged control.",
+            "Test the spin-one angular distribution and handedness of the W⁻ decay.",
+            "Reconstruct e⁻ + ν̄ₑ and compare its parent mass with the muon channel and the opposite W sign."
+          ],
+          "controls": {
+            "0": "interpolate",
+            "1": "charge",
+            "2": "probe"
+          },
+          "passes": {},
+          "partner": "w-plus"
+        },
+        {
+          "id": "z-boson",
+          "name": "Z boson",
+          "symbol": "Z⁰",
+          "charge": "0",
+          "branch": "Gauge boson",
+          "spin": "1",
+          "colour": "singlet",
+          "proposal": "Massive neutral weak mode",
+          "hypothesis": "The neutral combination orthogonal to the photon direction changes the settled weak doublet. With the assumed field dynamics, observers would infer a massive neutral carrier from its resonant response.",
+          "record": "The rank-three detector finds eight isolated hits in the small spheres. These give no neutral-current resonance. No measured weak mixing angle separates a Z response from a photon response.",
+          "links": [
+            [
+              "Sampled hits",
+              "3d.html"
+            ],
+            [
+              "Electroweak proof",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf"
+            ]
+          ],
+          "next": "Match electron and muon pair peaks",
+          "tests": [
+            "Measure a neutral weak current with no net charge transfer.",
+            "Match recoil to a neutral-current scatter in a separate detector.",
+            "Vary the incident polarization and subtract the electromagnetic background measured away from the resonance.",
+            "Resolve a spin-one distribution and compare left- and right-handed couplings.",
+            "Require one mass and width across electron and muon pairs and predict a held-out angular asymmetry."
+          ],
+          "controls": {
+            "0": "neutral",
+            "1": "links"
+          },
+          "passes": {},
+          "conjugation": "The Z boson is its own antiparticle."
+        }
+      ]
+    },
+    {
+      "name": "Scalar boson",
+      "tone": "scalar",
+      "entries": [
+        {
+          "id": "higgs",
+          "name": "Higgs boson",
+          "symbol": "H",
+          "charge": "0",
+          "branch": "Scalar boson",
+          "spin": "0",
+          "colour": "singlet",
+          "proposal": "Oscillation of the doublet’s magnitude",
+          "hypothesis": "Once a complex weak doublet settles, three directions change its orientation. The remaining direction changes its magnitude. A quantum of that oscillation would be a neutral spin-zero Higgs boson.",
+          "record": "Observers measure a scalar sum of signed decisions. It counts incoming reports. Janus has yet to produce a settled doublet with a restoring force or a characteristic oscillation of its magnitude.",
+          "links": [
+            [
+              "Scalar detector",
+              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/SCALAR.md"
+            ],
+            [
+              "Doublet theorem",
+              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1660-L1711"
+            ],
+            [
+              "PDG",
+              "https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf"
+            ]
+          ],
+          "next": "Compare two-photon and four-lepton peaks",
+          "tests": [
+            "Detect a restoring oscillation in the magnitude of a settled weak doublet.",
+            "Reconstruct a common source event from independently recorded decay daughters.",
+            "Vary magnitude and orientation separately. Control for a pure delay of the incoming reports.",
+            "Compare the four-lepton angular distribution with spin-zero and spin-two predictions.",
+            "Test a common resonance in two photons and four leptons. Predict coupling ratios from independent mass measurements."
+          ],
+          "controls": {
+            "0": "peak",
+            "2": "pulse"
+          },
+          "passes": {},
+          "conjugation": "The Higgs boson is its own antiparticle."
+        }
+      ]
+    }
+  ]
+}

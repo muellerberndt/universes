@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#081215">
 <title>Standard Model Candidates — Universes</title>
-<meta name="description" content="Explore how OPH could account for each Standard Model particle, what Janus observers have measured and which tests could identify it.">
+<meta name="description" content="Compare 30 Janus candidates by particle family, with five evidence tests per entry, measured controls and links to the observer records.">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="standard-model.css">
 <script type="module" src="standard-model.js"></script>
@@ -23,402 +23,760 @@
 </header>
 <main id="main">
 <header class="intro">
-  <div><h1>Standard Model <span>Candidates</span></h1>
-    <p>OPH hypotheses · No confirmed species in Janus</p>
+  <div>
+    <h1>Standard Model <span>Candidates</span></h1>
+    <p>Janus v1 · 30 entries including conjugate channels · No confirmed species</p>
   </div>
-  <button id="view-all" type="button" hidden>Expand all</button>
+  <div id="filters" hidden>
+    <select aria-label="Particle family" id="family"><option value="">All families</option></select>
+    <button id="view-all" type="button">Expand all</button>
+  </div>
 </header>
-<div class="catalogue" id="particles">
-  <section class="family" aria-label="Leptons">
-    <h2>Leptons</h2>
-    <details class="particle lepton" id="electron">
-      <summary>
-        <span class="glyph">e⁻</span>
-        <span class="description"><strong>Electron</strong><span>Stable charged spin-½ defect</span></span>
-        <span class="charge" aria-label="Charge −1">−1</span>
-      </summary>
-      <div class="tag">Lepton · Generation I</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>−1</b></span><span>Spin ½</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Positron · e⁺ · +1</p>
-      <h3>OPH hypothesis</h3>
-      <p>In OPH’s proposed weak pair the lower member has no colour and carries one negative unit of charge. If a moving Janus defect kept that response, the lightest stable mode with spin ½ would be the electron lead.</p>
-      <h3>Janus records</h3>
-      <p>L3 loop 420 connects four readings. L2 loop 86 has a single negative core in two seeds under the same interpolation. Neither sign establishes charge or spin.</p>
-      <h3>Distinguishing test</h3>
-      <p>Follow one released core. Measure its charge against a separate probe, then test for a minus sign when two identical cores exchange. Check that the signal survives a change of delivery timing.</p>
-      <nav aria-label="Electron sources">
-        <a href="./?level=3&amp;seed=321&amp;v=7&amp;mode=wind">Loop 420</a>
-        <a href="./?level=2&amp;seed=881&amp;v=16&amp;mode=wind&amp;loop=86">Loop 86</a>
-        <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Charge and spin <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle lepton" id="muon">
-      <summary>
-        <span class="glyph">μ⁻</span>
-        <span class="description"><strong>Muon</strong><span>Heavier mode of the charged defect</span></span>
-        <span class="charge" aria-label="Charge −1">−1</span>
-      </summary>
-      <div class="tag">Lepton · Generation II</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>−1</b></span><span>Spin ½</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Antimuon · μ⁺ · +1</p>
-      <h3>OPH hypothesis</h3>
-      <p>A second mode of the same charged lepton pattern could have the electron’s charge and spin but a faster phase rotation at rest. OPH allows different couplings to the same weak doublet. Their strengths remain free.</p>
-      <h3>Janus records</h3>
-      <p>The L8 winding lasts four readings under both interpolations. A longer record alone gives no rest frequency or lepton family.</p>
-      <h3>Distinguishing test</h3>
-      <p>At fixed charge and spin, resolve a heavier mode on a calibrated clock. In its decay, identify an electron, an electron antineutrino and a muon neutrino with a consistent energy balance.</p>
-      <nav aria-label="Muon sources">
-        <a href="./?large=l8#large">L8 records</a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle lepton" id="tau">
-      <summary>
-        <span class="glyph">τ⁻</span>
-        <span class="description"><strong>Tau</strong><span>Third mode with a faster rest phase</span></span>
-        <span class="charge" aria-label="Charge −1">−1</span>
-      </summary>
-      <div class="tag">Lepton · Generation III</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>−1</b></span><span>Spin ½</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Antitau · τ⁺ · +1</p>
-      <h3>OPH hypothesis</h3>
-      <p>A third charged lepton would require a third distinct rate at the same charge. OPH explores whether an oriented response of the ports could split three modes. A purely real cyclic average gives at most two rates.</p>
-      <h3>Janus records</h3>
-      <p>Janus provides the three directions used in that proposal. No three lepton masses have been measured. A separate conditional relation between the three masses was motivated by known data.</p>
-      <h3>Distinguishing test</h3>
-      <p>Identify a heavier charged mode that decays to a tau neutrino and either hadrons or lighter leptons with an antineutrino. Test the mass relation only after measuring each mass independently.</p>
-      <nav aria-label="Tau sources">
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1320-L1353" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Two-rate bound <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/docs/FROZEN_PREDICTION_LADDER.md#L96-L109" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Conditional mass test <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle lepton" id="electron-neutrino">
-      <summary>
-        <span class="glyph">ν<sub>e</sub></span>
-        <span class="description"><strong>Electron neutrino</strong><span>Neutral weak partner of the electron</span></span>
-        <span class="charge" aria-label="Charge 0">0</span>
-      </summary>
-      <div class="tag">Lepton · Generation I</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>0</b></span><span>Spin ½</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Electron antineutrino · ν̄<sub>e</sub> · 0</p>
-      <h3>OPH hypothesis</h3>
-      <p>The upper member of the electron’s weak pair has zero electric charge. In OPH a neutral excitation would earn this flavour label through a reproducible weak conversion to an electron.</p>
-      <h3>Janus records</h3>
-      <p>A zero of the reconstructed field says nothing about the electric charge of a source. Even a neutral response can come from an unresolved pair of opposite charges.</p>
-      <h3>Distinguishing test</h3>
-      <p>Tag production independently. In a charged-current detector compare electron production with positron production for the conjugate channel. Resolve the source finely enough to test for a hidden pair.</p>
-      <nav aria-label="Electron neutrino sources">
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Neutral detector <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Janus charge tests <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle lepton" id="muon-neutrino">
-      <summary>
-        <span class="glyph">ν<sub>μ</sub></span>
-        <span class="description"><strong>Muon neutrino</strong><span>Neutral weak partner of the muon</span></span>
-        <span class="charge" aria-label="Charge 0">0</span>
-      </summary>
-      <div class="tag">Lepton · Generation II</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>0</b></span><span>Spin ½</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Muon antineutrino · ν̄<sub>μ</sub> · 0</p>
-      <h3>OPH hypothesis</h3>
-      <p>Observers would label a neutral weak response by its link to a muon. If several propagation modes acquire different phases, the same preparation could give different lepton flavours at different ranges.</p>
-      <h3>Janus records</h3>
-      <p>Observers can compare delivery order in the curved reconstruction. They still need a measured range, a neutrino energy and a flavour detector to test an oscillation.</p>
-      <h3>Distinguishing test</h3>
-      <p>Prepare the neutral channel alongside a positive muon. At several calibrated distances compare the rates of negative muons and electrons at fixed energy. Use reversed charges for the conjugate channel.</p>
-      <nav aria-label="Muon neutrino sources">
-        <a href="3d.html">Curved reconstruction</a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1347-L1353" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Mixing constraint <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle lepton" id="tau-neutrino">
-      <summary>
-        <span class="glyph">ν<sub>τ</sub></span>
-        <span class="description"><strong>Tau neutrino</strong><span>Neutral weak partner of the tau</span></span>
-        <span class="charge" aria-label="Charge 0">0</span>
-      </summary>
-      <div class="tag">Lepton · Generation III</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>0</b></span><span>Spin ½</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Tau antineutrino · ν̄<sub>τ</sub> · 0</p>
-      <h3>OPH hypothesis</h3>
-      <p>The third neutral weak channel would be the one that produces a tau. For mixed propagation, a tau tag could appear downstream of a source initially tagged by a different lepton.</p>
-      <h3>Janus records</h3>
-      <p>The records include no calibrated source of muon neutrinos and no daughter tau. In the OPH detector calculation, missing arrivals and a weakly invisible component can produce identical counts.</p>
-      <h3>Distinguishing test</h3>
-      <p>Above the tau production threshold, look for a tau and its decay products in a beam initially tagged by muons. Compare to a near detector and test the opposite tau sign with the conjugate preparation.</p>
-      <nav aria-label="Tau neutrino sources">
-        <a href="3d.html">Delivery histories</a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Neutral detector <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-  </section>
-  <section class="family" aria-label="Quarks">
-    <h2>Quarks</h2>
-    <details class="particle quark" id="up">
-      <summary>
-        <span class="glyph">u</span>
-        <span class="description"><strong>Up quark</strong><span>Anticolour pair + upper weak level</span></span>
-        <span class="charge" aria-label="Charge +⅔">+⅔</span>
-      </summary>
-      <div class="tag">Quark · Generation I</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>+⅔</b></span><span>Spin ½</span><span>Colour triplet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Up antiquark · ū · −⅔</p>
-      <h3>OPH hypothesis</h3>
-      <p>Combining two anticolour levels in the five-level model gives a colour triplet. The pair describes how the response transforms under colour rotations. The upper weak choice adds zero charge, leaving +⅔. The lightest such response inside a colour-neutral composite is the up-quark hypothesis.</p>
-      <h3>Janus records</h3>
-      <p>An eight-dimensional command comparison vanishes at L3 home 411 for one reading. This tests the colour apparatus. The proposed matter response would transform as a triplet.</p>
-      <h3>Distinguishing test</h3>
-      <p>Use scattering on two composites to resolve a common constituent with charge +⅔. Check that two up responses and one down response give a proton’s unit charge, together with an independent colour test.</p>
-      <nav aria-label="Up quark sources">
-        <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Eight-direction test <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1401-L1428" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Five levels <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle quark" id="down">
-      <summary>
-        <span class="glyph">d</span>
-        <span class="description"><strong>Down quark</strong><span>Anticolour pair + lower weak level</span></span>
-        <span class="charge" aria-label="Charge −⅓">−⅓</span>
-      </summary>
-      <div class="tag">Quark · Generation I</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>−⅓</b></span><span>Spin ½</span><span>Colour triplet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Down antiquark · d̄ · +⅓</p>
-      <h3>OPH hypothesis</h3>
-      <p>The lower weak choice subtracts one unit from the same +⅔ colour triplet, leaving −⅓. Weak conversion to the upper choice could explain why a neutral neutron can yield a charged proton.</p>
-      <h3>Janus records</h3>
-      <p>On L4, the two winding signals have separate cores. At four other receivers the three tests vanish together, but port symmetry forces the cubic zero. No colour charge follows.</p>
-      <h3>Distinguishing test</h3>
-      <p>Resolve the −⅓ response inside neutral composites. In neutron decay check for one down-to-up change together with a proton, an electron and an electron antineutrino, conserving total charge.</p>
-      <nav aria-label="Down quark sources">
-        <a href="./?large=both#large">L4 records</a>
-        <a href="3d.html#early">Four zeros</a>
-        <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Coincidence test <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle quark" id="charm">
-      <summary>
-        <span class="glyph">c</span>
-        <span class="description"><strong>Charm quark</strong><span>Second mode of the up pattern</span></span>
-        <span class="charge" aria-label="Charge +⅔">+⅔</span>
-      </summary>
-      <div class="tag">Quark · Generation II</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>+⅔</b></span><span>Spin ½</span><span>Colour triplet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Charm antiquark · c̄ · −⅔</p>
-      <h3>OPH hypothesis</h3>
-      <p>A second up-type mode could couple more strongly to the settled doublet and leave a higher rest energy. Its weak transitions should connect it predominantly to the strange channel.</p>
-      <h3>Janus records</h3>
-      <p>The port algebra allows colour comparisons. Observers have yet to distinguish even one moving colour triplet. A second up-type mode would require a second energy at the same charge and spin.</p>
-      <h3>Distinguishing test</h3>
-      <p>Reconstruct a family of charmed hadrons and a charm–anticharm resonance. Test for the same +⅔ constituent response and the relative rates of transitions into strange and down products.</p>
-      <nav aria-label="Charm quark sources">
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Apparatus and matter <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle quark" id="strange">
-      <summary>
-        <span class="glyph">s</span>
-        <span class="description"><strong>Strange quark</strong><span>Second mode of the down pattern</span></span>
-        <span class="charge" aria-label="Charge −⅓">−⅓</span>
-      </summary>
-      <div class="tag">Quark · Generation II</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>−⅓</b></span><span>Spin ½</span><span>Colour triplet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Strange antiquark · s̄ · +⅓</p>
-      <h3>OPH hypothesis</h3>
-      <p>A second down-type mode could share the down quark’s colour and charge yet have a larger mass. The mismatch between the up-type and down-type mass bases would let weak interactions change flavour.</p>
-      <h3>Janus records</h3>
-      <p>Janus has yet to distinguish two down-type modes. Two windings of opposite sign can arise from the same central pulse history, so those signs cannot supply a strange–antistrange tag.</p>
-      <h3>Distinguishing test</h3>
-      <p>Follow associated strange and antistrange production in separate hadrons. Look for the same constituent signature across kaon and hyperon decays and for its change in a weak transition.</p>
-      <nav aria-label="Strange quark sources">
-        <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Sign control <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle quark" id="top">
-      <summary>
-        <span class="glyph">t</span>
-        <span class="description"><strong>Top quark</strong><span>Short-lived third up-type mode</span></span>
-        <span class="charge" aria-label="Charge +⅔">+⅔</span>
-      </summary>
-      <div class="tag">Quark · Generation III</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>+⅔</b></span><span>Spin ½</span><span>Colour triplet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Top antiquark · t̄ · −⅔</p>
-      <h3>OPH hypothesis</h3>
-      <p>The heaviest up-type mode might decay before forming a bound hadron. A repeatable resonance in correlated daughter records could identify it even without a long-lived track.</p>
-      <h3>Janus records</h3>
-      <p>The small-sphere zeros disappear by v6. The larger reconstruction gives 49 distinct links to v6. No event has a measured decay time or identified products.</p>
-      <h3>Distinguishing test</h3>
-      <p>Reconstruct a common parent mass from W⁺ and bottom products, and from the charge-conjugate pair W⁻ and antibottom. Check spin correlations and the transfer of colour into the bottom channel.</p>
-      <nav aria-label="Top quark sources">
-        <a href="3d.html#early">Early links</a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1368-L1374" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Mass and clocks <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle quark" id="bottom">
-      <summary>
-        <span class="glyph">b</span>
-        <span class="description"><strong>Bottom quark</strong><span>Third mode of the down pattern</span></span>
-        <span class="charge" aria-label="Charge −⅓">−⅓</span>
-      </summary>
-      <div class="tag">Quark · Generation III</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>−⅓</b></span><span>Spin ½</span><span>Colour triplet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> Bottom antiquark · b̄ · +⅓</p>
-      <h3>OPH hypothesis</h3>
-      <p>The third down-type response would couple to the same weak field as the lighter modes. Observers could infer it from the repeated formation and decay of heavy colour-neutral composites.</p>
-      <h3>Janus records</h3>
-      <p>The longest fixed scalar peak lasts ten readings. Exact one-version delivery delays account for it. The survey has no independent decay clock or heavy-flavour tag.</p>
-      <h3>Distinguishing test</h3>
-      <p>Identify a displaced decay of a bottom hadron to a charmed hadron, a negative lepton and its antineutrino. Test the opposite lepton sign for the conjugate transition with mixing accounted for.</p>
-      <nav aria-label="Bottom quark sources">
-        <a href="./?large=l9#large">Delivery control</a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-  </section>
-  <section class="family" aria-label="Bosons">
-    <h2>Bosons</h2>
-    <details class="particle gauge" id="photon">
-      <summary>
-        <span class="glyph">γ</span>
-        <span class="description"><strong>Photon</strong><span>Transverse wave in the unbroken U(1)</span></span>
-        <span class="charge" aria-label="Charge 0">0</span>
-      </summary>
-      <div class="tag">Gauge boson</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>0</b></span><span>Spin 1</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Conjugation</strong> The photon is its own antiparticle.</p>
-      <h3>OPH hypothesis</h3>
-      <p>If a weak doublet settles, the combination Q = T₃ + Y leaves it unchanged. A freely propagating quantum of that unbroken electromagnetic field could be the photon. The common port signal alone cannot select Q.</p>
-      <h3>Janus records</h3>
-      <p>Observers can predict when signed reports arrive. The measured scalar front has a hexagonal shape in the screen limit. No transverse electromagnetic wave has been identified.</p>
-      <h3>Distinguishing test</h3>
-      <p>In a 3+1D reconstruction, vary a charged source. Measure a massless signal with two transverse polarizations at the independently timed light speed, then test discrete energy transfer at a receiver.</p>
-      <nav aria-label="Photon sources">
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/FIELDS.md#continuum-limit" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Arrival field <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1355-L1366" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Light test <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle gauge" id="gluon">
-      <summary>
-        <span class="glyph">g</span>
-        <span class="description"><strong>Gluon</strong><span>Quantum of colour transport</span></span>
-        <span class="charge" aria-label="Charge 0">0</span>
-      </summary>
-      <div class="tag">Gauge boson</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>0</b></span><span>Spin 1</span><span>Colour octet</span></div>
-      <p class="conjugate"><strong>Conjugation</strong> Conjugation stays within the same colour octet.</p>
-      <h3>OPH hypothesis</h3>
-      <p>An excitation of the field that transports colour between observers could be a gluon. One field has eight components, g₁, g₂, g₃, g₄, g₅, g₆, g₇ and g₈. Their names depend on the colour basis.</p>
-      <h3>Janus records</h3>
-      <p>The port response has eight colour directions. A zero in this sector at home 411 disappears by v6. Counting apparatus directions alone cannot establish radiation.</p>
-      <h3>Distinguishing test</h3>
-      <p>Compare returns on three correlated loops. Under OPH’s weak-turn, Gaussian quiet-field assumptions, the colour correlation ratio should be eight. Also test order-dependent colour transport and radiation inside colour-neutral systems.</p>
-      <nav aria-label="Gluon sources">
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1235-L1267" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Loop prediction <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Colour detector <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle gauge" id="w-plus">
-      <summary>
-        <span class="glyph">W⁺</span>
-        <span class="description"><strong>W⁺ boson</strong><span>Weak mode carrying positive charge</span></span>
-        <span class="charge" aria-label="Charge +1">+1</span>
-      </summary>
-      <div class="tag">Gauge boson</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>+1</b></span><span>Spin 1</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> <a href="#w-minus">W⁻ boson · −1</a></p>
-      <h3>OPH hypothesis</h3>
-      <p>Two of the weak directions combine into a mode that raises electric charge by one unit when absorbed. A settled weak doublet would give this mode a mass. Its emitted quantum carries positive charge.</p>
-      <h3>Janus records</h3>
-      <p>The three weak command directions can be compared. A positive winding, including the one at L8, has no demonstrated link to the transfer of a positive unit of charge.</p>
-      <h3>Distinguishing test</h3>
-      <p>In the same process, observe a one-unit loss of charge at the source and a positron plus electron neutrino at decay. Compare the reconstructed mass with the W⁻ channel and test the lepton angular distribution.</p>
-      <nav aria-label="W⁺ boson sources">
-        <a href="./?large=l8#large">L8 control</a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Electroweak proof <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle gauge" id="w-minus">
-      <summary>
-        <span class="glyph">W⁻</span>
-        <span class="description"><strong>W⁻ boson</strong><span>Weak mode carrying negative charge</span></span>
-        <span class="charge" aria-label="Charge −1">−1</span>
-      </summary>
-      <div class="tag">Gauge boson</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>−1</b></span><span>Spin 1</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Antiparticle</strong> <a href="#w-plus">W⁺ boson · +1</a></p>
-      <h3>OPH hypothesis</h3>
-      <p>The conjugate combination of weak directions lowers electric charge by one unit when absorbed. It could link a change of weak partner at a source to the opposite charge change at a receiver.</p>
-      <h3>Janus records</h3>
-      <p>At Level 202, observer 0 gets two negative windings from interpolated commands and only one from the interpolated field. Neither measures electric charge transfer.</p>
-      <h3>Distinguishing test</h3>
-      <p>Match a one-unit source charge increase to an electron and electron antineutrino from a W⁻ decay. Test the same mass as W⁺ and the handedness of the weak response.</p>
-      <nav aria-label="W⁻ boson sources">
-        <a href="./?large=negative#large">Level 202 control</a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Electroweak proof <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle gauge" id="z-boson">
-      <summary>
-        <span class="glyph">Z⁰</span>
-        <span class="description"><strong>Z boson</strong><span>Massive neutral weak mode</span></span>
-        <span class="charge" aria-label="Charge 0">0</span>
-      </summary>
-      <div class="tag">Gauge boson</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>0</b></span><span>Spin 1</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Conjugation</strong> The Z boson is its own antiparticle.</p>
-      <h3>OPH hypothesis</h3>
-      <p>The neutral combination orthogonal to the photon direction changes the settled weak doublet. With the assumed field dynamics, observers would infer a massive neutral carrier from its resonant response.</p>
-      <h3>Janus records</h3>
-      <p>The rank-three detector finds eight isolated hits in the small spheres. These give no neutral-current resonance. No measured weak mixing angle separates a Z response from a photon response.</p>
-      <h3>Distinguishing test</h3>
-      <p>Compare neutral scattering that transfers no electric charge with a resonance in oppositely charged lepton pairs. Test a common mass and the different responses of left- and right-handed leptons.</p>
-      <nav aria-label="Z boson sources">
-        <a href="3d.html">Sampled hits</a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Electroweak proof <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-    <details class="particle scalar" id="higgs">
-      <summary>
-        <span class="glyph">H</span>
-        <span class="description"><strong>Higgs boson</strong><span>Oscillation of the doublet’s magnitude</span></span>
-        <span class="charge" aria-label="Charge 0">0</span>
-      </summary>
-      <div class="tag">Scalar boson</div>
-      <div class="quantities" aria-label="Standard Model properties"><span>Charge <b>0</b></span><span>Spin 0</span><span>Colour singlet</span></div>
-      <p class="conjugate"><strong>Conjugation</strong> The Higgs boson is its own antiparticle.</p>
-      <h3>OPH hypothesis</h3>
-      <p>Once a complex weak doublet settles, three directions change its orientation. The remaining direction changes its magnitude. A quantum of that oscillation would be a neutral spin-zero Higgs boson.</p>
-      <h3>Janus records</h3>
-      <p>Observers measure a scalar sum of signed decisions. It counts incoming reports. Janus has yet to produce a settled doublet with a restoring force or a characteristic oscillation of its magnitude.</p>
-      <h3>Distinguishing test</h3>
-      <p>Look for one spin-zero resonance in several decay channels, including two photons. Check whether the same mode couples to W and Z and to massive fermions in the proportions inferred from independent mass measurements.</p>
-      <nav aria-label="Higgs boson sources">
-        <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/SCALAR.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Scalar detector <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1660-L1711" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Doublet theorem <span aria-hidden="true">↗</span></a>
-        <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-  </section>
+<div class="guide">
+  <div class="legend"><span><i class="pass"></i>Passed</span><span><i class="control"></i>Indirect</span><span><i class="pending"></i>Open</span></div>
+  <div><a href="#experiments">Latest tests</a><a href="#scoring">Scoring</a></div>
 </div>
+<details class="context" id="scoring"><summary>How the five tests are scored</summary>
+  <p>Each row scores the Janus evidence for one proposed identity. A point requires an independent observer comparison or a proved implication with every premise met on that same candidate. Repeated runs of one design count once.</p>
+  <ol class="rules">
+    <li><strong>Source</strong> A settled source has the proposed charge or field signature.</li>
+    <li><strong>Receiver</strong> A second observer matches the arrival of that signature.</li>
+    <li><strong>Response</strong> A calibrated intervention distinguishes it from the background.</li>
+    <li><strong>Spin or field</strong> Rotation, exchange, polarization or colour separates alternatives.</li>
+    <li><strong>Species</strong> A measured mass, reaction or flavour distinguishes this particle.</li>
+  </ol>
+  <p>Amber marks a related check of the detector or an alternative explanation. It earns no point. A score of 0/5 means no qualifying evidence yet. It gives no probability of existence. Charges and spins in the table are Standard Model targets.</p>
+  <p>Each neutrino and antineutrino row names a production and detection channel. This leaves open whether neutrinos are their own antiparticles. The gluon row covers all eight colour directions.</p>
+  <a href="https://github.com/muellerberndt/large-defect-collider/blob/c2ec44e3b7541daf3ffd352b8e992586b4cbe300/science/electric_catalogue/RANKING.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Collider checklist <span aria-hidden="true">↗</span></a>
+  <a href="data/candidates.json" download>Candidate data ↓</a>
+</details>
+<details class="context" id="experiments"><summary>Latest tests on Janus records</summary>
+  <div class="columns">
+    <article><h3>3 of 189 keep their signs</h3>
+      <p>Three single-core stretches keep their winding using only new reports under both filters. Each filtered reconstruction has a boundary crossing. The signs alone leave continuity open.</p>
+      <a href="./?level=2&amp;seed=20261224&amp;v=16&amp;mode=wind&amp;loop=86">L2 · loop 86</a>
+      <a href="./?level=3&amp;seed=881&amp;v=8&amp;mode=wind&amp;loop=55">L3 · 55</a>
+      <a href="./?level=3&amp;seed=20261224&amp;v=7&amp;mode=wind&amp;loop=87">L3 · 87</a>
+    </article>
+    <article><h3>0 of 45 probe replies change</h3>
+      <p>In 12 controlled runs on L0, reversing the source winding changed 60 of 90 books per schedule. Relayed reports explain every change. Varying probe 5’s own input changed all three of its replies.</p>
+      <a href="data/probe-control.json" download>Prepared controls ↓</a>
+    </article>
+    <article><h3>Charge and colour</h3>
+      <p>No common linear charge rule on the two central sums fits the three Level 202 links. Across 384 small-sphere readings, the quadratic and cubic tests have no shared zero on 7,500 triangles with affine interpolation.</p>
+      <a href="./#regions">Level 202 regions</a>
+      <a href="data/candidate-tests.json" download>Record tests ↓</a>
+    </article>
+  </div>
+  <a href="https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Proofs and reproduction <span aria-hidden="true">↗</span></a>
+</details>
+<table id="particles" aria-label="Janus evidence for Standard Model candidates">
+  <thead><tr><th scope="col">Particle</th><th scope="col">Q/e</th><th scope="col">OPH hypothesis</th><th scope="col">Next measurement</th><th scope="col">Score</th></tr></thead>
+<!-- BEGIN candidate_table.py -->
+<tbody class="lepton" data-family="Charged leptons"><tr class="family"><th scope="rowgroup" colspan="5">Charged leptons</th></tr>
+<tr class="particle" id="electron">
+<th scope="row"><a class="inspect" href="#electron" aria-controls="tests-electron"><span class="glyph" aria-hidden="true">e⁻</span><span>Electron</span></a></th>
+<td class="charge">−1</td>
+<td class="proposal">Stable charged spin-½ defect</td>
+<td class="next">Reverse the field and track −1 charge</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="control" title="Response · Indirect"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-electron"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation I</div>
+<p class="quantum">Q/e = −1 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>In OPH’s proposed weak pair the lower member has no colour and carries one negative unit of charge. If a moving Janus defect kept that response, the lightest stable mode with spin ½ would be the electron lead.</p>
+<h3>Janus records</h3><p>L3 loop 420 connects four readings. L2 loop 86 has a single negative core in two seeds under the same interpolation. Neither sign establishes charge or spin.</p>
+<p class="partner">Conjugate · <a href="#positron">Positron</a></p>
+<nav aria-label="Electron sources"><a href="./?level=3&amp;seed=321&amp;v=7&amp;mode=wind">Loop 420</a> <a href="./?level=2&amp;seed=881&amp;v=16&amp;mode=wind&amp;loop=86">Loop 86</a> <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Charge and spin <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Electron evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Isolate a persistent colourless source with calibrated charge −1.<small><a href="./?level=2&amp;seed=20261224&amp;v=16&amp;mode=wind&amp;loop=86">Single cores</a> · 189 of 371 protected stretches have one simple core at every reading under the tested fillings.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Follow the same negative unit to a second observer and balance both records.<small><a href="#experiments">New arrivals</a> · Three stretches keep their sign under both arrival filters. Boundary crossings prevent a continuity certificate in all six filtered cases.</small></div></li>
+<li><div>Response<span class="control">Indirect</span></div><div>Reverse the probe field. Check opposite deflection and a blank with no deflection.<small><a href="#experiments">Source reversal</a> · Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.</small></div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Compare interference with and without exchange of two identical particles. Test for a relative minus sign.<small><a href="https://github.com/muellerberndt/universes/blob/main/CHARGE.md#the-half-angle-sign-on-a-surface" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Axis reversal <span aria-hidden="true">↗</span></a> · A classical ellipse also reverses its axis after one circuit. An exchange phase remains unmeasured.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Resolve the lightest charged lepton mass in recoil and predict the electron energy in pair production.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="positron">
+<th scope="row"><a class="inspect" href="#positron" aria-controls="tests-positron"><span class="glyph" aria-hidden="true">e⁺</span><span>Positron</span></a></th>
+<td class="charge">+1</td>
+<td class="proposal">Stable positive spin-½ defect</td>
+<td class="next">Reverse the field and track +1 charge</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="control" title="Response · Indirect"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-positron"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation I</div>
+<p class="quantum">Q/e = +1 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The conjugate mode would have the electron mass and the opposite electric response. Both signs need a separate calibration against a blank.</p>
+<h3>Janus records</h3><p>Loop 420 has negative winding, and the L8 example has positive winding. The apparent sign can reverse while the same central pulses arrive. A positron needs a measured positive charge.</p>
+<p class="partner">Conjugate · <a href="#electron">Electron</a></p>
+<nav aria-label="Positron sources"><a href="./?level=3&amp;seed=321&amp;v=7&amp;mode=wind">Loop 420</a> <a href="./?level=2&amp;seed=881&amp;v=16&amp;mode=wind&amp;loop=86">Loop 86</a> <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Charge and spin <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Positron evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Isolate a persistent colourless source with calibrated charge +1.<small><a href="./?level=2&amp;seed=20261224&amp;v=16&amp;mode=wind&amp;loop=86">Single cores</a> · 189 of 371 protected stretches have one simple core at every reading under the tested fillings.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Follow the same positive unit to a second observer and balance both records.<small><a href="#experiments">New arrivals</a> · Three stretches keep their sign under both arrival filters. Boundary crossings prevent a continuity certificate in all six filtered cases.</small></div></li>
+<li><div>Response<span class="control">Indirect</span></div><div>Reverse the probe field. Check opposite deflection and a blank with no deflection.<small><a href="#experiments">Source reversal</a> · Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.</small></div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Compare interference with and without exchange of two identical particles. Test for a relative minus sign.<small><a href="https://github.com/muellerberndt/universes/blob/main/CHARGE.md#the-half-angle-sign-on-a-surface" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Axis reversal <span aria-hidden="true">↗</span></a> · A classical ellipse also reverses its axis after one circuit. An exchange phase remains unmeasured.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Resolve the lightest charged lepton mass in recoil and predict the positron energy in pair production.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="muon">
+<th scope="row"><a class="inspect" href="#muon" aria-controls="tests-muon"><span class="glyph" aria-hidden="true">μ⁻</span><span>Muon</span></a></th>
+<td class="charge">−1</td>
+<td class="proposal">Heavier mode of the charged defect</td>
+<td class="next">Reconstruct e⁻ + ν̄ₑ + νμ</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="control" title="Response · Indirect"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-muon"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation II</div>
+<p class="quantum">Q/e = −1 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>A second mode of the same charged lepton pattern could have the electron’s charge and spin but a faster phase rotation at rest. OPH allows different couplings to the same weak doublet. Their strengths remain free.</p>
+<h3>Janus records</h3><p>The L8 winding lasts four readings under both interpolations. A longer record alone gives no rest frequency or lepton family.</p>
+<p class="partner">Conjugate · <a href="#antimuon">Antimuon</a></p>
+<nav aria-label="Muon sources"><a href="./?large=l8#large">L8 records</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Muon evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve a second mode at charge −1 above the electron rest energy.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Match the incoming track to a displaced decay using independent detector clocks.<small><a href="3d.html#early">Linked hits</a> · All 49 distinct links reuse earlier reports. None preserves both projected length and central totals.</small></div></li>
+<li><div>Response<span class="control">Indirect</span></div><div>Compare stopping and through-going tracks at equal momentum. Reject relay delays with a blank.<small><a href="#experiments">Source reversal</a> · Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.</small></div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Measure the dependence of the decay angle on parent polarization. Test the spin-½ distribution.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Close the energy and momentum balance of e⁻ + ν̄ₑ + νμ with two independently tagged neutral flavours.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="antimuon">
+<th scope="row"><a class="inspect" href="#antimuon" aria-controls="tests-antimuon"><span class="glyph" aria-hidden="true">μ⁺</span><span>Antimuon</span></a></th>
+<td class="charge">+1</td>
+<td class="proposal">Heavier positive lepton mode</td>
+<td class="next">Reconstruct e⁺ + νₑ + ν̄μ</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="control" title="Response · Indirect"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-antimuon"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation II</div>
+<p class="quantum">Q/e = +1 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The conjugate mode would have the muon mass and the opposite electric response. Both signs need a separate calibration against a blank.</p>
+<h3>Janus records</h3><p>The L8 winding lasts four readings under both interpolations. A longer record alone gives no rest frequency or lepton family.</p>
+<p class="partner">Conjugate · <a href="#muon">Muon</a></p>
+<nav aria-label="Antimuon sources"><a href="./?large=l8#large">L8 records</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Antimuon evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve a second mode at charge +1 above the electron rest energy.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Match the incoming track to a displaced decay using independent detector clocks.<small><a href="3d.html#early">Linked hits</a> · All 49 distinct links reuse earlier reports. None preserves both projected length and central totals.</small></div></li>
+<li><div>Response<span class="control">Indirect</span></div><div>Compare stopping and through-going tracks at equal momentum. Reject relay delays with a blank.<small><a href="#experiments">Source reversal</a> · Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.</small></div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Measure the dependence of the decay angle on parent polarization. Test the spin-½ distribution.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Close the energy and momentum balance of e⁺ + νₑ + ν̄μ with two independently tagged neutral flavours.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="tau">
+<th scope="row"><a class="inspect" href="#tau" aria-controls="tests-tau"><span class="glyph" aria-hidden="true">τ⁻</span><span>Tau</span></a></th>
+<td class="charge">−1</td>
+<td class="proposal">Third mode with a faster rest phase</td>
+<td class="next">Match τ⁻ masses in two decay channels</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-tau"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation III</div>
+<p class="quantum">Q/e = −1 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>A third charged lepton would require a third distinct rate at the same charge. OPH explores whether an oriented response of the ports could split three modes. A purely real cyclic average gives at most two rates.</p>
+<h3>Janus records</h3><p>Janus provides the three directions used in that proposal. No three lepton masses have been measured. A separate conditional relation between the three masses was motivated by known data.</p>
+<p class="partner">Conjugate · <a href="#antitau">Antitau</a></p>
+<nav aria-label="Tau sources"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1320-L1353" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Two-rate bound <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/docs/FROZEN_PREDICTION_LADDER.md#L96-L109" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Conditional mass test <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Tau evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Find a third colourless charged mode with charge −1 and rest energy above the muon.<small><a href="#framework">Three modes</a> · A real cyclic average has at most two distinct rates in the proposed three-direction construction.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Join the production and decay records using an independently measured flight distance.<small><a href="3d.html#early">Linked hits</a> · All 49 distinct links reuse earlier reports. None preserves both projected length and central totals.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare genuine daughter groups with time-shuffled groups and quantify false matches.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Test spin-½ correlations with the opposite tau channel using the decay angles.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Reconstruct the same parent in a hadronic decay and a decay to e⁻ with the expected two neutral flavours.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="antitau">
+<th scope="row"><a class="inspect" href="#antitau" aria-controls="tests-antitau"><span class="glyph" aria-hidden="true">τ⁺</span><span>Antitau</span></a></th>
+<td class="charge">+1</td>
+<td class="proposal">Third positive lepton mode</td>
+<td class="next">Match τ⁺ masses in two decay channels</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-antitau"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation III</div>
+<p class="quantum">Q/e = +1 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The conjugate mode would have the tau mass and the opposite electric response. Both signs need a separate calibration against a blank.</p>
+<h3>Janus records</h3><p>Janus provides the three directions used in that proposal. No three lepton masses have been measured. A separate conditional relation between the three masses was motivated by known data.</p>
+<p class="partner">Conjugate · <a href="#tau">Tau</a></p>
+<nav aria-label="Antitau sources"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1320-L1353" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Two-rate bound <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/docs/FROZEN_PREDICTION_LADDER.md#L96-L109" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Conditional mass test <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Antitau evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Find a third colourless charged mode with charge +1 and rest energy above the muon.<small><a href="#framework">Three modes</a> · A real cyclic average has at most two distinct rates in the proposed three-direction construction.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Join the production and decay records using an independently measured flight distance.<small><a href="3d.html#early">Linked hits</a> · All 49 distinct links reuse earlier reports. None preserves both projected length and central totals.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare genuine daughter groups with time-shuffled groups and quantify false matches.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Test spin-½ correlations with the opposite tau channel using the decay angles.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Reconstruct the same parent in a hadronic decay and a decay to e⁺ with the expected two neutral flavours.</div></li></ol>
+</div></td></tr>
+</tbody>
+<tbody class="lepton" data-family="Neutrinos"><tr class="family"><th scope="rowgroup" colspan="5">Neutrinos</th></tr>
+<tr class="particle" id="electron-neutrino">
+<th scope="row"><a class="inspect" href="#electron-neutrino" aria-controls="tests-electron-neutrino"><span class="glyph" aria-hidden="true">ν<sub>e</sub></span><span>Electron neutrino</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Neutral weak partner of the electron</td>
+<td class="next">Tag e⁻ production at a second target</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-electron-neutrino"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation I</div>
+<p class="quantum">Q/e = 0 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The upper member of the electron’s weak pair has zero electric charge. In OPH a neutral excitation would earn this flavour label through a reproducible weak conversion to an electron.</p>
+<h3>Janus records</h3><p>A zero of the reconstructed field says nothing about the electric charge of a source. Even a neutral response can come from an unresolved pair of opposite charges.</p>
+<p class="partner">Conjugate · <a href="#electron-antineutrino">Electron antineutrino</a></p>
+<nav aria-label="Electron neutrino sources"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Neutral detector <span aria-hidden="true">↗</span></a> <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Janus charge tests <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Electron neutrino evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Tag neutral production beside e⁺. Check charge and missing momentum at the source.<small><a href="3d.html#early">Cancellation</a> · Both central sums vanish at 3,094 joint quadratic hits. That cancellation leaves electric neutrality and flavour unresolved.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>At a separate target, identify a e⁻ from the neutral channel above threshold.<small><a href="3d.html">Report arrival</a> · The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Resolve smaller distances to rule out an unresolved pair of opposite charges. Reverse the production tag.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Compare polarized target rates with the left-helicity weak prediction in the relativistic limit.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Predict the e⁻ yield and wrong-sign background in a second target material from the first measurement.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="electron-antineutrino">
+<th scope="row"><a class="inspect" href="#electron-antineutrino" aria-controls="tests-electron-antineutrino"><span class="glyph" aria-hidden="true">ν̄<sub>e</sub></span><span>Electron antineutrino</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Neutral channel tagged by e⁺</td>
+<td class="next">Tag e⁺ production at a second target</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-electron-antineutrino"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation I</div>
+<p class="quantum">Q/e = 0 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The conjugate weak response would be tagged by the positive charged lepton in a charged-current detector. This operational label leaves the Majorana question open.</p>
+<h3>Janus records</h3><p>A zero of the reconstructed field says nothing about the electric charge of a source. Even a neutral response can come from an unresolved pair of opposite charges.</p>
+<p class="partner">Conjugate · <a href="#electron-neutrino">Electron neutrino</a></p>
+<nav aria-label="Electron antineutrino sources"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Neutral detector <span aria-hidden="true">↗</span></a> <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Janus charge tests <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Electron antineutrino evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Tag neutral production beside e⁻. Check charge and missing momentum at the source.<small><a href="3d.html#early">Cancellation</a> · Both central sums vanish at 3,094 joint quadratic hits. That cancellation leaves electric neutrality and flavour unresolved.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>At a separate target, identify a e⁺ from the neutral channel above threshold.<small><a href="3d.html">Report arrival</a> · The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Resolve smaller distances to rule out an unresolved pair of opposite charges. Reverse the production tag.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Compare polarized target rates with the right-helicity weak prediction in the relativistic limit.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Predict the e⁺ yield and wrong-sign background in a second target material from the first measurement.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="muon-neutrino">
+<th scope="row"><a class="inspect" href="#muon-neutrino" aria-controls="tests-muon-neutrino"><span class="glyph" aria-hidden="true">ν<sub>μ</sub></span><span>Muon neutrino</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Neutral weak partner of the muon</td>
+<td class="next">Compare νμ yields at two ranges</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-muon-neutrino"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation II</div>
+<p class="quantum">Q/e = 0 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>Observers would label a neutral weak response by its link to a muon. If several propagation modes acquire different phases, the same preparation could give different lepton flavours at different ranges.</p>
+<h3>Janus records</h3><p>Observers can compare delivery order in the curved reconstruction. They still need a measured range, a neutrino energy and a flavour detector to test an oscillation.</p>
+<p class="partner">Conjugate · <a href="#muon-antineutrino">Muon antineutrino</a></p>
+<nav aria-label="Muon neutrino sources"><a href="3d.html">Curved reconstruction</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1347-L1353" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Mixing constraint <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Muon neutrino evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Tag neutral production beside μ⁺. Check charge and missing momentum at the source.<small><a href="3d.html#early">Cancellation</a> · Both central sums vanish at 3,094 joint quadratic hits. That cancellation leaves electric neutrality and flavour unresolved.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>At a separate target, identify a μ⁻ from the neutral channel above threshold.<small><a href="3d.html">Report arrival</a> · The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare near and far detectors at equal energy. Repeat with the source off.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Compare polarized target rates with the left-helicity weak prediction in the relativistic limit.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Predict the μ⁻ deficit and electron-flavour appearance at another calibrated distance.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="muon-antineutrino">
+<th scope="row"><a class="inspect" href="#muon-antineutrino" aria-controls="tests-muon-antineutrino"><span class="glyph" aria-hidden="true">ν̄<sub>μ</sub></span><span>Muon antineutrino</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Neutral channel tagged by μ⁺</td>
+<td class="next">Compare ν̄μ yields at two ranges</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-muon-antineutrino"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation II</div>
+<p class="quantum">Q/e = 0 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The conjugate weak response would be tagged by the positive charged lepton in a charged-current detector. This operational label leaves the Majorana question open.</p>
+<h3>Janus records</h3><p>Observers can compare delivery order in the curved reconstruction. They still need a measured range, a neutrino energy and a flavour detector to test an oscillation.</p>
+<p class="partner">Conjugate · <a href="#muon-neutrino">Muon neutrino</a></p>
+<nav aria-label="Muon antineutrino sources"><a href="3d.html">Curved reconstruction</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1347-L1353" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Mixing constraint <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Muon antineutrino evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Tag neutral production beside μ⁻. Check charge and missing momentum at the source.<small><a href="3d.html#early">Cancellation</a> · Both central sums vanish at 3,094 joint quadratic hits. That cancellation leaves electric neutrality and flavour unresolved.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>At a separate target, identify a μ⁺ from the neutral channel above threshold.<small><a href="3d.html">Report arrival</a> · The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare near and far detectors at equal energy. Repeat with the source off.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Compare polarized target rates with the right-helicity weak prediction in the relativistic limit.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Predict the μ⁺ deficit and electron-flavour appearance at another calibrated distance.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="tau-neutrino">
+<th scope="row"><a class="inspect" href="#tau-neutrino" aria-controls="tests-tau-neutrino"><span class="glyph" aria-hidden="true">ν<sub>τ</sub></span><span>Tau neutrino</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Neutral weak partner of the tau</td>
+<td class="next">Detect τ⁻ above threshold</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-tau-neutrino"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation III</div>
+<p class="quantum">Q/e = 0 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The third neutral weak channel would be the one that produces a tau. For mixed propagation, a tau tag could appear downstream of a source initially tagged by a different lepton.</p>
+<h3>Janus records</h3><p>The records include no calibrated source of muon neutrinos and no daughter tau. In the OPH detector calculation, missing arrivals and a weakly invisible component can produce identical counts.</p>
+<p class="partner">Conjugate · <a href="#tau-antineutrino">Tau antineutrino</a></p>
+<nav aria-label="Tau neutrino sources"><a href="3d.html">Delivery histories</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Neutral detector <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Tau neutrino evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Tag neutral production beside τ⁺. Check charge and missing momentum at the source.<small><a href="3d.html#early">Cancellation</a> · Both central sums vanish at 3,094 joint quadratic hits. That cancellation leaves electric neutrality and flavour unresolved.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>At a separate target, identify a τ⁻ from the neutral channel above threshold.<small><a href="3d.html">Report arrival</a> · The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare tau tags above and below production threshold and use a near detector to measure false tags.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Compare polarized target rates with the left-helicity weak prediction in the relativistic limit.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Reconstruct τ⁻ daughters in a muon-flavour beam at held-out range and test the opposite-sign background.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="tau-antineutrino">
+<th scope="row"><a class="inspect" href="#tau-antineutrino" aria-controls="tests-tau-antineutrino"><span class="glyph" aria-hidden="true">ν̄<sub>τ</sub></span><span>Tau antineutrino</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Neutral channel tagged by τ⁺</td>
+<td class="next">Detect τ⁺ above threshold</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-tau-antineutrino"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Lepton · Generation III</div>
+<p class="quantum">Q/e = 0 · Spin ½ · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The conjugate weak response would be tagged by the positive charged lepton in a charged-current detector. This operational label leaves the Majorana question open.</p>
+<h3>Janus records</h3><p>The records include no calibrated source of muon neutrinos and no daughter tau. In the OPH detector calculation, missing arrivals and a weakly invisible component can produce identical counts.</p>
+<p class="partner">Conjugate · <a href="#tau-neutrino">Tau neutrino</a></p>
+<nav aria-label="Tau antineutrino sources"><a href="3d.html">Delivery histories</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Neutral detector <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-leptons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Tau antineutrino evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Tag neutral production beside τ⁻. Check charge and missing momentum at the source.<small><a href="3d.html#early">Cancellation</a> · Both central sums vanish at 3,094 joint quadratic hits. That cancellation leaves electric neutrality and flavour unresolved.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>At a separate target, identify a τ⁺ from the neutral channel above threshold.<small><a href="3d.html">Report arrival</a> · The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare tau tags above and below production threshold and use a near detector to measure false tags.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Compare polarized target rates with the right-helicity weak prediction in the relativistic limit.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Reconstruct τ⁺ daughters in a muon-flavour beam at held-out range and test the opposite-sign background.</div></li></ol>
+</div></td></tr>
+</tbody>
+<tbody class="quark" data-family="Up-type quarks"><tr class="family"><th scope="rowgroup" colspan="5">Up-type quarks</th></tr>
+<tr class="particle" id="up">
+<th scope="row"><a class="inspect" href="#up" aria-controls="tests-up"><span class="glyph" aria-hidden="true">u</span><span>Up quark</span></a></th>
+<td class="charge">+⅔</td>
+<td class="proposal">Anticolour pair + upper weak level</td>
+<td class="next">Resolve +⅔ in two composites</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-up"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation I</div>
+<p class="quantum">Q/e = +⅔ · Spin ½ · Colour triplet</p>
+<h3>OPH hypothesis</h3><p>Combining two anticolour levels in the five-level model gives a colour triplet. The pair describes how the response transforms under colour rotations. The upper weak choice adds zero charge, leaving +⅔. The lightest such response inside a colour-neutral composite is the up-quark hypothesis.</p>
+<h3>Janus records</h3><p>An eight-dimensional command comparison vanishes at L3 home 411 for one reading. This tests the colour apparatus. The proposed matter response would transform as a triplet.</p>
+<p class="partner">Conjugate · <a href="#anti-up">Up antiquark</a></p>
+<nav aria-label="Up quark sources"><a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Eight-direction test <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1401-L1428" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Five levels <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Up quark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the +⅔ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Infer the same up quark from independent scattering on a neutron and a proton.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Change momentum transfer. Check whether the same constituent charges predict the second distribution.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Predict the proton charge from two up quarks and one down quark. Test the neutron separately.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="anti-up">
+<th scope="row"><a class="inspect" href="#anti-up" aria-controls="tests-anti-up"><span class="glyph" aria-hidden="true">ū</span><span>Up antiquark</span></a></th>
+<td class="charge">−⅔</td>
+<td class="proposal">Conjugate up mode · colour antitriplet</td>
+<td class="next">Resolve −⅔ in two composites</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-anti-up"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation I</div>
+<p class="quantum">Q/e = −⅔ · Spin ½ · Colour antitriplet</p>
+<h3>OPH hypothesis</h3><p>The conjugate of the proposed up response would transform as a colour antitriplet and carry charge −⅔. A detector must resolve it inside a colour-neutral event.</p>
+<h3>Janus records</h3><p>The colour detector has an isolated zero on L3. That reading cannot separate a colour triplet from its conjugate.</p>
+<p class="partner">Conjugate · <a href="#up">Up quark</a></p>
+<nav aria-label="Up antiquark sources"><a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Eight-direction test <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1401-L1428" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Five levels <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Up antiquark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the −⅔ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Infer the same up antiquark from independent scattering on a antineutron and a antiproton.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Change momentum transfer. Check whether the same constituent charges predict the second distribution.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Predict the antiproton charge from two up antiquarks and one down antiquark. Test the antineutron separately.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="charm">
+<th scope="row"><a class="inspect" href="#charm" aria-controls="tests-charm"><span class="glyph" aria-hidden="true">c</span><span>Charm quark</span></a></th>
+<td class="charge">+⅔</td>
+<td class="proposal">Second mode of the up pattern</td>
+<td class="next">Compare strange and down daughters</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-charm"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation II</div>
+<p class="quantum">Q/e = +⅔ · Spin ½ · Colour triplet</p>
+<h3>OPH hypothesis</h3><p>A second up-type mode could couple more strongly to the settled doublet and leave a higher rest energy. Its weak transitions should connect it predominantly to the strange channel.</p>
+<h3>Janus records</h3><p>The port algebra allows colour comparisons. Observers have yet to distinguish even one moving colour triplet. A second up-type mode would require a second energy at the same charge and spin.</p>
+<p class="partner">Conjugate · <a href="#anti-charm">Charm antiquark</a></p>
+<nav aria-label="Charm quark sources"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Apparatus and matter <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Charm quark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the +⅔ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Tag a displaced weak decay of a hadron containing a charm quark. Match its charge at production and decay.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare genuine charm pairs with mixed events and sidebands at the same energy.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Match open charm and hidden charm with one mass convention. Predict the ratio of strange to down daughter rates.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="anti-charm">
+<th scope="row"><a class="inspect" href="#anti-charm" aria-controls="tests-anti-charm"><span class="glyph" aria-hidden="true">c̄</span><span>Charm antiquark</span></a></th>
+<td class="charge">−⅔</td>
+<td class="proposal">Conjugate charm mode · colour antitriplet</td>
+<td class="next">Compare antistrange and antidown yields</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-anti-charm"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation II</div>
+<p class="quantum">Q/e = −⅔ · Spin ½ · Colour antitriplet</p>
+<h3>OPH hypothesis</h3><p>The conjugate of the proposed charm response would transform as a colour antitriplet and carry charge −⅔. A detector must resolve it inside a colour-neutral event.</p>
+<h3>Janus records</h3><p>The port algebra allows colour comparisons. Observers have yet to distinguish even one moving colour triplet. A second up-type mode would require a second energy at the same charge and spin.</p>
+<p class="partner">Conjugate · <a href="#charm">Charm quark</a></p>
+<nav aria-label="Charm antiquark sources"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Apparatus and matter <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Charm antiquark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the −⅔ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Tag a displaced weak decay of a hadron containing a charm antiquark. Match its charge at production and decay.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare genuine charm pairs with mixed events and sidebands at the same energy.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Match open charm and hidden charm with one mass convention. Predict the ratio of strange to down daughter rates.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="top">
+<th scope="row"><a class="inspect" href="#top" aria-controls="tests-top"><span class="glyph" aria-hidden="true">t</span><span>Top quark</span></a></th>
+<td class="charge">+⅔</td>
+<td class="proposal">Short-lived third up-type mode</td>
+<td class="next">Reconstruct a W⁺ + b resonance</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-top"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation III</div>
+<p class="quantum">Q/e = +⅔ · Spin ½ · Colour triplet</p>
+<h3>OPH hypothesis</h3><p>The heaviest up-type mode might decay before forming a bound hadron. A repeatable resonance in correlated daughter records could identify it even without a long-lived track.</p>
+<h3>Janus records</h3><p>The small-sphere zeros disappear by v6. The larger reconstruction gives 49 distinct links to v6. No event has a measured decay time or identified products.</p>
+<p class="partner">Conjugate · <a href="#anti-top">Top antiquark</a></p>
+<nav aria-label="Top quark sources"><a href="3d.html#early">Early links</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1368-L1374" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Mass and clocks <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Top quark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve a short-lived parent with charge +⅔ from the daughter momentum and charge balance.<small><a href="3d.html#early">Linked hits</a> · All 49 distinct links reuse earlier reports. None preserves both projected length and central totals.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Match the W⁺ + b products to one production event in separate detectors.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Mix daughters across events. Require the resonance to disappear and recover it in the conjugate channel.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test the spin correlations of the top quark pair and colour transfer into the bottom channel.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Recover a common mass peak in independent leptonic and hadronic W decays from W⁺ + b.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="anti-top">
+<th scope="row"><a class="inspect" href="#anti-top" aria-controls="tests-anti-top"><span class="glyph" aria-hidden="true">t̄</span><span>Top antiquark</span></a></th>
+<td class="charge">−⅔</td>
+<td class="proposal">Conjugate top mode · colour antitriplet</td>
+<td class="next">Reconstruct a W⁻ + b̄ resonance</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-anti-top"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation III</div>
+<p class="quantum">Q/e = −⅔ · Spin ½ · Colour antitriplet</p>
+<h3>OPH hypothesis</h3><p>The conjugate of the proposed top response would transform as a colour antitriplet and carry charge −⅔. A detector must resolve it inside a colour-neutral event.</p>
+<h3>Janus records</h3><p>The small-sphere zeros disappear by v6. The larger reconstruction gives 49 distinct links to v6. No event has a measured decay time or identified products.</p>
+<p class="partner">Conjugate · <a href="#top">Top quark</a></p>
+<nav aria-label="Top antiquark sources"><a href="3d.html#early">Early links</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1368-L1374" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Mass and clocks <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Top antiquark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve a short-lived parent with charge −⅔ from the daughter momentum and charge balance.<small><a href="3d.html#early">Linked hits</a> · All 49 distinct links reuse earlier reports. None preserves both projected length and central totals.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Match the W⁻ + b̄ products to one production event in separate detectors.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Mix daughters across events. Require the resonance to disappear and recover it in the conjugate channel.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test the spin correlations of the top antiquark pair and colour transfer into the bottom channel.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Recover a common mass peak in independent leptonic and hadronic W decays from W⁻ + b̄.</div></li></ol>
+</div></td></tr>
+</tbody>
+<tbody class="quark" data-family="Down-type quarks"><tr class="family"><th scope="rowgroup" colspan="5">Down-type quarks</th></tr>
+<tr class="particle" id="down">
+<th scope="row"><a class="inspect" href="#down" aria-controls="tests-down"><span class="glyph" aria-hidden="true">d</span><span>Down quark</span></a></th>
+<td class="charge">−⅓</td>
+<td class="proposal">Anticolour pair + lower weak level</td>
+<td class="next">Balance neutron decay</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-down"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation I</div>
+<p class="quantum">Q/e = −⅓ · Spin ½ · Colour triplet</p>
+<h3>OPH hypothesis</h3><p>The lower weak choice subtracts one unit from the same +⅔ colour triplet, leaving −⅓. Weak conversion to the upper choice could explain why a neutral neutron can yield a charged proton.</p>
+<h3>Janus records</h3><p>On L4, the two winding signals have separate cores. At four other receivers the three tests vanish together, but port symmetry forces the cubic zero. No colour charge follows.</p>
+<p class="partner">Conjugate · <a href="#anti-down">Down antiquark</a></p>
+<nav aria-label="Down quark sources"><a href="./?large=both#large">L4 records</a> <a href="3d.html#early">Four zeros</a> <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Coincidence test <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Down quark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the −⅓ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Infer the same down quark from independent scattering on a neutron and a proton.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Change momentum transfer. Check whether the same constituent charges predict the second distribution.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Check the down-to-up conversion in a neutron decay to a proton, e⁻ and ν̄ₑ. Test the reflected decay angles.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="anti-down">
+<th scope="row"><a class="inspect" href="#anti-down" aria-controls="tests-anti-down"><span class="glyph" aria-hidden="true">d̄</span><span>Down antiquark</span></a></th>
+<td class="charge">+⅓</td>
+<td class="proposal">Conjugate down mode · colour antitriplet</td>
+<td class="next">Balance antineutron decay</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-anti-down"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation I</div>
+<p class="quantum">Q/e = +⅓ · Spin ½ · Colour antitriplet</p>
+<h3>OPH hypothesis</h3><p>The conjugate of the proposed down response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.</p>
+<h3>Janus records</h3><p>On L4, the two winding signals have separate cores. At four other receivers the three tests vanish together, but port symmetry forces the cubic zero. No colour charge follows.</p>
+<p class="partner">Conjugate · <a href="#down">Down quark</a></p>
+<nav aria-label="Down antiquark sources"><a href="./?large=both#large">L4 records</a> <a href="3d.html#early">Four zeros</a> <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Coincidence test <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Down antiquark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the +⅓ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Infer the same down antiquark from independent scattering on a antineutron and a antiproton.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Change momentum transfer. Check whether the same constituent charges predict the second distribution.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Check the anti-down to anti-up change in antineutron decay to an antiproton, e⁺ and νₑ. Test the reflected decay angles.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="strange">
+<th scope="row"><a class="inspect" href="#strange" aria-controls="tests-strange"><span class="glyph" aria-hidden="true">s</span><span>Strange quark</span></a></th>
+<td class="charge">−⅓</td>
+<td class="proposal">Second mode of the down pattern</td>
+<td class="next">Match kaon and hyperon decays</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-strange"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation II</div>
+<p class="quantum">Q/e = −⅓ · Spin ½ · Colour triplet</p>
+<h3>OPH hypothesis</h3><p>A second down-type mode could share the down quark’s colour and charge yet have a larger mass. The mismatch between the up-type and down-type mass bases would let weak interactions change flavour.</p>
+<h3>Janus records</h3><p>Janus has yet to distinguish two down-type modes. Two windings of opposite sign can arise from the same central pulse history, so those signs cannot supply a strange–antistrange tag.</p>
+<p class="partner">Conjugate · <a href="#anti-strange">Strange antiquark</a></p>
+<nav aria-label="Strange quark sources"><a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Sign control <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Strange quark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the −⅓ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Follow a hadron containing a strange quark alongside the opposite strangeness in another hadron.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare pair production under strong interactions with weak decays that change strangeness.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Use the kaon tag to predict the strangeness of independently identified hyperon decays.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="anti-strange">
+<th scope="row"><a class="inspect" href="#anti-strange" aria-controls="tests-anti-strange"><span class="glyph" aria-hidden="true">s̄</span><span>Strange antiquark</span></a></th>
+<td class="charge">+⅓</td>
+<td class="proposal">Conjugate strange mode · colour antitriplet</td>
+<td class="next">Compare antikaon and antihyperon decays</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-anti-strange"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation II</div>
+<p class="quantum">Q/e = +⅓ · Spin ½ · Colour antitriplet</p>
+<h3>OPH hypothesis</h3><p>The conjugate of the proposed strange response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.</p>
+<h3>Janus records</h3><p>Janus has yet to distinguish two down-type modes. Two windings of opposite sign can arise from the same central pulse history, so those signs cannot supply a strange–antistrange tag.</p>
+<p class="partner">Conjugate · <a href="#strange">Strange quark</a></p>
+<nav aria-label="Strange antiquark sources"><a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Sign control <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Strange antiquark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the +⅓ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Follow a hadron containing a strange antiquark alongside the opposite strangeness in another hadron.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare pair production under strong interactions with weak decays that change strangeness.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Use the kaon tag to predict the strangeness of independently identified hyperon decays.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="bottom">
+<th scope="row"><a class="inspect" href="#bottom" aria-controls="tests-bottom"><span class="glyph" aria-hidden="true">b</span><span>Bottom quark</span></a></th>
+<td class="charge">−⅓</td>
+<td class="proposal">Third mode of the down pattern</td>
+<td class="next">Tag displaced charm and ℓ⁻</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-bottom"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation III</div>
+<p class="quantum">Q/e = −⅓ · Spin ½ · Colour triplet</p>
+<h3>OPH hypothesis</h3><p>The third down-type response would couple to the same weak field as the lighter modes. Observers could infer it from the repeated formation and decay of heavy colour-neutral composites.</p>
+<h3>Janus records</h3><p>The longest fixed scalar peak lasts ten readings. Exact one-version delivery delays account for it. The survey has no independent decay clock or heavy-flavour tag.</p>
+<p class="partner">Conjugate · <a href="#anti-bottom">Bottom antiquark</a></p>
+<nav aria-label="Bottom quark sources"><a href="./?large=l9#large">Delivery control</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Bottom quark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the −⅓ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Resolve the production point and two successive decay vertices with independent clocks and ranges.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare reconstructed decay lengths with a prompt background at the same boost.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour triplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Identify charm, a negative lepton and an antineutrino. Check the conjugate rate after accounting for mixing.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="anti-bottom">
+<th scope="row"><a class="inspect" href="#anti-bottom" aria-controls="tests-anti-bottom"><span class="glyph" aria-hidden="true">b̄</span><span>Bottom antiquark</span></a></th>
+<td class="charge">+⅓</td>
+<td class="proposal">Conjugate bottom mode · colour antitriplet</td>
+<td class="next">Tag displaced anticharm and ℓ⁺</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-anti-bottom"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Quark · Generation III</div>
+<p class="quantum">Q/e = +⅓ · Spin ½ · Colour antitriplet</p>
+<h3>OPH hypothesis</h3><p>The conjugate of the proposed bottom response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.</p>
+<h3>Janus records</h3><p>The longest fixed scalar peak lasts ten readings. Exact one-version delivery delays account for it. The survey has no independent decay clock or heavy-flavour tag.</p>
+<p class="partner">Conjugate · <a href="#bottom">Bottom quark</a></p>
+<nav aria-label="Bottom antiquark sources"><a href="./?large=l9#large">Delivery control</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Family couplings <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Bottom antiquark evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Resolve the +⅓ constituent response inside a colour-neutral system.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Resolve the production point and two successive decay vertices with independent clocks and ranges.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Compare reconstructed decay lengths with a prompt background at the same boost.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test spin-½ scattering and the colour antitriplet response against a colour-singlet alternative.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Identify anticharm, a positive lepton and a neutrino. Check the conjugate rate after accounting for mixing.</div></li></ol>
+</div></td></tr>
+</tbody>
+<tbody class="gauge" data-family="Gauge bosons"><tr class="family"><th scope="rowgroup" colspan="5">Gauge bosons</th></tr>
+<tr class="particle" id="photon">
+<th scope="row"><a class="inspect" href="#photon" aria-controls="tests-photon"><span class="glyph" aria-hidden="true">γ</span><span>Photon</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Transverse wave in the unbroken U(1)</td>
+<td class="next">Resolve two transverse polarizations</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="pending" title="Source · Open"></i><i class="control" title="Receiver · Indirect"></i><i class="control" title="Response · Indirect"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-photon"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Gauge boson</div>
+<p class="quantum">Q/e = 0 · Spin 1 · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>If a weak doublet settles, the combination Q = T₃ + Y leaves it unchanged. A freely propagating quantum of that unbroken electromagnetic field could be the photon. The common port signal alone cannot select Q.</p>
+<h3>Janus records</h3><p>Observers can predict when signed reports arrive. The measured scalar front has a hexagonal shape in the screen limit. No transverse electromagnetic wave has been identified.</p>
+<p class="partner">The photon is its own antiparticle.</p>
+<nav aria-label="Photon sources"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/FIELDS.md#continuum-limit" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Arrival field <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1355-L1366" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Light test <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Photon evidence tests"><li><div>Source<span class="pending">Open</span></div><div>Vary a calibrated charge and detect an outgoing electromagnetic signal at the source.</div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Match emission to energy deposited at another observer using an independent light clock.<small><a href="3d.html">Report arrival</a> · The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.</small></div></li>
+<li><div>Response<span class="control">Indirect</span></div><div>Reverse or remove the charge. Separate the predicted field change from the arrival of copied reports.<small><a href="#experiments">Source reversal</a> · Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.</small></div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Resolve two transverse polarizations and reject a longitudinal scalar signal.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Test massless dispersion at several frequencies and discrete energy transfer proportional to frequency.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="gluon">
+<th scope="row"><a class="inspect" href="#gluon" aria-controls="tests-gluon"><span class="glyph" aria-hidden="true">g</span><span>Gluon</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Quantum of colour transport</td>
+<td class="next">Reverse the order of colour transport</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="pending" title="Response · Open"></i><i class="control" title="Spin or field · Indirect"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-gluon"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Gauge boson</div>
+<p class="quantum">Q/e = 0 · Spin 1 · Colour octet</p>
+<h3>OPH hypothesis</h3><p>An excitation of the field that transports colour between observers could be a gluon. One field has eight components, g₁, g₂, g₃, g₄, g₅, g₆, g₇ and g₈. Their names depend on the colour basis.</p>
+<h3>Janus records</h3><p>The port response has eight colour directions. A zero in this sector at home 411 disappears by v6. Counting apparatus directions alone cannot establish radiation.</p>
+<p class="partner">Conjugation stays within the same colour octet.</p>
+<nav aria-label="Gluon sources"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1235-L1267" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Loop prediction <span aria-hidden="true">↗</span></a> <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Colour detector <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Gluon evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Establish a source of colour radiation within a colour-neutral system.<small><a href="https://github.com/muellerberndt/universes/blob/main/CHARGE.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Eight directions <span aria-hidden="true">↗</span></a> · The eight-dimensional detector gives one isolated zero in the small spheres. It measures no matter representation.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Match energy and colour flow at a second detector inside the same system.</div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Interchange two colour transports and compare with commuting paths and a blank.</div></li>
+<li><div>Spin or field<span class="control">Indirect</span></div><div>Test a transverse spin-one octet against scalar radiation and a colour singlet.<small><a href="#experiments">Joint cores</a> · No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.</small></div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Predict an independent three-jet radiation pattern. In the quiet Gaussian limit also test the OPH colour correlation ratio of eight.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="w-plus">
+<th scope="row"><a class="inspect" href="#w-plus" aria-controls="tests-w-plus"><span class="glyph" aria-hidden="true">W⁺</span><span>W⁺ boson</span></a></th>
+<td class="charge">+1</td>
+<td class="proposal">Weak mode carrying positive charge</td>
+<td class="next">Balance e⁺ + νₑ against the source</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="control" title="Response · Indirect"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-w-plus"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Gauge boson</div>
+<p class="quantum">Q/e = +1 · Spin 1 · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>Two of the weak directions combine into a mode that raises electric charge by one unit when absorbed. A settled weak doublet would give this mode a mass. Its emitted quantum carries positive charge.</p>
+<h3>Janus records</h3><p>The three weak command directions can be compared. A positive winding, including the one at L8, has no demonstrated link to the transfer of a positive unit of charge.</p>
+<p class="partner">Conjugate · <a href="#w-minus">W⁻ boson</a></p>
+<nav aria-label="W⁺ boson sources"><a href="./?large=l8#large">L8 control</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Electroweak proof <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="W⁺ boson evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Measure a one-unit loss of electric charge at emission.<small><a href="./?level=2&amp;seed=20261224&amp;v=16&amp;mode=wind&amp;loop=86">Single cores</a> · 189 of 371 protected stretches have one simple core at every reading under the tested fillings.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Measure the opposite change at absorption. Match the transfer to the source event.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Response<span class="control">Indirect</span></div><div>Reverse the source and test the opposite sign with an uncharged control.<small><a href="#experiments">Source reversal</a> · Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.</small></div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Test the spin-one angular distribution and handedness of the W⁺ decay.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Reconstruct e⁺ + νₑ and compare its parent mass with the muon channel and the opposite W sign.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="w-minus">
+<th scope="row"><a class="inspect" href="#w-minus" aria-controls="tests-w-minus"><span class="glyph" aria-hidden="true">W⁻</span><span>W⁻ boson</span></a></th>
+<td class="charge">−1</td>
+<td class="proposal">Weak mode carrying negative charge</td>
+<td class="next">Balance e⁻ + ν̄ₑ against the source</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="control" title="Response · Indirect"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-w-minus"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Gauge boson</div>
+<p class="quantum">Q/e = −1 · Spin 1 · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The conjugate combination of weak directions lowers electric charge by one unit when absorbed. It could link a change of weak partner at a source to the opposite charge change at a receiver.</p>
+<h3>Janus records</h3><p>At Level 202, observer 0 gets two negative windings from interpolated commands and only one from the interpolated field. Neither measures electric charge transfer.</p>
+<p class="partner">Conjugate · <a href="#w-plus">W⁺ boson</a></p>
+<nav aria-label="W⁻ boson sources"><a href="./?large=negative#large">Level 202 control</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Electroweak proof <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="W⁻ boson evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Measure a one-unit gain of electric charge at emission.<small><a href="./?large=negative#large">Interpolation</a> · Changing the spatial interpolation removes the second negative winding at Level 202 v93.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Measure the opposite change at absorption. Match the transfer to the source event.<small><a href="#experiments">Central sums</a> · No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.</small></div></li>
+<li><div>Response<span class="control">Indirect</span></div><div>Reverse the source and test the opposite sign with an uncharged control.<small><a href="#experiments">Source reversal</a> · Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.</small></div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Test the spin-one angular distribution and handedness of the W⁻ decay.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Reconstruct e⁻ + ν̄ₑ and compare its parent mass with the muon channel and the opposite W sign.</div></li></ol>
+</div></td></tr>
+<tr class="particle" id="z-boson">
+<th scope="row"><a class="inspect" href="#z-boson" aria-controls="tests-z-boson"><span class="glyph" aria-hidden="true">Z⁰</span><span>Z boson</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Massive neutral weak mode</td>
+<td class="next">Match electron and muon pair peaks</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="control" title="Receiver · Indirect"></i><i class="pending" title="Response · Open"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-z-boson"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Gauge boson</div>
+<p class="quantum">Q/e = 0 · Spin 1 · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>The neutral combination orthogonal to the photon direction changes the settled weak doublet. With the assumed field dynamics, observers would infer a massive neutral carrier from its resonant response.</p>
+<h3>Janus records</h3><p>The rank-three detector finds eight isolated hits in the small spheres. These give no neutral-current resonance. No measured weak mixing angle separates a Z response from a photon response.</p>
+<p class="partner">The Z boson is its own antiparticle.</p>
+<nav aria-label="Z boson sources"><a href="3d.html">Sampled hits</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Electroweak proof <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Z boson evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Measure a neutral weak current with no net charge transfer.<small><a href="3d.html#early">Cancellation</a> · Both central sums vanish at 3,094 joint quadratic hits. That cancellation leaves electric neutrality and flavour unresolved.</small></div></li>
+<li><div>Receiver<span class="control">Indirect</span></div><div>Match recoil to a neutral-current scatter in a separate detector.<small><a href="3d.html#early">Linked hits</a> · All 49 distinct links reuse earlier reports. None preserves both projected length and central totals.</small></div></li>
+<li><div>Response<span class="pending">Open</span></div><div>Vary the incident polarization and subtract the electromagnetic background measured away from the resonance.</div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Resolve a spin-one distribution and compare left- and right-handed couplings.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Require one mass and width across electron and muon pairs and predict a held-out angular asymmetry.</div></li></ol>
+</div></td></tr>
+</tbody>
+<tbody class="scalar" data-family="Scalar boson"><tr class="family"><th scope="rowgroup" colspan="5">Scalar boson</th></tr>
+<tr class="particle" id="higgs">
+<th scope="row"><a class="inspect" href="#higgs" aria-controls="tests-higgs"><span class="glyph" aria-hidden="true">H</span><span>Higgs boson</span></a></th>
+<td class="charge">0</td>
+<td class="proposal">Oscillation of the doublet’s magnitude</td>
+<td class="next">Compare two-photon and four-lepton peaks</td>
+<td><span class="score"><span class="marks" aria-hidden="true"><i class="control" title="Source · Indirect"></i><i class="pending" title="Receiver · Open"></i><i class="control" title="Response · Indirect"></i><i class="pending" title="Spin or field · Open"></i><i class="pending" title="Species · Open"></i></span><b>0<span>/5</span></b><i class="chevron" aria-hidden="true"></i></span></td>
+</tr>
+<tr class="sheet" id="tests-higgs"><td colspan="5">
+<div class="inside">
+<div class="origin">
+<div class="tag">Scalar boson</div>
+<p class="quantum">Q/e = 0 · Spin 0 · Colour singlet</p>
+<h3>OPH hypothesis</h3><p>Once a complex weak doublet settles, three directions change its orientation. The remaining direction changes its magnitude. A quantum of that oscillation would be a neutral spin-zero Higgs boson.</p>
+<h3>Janus records</h3><p>Observers measure a scalar sum of signed decisions. It counts incoming reports. Janus has yet to produce a settled doublet with a restoring force or a characteristic oscillation of its magnitude.</p>
+<p class="partner">The Higgs boson is its own antiparticle.</p>
+<nav aria-label="Higgs boson sources"><a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/SCALAR.md" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Scalar detector <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1660-L1711" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Doublet theorem <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">PDG <span aria-hidden="true">↗</span></a></nav>
+</div>
+<ol aria-label="Higgs boson evidence tests"><li><div>Source<span class="control">Indirect</span></div><div>Detect a restoring oscillation in the magnitude of a settled weak doublet.<small><a href="./?large=l9#large">Delay control</a> · One-version offsets explain all 12 long fixed peaks at the named centres on L4–L9.</small></div></li>
+<li><div>Receiver<span class="pending">Open</span></div><div>Reconstruct a common source event from independently recorded decay daughters.</div></li>
+<li><div>Response<span class="control">Indirect</span></div><div>Vary magnitude and orientation separately. Control for a pure delay of the incoming reports.<small><a href="3d.html">Report arrival</a> · The v5 contact map predicts every later arrival in the small journals. Simple relay fits these timings.</small></div></li>
+<li><div>Spin or field<span class="pending">Open</span></div><div>Compare the four-lepton angular distribution with spin-zero and spin-two predictions.</div></li>
+<li><div>Species<span class="pending">Open</span></div><div>Test a common resonance in two photons and four leptons. Predict coupling ratios from independent mass measurements.</div></li></ol>
+</div></td></tr>
+</tbody>
+<!-- END candidate_table.py -->
+</table>
 <div class="chart-note">
   <span>Charge in units of <em>e</em> · <a href="https://pdg.lbl.gov/2025/tables/contents_tables.html" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Particle Data Group <span aria-hidden="true">↗</span></a></span>
   <a href="./#tests">View Janus measurements →</a>
@@ -466,7 +824,7 @@
     <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1408-L1428" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Conjugate patterns <span aria-hidden="true">↗</span></a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Neutral detector <span aria-hidden="true">↗</span></a> <a href="https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Sign control <span aria-hidden="true">↗</span></a>
   </details>
   <details><summary>Which particles does this catalogue cover?</summary>
-    <p>Each of the six leptons and six quarks has an entry with its conjugate channel. W⁺ and W⁻ have separate entries. The eight gluon directions share one entry because observers can change their colour basis. The photon, Z and Higgs are each their own antiparticle. Protons, neutrons and other composites enter as detectors of quark structure. The graviton lies outside the Standard Model.</p>
+    <p>Each of the six leptons and six quarks has a separate row for its conjugate channel. W⁺ and W⁻ have separate entries. The eight gluon directions share one entry because observers can change their colour basis. The photon, Z and Higgs are each their own antiparticle. Protons, neutrons and other composites enter as detectors of quark structure. The graviton lies outside the Standard Model.</p>
     <a href="https://home.cern/science/physics/standard-model" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">CERN overview <span aria-hidden="true">↗</span></a> <a href="https://pdg.lbl.gov/2025/tables/contents_tables.html" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab">Particle Data Group <span aria-hidden="true">↗</span></a>
   </details>
 </details>
