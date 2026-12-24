@@ -1,8 +1,14 @@
 # Universes · Janus observer spectra
 
-[2+1D surface](https://universes.floatingpragma.ai/) · [Curved 3+1D](https://universes.floatingpragma.ai/3d.html) · [Published simulations](https://floatingpragma.ai/experiments/) · [Reference law](https://github.com/FloatingPragma/observer-patch-holography/tree/80ca094d3c003cfe24343ce0c02244e93c341a54/model/candidate_laws/janus)
+[2+1D surface](https://universes.floatingpragma.ai/) · [Curved 3+1D](https://universes.floatingpragma.ai/3d.html) · [Standard Model Candidates](https://universes.floatingpragma.ai/standard-model.html) · [Published simulations](https://floatingpragma.ai/experiments/) · [Reference law](https://github.com/FloatingPragma/observer-patch-holography/tree/80ca094d3c003cfe24343ce0c02244e93c341a54/model/candidate_laws/janus)
 
 **The released records show localized signals. No stable particle species or mass has been established.** The spectra measure consecutive observer readings. No duration in seconds, binding energy, physical speed or common clock has been calibrated here. The survey uses naturally occurring signals. The separate charge control uses prepared inputs.
+
+## Standard Model Candidates
+
+[Browse the chart](https://universes.floatingpragma.ai/standard-model.html) or [read all entries](https://universes.floatingpragma.ai/standard-model.html#all). Each entry gives a proposed OPH origin, the scope of the Janus measurements and a distinguishing test. The charges, spins and particle names are Standard Model targets. Antiparticles are included with their partners, W⁺ and W⁻ have separate entries and the eight gluon directions share one entry.
+
+The selector in [standard-model.js](standard-model.js) reads the [HTML articles](standard-model.html). Use each article’s ID to link directly to it, for example [the electron](https://universes.floatingpragma.ai/standard-model.html#electron). Keep the published measurements separate from hypotheses and link a primary source for each change.
 
 ## Large spheres and the Standard Model search
 

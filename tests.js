@@ -3,6 +3,7 @@ export function tests(){
   return `<div class="tag">Standard Model search · both descriptions</div>
   <h2>Which excitations could carry charge?</h2>
   <p class="text">We found localized defects. <strong>No measured response yet identifies one as a lepton or quark.</strong> The twelve ports split into three sets of commands with dimensions 1, 3 and 8. Measuring a pattern in one set tells us about the apparatus. A particle identification needs a further prediction for how that same excitation responds.</p>
+  <p class="list"><a href="standard-model.html">Standard Model Candidates · Explore every particle and its identification test ↗</a></p>
   <div class="columns">
   <article><h3>Lepton test</h3><p>In the L8 and L9 loops, an axis reconstructed from the two commands reverses direction on a circuit. A classical ellipse does this too. To identify a charged lepton we still need a calibrated unit of charge, a spin or exchange measurement and evidence for a colour singlet. A neutrino would need a distinctive weak response.</p></article>
   <article><h3>Quark test</h3><p>At L3, seed 20261224, home 411 has one exact zero of the quadratic comparison on the eight-dimensional commands at v5. It disappears at v6. The colour algebra acts on eight command directions. Quarks transform as colour triplets. This reading leaves that distinction, fractional electric charge and spin unresolved.</p></article>
