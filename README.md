@@ -2,9 +2,17 @@
 
 [2+1D surface](https://universes.floatingpragma.ai/) · [Curved 3+1D](https://universes.floatingpragma.ai/3d.html) · [Published simulations](https://floatingpragma.ai/experiments/) · [Reference law](https://github.com/FloatingPragma/observer-patch-holography/tree/80ca094d3c003cfe24343ce0c02244e93c341a54/model/candidate_laws/janus)
 
-**The released records show localized signals. No stable particle species or mass has been established.** The spectra measure consecutive observer readings. No duration in seconds, binding energy, physical speed or common clock has been calibrated here. No excitation was injected for this analysis.
+**The released records show localized signals. No stable particle species or mass has been established.** The spectra measure consecutive observer readings. No duration in seconds, binding energy, physical speed or common clock has been calibrated here. The survey uses naturally occurring signals. The separate charge control uses prepared inputs.
 
-## What repeats?
+## Large spheres and the Standard Model search
+
+[Full named histories](https://universes.floatingpragma.ai/#large) · [Lepton and quark tests](CHARGE.md) · [Methods and reproduction](LARGE.md)
+
+Across the 13 larger archives the full released journals give **422,901 receiver readings**, including repeated prefixes. On L4–L9 the [one-version offset](OFFSET.md) accounts for all 12 fixed scalar peaks lasting six or more readings at the named centres. The [three loops around each chosen observer](FULL_RINGS.md) give four connected samples on L8, three on L9 and two on Level 202 under the stated reconstruction. The [contact-by-time comparison](RECTANGLES.md) is also available directly on the named records.
+
+The earlier curved detector found eight rank-three zeros. An additional rank-eight detector finds one hit on L3. The larger named journals supply no further hits. A separate [test on 57 spatial readings](data/joint.json) rules out a common weak-sector quadratic and colour-sector cubic zero for the tested fillings. The tests do not establish the representation of a matter excitation.
+
+## What repeats on L0–L3?
 
 | Detector | Measured occurrences | Longest observed sequence | What can change the conclusion? |
 |---|---:|---:|---|
@@ -41,8 +49,7 @@ All [eight sampled zeros](data/hits.json) occur at v5, with none at v6. A short 
 [Janus v1](https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/README.md) · [Pinned manifest](data/manifest.json) · [File and range digests](data/inputs.json)
 
 - Every home in the four complete journal spheres, at seeds 321, 881 and 20261224. The separate L0–L3 settled archives have identical pages. Levels 0 and 1 are the specified sizes. Larger levels use the released extension.
-- [Thirteen larger runs](data/named.json) at all three seeds. The centre is observer 0 for the Level 202 slices and the last indexed home elsewhere. Read the centre and its three v5 neighbours for versions 4 through 35. Compare the scalar peak at the centre and test all four receivers for exact zeros. The longest centre peak spans two records. No exact nontrivial zero appears in 4,992 readings. Coverage is limited to those windows. No winding measurement is inferred from a quartet.
-- These windows use up to 32,768 bytes from the beginning of each journal and the last 16,384 authors' pages where available. Byte ranges are half-open. Full inputs are verified against the manifest. A range has its own digest and makes no claim about unread bytes. The three Level 202 depths repeat the same early traces at each seed. The L9 archives also overlap.
+- [Thirteen larger runs](data/survey.json) with every version of all released named journals at all three seeds. See the [larger-run protocol](LARGE.md) for full file verification and the earlier [v4–35 pilot](data/named.json). The pilot is included in the new sample.
 
 ## Reproduce
 

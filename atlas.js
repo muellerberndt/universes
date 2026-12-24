@@ -18,7 +18,7 @@ const modes={
   pair:["Opposite pairs","pair tracks","Follow adjacent +1 and −1 loops that keep their signs. One loop can participate in several pairs."],
   peak:["Scalar peaks","fixed peak tracks","A positive high or negative low must stay at the same receiver and exceed all three neighbours in its direction."],
   move:["Moving peaks","peak segments","Allow one contact or a stay. Join readings only when both ends have a unique match and all alternatives were observed. Singletons are included."],
-  zero:["Exact zeros","sampled zeros","Look for nonzero orthogonal commands of equal length. Every hit occurs at v5. None continues at v6, even allowing a move to a causal neighbour."]
+  zero:["Rank-3 zeros","rank-3 zeros","Look for nonzero orthogonal commands of equal length. Every hit occurs at v5. None continues at v6, even allowing a move to a causal neighbour."]
 }
 const examples={
   wind:[3,321,7,[101,103,102,108,111,109]],
@@ -31,7 +31,7 @@ function barChart(bins){
       <div class="track">${v?`<div style="width:${100*Math.sqrt(v/max)}%"></div>`:""}</div><span>${fmt(v)}</span></div>`).join("")
 }
 async function start(){
-  const [surface,scalar,motion,events,space,other]=await Promise.all(["surface","scalar","motion","hits","curved","named"].map(read))
+  const [surface,scalar,motion,events,space]=await Promise.all(["surface","scalar","motion","hits","curved"].map(read))
   const hits=events.hits
   const runs=surface.runs.map(r=>{
     const same=x=>x.level===r.level&&x.seed===r.seed
@@ -39,7 +39,7 @@ async function start(){
   })
   const tab=curved?["Samples","Hits","Longest","After v5"]:["Windings","Pairs","Fixed peaks","Unique path¹"]
   $("app").innerHTML=`<section class="deck" id="explore" aria-label="Record explorer">
-    <div class="panel map">
+    <div class="panel map"><div class="eyebrow" style="margin-bottom:10px">L0–L3 · all homes</div>
       <div class="toolbar"><div>
       <select id="level" aria-label="Sphere level">${options([0,1,2,3],"L")}</select>
       <select id="seed" aria-label="Seed">${options(seeds,"Seed ")}</select></div>
@@ -66,14 +66,14 @@ async function start(){
   <p class="meta" style="margin-top:13px">${curved?"The sphere locates receivers. White marks the selected address. The curved spatial interior is one compatible construction.":"The mesh points are observers. A white outline marks the selected example."} Equal local record numbers align comparisons. One reading spans zero intervals.</p>
   ${findings(curved,hits)}
   <section class="block">
-  <div class="tag">Complete coverage</div><h2>Four spheres, three seeds each</h2>
+  <div class="tag">L0–L3 · All homes</div><h2>Four spheres, three seeds each</h2>
   <details><summary>Compare all 12 cases</summary><div class="tablebox"><table aria-label="Full-journal cases">
   <thead><tr><th>Load case</th><th>Homes</th><th>Last v²</th>${tab.map(t=>`<th>${t}</th>`).join("")}</tr></thead>
   <tbody>${runs.map((r,i)=>`<tr id="r${i}"><td><button data-run="${i}">L${r.level} · ${r.seed} ↗</button></td><td>${fmt(r.homes)}</td><td>${r.last}</td>${(curved?[r.events,r.hits.length,+!!r.hits.length,r.events-2*r.homes]:[r.tracks,r.pairs,r.s.tracks,r.m.isolated.length]).map(v=>`<td>${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
   <p>${curved?"“After v5” counts the records checked against the pooled forecast.":"¹ Longest path of uniquely matched peaks, in readings."} ² Latest recorded version in that sphere. Some receivers stop earlier.</p></details>
   </section>
-  <section class="block panel survey" id="large"></section>${methods()}`
-  survey(other.runs)
+  <section class="block panel survey" id="large"><p>Loading L4–L12 and Level 202…</p></section><section class="block" id="tests"></section>${methods()}`
+  survey(read).catch(err=>{console.error(err);$("large").innerHTML='<p>Could not load the large runs. <a href="data/survey.json">Download the results.</a></p>'})
   const draw=globe(document.querySelector("canvas"),$("tip"))
   let mode=curved?"zero":"wind",run,map,version,focus=[],timer,seq=0
   const cache=new Map()
@@ -140,7 +140,9 @@ async function start(){
     draw({m,t,mode,markers,links,focus:selected},centre?(ring?m.vertices:m.homes)[selected[0]??markers.keys().next().value]:null)
     const search=new URLSearchParams({level:run.level,seed:run.seed,v:version,mode})
     if(curved&&selected.length)search.set("home",selected[0])
-    history.replaceState(null,"","?"+search)
+    const large=new URLSearchParams(location.search).get("large")
+    if(large)search.set("large",large)
+    history.replaceState(null,"","?"+search+location.hash)
   }
   async function load(level,seed,nextMode,v,home){
     stop()

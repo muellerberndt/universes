@@ -8,7 +8,7 @@ export function findings(curved,hits){
   if(curved)return `
   <section class="block">
     <div class="tag">Curved 3+1D · all complete journals</div>
-    <h2>Eight readings, one record each</h2>
+    <h2>Eight rank-3 readings, one record each</h2>
     <p class="text">At these receivers the two measured command vectors have the same nonzero length and meet at right angles. Select a receiver to locate it, then advance one record. Every allowed successor at v6 fails the same test.</p>
     <div class="tablebox"><table aria-label="Exact nontrivial detector zeros">
     <thead><tr><th>Locate hit</th><th>Level</th><th>Seed</th><th>Received seals including own</th><th>Squared length</th><th>Next hit</th></tr></thead>
@@ -56,7 +56,7 @@ export function methods(){
   </details>
   <details><summary>Release coverage and verification</summary>
   <p>Janus v1, 24 December 2026. The four complete journal archives cover 20, 80, 320 and 1,280 homes at each of three seeds. Ordinary L0–L3 releases have identical signed pages. L0 and L1 use the native sizes. Larger charts use the published extension. All results come from the archived observer records with no added perturbations.</p>
-  <p>The 21 release folders include three Level 202 slice depths and four repeats of the small spheres with every journal. All 21 listed ZIP digests agree with the manifest. We read individual files against the pinned manifest. For sampled ranges we report separate byte offsets and digests. No whole-file verification is claimed for a partial read.</p>
-  <a href="${data}README.md">Release notes ↗</a><a href="data/manifest.json">Pinned manifest</a><a href="data/inputs.json">Input checksums</a></details>
+  <p>The 21 release folders include three Level 202 slice depths and four repeats of the small spheres with every journal. All 21 listed ZIP digests agree with the manifest. We read individual files against the pinned manifest. The large-run analysis checks the complete signed page and named journal files. The original short-window pilot and its range receipts remain available for comparison.</p>
+  <a href="${data}README.md">Release notes ↗</a><a href="data/manifest.json">Pinned manifest</a><a href="data/inputs.json">Pilot checksums</a></details>
   <div class="downloads"><a href="${repo}#reproduce">Reproduce the analysis ↗</a>${Object.entries({surface:"Windings & pairs",core420:"Loop 420",hulls:"Interval tests",scalar:"Scalar peaks",motion:"Motion",curved:"Delivery order",hits:"Exact hits",named:"Large runs"}).map(([file,label])=>`<a href="data/${file}.json" download>${label} ↓</a>`).join("")}</div></section>`
 }
