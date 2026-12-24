@@ -1,91 +1,76 @@
-# Small universes · Unison Spindle and Loom
+# Universes · Janus observer spectra
 
-[Explore the site](https://universes.floatingpragma.ai/) · [Settled release manifest](https://dovybzrnzxfo1.cloudfront.net/local-replays/unison-spindle/20261219-settled-v1/spindle/manifest.json) · [Law folder](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle) · [Frozen analysis plan](PLAN.md)
+[2+1D surface](https://universes.floatingpragma.ai/) · [Curved 3+1D](https://universes.floatingpragma.ai/3d.html) · [Published simulations](https://floatingpragma.ai/experiments/) · [Reference law](https://github.com/FloatingPragma/observer-patch-holography/tree/80ca094d3c003cfe24343ce0c02244e93c341a54/model/candidate_laws/janus)
 
-The [release](https://floatingpragma.ai/experiments/#data-spindle) covers four starts at each level from 0 through 6, with up to 81,920 homes. The [2+1D continuum](https://universes.floatingpragma.ai/#L4-1805) shows what observers can detect on a two-dimensional surface. The [3+1D continuum with gravity](https://universes.floatingpragma.ai/3d.html#L4-1805) has no data yet. Switching pages preserves the selected sphere and law. [Spindle](https://universes.floatingpragma.ai/#L4-1805) and [Loom](https://universes.floatingpragma.ai/?law=loom#L4-1805) have separate clock records.
+**The released records show localized signals. No stable particle species or mass has been established.** The spectra measure consecutive observer readings. No duration in seconds, binding energy, physical speed or common clock has been calibrated here. No excitation was injected for this analysis.
 
-Unison Spindle is a candidate repair law for Observer Patch Holography. Its control, Unison Loom, changes the free turn of each home’s five-level clock hand. The random stream for the signs also differs. The final law remains open.
+## What repeats?
 
-## What changes between the laws?
+| Detector | Measured occurrences | Longest observed sequence | What can change the conclusion? |
+|---|---:|---:|---|
+| [Same signed winding on one loop](data/surface.json) | 5,619 tracks | 5 readings | A zero can cross the loop between samples. |
+| [Adjacent +1 and −1 windings](data/surface.json) | 3,587 tracks | 4 readings | Opposite indices can be produced by a shared edge. Binding needs a separate test. |
+| [Same signed strict scalar extremum at one home](SCALAR.md) | 37,042 tracks | 5 readings | A home keeps evidence from earlier versions. |
+| [Scalar peak, unique two-way match within one contact](MOTION.md) | 30,900 segments including singletons | 8 readings | Fresh arrivals alone reach 10. A unique match under this rule does not identify a body. |
+| [Exact nontrivial zero at a receiver, with every causal successor allowed](curved.md) | 8 hits | 1 reading | A between-sample zero can evade the detector. |
 
-The common contact decisions, loop and electric reports are verified for each pair before sharing the field measurements. Only the clock signs change in the active reports. On L4-1805 the same homes answer on the same writes. Of 112,658 signs, 34,248 differ. The clock fits use the first 52 writes. Their two fitted angles are 0.5276 and 1.373 radians per write for Spindle, 0.00262 and 0.5284 for Loom. Those angles are inferred from the signs. Counting sign differences alone cannot isolate the free turn.
+The 12 complete cases give 193,320 observer events. Different detectors use different subsets. The lengths include segments cut off by a journal boundary. Counts overlap across nearby observers and across experiments. They are unsuitable as independent draws from a population of particles.
 
-On the four Level 6 starts, 8,284,300 of 27,489,938 hand answers differ. The clock test identifies the corresponding law on each of the eight deliveries. The identical field readings count once per pair.
+### 2+1D surface
 
-[All paired counts](hands.json) · [Reader](tools/compare_hands.py) · [Spindle record](records/spindle/L4-1805.json) · [Loom record](records/loom/L4-1805.json)
+Use the published contact chart. Match the observers' local version numbers starting at v4, with each receiver's own seal. A new batch advances that receiver's journal. Count each distinct delivered seal once. Sum the signed decisions into U. Project the two sets of reported signs along the requested port directions to form commands a and b. The comparison field is Z = (|a|² − |b|², 2a·b).
 
-The reader joins the hand answers by home and active write from the verified versions journals. It requires matching receipt hashes for both homes within each law, consistent file hashes against that law’s manifest, a seal at every home and identical positions of answered questions across the two laws. The two observers share one report of each answer.
+For the [Janus detector](https://github.com/FloatingPragma/observer-patch-holography/blob/ce9af6416fa61418ca6238bc0e4b4abfb52d02f6/model/candidate_laws/janus/PAIR.md), interpolate commands linearly along each contact and count signed crossings of a ray by Z on elementary five- and six-home loops. Integer operations retain the irrational coefficients exactly. An unresolved boundary or missing comparison breaks the track. The detector resolved 95,218 of 95,580 loop comparisons. The 4,211 winding tracks and 2,612 pair tracks with both flanks observed have known breaks on each side.
 
-## What this site asks
+**[Inspect L3, seed 321, v7–10](https://universes.floatingpragma.ai/?level=3&seed=321&v=7&mode=wind).** Homes 101, 103, 102, 108, 111 and 109 enclose net winding −1. To check the interval, take the four commands at each contact's two ends and two versions. A common strict sign of one component of the polarized quadratic form excludes a zero on their convex hull. The [interval reader](tools/hulls.py) subdivides where necessary. For any continuous interpolation within each tested hull connecting the endpoint fields, the boundary stays clear and the winding is constant by homotopy invariance. This protects the net index only. Individual cores may form or cancel in the interior.
 
-What lasts in what observers record, and how does it change with the size of the universe? Every number is computed from the records home 0 holds after delivery. The same reader checks that the last home reconstructs the same active history. Only spheres that the law's own repair settled enter.
+The [certificate counts](data/hulls.json) cover 389 of 1,429 repeating single intervals, with just one run of three certified intervals. Of 265 repeating pair intervals, 25 pass, all isolated. An inconclusive certificate says nothing about an actual crossing. At full collection all observers have the same seals and the same commands. A constant nonzero Z has zero winding. A constant zero Z makes winding undefined. This detector cannot give a permanent surface winding after full collection.
 
-The frozen plan defines four checks.
+**[Follow the eight readings](https://universes.floatingpragma.ai/?level=3&seed=321&v=4&mode=move).** The match uses a stay or one contact per matched version. Without uniqueness, an apparent path spans 41 readings. Its 21 forks and 19 merges leave several assignments consistent with the observations. A distinguishing test would predict another response carried with that same excitation, controlling for repeated reports.
 
-* **A · 2a.** Does the screen carry a wave, and how fast is it? The change of the loop reports follows the electric reports with a gain set by the measured average loop trace.
-* **B · 2a.** Which wave patterns show memory in the recorded history? The [retrospective fit](MEMORY.md) compares carrying the earlier signal with resetting it, using segments of one model period.
-* **C · 2a.** Can observers read the hand clock from their signs? This is where Spindle and Loom differ.
-* **D · 1 and 2a.** Defects on the screen and the electric field that records every load move.
+### Curved 3+1D
 
-At Level 6, none of 41,972 measured groups reached one model period of fitted lifetime. The [sensitivity check](FULL_MODES.md#sensitivity) found that even with damping switched off, the model produced detectable lasting lines on only two of four starts. A recurring family needs three. This search leaves other persistent signals open.
+The [order construction and controls](curved.md) reproduce the recorded delivery order in one curved 3+1D spacetime. The chart on the website locates receivers. It does not display positions recovered in a unique spatial interior. The order also admits two spatial dimensions.
 
-None of the four Level 6 surveys passes the wave gain test A. Three pass the electric gain test D. On [L6-1807](records/spindle/L6-1807.json) the gain of 0.999773 ± 0.000061 is 3.75 standard errors below one, outside the three-error window. The moving charge test below uses a different comparison.
+All [eight sampled zeros](data/hits.json) occur at v5, with none at v6. A short source pulse per seal accounts for all 25 measured channels at all 183,120 records after v5 using pooled early seals and contacts. This alternative explains why a persistent body cannot be inferred from these measurements alone. The projected zeros test the sampled command field. Other detectors, including ones sensitive to interior structure or other fields, remain open.
 
-The [single transfer test](SINGLE.md) asks which later readings change if observers omit, reverse, mistime or relocate one measured contribution while keeping all other transfers fixed.
+## Release coverage
 
-The [four-tick forecast](HOME.md) uses only observer 0’s earlier local answers. It compares the next field change with a prediction of zero residual impulse on two meters, including a separate check during locally quiet intervals.
+[Janus v1](https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/README.md) · [Pinned manifest](data/manifest.json) · [File and range digests](data/inputs.json)
 
-The [moving charge comparison](TRACKS.md) is a separate retrospective test on levels 0–6. It asks whether two observers using different electrical readings resolve the same moving charge over time. The detector values come from their common delivered history. Tag 1 concerns the substrate, 2a the effective field and 2b the comparisons on which observers agree. A particle identification requires a stable signal and independent measurements of its energy and detector strength at different surface momenta. The page separates finite charge tracks and model wave bands from those identifications.
-
-The [transfer test](TRANSFERS.md) compares the signal strength on all eligible contacts with a specified fading control. It also checks for a preference to avoid returning after a move.
-
-The [heading tests](ROUTES.md) ask where the charge goes next. A separate [electrical test](RESPONSE.md) asks whether other contacts respond to an assignment one active write later. The [distance comparison](REACH.md) follows a field signal while the entire charge history stays fixed. The [two-distance test](LOCATION.md) uses the same starting signs at both distances on four separate Level 6 surveys. The [transport bound](TRANSPORT.md) concerns the unambiguous charge segments under the ideal fair law. These tests leave a collective excitation in a reconstructed third direction open.
-
-The [loop comparison](FIELD.md) tests whether the electric meters predict the next phase change. It separately checks the total over a closed sphere for a possible magnetic reading. The [quarter comparison](ANGULAR.md) measures how the response to a small turn changes. The [source comparison](SOURCE.md) asks whether the circulating part of the signed transfers drives the two lowest bands.
-
-The [two-reading theorem](https://github.com/FloatingPragma/observer-patch-holography/blob/r2084/paper/recovering_observer_spacetime_and_einstein_dynamics_from_overlap_consistency.tex#L1147-L1255) gives an example where surface readings at fixed surface momentum span many energies. A third component of momentum resolves them into the massless relation E² = pₓ² + pᵧ² + p_z². The construction needs specific correlations and a long-history limit. [Tested Spindle pairings](https://github.com/FloatingPragma/observer-patch-holography/blob/r2084/paper/recovering_observer_spacetime_and_einstein_dynamics_from_overlap_consistency.tex#L1302-L1314) have yet to supply the required channels. The [test of one 3D wave model](WAVE.md) excludes a particular vacuum filling at every constant clock step. The 3+1D spectrum awaits a verified decoding and a gravity measurement.
-
-## Surface replay
-
-The [return test](RETURNS.md) follows all 22 recorded round trips from home 0 on the twelve Level 3–5 surveys. On [L4-3805](https://universes.floatingpragma.ai/#L4-3805) choose **Returns → + 1184–1213 ×3** and **x, y** to see the three journeys of one charge up close.
-
-The [replay](https://universes.floatingpragma.ai/#L5-3806) shows two views of one closed surface. Play advances in complete writes. It draws all transfers in contact order, stopping at cancellation, a meeting of like charges or the end of the observation. The faint trail uses later records. This is a retrospective reconstruction after delivery. The side panels give each home's own three load comparisons and hand answer at the selected write. The symbol ∅ means no hand question was answered.
-
-The overhead view uses planar subdivisions of the twenty original faces. The other views use the same positions projected radially onto a supplied unit sphere. Choose A or B as the centre. Radius r is the angular separation from that home. Bearing φ increases counterclockwise from local east. Coordinates x = r cos φ and y = r sin φ describe this same projection. At the opposite pole the bearing is undefined. These display coordinates supply no independent distance measurement.
-
-[Map exporter](tools/map_records.py) · [Charge test](TRACKS.md)
-
-## The clock on the surface
-
-One local tick groups several recorded answers. After n active writes, a home has made 3n load comparisons. The [free turn of its hand](https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/executable_observer_construction.tex#L629-L701) advances by Δu = π/(6 ln 3) in the modular flow of the supplied reference per version. Delivery also advances the hand. The spectrum uses only the active interval.
-
-Set the parent edge and the bare long-wave speed to one. At level L the [free field refinement theorem](https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/screen_microphysics_and_observer_synchronization.tex#L906-L944) uses δ = √(3/2) 2⁻ᴸ / 3. We apply that calibration to Spindle. Continuum time t = nδ = uδ/Δu, surface wavenumber K = k/(3δ) and angular frequency ω = θ/δ. The theorem concerns fixed modes of the free linear field. Check B assigns θ from the driven model. The driven continuum limit and any physical conversion to seconds remain open. The raw records retain the optional convention of one Planck time per write.
+- Every home in the four complete journal spheres, at seeds 321, 881 and 20261224. The separate L0–L3 settled archives have identical pages. Levels 0 and 1 are the specified sizes. Larger levels use the released extension.
+- [Thirteen larger runs](data/named.json) at all three seeds. The centre is observer 0 for the Level 202 slices and the last indexed home elsewhere. Read the centre and its three v5 neighbours for versions 4 through 35. Compare the scalar peak at the centre and test all four receivers for exact zeros. The longest centre peak spans two records. No exact nontrivial zero appears in 4,992 readings. Coverage is limited to those windows. No winding measurement is inferred from a quartet.
+- These windows use up to 32,768 bytes from the beginning of each journal and the last 16,384 authors' pages where available. Byte ranges are half-open. Full inputs are verified against the manifest. A range has its own digest and makes no claim about unread bytes. The three Level 202 depths repeat the same early traces at each seed. The L9 archives also overlap.
 
 ## Reproduce
 
-[Large sphere reader and numerical checks](FULL_MODES.md) · [Paired solver test](tools/test_full_modes.py)
+Use Python 3.10 or later, NumPy and curl. Run in the repository root with assertions enabled. Keep the input cache outside the website. The downloader checks the pinned manifest, full files and range receipts. Readers use published pages and delivered journals. The later arrival prediction is tested against the actual arrivals.
 
-Clone the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/43072edd049d2304172a01a640fa20a64c781974) as `reverse-engineering-reality` next to this one or set `OPH_THEORY` to its path. Use its Python environment. Keep the released folders under their sphere names. To regenerate the charge results, supply the Spindle manifest and the same 28 sphere folders after generating the sphere records.
+```sh
+export RELEASE=../janus-inputs
+mkdir -p "$RELEASE"
+cp data/manifest.json "$RELEASE/"
+python tools/release.py "$RELEASE"
+python tools/surface.py "$RELEASE" --out data/surface.json
+python tools/hulls.py "$RELEASE" --out data/hulls.json
+python tools/scalar.py "$RELEASE" > data/scalar.json
+python tools/verify.py "$RELEASE" data/scalar.json
+python tools/motion.py "$RELEASE" > data/motion.json
+python tools/curved.py "$RELEASE" > data/curved.json
+python tools/hits.py "$RELEASE" > data/hits.json
+python tools/named.py "$RELEASE" > data/named.json
+python tools/map.py "$RELEASE" --out data
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-~~~sh
-python tools/excitations.py PATH/spindle/L[0-6]-* --law spindle --out records/spindle --loom-root PATH/loom
-python tools/excitations.py PATH/loom/L[0-6]-* --law loom --clock-only --out records/loom
-python tools/compare_hands.py PATH --out hands.json
-python tools/build_site.py --release 20261219-settled-v1
-python tools/surface_tracks.py PATH/spindle/manifest.json PATH/spindle/L[0-6]-* --out tracks.json
-python tools/map_records.py PATH --tracks tracks.json --out motion
-python -m http.server
-~~~
+The optional comparisons below require a checkout of [the OPH detector revision](https://github.com/FloatingPragma/observer-patch-holography/tree/ce9af6416fa61418ca6238bc0e4b4abfb52d02f6). Set `PYTHONPATH` to its root. The parity test compares selected loops to the reference crossing routine. The map check compares every displayed U and the reconstructed winding spectra. The final test checks three [pair examples](data/examples.json).
 
-With the site running, use a second terminal with Playwright and Chromium installed to run `python tools/check_pages.py`. It compares the displayed readings with the full records and checks navigation, filtering, the clock and phone layouts.
+```sh
+python tools/verify_parity.py "$RELEASE"
+python tools/verify_map.py "$RELEASE"
+python tools/verify_persistence.py "$RELEASE" --out data/examples.json
+```
 
-Two tests check the amendment to the plan.
+The twelve map files index receivers and loops from zero. Columns start at v4. A null means the journal ended. Winding code 127 means unresolved. Angular coordinates serve display only and can rotate with the numerical library.
 
-~~~sh
-python tools/test_basis.py PATH/L2-1803 [...]          # random rotations inside every multiplet change nothing
-python tools/compare_records.py RECORDS_A RECORDS_B     # two runs of the same spheres give the same counts
-~~~
-
-`records/spindle/` and `records/loom/` hold one result file per sphere of the settled release `20261219-settled-v1`, with the receipts of both receiving homes and the SHA-256 of every input file. `records/development/` holds the development set used before the plan was frozen (the archived Level 1 and 2 spheres and eight Level 2 clock replicas). It stays out of the series. `tools/release.sh` runs a release level by level. On large spheres `--workers`, `--held-workers` and `--modes-cache` share the work without changing any reading. `excitations.json` holds one summary per sphere and per level for the page, and `lines/<sphere>.json` one row per multiplet of that sphere (dimension, k, θ, τ, signal over noise and the B flags, rounded to 5 significant digits). The records keep full precision. A level with fewer than four settled spheres is marked incomplete on the page and no line family is counted on it. The plan's dated amendment of 19 December makes every reading independent of the basis inside a multiplet of equal frequencies. Every record of the release follows the amended plan. The round chart used for naming the two lowest mode multiplets as degrees ℓ = 1 and 2 is a supplied piece.
-
-The previous Unison Arc atlas is in the git history.
+[Previous site snapshot](https://github.com/muellerberndt/universes/tree/4d7f9cb3c7194d64eaf129aea01391a0e02d1438)

@@ -1,0 +1,5301 @@
+{
+ "release": "20261224-janus-v1",
+ "law": "Janus v1, the repair law of Observer Patch Holography",
+ "base_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/",
+ "prefix": "local-replays/janus/20261224-janus-v1/",
+ "seeds": [
+  321,
+  881,
+  20261224
+ ],
+ "runs": [
+  {
+   "run": "sphere-L0",
+   "kind": "sphere",
+   "level": 0,
+   "depth": null,
+   "homes_of_the_screen": "20",
+   "homes_in_this_run": 20,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 20,
+   "growth_moves": 100,
+   "last_version": [
+    9,
+    9
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 20,
+     "replies": 60,
+     "disagreements": 27,
+     "pulses": 420,
+     "sealed": 20
+    },
+    {
+     "seed": 881,
+     "authors": 20,
+     "replies": 60,
+     "disagreements": 26,
+     "pulses": 420,
+     "sealed": 20
+    },
+    {
+     "seed": 20261224,
+     "authors": 20,
+     "replies": 60,
+     "disagreements": 33,
+     "pulses": 420,
+     "sealed": 20
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 9,
+     "seals_held": 20,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 19,
+     "level_home": "19",
+     "role": "last home",
+     "primary": true,
+     "last_version": 9,
+     "seals_held": 20,
+     "holds_every_seal": true,
+     "journal": "journal-19.u32"
+    },
+    {
+     "home": 1,
+     "level_home": "1",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 9,
+     "seals_held": 20,
+     "holds_every_seal": true,
+     "journal": "journal-1.u32"
+    },
+    {
+     "home": 5,
+     "level_home": "5",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 9,
+     "seals_held": 20,
+     "holds_every_seal": true,
+     "journal": "journal-5.u32"
+    },
+    {
+     "home": 2,
+     "level_home": "2",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 9,
+     "seals_held": 20,
+     "holds_every_seal": true,
+     "journal": "journal-2.u32"
+    },
+    {
+     "home": 16,
+     "level_home": "16",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 9,
+     "seals_held": 20,
+     "holds_every_seal": true,
+     "journal": "journal-16.u32"
+    },
+    {
+     "home": 18,
+     "level_home": "18",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 9,
+     "seals_held": 20,
+     "holds_every_seal": true,
+     "journal": "journal-18.u32"
+    },
+    {
+     "home": 17,
+     "level_home": "17",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 9,
+     "seals_held": 20,
+     "holds_every_seal": true,
+     "journal": "journal-17.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 20,
+    "digests_equal": 20,
+    "last_versions_equal": 20,
+    "journals": 8,
+    "journals_equal": 8
+   },
+   "threads": 192,
+   "seconds": 0.116,
+   "bytes": 17375,
+   "zip": {
+    "path": "zips/janus-sphere-L0.zip",
+    "bytes": 7547,
+    "sha256": "ce0a66da448e5954b7d02901189f454f2348afa184758c8168b85dcdeb0f6e12"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1617,
+     "sha256": "d1dbb82808fc6920b5bc6405b22a33e125c5ada0c24a58bbb6a5b38ca1487fee"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 10558,
+     "sha256": "b5cddcdca662f215a97e58a5845104eb8089246e3f543658d3bca12c09543511"
+    },
+    {
+     "name": "check.json",
+     "bytes": 724,
+     "sha256": "a954dac58d210eb02e719b2522d8502a07bccc5066660f1d0024117d6528ac20"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 160,
+     "sha256": "191a29229e2eb63ba3f249027d9ce346c8bb4d92c4aba8e4f8852fe6ae7cab03"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 112,
+     "sha256": "ecf824c8eb11caae12e9783955de38882ce005c5f9cf3370731ada4e385507b3"
+    },
+    {
+     "name": "journal-1.u32",
+     "bytes": 176,
+     "sha256": "efb0c6f14a79ba6b522b9304894eb583ae277151f359464b0bd66ceb5b993f79"
+    },
+    {
+     "name": "journal-16.u32",
+     "bytes": 176,
+     "sha256": "3739b320318463262556cb1a3c12d2790397a4a8a167609c1afd8244bfd8fec2"
+    },
+    {
+     "name": "journal-17.u32",
+     "bytes": 184,
+     "sha256": "72778b3744a0cb8ca836c5c3e0e6c15b723c1859186d16aefdfdd9146015c892"
+    },
+    {
+     "name": "journal-18.u32",
+     "bytes": 176,
+     "sha256": "36ec808efdaa60cb542a159590ebf726bcd5e1a8116a5a12beb4747332942430"
+    },
+    {
+     "name": "journal-19.u32",
+     "bytes": 112,
+     "sha256": "357aa0ab409da9532f2aa580287b1afdf2201bc9e6baef534015ae5070e48548"
+    },
+    {
+     "name": "journal-2.u32",
+     "bytes": 184,
+     "sha256": "a2df2b453bca1e9852f5022f5800fc18046488cad7300723ceff92b366a27a3b"
+    },
+    {
+     "name": "journal-5.u32",
+     "bytes": 176,
+     "sha256": "a0abe27e8250d08c0f2ecd799a966f617bbc5da09e50fb0405261bd1a9f2ccbb"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1402,
+     "sha256": "286575f5c9b35b738a10e1953ba10823f553b72381d4bc48d4e429201441ef43"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1118,
+     "sha256": "654af39b503f9dbe0e3bfc3e53901d9e889fe6843bd2c478357b97bb581e4484"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 80,
+     "sha256": "7176cc9fa191c83c2694cdee94a9d17af9d5a659204fea32e55a7077bd756663"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 80,
+     "sha256": "08e49db6412f86c23830be2648be410123d87b0a1e5469d0c829596326b23bb4"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 80,
+     "sha256": "62d9dba78450190987de6042de6c4e54753816be24ea69496fb6fca972f05b64"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 80,
+     "sha256": "4179672473094622a03001e425f368ae12cf0c903ff2b72806e8a22df67b3875"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 60,
+     "sha256": "02cf400704baffcf238b10b938da6b51d381760c72dea2400ccfb452aafa097a"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 60,
+     "sha256": "6d231446f3ea7b77f1cddd6a06c81e7e202d8a5fa9b0e056732a2fd7c04ff53d"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 60,
+     "sha256": "8d3ab082a7b353453ce6032a3adb4bc4204e8c8dae4b62161348147ddca39622"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L1",
+   "kind": "sphere",
+   "level": 1,
+   "depth": null,
+   "homes_of_the_screen": "80",
+   "homes_in_this_run": 80,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 80,
+   "growth_moves": 880,
+   "last_version": [
+    15,
+    15
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 80,
+     "replies": 240,
+     "disagreements": 110,
+     "pulses": 1680,
+     "sealed": 80
+    },
+    {
+     "seed": 881,
+     "authors": 80,
+     "replies": 240,
+     "disagreements": 114,
+     "pulses": 1680,
+     "sealed": 80
+    },
+    {
+     "seed": 20261224,
+     "authors": 80,
+     "replies": 240,
+     "disagreements": 120,
+     "pulses": 1680,
+     "sealed": 80
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 79,
+     "level_home": "79",
+     "role": "last home",
+     "primary": true,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-79.u32"
+    },
+    {
+     "home": 4,
+     "level_home": "4",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-4.u32"
+    },
+    {
+     "home": 8,
+     "level_home": "8",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-8.u32"
+    },
+    {
+     "home": 1,
+     "level_home": "1",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-1.u32"
+    },
+    {
+     "home": 2,
+     "level_home": "2",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-2.u32"
+    },
+    {
+     "home": 77,
+     "level_home": "77",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-77.u32"
+    },
+    {
+     "home": 78,
+     "level_home": "78",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-78.u32"
+    },
+    {
+     "home": 76,
+     "level_home": "76",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 15,
+     "seals_held": 80,
+     "holds_every_seal": true,
+     "journal": "journal-76.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 80,
+    "digests_equal": 80,
+    "last_versions_equal": 80,
+    "journals": 10,
+    "journals_equal": 10
+   },
+   "threads": 192,
+   "seconds": 0.197,
+   "bytes": 25449,
+   "zip": {
+    "path": "zips/janus-sphere-L1.zip",
+    "bytes": 11182,
+    "sha256": "bf70719438096efab13413ed95348532d629be26616b07387a484ce4357a4ac1"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1777,
+     "sha256": "fc735e4cd33c58bacde611bccfbacfdb0d0342d591a6a90fbbaf45a6d8518347"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 11664,
+     "sha256": "977124ea469780d5ae784b5fae5f23e466d5a39bfe7e00435d25ff611665e73f"
+    },
+    {
+     "name": "check.json",
+     "bytes": 852,
+     "sha256": "1a56612bb9d735a3c499c8ac86ce5a25e556f52b97e29c282bacb2493474f1c3"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 640,
+     "sha256": "552bbe7c816a68e84d292913c505278280ea87ff7c781335f6f798c258d905a0"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 568,
+     "sha256": "63214c36f91e3d61412b8799621e802cd36e0cce8bb4f85b620dcd2eea78353f"
+    },
+    {
+     "name": "journal-1.u32",
+     "bytes": 592,
+     "sha256": "19767f93ab04e383ba1d4cd8234babcd4908a927a1288b17113f1ce0e29b0ee7"
+    },
+    {
+     "name": "journal-2.u32",
+     "bytes": 624,
+     "sha256": "1c96f3d27c46e916a9395b66070dca88229afba8c96719ac286449b5fb9ed207"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 576,
+     "sha256": "1f7b334eab10bb23cf9775fbed7e28dddb4467fcf2660f5d91beb6af62408db6"
+    },
+    {
+     "name": "journal-4.u32",
+     "bytes": 560,
+     "sha256": "7b9688b3f60b626776de4c76573594896d1926df27d2c9fbfebfdc21f15d90ba"
+    },
+    {
+     "name": "journal-76.u32",
+     "bytes": 624,
+     "sha256": "7cc38f510f06d31b2cd509c0eb10cff57f0bb036524cd801f937713dde1ad01a"
+    },
+    {
+     "name": "journal-77.u32",
+     "bytes": 592,
+     "sha256": "cc75a895106286667b3e23d423dd0b40602827bad5b6899f8d5f2648f28a4d38"
+    },
+    {
+     "name": "journal-78.u32",
+     "bytes": 568,
+     "sha256": "08bdedef59ef71ba8887c59b97641563d09f3cf54b82348df98546d39a91dd66"
+    },
+    {
+     "name": "journal-79.u32",
+     "bytes": 576,
+     "sha256": "ba37dd51c4d524bcb216eecc5f9de2107a150d040de27a874f828e220893692c"
+    },
+    {
+     "name": "journal-8.u32",
+     "bytes": 568,
+     "sha256": "22eaf472263e65533bd907aff56b6fd2983d916266c8f47f2c492aac0a672a47"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1545,
+     "sha256": "475d7dc85c0da5f6441472d59ad5f6bb3c6098e7f0eb9be2a5fccbcafebd5601"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1123,
+     "sha256": "96303829f1d400a01365199b2d65aa472582d99e0a5d7f6197bbd5079a79e871"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 320,
+     "sha256": "1ec7ebde568d517d73bc6edd831791c82625406c766b8379333afbeab8851d06"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 320,
+     "sha256": "e1733dc8bf55da881d4814caec2b4346af1cc0980ae073054887721e4fa0cc34"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 320,
+     "sha256": "82b9772bc0a5d06f8929f95daeace81f4e5d60c3fdf419248c96e6fd7f7aa7d2"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 320,
+     "sha256": "95228c0abaa22f78c85c4e88e08173081939ad61813b9035443553c014e6de06"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 240,
+     "sha256": "12470b0f3165ef881ec6828da352bc341e97ee20c72cf07c2dc89f3ccea31504"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 240,
+     "sha256": "7dad7fb8be2293a050ff9ac2efe662c1364dbc65078565c881cb48be436cdc76"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 240,
+     "sha256": "3151416f02c9d8ba8892c1033b47640d87409103f7e09c5583cea0aeab6882fb"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L2",
+   "kind": "sphere",
+   "level": 2,
+   "depth": null,
+   "homes_of_the_screen": "320",
+   "homes_in_this_run": 320,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 320,
+   "growth_moves": 6900,
+   "last_version": [
+    25,
+    27
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 320,
+     "replies": 960,
+     "disagreements": 466,
+     "pulses": 6720,
+     "sealed": 320
+    },
+    {
+     "seed": 881,
+     "authors": 320,
+     "replies": 960,
+     "disagreements": 468,
+     "pulses": 6720,
+     "sealed": 320
+    },
+    {
+     "seed": 20261224,
+     "authors": 320,
+     "replies": 960,
+     "disagreements": 479,
+     "pulses": 6720,
+     "sealed": 320
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 27,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 15,
+     "level_home": "15",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 25,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-15.u32"
+    },
+    {
+     "home": 319,
+     "level_home": "319",
+     "role": "last home",
+     "primary": true,
+     "last_version": 25,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-319.u32"
+    },
+    {
+     "home": 16,
+     "level_home": "16",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 27,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-16.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 26,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 32,
+     "level_home": "32",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 27,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-32.u32"
+    },
+    {
+     "home": 13,
+     "level_home": "13",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 25,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-13.u32"
+    },
+    {
+     "home": 14,
+     "level_home": "14",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 25,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-14.u32"
+    },
+    {
+     "home": 12,
+     "level_home": "12",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 25,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-12.u32"
+    },
+    {
+     "home": 317,
+     "level_home": "317",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 25,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-317.u32"
+    },
+    {
+     "home": 318,
+     "level_home": "318",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 25,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-318.u32"
+    },
+    {
+     "home": 316,
+     "level_home": "316",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 25,
+     "seals_held": 320,
+     "holds_every_seal": true,
+     "journal": "journal-316.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 320,
+    "digests_equal": 320,
+    "last_versions_equal": 320,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 0.209,
+   "bytes": 55460,
+   "zip": {
+    "path": "zips/janus-sphere-L2.zip",
+    "bytes": 25410,
+    "sha256": "b65816301a60379c966a16697a9581d5af4a73de2a9e6bf69ecfb178587ed4ba"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1947,
+     "sha256": "de4803e1e393081876e726908c86cb420eea55dc9fd6fc5abe535a661d696575"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 11805,
+     "sha256": "7dd9cac3eda23c5908d0e8ed55750379ad8accdf54b684f52ccf58a85e2b254c"
+    },
+    {
+     "name": "check.json",
+     "bytes": 986,
+     "sha256": "c915a375139670f0fe5217ffdcae43bc6a0cd37e2452bf3be40f1f9663129ae2"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 2560,
+     "sha256": "e795c9a5660a5e0477b137f7896869f82180fb933eee67fa1b8f7562e564adb4"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 2352,
+     "sha256": "3af66574879852efb345dff863f085c619ed0e3710330cde5ce1b8752a47d940"
+    },
+    {
+     "name": "journal-12.u32",
+     "bytes": 2216,
+     "sha256": "ca2fa2354ebf20564029ffb607df06dfc623a9dc0f069ec3b7f87bdbfe382d61"
+    },
+    {
+     "name": "journal-13.u32",
+     "bytes": 2232,
+     "sha256": "f6cbcae8bc62b24be57a1bf096cc6ac19b257d97d0cde0a89cb593f1e186703d"
+    },
+    {
+     "name": "journal-14.u32",
+     "bytes": 2208,
+     "sha256": "64a7e1b0a2dc7d5b60f864b1532777179a11b2596752d98adb1a1ca0a1e68f7d"
+    },
+    {
+     "name": "journal-15.u32",
+     "bytes": 2160,
+     "sha256": "082fdbe7228633f93dde1f42c54062a519368e947b8bf15677e4b0fb5ce8bd13"
+    },
+    {
+     "name": "journal-16.u32",
+     "bytes": 2344,
+     "sha256": "a767e68641fc583a57f8f964826b7efc4094da89436361c84b4a62c93d740099"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 2248,
+     "sha256": "a19da4d6d07ea48e770f9da1d0b75638ff4993404fe379be9ae6d5a69b8130ad"
+    },
+    {
+     "name": "journal-316.u32",
+     "bytes": 2328,
+     "sha256": "72f026bc7b985971c5c02501e2b9b99c512be7a69a319dcdfd86cb5c0956a78b"
+    },
+    {
+     "name": "journal-317.u32",
+     "bytes": 2336,
+     "sha256": "3b9e548540fb00c812a67664f45c4d04d2536cb1cc1204145fdca61669711040"
+    },
+    {
+     "name": "journal-318.u32",
+     "bytes": 2312,
+     "sha256": "d42d6cf28c593c423b8fdcb3fce833d9950bf62a9180513d38d15eebbcef905e"
+    },
+    {
+     "name": "journal-319.u32",
+     "bytes": 2264,
+     "sha256": "7281c247f6667458cf3d5bd5a7a3040d133373ac296be299695a384f22bad802"
+    },
+    {
+     "name": "journal-32.u32",
+     "bytes": 2352,
+     "sha256": "84815fbc17ecfb93ad7deebb3a4c6a1cc69ccf4f283aa5b9fcf370f2ae815ae2"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1681,
+     "sha256": "0d27cc63e3cb9e3914a9c132d7786f56e9eb9bc2014222d3dd966006721e5fd4"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1129,
+     "sha256": "02fed72789fecd00a78bb6bd842ec5085d148ba3c07ab24d11d0ebecb82375db"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 1280,
+     "sha256": "d5a44f40cd99cf3f54c1c5d44215a9d236f35c2f9e6e014c8b921e8189b31135"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 1280,
+     "sha256": "d8f005a7e1402e4322b08b9b2bb830fef1c9b47fdd3892f9247906d6346f8f6b"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 1280,
+     "sha256": "7811de47c8df043e591eeb211151aa87d2bcb6ee29b2399e6c5d0d5c12b75bf4"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 1280,
+     "sha256": "937abd26baa5c174f162a26df3f0c2521a0ebd308ed01b12952a086d834f1960"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 960,
+     "sha256": "5408c5060e5abc1175ca4df27f5c100c948810f4b6d3eee8c4bfec6887f85ad0"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 960,
+     "sha256": "7ac8db20eee144cb9bf2c7c0dd1d1a64f78e34f97f0b87a0e603001af55e7cf9"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 960,
+     "sha256": "c3100486e44378a2b23753950c96cd6e5bc3bab2d3a015c433f346337a91544c"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L3",
+   "kind": "sphere",
+   "level": 3,
+   "depth": null,
+   "homes_of_the_screen": "1280",
+   "homes_in_this_run": 1280,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 1280,
+   "growth_moves": 54860,
+   "last_version": [
+    45,
+    51
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 1280,
+     "replies": 3840,
+     "disagreements": 1965,
+     "pulses": 26880,
+     "sealed": 1280
+    },
+    {
+     "seed": 881,
+     "authors": 1280,
+     "replies": 3840,
+     "disagreements": 1879,
+     "pulses": 26880,
+     "sealed": 1280
+    },
+    {
+     "seed": 20261224,
+     "authors": 1280,
+     "replies": 3840,
+     "disagreements": 1893,
+     "pulses": 26880,
+     "sealed": 1280
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 51,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 63,
+     "level_home": "63",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 47,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-63.u32"
+    },
+    {
+     "home": 1279,
+     "level_home": "1279",
+     "role": "last home",
+     "primary": true,
+     "last_version": 47,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-1279.u32"
+    },
+    {
+     "home": 64,
+     "level_home": "64",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 51,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-64.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 50,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 128,
+     "level_home": "128",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 51,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-128.u32"
+    },
+    {
+     "home": 61,
+     "level_home": "61",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 46,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-61.u32"
+    },
+    {
+     "home": 62,
+     "level_home": "62",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 46,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-62.u32"
+    },
+    {
+     "home": 60,
+     "level_home": "60",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 46,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-60.u32"
+    },
+    {
+     "home": 1277,
+     "level_home": "1277",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 46,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-1277.u32"
+    },
+    {
+     "home": 1278,
+     "level_home": "1278",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 46,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-1278.u32"
+    },
+    {
+     "home": 1276,
+     "level_home": "1276",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 46,
+     "seals_held": 1280,
+     "holds_every_seal": true,
+     "journal": "journal-1276.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 1280,
+    "digests_equal": 1280,
+    "last_versions_equal": 1280,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 0.489,
+   "bytes": 165127,
+   "zip": {
+    "path": "zips/janus-sphere-L3.zip",
+    "bytes": 76799,
+    "sha256": "8b8c43be6341a0b6edb674493306d113d810ed97ccd368ec46415399f543d262"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1952,
+     "sha256": "00cc91745a7f9a66dd760de1beb0ef5ebfa3c4012c3b620d93d476ec5b68dcfd"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 11961,
+     "sha256": "cf489911b7075a8e03fd14c3cca96cd183e76970543ba1345546e639ef4b4620"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1007,
+     "sha256": "d9b4793e3d203e022eaaabfa0e73985944d530a84e674019bdf0dc4a06929618"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 10240,
+     "sha256": "c907656066424736f24bb96d1fa27f0b62544a52ab036e82e0d79328e34884e1"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 8904,
+     "sha256": "6bd93299638fbc26491924600d4dd75a567b71d31d9cebb2a4a3b6acafa7c26e"
+    },
+    {
+     "name": "journal-1276.u32",
+     "bytes": 8696,
+     "sha256": "daf3b26543b437ee4acf230301e27467c858e8478d212bc10687c0088357e19d"
+    },
+    {
+     "name": "journal-1277.u32",
+     "bytes": 8672,
+     "sha256": "200c566ee9a9e85b0a37c2f5b19a515b0defc660dd890d7d38e33754e889fca8"
+    },
+    {
+     "name": "journal-1278.u32",
+     "bytes": 8696,
+     "sha256": "37ece2c637aca103b180421218c9346e187129f7e22bab462f96afa5ab053811"
+    },
+    {
+     "name": "journal-1279.u32",
+     "bytes": 8720,
+     "sha256": "ed5591601efac1819c477c06cfb1974122fea4635c977a301cadbdd1a1547ac3"
+    },
+    {
+     "name": "journal-128.u32",
+     "bytes": 8904,
+     "sha256": "9cfc673c8b3e1b454eb77a4f93f2f555513a71582f9e4319939a8217e204447b"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 8808,
+     "sha256": "204c8fd153c4cb922c20f5e31cf917dba99a657742a1b15fbc2093045d3cc76e"
+    },
+    {
+     "name": "journal-60.u32",
+     "bytes": 8704,
+     "sha256": "7934f94428486552dafaa34927a5a5fe5a1a3bd1f44dde147fdc298ee8b25511"
+    },
+    {
+     "name": "journal-61.u32",
+     "bytes": 8720,
+     "sha256": "a62fb18a593a1004ae3f21826373ddd8943e211556a8253da35de4a8e6b5f35b"
+    },
+    {
+     "name": "journal-62.u32",
+     "bytes": 8696,
+     "sha256": "8137be128c3e42aa9b85097e176e82f3fe24670c7aa3018e08a5094db0375c4f"
+    },
+    {
+     "name": "journal-63.u32",
+     "bytes": 8696,
+     "sha256": "4f9cb4e8f6ff9a20535df52ef32238f1076d4d450c39b6f7369d4a628391d2cf"
+    },
+    {
+     "name": "journal-64.u32",
+     "bytes": 8904,
+     "sha256": "2f3f4d28138a731dd8c21d7a6f7d095cf055bbd7b6af144c774ed9ad23623e58"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1707,
+     "sha256": "81f06141adc4d263a59e30d76a7ed33fca046372ed14297b70deb46635cbe6ce"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1140,
+     "sha256": "065575a07cb0f35dcfcf426b5ee0b6492ee9586514d287c998e66853e4b0a6d8"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 5120,
+     "sha256": "b77d3903071bb269097da45b572aa4fa9c6bec32059da8d1acf454cdcdae7c89"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 5120,
+     "sha256": "85ac28470b9f0f46d64ec6a07e9814ec0ebb333767755c73444582451ed874be"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 5120,
+     "sha256": "7b2b8d6833a21cd77d8c55dd4adb827c68191c45b1c7c20e9c1d4fb2d9a6e9bb"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 5120,
+     "sha256": "443b1cd66dafe306fdb31a0c7889994a69c5ae768340c282e0a4486b20c7d64f"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 3840,
+     "sha256": "2c26e51cdcffa9c598eb5c1c46801b4f51fb28250353b4b96ee62e30728a9c91"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 3840,
+     "sha256": "08f3919eacb1e39162e449a3397ae20242f0c1b0ce682121ece42ab46d9f161a"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 3840,
+     "sha256": "b9a1f24210a0d1514589dcf077030e3d8ff675c619df53ad50c3fb96906980a3"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L4",
+   "kind": "sphere",
+   "level": 4,
+   "depth": null,
+   "homes_of_the_screen": "5120",
+   "homes_in_this_run": 5120,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 5120,
+   "growth_moves": 438620,
+   "last_version": [
+    85,
+    99
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 5120,
+     "replies": 15360,
+     "disagreements": 7647,
+     "pulses": 107520,
+     "sealed": 5120
+    },
+    {
+     "seed": 881,
+     "authors": 5120,
+     "replies": 15360,
+     "disagreements": 7741,
+     "pulses": 107520,
+     "sealed": 5120
+    },
+    {
+     "seed": 20261224,
+     "authors": 5120,
+     "replies": 15360,
+     "disagreements": 7719,
+     "pulses": 107520,
+     "sealed": 5120
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 99,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 255,
+     "level_home": "255",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 89,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-255.u32"
+    },
+    {
+     "home": 5119,
+     "level_home": "5119",
+     "role": "last home",
+     "primary": true,
+     "last_version": 89,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-5119.u32"
+    },
+    {
+     "home": 256,
+     "level_home": "256",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 99,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-256.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 98,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 512,
+     "level_home": "512",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 99,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-512.u32"
+    },
+    {
+     "home": 253,
+     "level_home": "253",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 89,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-253.u32"
+    },
+    {
+     "home": 254,
+     "level_home": "254",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 89,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-254.u32"
+    },
+    {
+     "home": 252,
+     "level_home": "252",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 89,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-252.u32"
+    },
+    {
+     "home": 5117,
+     "level_home": "5117",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 89,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-5117.u32"
+    },
+    {
+     "home": 5118,
+     "level_home": "5118",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 89,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-5118.u32"
+    },
+    {
+     "home": 5116,
+     "level_home": "5116",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 89,
+     "seals_held": 5120,
+     "holds_every_seal": true,
+     "journal": "journal-5116.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 5120,
+    "digests_equal": 5120,
+    "last_versions_equal": 5120,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 0.418,
+   "bytes": 602718,
+   "zip": {
+    "path": "zips/janus-sphere-L4.zip",
+    "bytes": 286409,
+    "sha256": "9f4c4359ba6206508cd57bac0220bf922b82d6425f1c35e333749347f257a828"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1957,
+     "sha256": "bd8121601d5a04924e07db7d2e32b388e788d5439a61f350555a6a1b2ad1c094"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12010,
+     "sha256": "308bea9ae034dd985650e47d2ae30ba38dbb0dce9a0aef0a71574612d6b74f80"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1012,
+     "sha256": "1940b2cad15b8ebd1bbf6ef3e5ceb717c7838a6b8464be1f13c8898a5dcec8d0"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 40960,
+     "sha256": "4cbd0b2a2af0c0229750df239be7dde82561e290e6e81326debcdb9717e3f5b8"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 34888,
+     "sha256": "2119f682c0c16278bb077d9d1cd7278c5eec70cadf1593e61bbc60a7f7db3d55"
+    },
+    {
+     "name": "journal-252.u32",
+     "bytes": 34584,
+     "sha256": "849253d47ded0d4098c4a8f05bc48cd40a502dcbe71b44a4d1f6b7bcff995589"
+    },
+    {
+     "name": "journal-253.u32",
+     "bytes": 34600,
+     "sha256": "bd5a5a06b594ca8861c7ff54091acb6578af4aa0c266ae213a096c1548afef29"
+    },
+    {
+     "name": "journal-254.u32",
+     "bytes": 34592,
+     "sha256": "b7b756fa4c671c6c4c5bf2e7a6717a0dc1f6e8792a129368ee72e3adf9fdb5b3"
+    },
+    {
+     "name": "journal-255.u32",
+     "bytes": 34512,
+     "sha256": "b92871743158bf0d51e98f88143664889255e294385f302874b23d2f945e2bdb"
+    },
+    {
+     "name": "journal-256.u32",
+     "bytes": 34888,
+     "sha256": "506abf02e106652132272ef3aaf719a2e788e4526e4b0930a48a863ce76c5870"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 34752,
+     "sha256": "6dd2eb0c91fe3a32154d791a50af77da0e13b6ceca7722c371f062f98ee8e70d"
+    },
+    {
+     "name": "journal-5116.u32",
+     "bytes": 34552,
+     "sha256": "a92710b82e2013f0ebb76bdb9d0363876ca2f6a4dce3efa7180bbcf6ce96b531"
+    },
+    {
+     "name": "journal-5117.u32",
+     "bytes": 34544,
+     "sha256": "40254fe162c447b6e21968cad2aa02fbcd0370d785138ec198d7562f05a545d6"
+    },
+    {
+     "name": "journal-5118.u32",
+     "bytes": 34552,
+     "sha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7"
+    },
+    {
+     "name": "journal-5119.u32",
+     "bytes": 34496,
+     "sha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2"
+    },
+    {
+     "name": "journal-512.u32",
+     "bytes": 34888,
+     "sha256": "dd6c303e5d0e5e2d1d63edab3d7fe82591cd3d22f09c87fcfc7c2464123cc8e8"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1722,
+     "sha256": "310912ebfec2c7bc3df1113ca02c60aa8849e29724d06df20c660f05709e82ef"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1209,
+     "sha256": "ccd9f424f7ce4816cc7f602108d334cb9b8be90bf7d6a9d6a89b349025ab65dd"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 20480,
+     "sha256": "b4657efeae1621a8323a7df7e2eabe157392fdf2787ebedf20e355303cd536db"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 20480,
+     "sha256": "02c54200674915f0110950f5b28e33af6dc50c474d692f9fddad9dc20f4bcd4b"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 20480,
+     "sha256": "c48a5da32596e23d4bbd5c00eceb32e0421df71b46fc0cfc905fc358ecaafbc8"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 20480,
+     "sha256": "986f5bb8e294ca8d480b455ade43de09d31a2074a7026eaf349016307f503d6a"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 15360,
+     "sha256": "79c202ed3e79e171f94e0af1267d5fd015b6f5b2b0280194ffb63c4909e6fe23"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 15360,
+     "sha256": "6098429e692f34cd9792b68120ba55e7697805d7c7870cd74c3f7c5d269549c7"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 15360,
+     "sha256": "e3e85ba8b37eb722c96794b5e366af25bdfa03da08ffde3637a29776fdb65b43"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L5",
+   "kind": "sphere",
+   "level": 5,
+   "depth": null,
+   "homes_of_the_screen": "20480",
+   "homes_in_this_run": 20480,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 20480,
+   "growth_moves": 3509280,
+   "last_version": [
+    165,
+    195
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 20480,
+     "replies": 61440,
+     "disagreements": 30836,
+     "pulses": 430080,
+     "sealed": 20480
+    },
+    {
+     "seed": 881,
+     "authors": 20480,
+     "replies": 61440,
+     "disagreements": 30720,
+     "pulses": 430080,
+     "sealed": 20480
+    },
+    {
+     "seed": 20261224,
+     "authors": 20480,
+     "replies": 61440,
+     "disagreements": 30796,
+     "pulses": 430080,
+     "sealed": 20480
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 195,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 1023,
+     "level_home": "1023",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 175,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-1023.u32"
+    },
+    {
+     "home": 20479,
+     "level_home": "20479",
+     "role": "last home",
+     "primary": true,
+     "last_version": 175,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-20479.u32"
+    },
+    {
+     "home": 1024,
+     "level_home": "1024",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 195,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-1024.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 194,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 2048,
+     "level_home": "2048",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 195,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-2048.u32"
+    },
+    {
+     "home": 1021,
+     "level_home": "1021",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 174,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-1021.u32"
+    },
+    {
+     "home": 1022,
+     "level_home": "1022",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 174,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-1022.u32"
+    },
+    {
+     "home": 1020,
+     "level_home": "1020",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 174,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-1020.u32"
+    },
+    {
+     "home": 20477,
+     "level_home": "20477",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 174,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-20477.u32"
+    },
+    {
+     "home": 20478,
+     "level_home": "20478",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 174,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-20478.u32"
+    },
+    {
+     "home": 20476,
+     "level_home": "20476",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 174,
+     "seals_held": 20480,
+     "holds_every_seal": true,
+     "journal": "journal-20476.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 20480,
+    "digests_equal": 20480,
+    "last_versions_equal": 20480,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 0.372,
+   "bytes": 2344459,
+   "zip": {
+    "path": "zips/janus-sphere-L5.zip",
+    "bytes": 1129752,
+    "sha256": "9cd7175c97f22fdfae8c98cf9f5edd8f2561bfaa70406ba7d8c397d610c487a6"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1967,
+     "sha256": "a92cb8c9544c6990d11382213bc79e13521a30b0f5caaa48cddb5aca8ef0e902"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12153,
+     "sha256": "9eab9ab0899cdaea0add69048dfd8e2dfa784e3713ae074e6a9b83fddf3c8d8c"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1064,
+     "sha256": "fa6d119150a25c8a61de33253e3d899ee9c06d9c7b6dbf73b0057a60ec199014"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 163840,
+     "sha256": "6c753b7131a54c3e205d0c9014eddb09d70f933dc92b012c247ae23ea7df4a13"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 138096,
+     "sha256": "bc370a15c281c72063dc1d26985a9446dd2584159b12db0788786f2fe42cf7f5"
+    },
+    {
+     "name": "journal-1020.u32",
+     "bytes": 137256,
+     "sha256": "f16aa0ebab41b1ef60119d2031c4b08d946c252fb10def4e852c76d6377caf5d"
+    },
+    {
+     "name": "journal-1021.u32",
+     "bytes": 137240,
+     "sha256": "4398aba982ca943348abd088a0c6a3950d586356638e0bba654df5b6371460a5"
+    },
+    {
+     "name": "journal-1022.u32",
+     "bytes": 137240,
+     "sha256": "bda2cac7e06accd1dc844588c21fc43f52e264f6941037b5f557ef3f5c1c9c92"
+    },
+    {
+     "name": "journal-1023.u32",
+     "bytes": 137248,
+     "sha256": "cdc901da86151a2971e08e14f92a9e7a781620d3bc69a107c813024c5f411dbd"
+    },
+    {
+     "name": "journal-1024.u32",
+     "bytes": 138096,
+     "sha256": "7e58e577ee1cb9b94988bb3e3beec82935e1accb47ef48e35ebe57f6d74480d1"
+    },
+    {
+     "name": "journal-20476.u32",
+     "bytes": 137328,
+     "sha256": "84f0d626f37ed1e37b9a5761f2d11be2e89d1f16341ed95bd6f6dbc7a0afd639"
+    },
+    {
+     "name": "journal-20477.u32",
+     "bytes": 137328,
+     "sha256": "b2aee2426d41e162d410956f11ae4066d7bc3af909e313b1fe1d77bca63dff7a"
+    },
+    {
+     "name": "journal-20478.u32",
+     "bytes": 137312,
+     "sha256": "7e5f40c8f128ce356bf53975dc09283c474c62014292400ffc42213e63832ef8"
+    },
+    {
+     "name": "journal-20479.u32",
+     "bytes": 137296,
+     "sha256": "72d594c4a576a208bc3d847c03fe8e22bcbe101fb58177d7d0387839f21c8884"
+    },
+    {
+     "name": "journal-2048.u32",
+     "bytes": 138096,
+     "sha256": "07765dbf85f50ecf346b290534154e7cc64b0a94049dee2ab41165714610fd91"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 137848,
+     "sha256": "c11297b1e37a9aaf581b93ee982e8c22d517b5175495c2980c82647b37688258"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1761,
+     "sha256": "2e230c91f045988a1ef7baffb1ce8bcdf9e533a8e770e54b54580da33fcdbcaf"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1290,
+     "sha256": "4334a110dc1a0908836bb6c49fcef3a8d6a952d3a5a28c8f38dcc522a08794c0"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 81920,
+     "sha256": "6e511411c73f10b85cf9dac1a0b7d7aa9d1e26014d963ed5fbe42716ab4d7e24"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 81920,
+     "sha256": "d1143e9f3fc792d34f1a7093bd4b18a856281f293f41b838fc5eaa48c21691e1"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 81920,
+     "sha256": "80b0ea0e26c685f01dec6b51678714c033ef23b8d3b625a482503f03ed33a0d7"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 81920,
+     "sha256": "1e65285317bfd4e6a7f7dff7b5570515dc190d9c5ce436bc0edb5fc66b100fb0"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 61440,
+     "sha256": "7dc6645fe552809dd0aaff5b4e835b5d6feeb343ea11d26279f41b9ae27fe2b9"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 61440,
+     "sha256": "468f81e49d841acde18aad8033ea6c9e50cfd5f9cf159f5e8f58d0b88c8419e5"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 61440,
+     "sha256": "b56c2a2c8ef24b12f91c633c41cec9da1341946a3969ab22654e08078bd0a7e4"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L6",
+   "kind": "sphere",
+   "level": 6,
+   "depth": null,
+   "homes_of_the_screen": "81920",
+   "homes_in_this_run": 81920,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 81920,
+   "growth_moves": 28076260,
+   "last_version": [
+    325,
+    387
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 81920,
+     "replies": 245760,
+     "disagreements": 123157,
+     "pulses": 1720320,
+     "sealed": 81920
+    },
+    {
+     "seed": 881,
+     "authors": 81920,
+     "replies": 245760,
+     "disagreements": 122749,
+     "pulses": 1720320,
+     "sealed": 81920
+    },
+    {
+     "seed": 20261224,
+     "authors": 81920,
+     "replies": 245760,
+     "disagreements": 123078,
+     "pulses": 1720320,
+     "sealed": 81920
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 387,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 4095,
+     "level_home": "4095",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 345,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-4095.u32"
+    },
+    {
+     "home": 81919,
+     "level_home": "81919",
+     "role": "last home",
+     "primary": true,
+     "last_version": 345,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-81919.u32"
+    },
+    {
+     "home": 4096,
+     "level_home": "4096",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 387,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-4096.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 386,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 8192,
+     "level_home": "8192",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 387,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-8192.u32"
+    },
+    {
+     "home": 4093,
+     "level_home": "4093",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 345,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-4093.u32"
+    },
+    {
+     "home": 4094,
+     "level_home": "4094",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 345,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-4094.u32"
+    },
+    {
+     "home": 4092,
+     "level_home": "4092",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 345,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-4092.u32"
+    },
+    {
+     "home": 81917,
+     "level_home": "81917",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 345,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-81917.u32"
+    },
+    {
+     "home": 81918,
+     "level_home": "81918",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 345,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-81918.u32"
+    },
+    {
+     "home": 81916,
+     "level_home": "81916",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 345,
+     "seals_held": 81920,
+     "holds_every_seal": true,
+     "journal": "journal-81916.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 81920,
+    "digests_equal": 81920,
+    "last_versions_equal": 81920,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 2.513,
+   "bytes": 9299192,
+   "zip": {
+    "path": "zips/janus-sphere-L6.zip",
+    "bytes": 4523923,
+    "sha256": "d16d33932ac3187fc23ed91b2043cec87efad22adb383ce2d7af36ad39334897"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1967,
+     "sha256": "60d0446bbcc3870f4f32bb3e940577f026a67b67e247184c37f87d99be6b0fc2"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12235,
+     "sha256": "117eb8b3466dc57f7f04548c57b4709b19271128200a37e07fa3de71721e740a"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1064,
+     "sha256": "df62f66b7739b512c834f33f3759c3d86d62ff17b6e4884494638e1eb88f7de9"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 655360,
+     "sha256": "ffaea6e293a6d9b5e46f958960634033c5c20320274177bedc75cebfedf3e0bb"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 549192,
+     "sha256": "0daa40d8bb7e04a1c16bc05e7b8e2e5ac363109c942a26d08a1fa65c95f93f7d"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 548728,
+     "sha256": "eafd130369916cc81c51bb86d4470f324254e0634d83dac30e95c8b35d76fd76"
+    },
+    {
+     "name": "journal-4092.u32",
+     "bytes": 547688,
+     "sha256": "938afd32e2731e725542b4420c1fd0b35d13174e8a1dda467b72537448bebac3"
+    },
+    {
+     "name": "journal-4093.u32",
+     "bytes": 547680,
+     "sha256": "88d3b38c0ee009640d26157e47b82bac09c36a538b4aa8184752eda26726c223"
+    },
+    {
+     "name": "journal-4094.u32",
+     "bytes": 547680,
+     "sha256": "13626f5fedc3772b839b26201824f82cd0fa03f0d20114920794317946685cdd"
+    },
+    {
+     "name": "journal-4095.u32",
+     "bytes": 547464,
+     "sha256": "587ab4a5330d157c6dac98ea83b32c6a944064b8d0ca493abd64268d153df601"
+    },
+    {
+     "name": "journal-4096.u32",
+     "bytes": 549192,
+     "sha256": "1eefa6aa73c72d524387ce5d6872dd9540818137cb50b494af6e4b75041e4b9c"
+    },
+    {
+     "name": "journal-81916.u32",
+     "bytes": 547688,
+     "sha256": "9d1a260dd57cd34dc7cb0089328335e0cfd145d01ac2e21cffd053714f1db629"
+    },
+    {
+     "name": "journal-81917.u32",
+     "bytes": 547680,
+     "sha256": "2f37017b9cca3a36516ac35887e0c46f40ace345038ef52d58a3a9efdb22b3af"
+    },
+    {
+     "name": "journal-81918.u32",
+     "bytes": 547656,
+     "sha256": "5cb5f8d1c39c2c21914ad537fc9b346e5c083dfc941fd488a7b6fb1206f43700"
+    },
+    {
+     "name": "journal-81919.u32",
+     "bytes": 547448,
+     "sha256": "5517e747c8da51a65a68d78244f701e283b09d3cc198e87c59d77879fb0ce203"
+    },
+    {
+     "name": "journal-8192.u32",
+     "bytes": 549192,
+     "sha256": "70c3b6a8786f0a7952a863dea807646842fe65886d5930efb8d0411bbff7d1ef"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1772,
+     "sha256": "cfb81eaf4af2e4ab8b2ea8e9d562d892fb302df632b2c3147cabc0b76b038f7f"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1506,
+     "sha256": "f909cfb43c83d6009e44c0be20372f7043c8aaa817753488213959e53ac5ff4d"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 327680,
+     "sha256": "4e55cdbab542e9a69b2856d74a264daef6ece6cd53fe43af73e898e308a1151c"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 327680,
+     "sha256": "6707a4b10619c4300eda0ffc8a229be171349c0aeaebdb16aa627e718df1df6a"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 327680,
+     "sha256": "00b68534b39aa2ab4458af30f5505d88b9015d5ef65d74e39081a5ad6020d318"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 327680,
+     "sha256": "d08cf7a92ebc0f9a62b7f8cdf11f0202c9bef589f3caf44d9ed68dbaa42d58ec"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 245760,
+     "sha256": "2efb6ba497ab85ac95f7d18f9450aac7976fecab5dffd1f2a97880e4cd3ba545"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 245760,
+     "sha256": "ffabac27bb79eed6b9e54ee16a7d9957f2c13cb8cd887adfc72168dfda2d64ae"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 245760,
+     "sha256": "3a5f2795b42292ca3d84e25a1210817b7092b68eba1fdf4c05f3719131ec671f"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L7",
+   "kind": "sphere",
+   "level": 7,
+   "depth": null,
+   "homes_of_the_screen": "327680",
+   "homes_in_this_run": 327680,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 327680,
+   "growth_moves": 224617900,
+   "last_version": [
+    645,
+    771
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 327680,
+     "replies": 983040,
+     "disagreements": 492570,
+     "pulses": 6881280,
+     "sealed": 327680
+    },
+    {
+     "seed": 881,
+     "authors": 327680,
+     "replies": 983040,
+     "disagreements": 491847,
+     "pulses": 6881280,
+     "sealed": 327680
+    },
+    {
+     "seed": 20261224,
+     "authors": 327680,
+     "replies": 983040,
+     "disagreements": 491396,
+     "pulses": 6881280,
+     "sealed": 327680
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 771,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 16383,
+     "level_home": "16383",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 687,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-16383.u32"
+    },
+    {
+     "home": 327679,
+     "level_home": "327679",
+     "role": "last home",
+     "primary": true,
+     "last_version": 687,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-327679.u32"
+    },
+    {
+     "home": 16384,
+     "level_home": "16384",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 771,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-16384.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 770,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 32768,
+     "level_home": "32768",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 771,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-32768.u32"
+    },
+    {
+     "home": 16381,
+     "level_home": "16381",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 686,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-16381.u32"
+    },
+    {
+     "home": 16382,
+     "level_home": "16382",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 686,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-16382.u32"
+    },
+    {
+     "home": 16380,
+     "level_home": "16380",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 686,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-16380.u32"
+    },
+    {
+     "home": 327677,
+     "level_home": "327677",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 686,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-327677.u32"
+    },
+    {
+     "home": 327678,
+     "level_home": "327678",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 686,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-327678.u32"
+    },
+    {
+     "home": 327676,
+     "level_home": "327676",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 686,
+     "seals_held": 327680,
+     "holds_every_seal": true,
+     "journal": "journal-327676.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 327680,
+    "digests_equal": 327680,
+    "last_versions_equal": 327680,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 16.476,
+   "bytes": 37092731,
+   "zip": {
+    "path": "zips/janus-sphere-L7.zip",
+    "bytes": 18205954,
+    "sha256": "b7b47fff24b6b1b79b849a1ab2343fce8707cb94f9c0f3c0320cd384d45c1888"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1977,
+     "sha256": "03864f1d461ed37438990c0b385407a033523252e907132ee0cb12aff0653bea"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12337,
+     "sha256": "bfae2c79a35146647d175d46e0ef5373c25db943c87423e20e0a5aa3f57d5b88"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1090,
+     "sha256": "f31925d9989501eb379b76e8115545268975544543886aa9ca3a6d948e3a7c20"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 2621440,
+     "sha256": "831e869cbe2c870e4222929041bbc267c6a1149e9f94d511d32f08a3dfe9060b"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 2190664,
+     "sha256": "e5fd37a04c69d79814895a4c31ec255787be989a07ebcf6048dbec48be9d2c5a"
+    },
+    {
+     "name": "journal-16380.u32",
+     "bytes": 2187352,
+     "sha256": "a85fd6690c66b9aed16531d9e668517efa4cf4bad19d006174b7351021a63150"
+    },
+    {
+     "name": "journal-16381.u32",
+     "bytes": 2187360,
+     "sha256": "7b28d0a67515c73a63632c58fe433c97c0612ea59a60514dc2e88f6493afee62"
+    },
+    {
+     "name": "journal-16382.u32",
+     "bytes": 2187368,
+     "sha256": "d181e34518462db4778490d2ba4a649d41e3ed45c40d3febc0f8a3fbb318b06a"
+    },
+    {
+     "name": "journal-16383.u32",
+     "bytes": 2187168,
+     "sha256": "5b79a6ca629e448cf94769130025c5779beb5c9c9236e094870175443219a432"
+    },
+    {
+     "name": "journal-16384.u32",
+     "bytes": 2190664,
+     "sha256": "851acee2bfba56cbcc0dabc3a01d3ce698cb402127da84a7fd19fb44c5042b75"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 2189768,
+     "sha256": "c7fb8be89f1de08222ea7643c0b26f4b3b25f02021d9f1bfd71f1736b8cc8acd"
+    },
+    {
+     "name": "journal-327676.u32",
+     "bytes": 2187320,
+     "sha256": "dc7e4a9342c5c1a7837292f7c05c4ef25b412188f082037b06746c6b454dc2ea"
+    },
+    {
+     "name": "journal-327677.u32",
+     "bytes": 2187304,
+     "sha256": "28ef47ac4c0561f5fd2b10f7910f2f7402464e3226f8d5b2b0e4976e0a493be1"
+    },
+    {
+     "name": "journal-327678.u32",
+     "bytes": 2187312,
+     "sha256": "5753de42f9868e365d8f39f009cb92e78e9e64db23a5e77af9002153226f61f0"
+    },
+    {
+     "name": "journal-327679.u32",
+     "bytes": 2187192,
+     "sha256": "a1385d39143e2790bf0731c90127882693bbc503ab9335c19cf97695f82d6b2a"
+    },
+    {
+     "name": "journal-32768.u32",
+     "bytes": 2190664,
+     "sha256": "16c74068861d35ae26e772b801cc88b80a5bb3392527372c798f8cd9a613e11b"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1796,
+     "sha256": "efb66cbf513cacaa07094b8446de393aaf5913bf6f579bd90c1ff4e6bc53a8d6"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1955,
+     "sha256": "6e020128974b349806337648dbc052f26ab79d82da4f1253ad39f7f3e11400e1"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 1310720,
+     "sha256": "863e0c17f7883efd5656773d3ef2378247055a3aa79d5fe8a169205e44bcf928"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 1310720,
+     "sha256": "bf8c633ec854bc9d3f469ed7247aaaa1cf8cf07022493c535064c40a9241c88d"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 1310720,
+     "sha256": "bd4a9f1dded88e8cbfb8385018fd00bf7dd73d6f9f7f9274a67354308bfb7845"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 1310720,
+     "sha256": "16ba7f930a4606e758e4f6aca4bb628186dd965bb1251a1b00361cb90179cffd"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 983040,
+     "sha256": "459b4a703f86011920fc82723ea0589eb17c4d420a905f2b2fc7a794cd901053"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 983040,
+     "sha256": "3037edfcb797850f8ef3a13815052ab7fe1c6204d6963c03cc2216d0b3058ce0"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 983040,
+     "sha256": "fee6e0c464df5d2be83f87d9a2563fdcb23708db9e81417347b23f86499c8923"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L8",
+   "kind": "sphere",
+   "level": 8,
+   "depth": null,
+   "homes_of_the_screen": "1310720",
+   "homes_in_this_run": 1310720,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 1310720,
+   "growth_moves": 1796984220,
+   "last_version": [
+    1285,
+    1539
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 1310720,
+     "replies": 3932160,
+     "disagreements": 1968384,
+     "pulses": 27525120,
+     "sealed": 1310720
+    },
+    {
+     "seed": 881,
+     "authors": 1310720,
+     "replies": 3932160,
+     "disagreements": 1965886,
+     "pulses": 27525120,
+     "sealed": 1310720
+    },
+    {
+     "seed": 20261224,
+     "authors": 1310720,
+     "replies": 3932160,
+     "disagreements": 1967304,
+     "pulses": 27525120,
+     "sealed": 1310720
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 1539,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 65535,
+     "level_home": "65535",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 1369,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-65535.u32"
+    },
+    {
+     "home": 1310719,
+     "level_home": "1310719",
+     "role": "last home",
+     "primary": true,
+     "last_version": 1369,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-1310719.u32"
+    },
+    {
+     "home": 65536,
+     "level_home": "65536",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1539,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-65536.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1538,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 131072,
+     "level_home": "131072",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1539,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-131072.u32"
+    },
+    {
+     "home": 65533,
+     "level_home": "65533",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1369,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-65533.u32"
+    },
+    {
+     "home": 65534,
+     "level_home": "65534",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1369,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-65534.u32"
+    },
+    {
+     "home": 65532,
+     "level_home": "65532",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1369,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-65532.u32"
+    },
+    {
+     "home": 1310717,
+     "level_home": "1310717",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1369,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-1310717.u32"
+    },
+    {
+     "home": 1310718,
+     "level_home": "1310718",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1369,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-1310718.u32"
+    },
+    {
+     "home": 1310716,
+     "level_home": "1310716",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1369,
+     "seals_held": 1310720,
+     "holds_every_seal": true,
+     "journal": "journal-1310716.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 1310720,
+    "digests_equal": 1310720,
+    "last_versions_equal": 1310720,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 247.82,
+   "bytes": 148225923,
+   "zip": {
+    "path": "zips/janus-sphere-L8.zip",
+    "bytes": 72286167,
+    "sha256": "ba88f4bf44fda292bbca76e1a00967e3721bc4656d2920e157d42a4f077bc271"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1982,
+     "sha256": "1f7839cde9ef5af37519e9d46c1de730a33689e19f79028da9fd1bd72bfdced1"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12488,
+     "sha256": "4afa97633d9739555377adc783cb1a75033ad93a67e0e3e36eff19c69dd6ebcf"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1139,
+     "sha256": "9177706658e06f5e10be93534b5615f631413f04c6b0c90f4f8eb5173a4bd05b"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 10485760,
+     "sha256": "25f837320973d9bdc04cf978570754fa1d7ef9bf94077413f2ecd5566a93f7e2"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 8750448,
+     "sha256": "a1a3ddb1c1466ab28bee73d3211638bda6a7f1f820b6542eff9ec73033188146"
+    },
+    {
+     "name": "journal-1310716.u32",
+     "bytes": 8744248,
+     "sha256": "480d161b7c751f0b22b444da414e70c909c78a4a5df798751eb4166264c23f1a"
+    },
+    {
+     "name": "journal-1310717.u32",
+     "bytes": 8744264,
+     "sha256": "f560ede9a27d4277bf42de68be687e12574d32859ffb56042975bbac5bf93553"
+    },
+    {
+     "name": "journal-1310718.u32",
+     "bytes": 8744232,
+     "sha256": "0c37d1cd81419edbca05314eaaac566a9ae35f4b19674fac807eedee16b95333"
+    },
+    {
+     "name": "journal-1310719.u32",
+     "bytes": 8743352,
+     "sha256": "8266297a859cce0d0229184f28c8766f854f394a45be3a002ada0acf9b862643"
+    },
+    {
+     "name": "journal-131072.u32",
+     "bytes": 8750448,
+     "sha256": "c0f92feb234f860ef5a5040324fe398703ccd35d72ffe935c4a0d0b514ecc6b3"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 8748688,
+     "sha256": "10062588a83edd1aaac985aac128dcfaaaa414270a7f9e4a06178556991c4284"
+    },
+    {
+     "name": "journal-65532.u32",
+     "bytes": 8744152,
+     "sha256": "125aaa9a4860dc71dd7d02efc266bbb24be2b66f0251c6ae06410704e61341b5"
+    },
+    {
+     "name": "journal-65533.u32",
+     "bytes": 8744152,
+     "sha256": "a9dc9e7bab291c49de4b73740b5a949097b7c5e39315179d0b3249f2750d4b33"
+    },
+    {
+     "name": "journal-65534.u32",
+     "bytes": 8744144,
+     "sha256": "0c182474cbbd04eb807cb8527a47222fa311533ce37f499fa1aa0499fdc25869"
+    },
+    {
+     "name": "journal-65535.u32",
+     "bytes": 8743248,
+     "sha256": "8d62ea501bae683db5f80e7fa764a4d055347530e827cde7d4bc3f004b7172a7"
+    },
+    {
+     "name": "journal-65536.u32",
+     "bytes": 8750448,
+     "sha256": "df7ffe8c5c1e3f32b1d06fe7619fa080aab73f1e193c7b2b729a59f8dea4a627"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1838,
+     "sha256": "d58d8f44e7cb697c3ce8651c314b2635355ae80a954219a288c5c450cee207f0"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 2892,
+     "sha256": "e65b4c9693b51f52d7185c55e0fbbdf5409bc97b18bce75c93e185e60e3d7ca7"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 5242880,
+     "sha256": "ec747b2074a048aabdfee0165cf1e33a5b3c19752f9440ff3028d83f919e0987"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 5242880,
+     "sha256": "b026738a17d4b84a8885962217e1e3ebe96e4724c27e47e0efb46904ce615bb1"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 5242880,
+     "sha256": "b999cd29d27a8cfd0b4b2105f396c15a94ddad59709f05d76649220c41749063"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 5242880,
+     "sha256": "24439f866856a54821612f2753efc58e234cc9365cc80ea2eb952a8e9925774e"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 3932160,
+     "sha256": "9a7d9e8aeb6875a21759b721dc7073a87c9ce6ebb9f920c144792e4c565c0b36"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 3932160,
+     "sha256": "6f8a19fd86d860672dafc67392ef42932cdb07cbc3f567889110ddd359604198"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 3932160,
+     "sha256": "d33d7410499094d4e71eab9fff56f45b950c0a3c8b788251073f7445707b15c5"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L9",
+   "kind": "sphere",
+   "level": 9,
+   "depth": null,
+   "homes_of_the_screen": "5242880",
+   "homes_in_this_run": 5242880,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 5242880,
+   "growth_moves": 14376037280,
+   "last_version": [
+    2565,
+    3075
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 5242880,
+     "replies": 15728640,
+     "disagreements": 7866160,
+     "pulses": 110100480,
+     "sealed": 5242880
+    },
+    {
+     "seed": 881,
+     "authors": 5242880,
+     "replies": 15728640,
+     "disagreements": 7863487,
+     "pulses": 110100480,
+     "sealed": 5242880
+    },
+    {
+     "seed": 20261224,
+     "authors": 5242880,
+     "replies": 15728640,
+     "disagreements": 7863347,
+     "pulses": 110100480,
+     "sealed": 5242880
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 3075,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 262143,
+     "level_home": "262143",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 2735,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-262143.u32"
+    },
+    {
+     "home": 5242879,
+     "level_home": "5242879",
+     "role": "last home",
+     "primary": true,
+     "last_version": 2735,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-5242879.u32"
+    },
+    {
+     "home": 262144,
+     "level_home": "262144",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 3075,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-262144.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 3074,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 524288,
+     "level_home": "524288",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 3075,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-524288.u32"
+    },
+    {
+     "home": 262141,
+     "level_home": "262141",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2734,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-262141.u32"
+    },
+    {
+     "home": 262142,
+     "level_home": "262142",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2734,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-262142.u32"
+    },
+    {
+     "home": 262140,
+     "level_home": "262140",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2734,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-262140.u32"
+    },
+    {
+     "home": 5242877,
+     "level_home": "5242877",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2734,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-5242877.u32"
+    },
+    {
+     "home": 5242878,
+     "level_home": "5242878",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2734,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-5242878.u32"
+    },
+    {
+     "home": 5242876,
+     "level_home": "5242876",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2734,
+     "seals_held": 5242880,
+     "holds_every_seal": true,
+     "journal": "journal-5242876.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 5242880,
+    "digests_equal": 5242880,
+    "last_versions_equal": 5242880,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 3617.575,
+   "bytes": 592649274,
+   "zip": {
+    "path": "zips/janus-sphere-L9.zip",
+    "bytes": 284809482,
+    "sha256": "0a160402c3a824afb9573913dc19f609fbd1519e99e937112a46c05b72d824ed"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1987,
+     "sha256": "8bcce2e66dcf0fa3cebd37b80f9352374bc73ae42e01c17a3fdf54190e4a4702"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12546,
+     "sha256": "536e0bbe2d82a26fff589006666ac7a86ebc0468a7577cd2fe6cc7e7bcb83ef5"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1145,
+     "sha256": "7e82dbf99c48063c7cf3842273aa9179066875a6d26a88d309299e69546541c8"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 41943040,
+     "sha256": "b029f0eb7f89f01bb9c158ccea9e22dd25c592f63b110765e6ad4fc42393fea8"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 34977096,
+     "sha256": "4a07aafe56e33614798649cd10cc30665a242a82ba87ea89bae4159cdc3cc9d7"
+    },
+    {
+     "name": "journal-262140.u32",
+     "bytes": 34963576,
+     "sha256": "1ead6774bc5c0e675e0f1545bd6c674124cb51c443039e27e4f2e6f086c922e0"
+    },
+    {
+     "name": "journal-262141.u32",
+     "bytes": 34963592,
+     "sha256": "f9c5bb0f74e96ee427a3a926c8bf813a61cdb91446401fed350d0d8886a111d4"
+    },
+    {
+     "name": "journal-262142.u32",
+     "bytes": 34963568,
+     "sha256": "0eee15da5a08623493d9b60a2e820278ae7842dd87683e6d0f47b3270b4ceaf2"
+    },
+    {
+     "name": "journal-262143.u32",
+     "bytes": 34962776,
+     "sha256": "d77fa82ff432adc2690755d3bfb728fed4e2e2458c0ae5fd74e6b434c27da377"
+    },
+    {
+     "name": "journal-262144.u32",
+     "bytes": 34977096,
+     "sha256": "8b867b9c0ed0e2383d28a34ee2db511cef5c28bdfbfe31cab9117f3001274bd6"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 34973608,
+     "sha256": "0f0182a5e2f41717bc9879c81118b9a0bb6a37b33956fb298e3639cc0323ccdb"
+    },
+    {
+     "name": "journal-5242876.u32",
+     "bytes": 34963576,
+     "sha256": "a9bd0dc6f1fb3721f3351c72347ee2208ede136ffd563e930b7c2f653b532409"
+    },
+    {
+     "name": "journal-5242877.u32",
+     "bytes": 34963544,
+     "sha256": "a241980319a8ab05f0dee6cd1914c0e26910f6a6c1768570af9a6290a53f9778"
+    },
+    {
+     "name": "journal-5242878.u32",
+     "bytes": 34963576,
+     "sha256": "6b0d90639b677f4cbf8cde271f8b3379f4f3367a2fad6897411e87e4a97e36b4"
+    },
+    {
+     "name": "journal-5242879.u32",
+     "bytes": 34962800,
+     "sha256": "d57cb53bfe8541a4de4fee8cb4692d8fc05ad41ade9ea67f8415cbd000591d62"
+    },
+    {
+     "name": "journal-524288.u32",
+     "bytes": 34977096,
+     "sha256": "667c5a013c1b90f882df1d1c350289cc5223a88728de33351ae4025c9bb2770c"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1855,
+     "sha256": "4d098a79e7ec597f0832491286445265677f8333d9145a07b229000c6721e5ae"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 4797,
+     "sha256": "a3c87a5f179092ca33d28b05e9c9a8aa09280509672c046801fdef6a768f63f5"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 20971520,
+     "sha256": "84a157e1f403a0f7d0b49329bd973b3e292841e38b951cd15e54110d1f2e9a98"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 20971520,
+     "sha256": "eaea8eca440e2c26052e97d1729fc22e50f9bab8eebf6265763ce1ddcc626d0a"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 20971520,
+     "sha256": "679b180055dcc5b5731f0e71887dbe7591dab37e05b10cba4da2ddc77b438cc1"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 20971520,
+     "sha256": "08ace90fa1d9e83d588f7f7bc70e7fe49d0e63ad77d418063a4c36ede1f44980"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 15728640,
+     "sha256": "026b3b62e689d0990812aa032181c90c40d149930fe109f1716ce9eb79f8a2b0"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 15728640,
+     "sha256": "09b5dd5fb5fb3ddc214cd577643d9b5ce90c3afe8a7d6133673e05fd98f5b387"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 15728640,
+     "sha256": "2f3fc4fc371c771072b2d9afb2672d8eef0dfaaa3a0f3ea29efae0759edae9b3"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L0-every-journal",
+   "kind": "sphere",
+   "level": 0,
+   "depth": null,
+   "homes_of_the_screen": "20",
+   "homes_in_this_run": 20,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 20,
+   "growth_moves": 100,
+   "last_version": [
+    9,
+    9
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 20,
+     "replies": 60,
+     "disagreements": 27,
+     "pulses": 420,
+     "sealed": 20
+    },
+    {
+     "seed": 881,
+     "authors": 20,
+     "replies": 60,
+     "disagreements": 26,
+     "pulses": 420,
+     "sealed": 20
+    },
+    {
+     "seed": 20261224,
+     "authors": 20,
+     "replies": 60,
+     "disagreements": 33,
+     "pulses": 420,
+     "sealed": 20
+    }
+   ],
+   "observers": [],
+   "journals": "every home, in journals-all.u32",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 20,
+    "digests_equal": 20,
+    "last_versions_equal": 20,
+    "journals": 20,
+    "journals_equal": 20
+   },
+   "threads": 192,
+   "seconds": 0.115,
+   "bytes": 17848,
+   "zip": {
+    "path": "zips/janus-sphere-L0-every-journal.zip",
+    "bytes": 6722,
+    "sha256": "e2c1333b4c2d468b081d01e08244484f3057adb80e8e988799fa7ff15d9078bc"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1056,
+     "sha256": "32fbe3c527267341ecea515a41ddf25a461c758b45fc069795d0659cec4eafcb"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 8836,
+     "sha256": "bde75087f24fae40de5d617fa2d15be400437b84003358fa98cb93c92ba6dbdc"
+    },
+    {
+     "name": "check.json",
+     "bytes": 335,
+     "sha256": "2eaad02f3979e4c98ac6ff349753cdfd7642661a441562e8313035d57e54235a"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 160,
+     "sha256": "191a29229e2eb63ba3f249027d9ce346c8bb4d92c4aba8e4f8852fe6ae7cab03"
+    },
+    {
+     "name": "journals-all.u32",
+     "bytes": 3744,
+     "sha256": "2ea3976c62222e72407f63e08f0efdeb8c7731e9b672a51424f3ec917498cda0"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 2110,
+     "sha256": "e5e869c1c3c116d86bc5bd71a95ef7f8317426714e79f86f5872d63f99cee819"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1107,
+     "sha256": "21d6379ba2c8021864c809047ceb1d9264b2c4227d3aac93c8b5727dd7b1f24f"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 80,
+     "sha256": "7176cc9fa191c83c2694cdee94a9d17af9d5a659204fea32e55a7077bd756663"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 80,
+     "sha256": "08e49db6412f86c23830be2648be410123d87b0a1e5469d0c829596326b23bb4"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 80,
+     "sha256": "62d9dba78450190987de6042de6c4e54753816be24ea69496fb6fca972f05b64"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 80,
+     "sha256": "4179672473094622a03001e425f368ae12cf0c903ff2b72806e8a22df67b3875"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 60,
+     "sha256": "02cf400704baffcf238b10b938da6b51d381760c72dea2400ccfb452aafa097a"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 60,
+     "sha256": "6d231446f3ea7b77f1cddd6a06c81e7e202d8a5fa9b0e056732a2fd7c04ff53d"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 60,
+     "sha256": "8d3ab082a7b353453ce6032a3adb4bc4204e8c8dae4b62161348147ddca39622"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L1-every-journal",
+   "kind": "sphere",
+   "level": 1,
+   "depth": null,
+   "homes_of_the_screen": "80",
+   "homes_in_this_run": 80,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 80,
+   "growth_moves": 880,
+   "last_version": [
+    15,
+    15
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 80,
+     "replies": 240,
+     "disagreements": 110,
+     "pulses": 1680,
+     "sealed": 80
+    },
+    {
+     "seed": 881,
+     "authors": 80,
+     "replies": 240,
+     "disagreements": 114,
+     "pulses": 1680,
+     "sealed": 80
+    },
+    {
+     "seed": 20261224,
+     "authors": 80,
+     "replies": 240,
+     "disagreements": 120,
+     "pulses": 1680,
+     "sealed": 80
+    }
+   ],
+   "observers": [],
+   "journals": "every home, in journals-all.u32",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 80,
+    "digests_equal": 80,
+    "last_versions_equal": 80,
+    "journals": 80,
+    "journals_equal": 80
+   },
+   "threads": 192,
+   "seconds": 0.195,
+   "bytes": 68776,
+   "zip": {
+    "path": "zips/janus-sphere-L1-every-journal.zip",
+    "bytes": 16604,
+    "sha256": "dc056b3d6703de8c2f1c4d446b2ec9fe764e60dc1e8bc9336f8a1f41500ce73e"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1056,
+     "sha256": "c8002db6beec2f47034b8a20edcd8b392a26ff266168195b8955f04e20e3520b"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 8929,
+     "sha256": "2cd64ac14967e3796b5624127f32a6a5fc6aa47f1c5bd853efe4a3ad10aadc21"
+    },
+    {
+     "name": "check.json",
+     "bytes": 337,
+     "sha256": "bd669ad0378487ece2fdd7b26b5bead73ff1f8e01f802dd28ce5f5cc15858ff0"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 640,
+     "sha256": "552bbe7c816a68e84d292913c505278280ea87ff7c781335f6f798c258d905a0"
+    },
+    {
+     "name": "journals-all.u32",
+     "bytes": 48896,
+     "sha256": "b700e6a03c1cbd1eedf3f0e8a66fdbdb9f670071edd04662284e688de9caf099"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 5804,
+     "sha256": "fe2b58df43ab04268282b7869abdc027f5ef8f46bab53112576b28ae52fb6238"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1114,
+     "sha256": "2d380cdebb3f383c2d2846cba0c2f1becbaac7e8ade0cfe42c6f1ce87b200927"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 320,
+     "sha256": "1ec7ebde568d517d73bc6edd831791c82625406c766b8379333afbeab8851d06"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 320,
+     "sha256": "e1733dc8bf55da881d4814caec2b4346af1cc0980ae073054887721e4fa0cc34"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 320,
+     "sha256": "82b9772bc0a5d06f8929f95daeace81f4e5d60c3fdf419248c96e6fd7f7aa7d2"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 320,
+     "sha256": "95228c0abaa22f78c85c4e88e08173081939ad61813b9035443553c014e6de06"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 240,
+     "sha256": "12470b0f3165ef881ec6828da352bc341e97ee20c72cf07c2dc89f3ccea31504"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 240,
+     "sha256": "7dad7fb8be2293a050ff9ac2efe662c1364dbc65078565c881cb48be436cdc76"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 240,
+     "sha256": "3151416f02c9d8ba8892c1033b47640d87409103f7e09c5583cea0aeab6882fb"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L2-every-journal",
+   "kind": "sphere",
+   "level": 2,
+   "depth": null,
+   "homes_of_the_screen": "320",
+   "homes_in_this_run": 320,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 320,
+   "growth_moves": 6900,
+   "last_version": [
+    25,
+    27
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 320,
+     "replies": 960,
+     "disagreements": 466,
+     "pulses": 6720,
+     "sealed": 320
+    },
+    {
+     "seed": 881,
+     "authors": 320,
+     "replies": 960,
+     "disagreements": 468,
+     "pulses": 6720,
+     "sealed": 320
+    },
+    {
+     "seed": 20261224,
+     "authors": 320,
+     "replies": 960,
+     "disagreements": 479,
+     "pulses": 6720,
+     "sealed": 320
+    }
+   ],
+   "observers": [],
+   "journals": "every home, in journals-all.u32",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 320,
+    "digests_equal": 320,
+    "last_versions_equal": 320,
+    "journals": 320,
+    "journals_equal": 320
+   },
+   "threads": 192,
+   "seconds": 0.346,
+   "bytes": 770996,
+   "zip": {
+    "path": "zips/janus-sphere-L2-every-journal.zip",
+    "bytes": 144698,
+    "sha256": "96d091b136c29b5d42c2b2c21c93ce2f1228dbaa5d811e61c1a36c61efa1a2b0"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1056,
+     "sha256": "85faaa7d05d097fd5657de4d0ee31c3f2b96eda915fd574f72d5522d8ccfbe6b"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 9030,
+     "sha256": "90ef819abedc4afbfef6e846011fa27cbeff514c0edfcd374762679cf1967990"
+    },
+    {
+     "name": "check.json",
+     "bytes": 344,
+     "sha256": "e29331f5357e274e92fcb52a2162fcff2649d3e32c4ddbcaffb3ddc30924fe9f"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 2560,
+     "sha256": "e795c9a5660a5e0477b137f7896869f82180fb933eee67fa1b8f7562e564adb4"
+    },
+    {
+     "name": "journals-all.u32",
+     "bytes": 728216,
+     "sha256": "3561dde6bdaf4c340fa20310ab0a12177e5681abaea2231d0f8d2592e39fbd96"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 20668,
+     "sha256": "a557c7af1d4847cbbd7619009883a5a5c2cd74016b4ae34aa17ca0744654eb0b"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1122,
+     "sha256": "eead3a57123e984ce22f701368b5b79fc5b7f781bcab8c1c948ac966c424a1cd"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 1280,
+     "sha256": "d5a44f40cd99cf3f54c1c5d44215a9d236f35c2f9e6e014c8b921e8189b31135"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 1280,
+     "sha256": "d8f005a7e1402e4322b08b9b2bb830fef1c9b47fdd3892f9247906d6346f8f6b"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 1280,
+     "sha256": "7811de47c8df043e591eeb211151aa87d2bcb6ee29b2399e6c5d0d5c12b75bf4"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 1280,
+     "sha256": "937abd26baa5c174f162a26df3f0c2521a0ebd308ed01b12952a086d834f1960"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 960,
+     "sha256": "5408c5060e5abc1175ca4df27f5c100c948810f4b6d3eee8c4bfec6887f85ad0"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 960,
+     "sha256": "7ac8db20eee144cb9bf2c7c0dd1d1a64f78e34f97f0b87a0e603001af55e7cf9"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 960,
+     "sha256": "c3100486e44378a2b23753950c96cd6e5bc3bab2d3a015c433f346337a91544c"
+    }
+   ]
+  },
+  {
+   "run": "sphere-L3-every-journal",
+   "kind": "sphere",
+   "level": 3,
+   "depth": null,
+   "homes_of_the_screen": "1280",
+   "homes_in_this_run": 1280,
+   "index_offset": "0",
+   "delivery": "every seal to every home",
+   "radius": null,
+   "settled": true,
+   "collecting_homes": 1280,
+   "growth_moves": 54860,
+   "last_version": [
+    45,
+    51
+   ],
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 1280,
+     "replies": 3840,
+     "disagreements": 1965,
+     "pulses": 26880,
+     "sealed": 1280
+    },
+    {
+     "seed": 881,
+     "authors": 1280,
+     "replies": 3840,
+     "disagreements": 1879,
+     "pulses": 26880,
+     "sealed": 1280
+    },
+    {
+     "seed": 20261224,
+     "authors": 1280,
+     "replies": 3840,
+     "disagreements": 1893,
+     "pulses": 26880,
+     "sealed": 1280
+    }
+   ],
+   "observers": [],
+   "journals": "every home, in journals-all.u32",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": 1280,
+    "digests_equal": 1280,
+    "last_versions_equal": 1280,
+    "journals": 1280,
+    "journals_equal": 1280
+   },
+   "threads": 192,
+   "seconds": 0.663,
+   "bytes": 11362135,
+   "zip": {
+    "path": "zips/janus-sphere-L3-every-journal.zip",
+    "bytes": 1940819,
+    "sha256": "c24472218e2b6d27c7c131e5e2cc8ef35ad752e5bd5a4b2ff9a0cf60f2427f8a"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1056,
+     "sha256": "8815b5a0dc96bd2bbdebe4f0699618a798fea3211f9191fed200303853e7b2be"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 9151,
+     "sha256": "52a3034677676fd6a7bf5a32bcf86594dd89e43a3e8bb80152fe846df1d11c40"
+    },
+    {
+     "name": "check.json",
+     "bytes": 351,
+     "sha256": "0196e607c4104186b406d96266004907975120c97debe8be984c9a922216f42f"
+    },
+    {
+     "name": "collections.u64",
+     "bytes": 10240,
+     "sha256": "c907656066424736f24bb96d1fa27f0b62544a52ab036e82e0d79328e34884e1"
+    },
+    {
+     "name": "journals-all.u32",
+     "bytes": 11227712,
+     "sha256": "f075d812d6ad4c7126653ae4259221ae477593d55dc6fd940df9e3474f37743c"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 80489,
+     "sha256": "e4116cefab7c771e2f2e232f737ad0941cb8d80723b152a7a8666b3ab7ea8be3"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 1136,
+     "sha256": "c4b599b19c38a20e4fc464a3ce6558d42ce6b116d6d94ac8a1f4cb024a9980ca"
+    },
+    {
+     "name": "last_version.u32",
+     "bytes": 5120,
+     "sha256": "b77d3903071bb269097da45b572aa4fa9c6bec32059da8d1acf454cdcdae7c89"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 5120,
+     "sha256": "85ac28470b9f0f46d64ec6a07e9814ec0ebb333767755c73444582451ed874be"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 5120,
+     "sha256": "7b2b8d6833a21cd77d8c55dd4adb827c68191c45b1c7c20e9c1d4fb2d9a6e9bb"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 5120,
+     "sha256": "443b1cd66dafe306fdb31a0c7889994a69c5ae768340c282e0a4486b20c7d64f"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 3840,
+     "sha256": "2c26e51cdcffa9c598eb5c1c46801b4f51fb28250353b4b96ee62e30728a9c91"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 3840,
+     "sha256": "08f3919eacb1e39162e449a3397ae20242f0c1b0ce682121ece42ab46d9f161a"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 3840,
+     "sha256": "b9a1f24210a0d1514589dcf077030e3d8ff675c619df53ad50c3fb96906980a3"
+    }
+   ]
+  },
+  {
+   "run": "slice-L202-R1024",
+   "kind": "slice",
+   "level": 202,
+   "depth": 12,
+   "homes_of_the_screen": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+   "homes_in_this_run": 16777216,
+   "index_offset": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563943116800",
+   "delivery": "to the named observers",
+   "radius": 1024,
+   "settled": false,
+   "collecting_homes": 1574401,
+   "growth_moves": 536871424,
+   "last_version": null,
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 1577476,
+     "replies": 4732428,
+     "disagreements": 2367448,
+     "pulses": 33126996,
+     "sealed": 1574401
+    },
+    {
+     "seed": 881,
+     "authors": 1577476,
+     "replies": 4732428,
+     "disagreements": 2367572,
+     "pulses": 33126996,
+     "sealed": 1574401
+    },
+    {
+     "seed": 20261224,
+     "authors": 1577476,
+     "replies": 4732428,
+     "disagreements": 2364063,
+     "pulses": 33126996,
+     "sealed": 1574401
+    }
+   ],
+   "observers": [
+    {
+     "home": 16777215,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+     "role": "observer 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1574401,
+     "holds_every_seal": false,
+     "journal": "journal-16777215.u32"
+    },
+    {
+     "home": 16777213,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894013",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-16777213.u32"
+    },
+    {
+     "home": 16777214,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-16777214.u32"
+    },
+    {
+     "home": 16777212,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894012",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-16777212.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": null,
+    "digests_equal": null,
+    "last_versions_equal": null,
+    "journals": 4,
+    "journals_equal": 4
+   },
+   "threads": 192,
+   "seconds": 46.191,
+   "bytes": 394291579,
+   "zip": {
+    "path": "zips/janus-slice-L202-R1024.zip",
+    "bytes": 39640810,
+    "sha256": "bfad0fc44e87d02fed5f1dc9d8bb56e1280563539be137317cfc945d3004b140"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1156,
+     "sha256": "3c35bb00dded231de87c647cd05d24c5ab22256e51fd2a26db6ba8b3014c599a"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 10569,
+     "sha256": "579d1191be79c61dcbb73a3919781c14a0bff2a174805ab848d4b5f32a24ca93"
+    },
+    {
+     "name": "check.json",
+     "bytes": 498,
+     "sha256": "b88cb4fa730d9a07beab211db49ae7cb6dd4812514705bc20db5b34fb3fe9d6d"
+    },
+    {
+     "name": "journal-16777212.u32",
+     "bytes": 10483272,
+     "sha256": "c0f1aa22e3bcbf3a83d06102c7073ada5494f1cc62c1cd27cb99105525f464d7"
+    },
+    {
+     "name": "journal-16777213.u32",
+     "bytes": 10483272,
+     "sha256": "f11fcf99fe4b7f5db5b6a8eb7acac137ed7930d85d44cea78bcabe3e8d39f882"
+    },
+    {
+     "name": "journal-16777214.u32",
+     "bytes": 10483272,
+     "sha256": "82953d2e30a9aa04659b9d6aa200fefbb73c0a87f1a3557ebd45847d8c8fe1a7"
+    },
+    {
+     "name": "journal-16777215.u32",
+     "bytes": 10504328,
+     "sha256": "8ef0278494a2ec4569d088c4cf07e781e6b0234130305091b63f46854160acb6"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1398,
+     "sha256": "6f56749a53d238ef0f7065b00b080657e68a6fbcf685e5a259fa8b2977314105"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 2278,
+     "sha256": "30f4d288d296bc42b8b479e0aa1c7535a5bf4f3aface42a9e63de4ad65e51a45"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 67108864,
+     "sha256": "02108f70e382de7bd7fecdaf49e980978d2b5b9f2a692758be85fd39fb2c0889"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 67108864,
+     "sha256": "07720b9a13b61fa8ebaf8005c2763533402d8a8e41dafdf3816710548adc82e6"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 67108864,
+     "sha256": "d668b0da7e7e7f5b77aacae9d47380242a4eff622bf6e031a2ded1060cb111f2"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 50331648,
+     "sha256": "a101f74e07fb4b02061628aa91fd3b0ffc821310a2ae1cc948723496a30e2bf2"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 50331648,
+     "sha256": "476a65d5a35f33898b9ae0fba0aa7697298ce0f2e52f7923eb66fc9742ba52ec"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 50331648,
+     "sha256": "d92ab1b3b434b41d609a2bfdaef9bedb1ff266e4d35618344f54e86f8e6cc884"
+    }
+   ]
+  },
+  {
+   "run": "slice-L202-R2048",
+   "kind": "slice",
+   "level": 202,
+   "depth": 12,
+   "homes_of_the_screen": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+   "homes_in_this_run": 16777216,
+   "index_offset": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563943116800",
+   "delivery": "to the named observers",
+   "radius": 2048,
+   "settled": false,
+   "collecting_homes": 6294529,
+   "growth_moves": 4294968320,
+   "last_version": null,
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 6300676,
+     "replies": 18902028,
+     "disagreements": 9452815,
+     "pulses": 132314196,
+     "sealed": 6294529
+    },
+    {
+     "seed": 881,
+     "authors": 6300676,
+     "replies": 18902028,
+     "disagreements": 9450917,
+     "pulses": 132314196,
+     "sealed": 6294529
+    },
+    {
+     "seed": 20261224,
+     "authors": 6300676,
+     "replies": 18902028,
+     "disagreements": 9447777,
+     "pulses": 132314196,
+     "sealed": 6294529
+    }
+   ],
+   "observers": [
+    {
+     "home": 16777215,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+     "role": "observer 0",
+     "primary": true,
+     "last_version": 2052,
+     "seals_held": 6294529,
+     "holds_every_seal": false,
+     "journal": "journal-16777215.u32"
+    },
+    {
+     "home": 16777213,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894013",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2051,
+     "seals_held": 6288385,
+     "holds_every_seal": false,
+     "journal": "journal-16777213.u32"
+    },
+    {
+     "home": 16777214,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2051,
+     "seals_held": 6288385,
+     "holds_every_seal": false,
+     "journal": "journal-16777214.u32"
+    },
+    {
+     "home": 16777212,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894012",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 2051,
+     "seals_held": 6288385,
+     "holds_every_seal": false,
+     "journal": "journal-16777212.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": null,
+    "digests_equal": null,
+    "last_versions_equal": null,
+    "journals": 4,
+    "journals_equal": 4
+   },
+   "threads": 192,
+   "seconds": 705.642,
+   "bytes": 520132966,
+   "zip": {
+    "path": "zips/janus-slice-L202-R2048.zip",
+    "bytes": 151127571,
+    "sha256": "e772b73780f1b8c47cd123d94ad4b5bae0efcf9eafad5f35426f4fe1398dd761"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1156,
+     "sha256": "14ffa5525ff7aa856f8d71209ab1772630133f8c53dc86a037258e6f862f06cd"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 10645,
+     "sha256": "61dafabd36b508b36691445734ec74dd8786f36a58e18fa5045ed492968aa885"
+    },
+    {
+     "name": "check.json",
+     "bytes": 498,
+     "sha256": "bda23827fb733556b46d63610ced632a9481cf0babe561c0ca420857686ef908"
+    },
+    {
+     "name": "journal-16777212.u32",
+     "bytes": 41938040,
+     "sha256": "da44e87b7025a6317e58f64d11dbb9f7119cfd716e6ee00101eeacde9a933ab8"
+    },
+    {
+     "name": "journal-16777213.u32",
+     "bytes": 41938040,
+     "sha256": "066f928badf76f93b71d2986af694085dc138e32dfdd2426b45e3afd8bd13767"
+    },
+    {
+     "name": "journal-16777214.u32",
+     "bytes": 41938040,
+     "sha256": "aba83038ec90eaddea356ce0822dc0c1bcee17670992436409fca21e1e7f1021"
+    },
+    {
+     "name": "journal-16777215.u32",
+     "bytes": 41980072,
+     "sha256": "bf9486c1ae11ff4edd22e29aec2742788469a8ab14aa512f0178d2cb369ca7da"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1410,
+     "sha256": "8174f3a175f1b970b21e330a35b543a8a77f49508dc7315852b6b7e0039abf63"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 3529,
+     "sha256": "5d74c31554df9d97cc4c11fbd38197d38029fa27a36523516e4378405720c9ae"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 67108864,
+     "sha256": "0ef8cae96cb686d6c16f3fa0d1f4a75f5725e7bff04e7d9ad49f1f377de75493"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 67108864,
+     "sha256": "074709f0d865158a13d9d4848480033d911d9b47552300121771c513575e100f"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 67108864,
+     "sha256": "03da9877289631b65ce2f8e1ca7d94849b7e93956de4a9a1833c4f1f6decad6c"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 50331648,
+     "sha256": "55ebad6cd309b2ff64cf22c0cfeac809dffb34721a42847f240ad362547d27cc"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 50331648,
+     "sha256": "5e8012aa4ce22b63c56f366f8e6f553b5d52ea74c9c7b1875871fc7d82abcb26"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 50331648,
+     "sha256": "3f28a2ef100b6229bc6c0ae2e1c5fde52bae28260ad8a6a6dc557c70e73a7949"
+    }
+   ]
+  },
+  {
+   "run": "slice-L202-R3072",
+   "kind": "slice",
+   "level": 202,
+   "depth": 13,
+   "homes_of_the_screen": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+   "homes_in_this_run": 67108864,
+   "index_offset": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563892785152",
+   "delivery": "to the named observers",
+   "radius": 3072,
+   "settled": false,
+   "collecting_homes": 14160385,
+   "growth_moves": 14495516160,
+   "last_version": null,
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 14169604,
+     "replies": 42508812,
+     "disagreements": 21258583,
+     "pulses": 297561684,
+     "sealed": 14160385
+    },
+    {
+     "seed": 881,
+     "authors": 14169604,
+     "replies": 42508812,
+     "disagreements": 21255788,
+     "pulses": 297561684,
+     "sealed": 14160385
+    },
+    {
+     "seed": 20261224,
+     "authors": 14169604,
+     "replies": 42508812,
+     "disagreements": 21248939,
+     "pulses": 297561684,
+     "sealed": 14160385
+    }
+   ],
+   "observers": [
+    {
+     "home": 67108863,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+     "role": "observer 0",
+     "primary": true,
+     "last_version": 3076,
+     "seals_held": 14160385,
+     "holds_every_seal": false,
+     "journal": "journal-67108863.u32"
+    },
+    {
+     "home": 67108861,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894013",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 3075,
+     "seals_held": 14151169,
+     "holds_every_seal": false,
+     "journal": "journal-67108861.u32"
+    },
+    {
+     "home": 67108862,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 3075,
+     "seals_held": 14151169,
+     "holds_every_seal": false,
+     "journal": "journal-67108862.u32"
+    },
+    {
+     "home": 67108860,
+     "level_home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894012",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 3075,
+     "seals_held": 14151169,
+     "holds_every_seal": false,
+     "journal": "journal-67108860.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": null,
+    "digests_equal": null,
+    "last_versions_equal": null,
+    "journals": 4,
+    "journals_equal": 4
+   },
+   "threads": 192,
+   "seconds": 3559.932,
+   "bytes": 1786824864,
+   "zip": {
+    "path": "zips/janus-slice-L202-R3072.zip",
+    "bytes": 344185823,
+    "sha256": "26c6dc9387c925e1ae83b9ad101be8cbb553f0bd706447b4b1aeec0d528f98a1"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1156,
+     "sha256": "0d8a632250d959f0a5b8c90b219236545e649b5fce658c5831875c4cd1d2b5df"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 10712,
+     "sha256": "73b8edd0bbfb978dee724fc20fcc6e38efd2efe6f816c0d8f37445f78a27d6f4"
+    },
+    {
+     "name": "check.json",
+     "bytes": 502,
+     "sha256": "0f426f77db9ab12268051bf749c920b6ae557d0b71f142dd13bfaf73cba36b7f"
+    },
+    {
+     "name": "journal-67108860.u32",
+     "bytes": 94364272,
+     "sha256": "a9e7a75e17e5e30dc96ef4d1153162aa3f6968a4de7eaf1b1e954a31d009a817"
+    },
+    {
+     "name": "journal-67108861.u32",
+     "bytes": 94364280,
+     "sha256": "69e52995c3e9c66a4beca2167b555c6a0bbcd76b66c387d9a209b27129c31a64"
+    },
+    {
+     "name": "journal-67108862.u32",
+     "bytes": 94364272,
+     "sha256": "f3393cc276927a5252187ad94e06079e115079a0901482eb92f50e7af148d471"
+    },
+    {
+     "name": "journal-67108863.u32",
+     "bytes": 94427280,
+     "sha256": "18aa1322cd47f50ed37db20464f13f4cbaa8fa97ccc3acf20491f72dec6e1b8f"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1424,
+     "sha256": "df670aa9738b4d71b4970141bfdebc33b0b4cbb01c401745456a8c77b269f585"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 4822,
+     "sha256": "a7af147d401c5a9a5de8cf2f6732b66b8fbc45f7ca50a89e8af65b1e88b78ea2"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 268435456,
+     "sha256": "977c6c0e18c764f2d559810c00c740e855eeb5d9cd00a294a78499438c7d2e6b"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 268435456,
+     "sha256": "6c2b40aad196916718afe1eba033c3324954c7a466eb60eb3f88d553dfa2e20b"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 268435456,
+     "sha256": "a1e7dce982ed066b0a257051d183101785cbe6a596006fa5cc560f07993b2eb9"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 201326592,
+     "sha256": "a4ba018dbdc18fe8be3affc2f63c42afbe8672c95fb013c5173a059befef052d"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 201326592,
+     "sha256": "ec1404c7c1de1e3812fe13ccb17587426231a9e2297537c24426bc5bf1cad34a"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 201326592,
+     "sha256": "4983ff452d665f4e717a162c0bcf0d4e8032fd4624e90b7708ef72eae40a19bc"
+    }
+   ]
+  },
+  {
+   "run": "observers-L9-R1024",
+   "kind": "sphere",
+   "level": 9,
+   "depth": null,
+   "homes_of_the_screen": "5242880",
+   "homes_in_this_run": 5242880,
+   "index_offset": "0",
+   "delivery": "to the named observers",
+   "radius": 1024,
+   "settled": false,
+   "collecting_homes": 3381022,
+   "growth_moves": 1265859009,
+   "last_version": null,
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 5242880,
+     "replies": 15728640,
+     "disagreements": 7866160,
+     "pulses": 110100480,
+     "sealed": 5242880
+    },
+    {
+     "seed": 881,
+     "authors": 5242880,
+     "replies": 15728640,
+     "disagreements": 7863487,
+     "pulses": 110100480,
+     "sealed": 5242880
+    },
+    {
+     "seed": 20261224,
+     "authors": 5242880,
+     "replies": 15728640,
+     "disagreements": 7863347,
+     "pulses": 110100480,
+     "sealed": 5242880
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1312769,
+     "holds_every_seal": false,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 262143,
+     "level_home": "262143",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1486678,
+     "holds_every_seal": false,
+     "journal": "journal-262143.u32"
+    },
+    {
+     "home": 5242879,
+     "level_home": "5242879",
+     "role": "last home",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1486678,
+     "holds_every_seal": false,
+     "journal": "journal-5242879.u32"
+    },
+    {
+     "home": 262144,
+     "level_home": "262144",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310208,
+     "holds_every_seal": false,
+     "journal": "journal-262144.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310719,
+     "holds_every_seal": false,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 524288,
+     "level_home": "524288",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310208,
+     "holds_every_seal": false,
+     "journal": "journal-524288.u32"
+    },
+    {
+     "home": 262141,
+     "level_home": "262141",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1484288,
+     "holds_every_seal": false,
+     "journal": "journal-262141.u32"
+    },
+    {
+     "home": 262142,
+     "level_home": "262142",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1484288,
+     "holds_every_seal": false,
+     "journal": "journal-262142.u32"
+    },
+    {
+     "home": 262140,
+     "level_home": "262140",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1484288,
+     "holds_every_seal": false,
+     "journal": "journal-262140.u32"
+    },
+    {
+     "home": 5242877,
+     "level_home": "5242877",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1484288,
+     "holds_every_seal": false,
+     "journal": "journal-5242877.u32"
+    },
+    {
+     "home": 5242878,
+     "level_home": "5242878",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1484288,
+     "holds_every_seal": false,
+     "journal": "journal-5242878.u32"
+    },
+    {
+     "home": 5242876,
+     "level_home": "5242876",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1484288,
+     "holds_every_seal": false,
+     "journal": "journal-5242876.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": null,
+    "digests_equal": null,
+    "last_versions_equal": null,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 111.511,
+   "bytes": 224369930,
+   "zip": {
+    "path": "zips/janus-observers-L9-R1024.zip",
+    "bytes": 115171307,
+    "sha256": "871f177aa988ce69edc67e2d1700d3ac6e297b06b342778092bbf10ff5035dde"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1822,
+     "sha256": "1939b693edf6be1cd45f5a0ae0ead156b164d62e4de8c727cf7c285eed58f01b"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12563,
+     "sha256": "452865e3c9c9726249b6f5134229bbc1545d2a92e189e7c2f8c7fdd08ee7800b"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1030,
+     "sha256": "f4a5719a42b47a352242a1334ce0ffcc2fe55d32d9158ef8ec58108ed5b5573a"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 8759640,
+     "sha256": "337b19bfa9b66d1d225aa8e21acd6cdceebbb9e0c4b5bfa9ad1cf68f930150f2"
+    },
+    {
+     "name": "journal-262140.u32",
+     "bytes": 9903320,
+     "sha256": "51242180b0999fc180c71a75c574fdffc2d376ff477c9cff77fe0d40844855e2"
+    },
+    {
+     "name": "journal-262141.u32",
+     "bytes": 9903336,
+     "sha256": "933a077de8fdbd099dd8e41956ff7a94a4bd5fef65300bc695b8567e028b5ccd"
+    },
+    {
+     "name": "journal-262142.u32",
+     "bytes": 9903312,
+     "sha256": "bcc6290639456fc0f6bef9c0e980662f3e7321dd75d7ee3f5981c89c61d51e7a"
+    },
+    {
+     "name": "journal-262143.u32",
+     "bytes": 9919872,
+     "sha256": "5481699537eb18b064890985315a9b4c0ef5bf13f7a0a752eaafd6298e40c6e3"
+    },
+    {
+     "name": "journal-262144.u32",
+     "bytes": 8743240,
+     "sha256": "266911cb4fafb977c184014c538ee3ff2a6ea5274be70ce42d80dae0919b5974"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 8744128,
+     "sha256": "23a553a2b3cf72d29e6b3477e5bb1a506cff53a934ce715889713481cea21365"
+    },
+    {
+     "name": "journal-5242876.u32",
+     "bytes": 9903320,
+     "sha256": "01151e86aee92035b3cad31316e28ee1350fb56b5a96e82fe1c76d5931970bf2"
+    },
+    {
+     "name": "journal-5242877.u32",
+     "bytes": 9903320,
+     "sha256": "cca085fd21d2068a69558cb547a8736c47a305181ee7c4a792c2b16f2566fefb"
+    },
+    {
+     "name": "journal-5242878.u32",
+     "bytes": 9903320,
+     "sha256": "bd146536a8fd749cf69d2c4f26f19f64de022ab326c8ec8b732720cb0e3e5d0e"
+    },
+    {
+     "name": "journal-5242879.u32",
+     "bytes": 9919880,
+     "sha256": "16d9a3ff1d40a12adbf4fafa44b2569a137667ce7efbbe9252b58a8164acfcbd"
+    },
+    {
+     "name": "journal-524288.u32",
+     "bytes": 8743240,
+     "sha256": "127b1dd46dd06531a9accafea212357ec43ecaf7107eb060568176901f495a48"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1820,
+     "sha256": "264e55eb042dcd4ccb5ca06cd2ed341abda5011217599c7f0223e626a861ca10"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 2287,
+     "sha256": "f29cc9dcfb12d17e87a137582e07df10bd1db7f643e89e985879b3ab7c70df41"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 20971520,
+     "sha256": "eaea8eca440e2c26052e97d1729fc22e50f9bab8eebf6265763ce1ddcc626d0a"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 20971520,
+     "sha256": "679b180055dcc5b5731f0e71887dbe7591dab37e05b10cba4da2ddc77b438cc1"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 20971520,
+     "sha256": "08ace90fa1d9e83d588f7f7bc70e7fe49d0e63ad77d418063a4c36ede1f44980"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 15728640,
+     "sha256": "026b3b62e689d0990812aa032181c90c40d149930fe109f1716ce9eb79f8a2b0"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 15728640,
+     "sha256": "09b5dd5fb5fb3ddc214cd577643d9b5ce90c3afe8a7d6133673e05fd98f5b387"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 15728640,
+     "sha256": "2f3fc4fc371c771072b2d9afb2672d8eef0dfaaa3a0f3ea29efae0759edae9b3"
+    }
+   ]
+  },
+  {
+   "run": "observers-L10-R1024",
+   "kind": "sphere",
+   "level": 10,
+   "depth": null,
+   "homes_of_the_screen": "20971520",
+   "homes_in_this_run": 20971520,
+   "index_offset": "0",
+   "delivery": "to the named observers",
+   "radius": 1024,
+   "settled": false,
+   "collecting_homes": 4052026,
+   "growth_moves": 1461642837,
+   "last_version": null,
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 20971520,
+     "replies": 62914560,
+     "disagreements": 31460163,
+     "pulses": 440401920,
+     "sealed": 20971520
+    },
+    {
+     "seed": 881,
+     "authors": 20971520,
+     "replies": 62914560,
+     "disagreements": 31459170,
+     "pulses": 440401920,
+     "sealed": 20971520
+    },
+    {
+     "seed": 20261224,
+     "authors": 20971520,
+     "replies": 62914560,
+     "disagreements": 31454339,
+     "pulses": 440401920,
+     "sealed": 20971520
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1312769,
+     "holds_every_seal": false,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 1048575,
+     "level_home": "1048575",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1574401,
+     "holds_every_seal": false,
+     "journal": "journal-1048575.u32"
+    },
+    {
+     "home": 20971519,
+     "level_home": "20971519",
+     "role": "last home",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1574401,
+     "holds_every_seal": false,
+     "journal": "journal-20971519.u32"
+    },
+    {
+     "home": 1048576,
+     "level_home": "1048576",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310208,
+     "holds_every_seal": false,
+     "journal": "journal-1048576.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310719,
+     "holds_every_seal": false,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 2097152,
+     "level_home": "2097152",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310208,
+     "holds_every_seal": false,
+     "journal": "journal-2097152.u32"
+    },
+    {
+     "home": 1048573,
+     "level_home": "1048573",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-1048573.u32"
+    },
+    {
+     "home": 1048574,
+     "level_home": "1048574",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-1048574.u32"
+    },
+    {
+     "home": 1048572,
+     "level_home": "1048572",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-1048572.u32"
+    },
+    {
+     "home": 20971517,
+     "level_home": "20971517",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-20971517.u32"
+    },
+    {
+     "home": 20971518,
+     "level_home": "20971518",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-20971518.u32"
+    },
+    {
+     "home": 20971516,
+     "level_home": "20971516",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-20971516.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": null,
+    "digests_equal": null,
+    "last_versions_equal": null,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 134.717,
+   "bytes": 559320158,
+   "zip": {
+    "path": "zips/janus-observers-L10-R1024.zip",
+    "bytes": 317488837,
+    "sha256": "fba86e716f0cd8ce9db72ca77fe139c6246427f30e654fcf95c3d7da77852bcc"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1832,
+     "sha256": "def30d884aba6a970a7fe426ddd8dc8b2152139f67d87a9eba76d68a54480bcd"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12683,
+     "sha256": "6eed84d3ab8efca2d37e56c5c717fa7b38418a59f4dda1d5c75093b5511773b3"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1042,
+     "sha256": "a19190b4f13838a6be9461707a30ab55ffe6965f6dff8b82b9fd0cc4fcbd21b9"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 8759640,
+     "sha256": "b3ac413a74b8469e384e40f5ef64e82eb3fe2c96fd1d85398989f23f27416967"
+    },
+    {
+     "name": "journal-1048572.u32",
+     "bytes": 10483272,
+     "sha256": "f53f45fc8c45f120ef0ec2baab38c68b6a681d4f32a90ee929fcfeff73b76655"
+    },
+    {
+     "name": "journal-1048573.u32",
+     "bytes": 10483272,
+     "sha256": "81085a489b5e46d92118b62101406ffe15555dce9349e5f0a34a592624c8e711"
+    },
+    {
+     "name": "journal-1048574.u32",
+     "bytes": 10483272,
+     "sha256": "ce4aedce6cc3baaa2ee64a03d772f2707ad7ef18a7e01a58d35da9db36618f01"
+    },
+    {
+     "name": "journal-1048575.u32",
+     "bytes": 10504328,
+     "sha256": "6e65ce64531096a359892105f121114c0a809370276e250b0fc2574a987b94e3"
+    },
+    {
+     "name": "journal-1048576.u32",
+     "bytes": 8743240,
+     "sha256": "d11f531fe080a6ce012346cf63b326392a68cd3648192785b0dcc3b8d007ea04"
+    },
+    {
+     "name": "journal-20971516.u32",
+     "bytes": 10483272,
+     "sha256": "db8df1060d96c1f5054490b438d66346ca2c5ef7562098718909f9181d03bd81"
+    },
+    {
+     "name": "journal-20971517.u32",
+     "bytes": 10483272,
+     "sha256": "76171ef828875ba7860f0b25b01d6012bd4d382250f5250a9955426573e91589"
+    },
+    {
+     "name": "journal-20971518.u32",
+     "bytes": 10483272,
+     "sha256": "b6f092c9ec59c6e3c36f205b82dbb7b11db2461bac5dfd91792a78471e83571c"
+    },
+    {
+     "name": "journal-20971519.u32",
+     "bytes": 10504328,
+     "sha256": "d0432d070b75708e1ea55e28d485b40c7475eb8c9cbd4bff58878fa9e27ca46e"
+    },
+    {
+     "name": "journal-2097152.u32",
+     "bytes": 8743240,
+     "sha256": "ffd5ef6a92fa4ae375d98b6532532bea9fa40ccf6b4e0fa5cc9f2183c0a28898"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 8744128,
+     "sha256": "26aea2490aa12d2d4fdbcf058c42385be8cf99c2f68c15d21e772f189c1189a5"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1842,
+     "sha256": "7b95f82e2f326112b4d5f16c6b48e9e964e51035ee529f5ed2669ca2a39e9710"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 2303,
+     "sha256": "1b8d4d26f74ea6754c89369b083e5e9e28473958c45e9f3d8b15120e0ff64123"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 83886080,
+     "sha256": "69d2e3294cd4f061ff6d61354d488de086218d53eee1d627a919eab6c91ba5db"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 83886080,
+     "sha256": "f4df2ecd94ba79549281861c7b1db616b4dbcfd90c16f3454e2368d12ea2325f"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 83886080,
+     "sha256": "e0e5e7782c9f838ae9fc21c80dea1ee97b287efd93369d859d7dc88b2977c55a"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 62914560,
+     "sha256": "c7b6e4535d94883719dcd9c0f315a88238f0e3eb361ca5eb06a286b5e30302ca"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 62914560,
+     "sha256": "5692791195a7140bcf295989c4f3c0b75715217f092e3e4e4ca86145ad4cb7dd"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 62914560,
+     "sha256": "5e99d51453406e9b8dcb2681362f74162437268be70f885614601ba871e2af0e"
+    }
+   ]
+  },
+  {
+   "run": "observers-L11-R1024",
+   "kind": "sphere",
+   "level": 11,
+   "depth": null,
+   "homes_of_the_screen": "83886080",
+   "homes_in_this_run": 83886080,
+   "index_offset": "0",
+   "delivery": "to the named observers",
+   "radius": 1024,
+   "settled": false,
+   "collecting_homes": 4461571,
+   "growth_moves": 1521528576,
+   "last_version": null,
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 83886080,
+     "replies": 251658240,
+     "disagreements": 125836804,
+     "pulses": 1761607680,
+     "sealed": 83886080
+    },
+    {
+     "seed": 881,
+     "authors": 83886080,
+     "replies": 251658240,
+     "disagreements": 125823523,
+     "pulses": 1761607680,
+     "sealed": 83886080
+    },
+    {
+     "seed": 20261224,
+     "authors": 83886080,
+     "replies": 251658240,
+     "disagreements": 125839413,
+     "pulses": 1761607680,
+     "sealed": 83886080
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1312769,
+     "holds_every_seal": false,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 4194303,
+     "level_home": "4194303",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1574401,
+     "holds_every_seal": false,
+     "journal": "journal-4194303.u32"
+    },
+    {
+     "home": 83886079,
+     "level_home": "83886079",
+     "role": "last home",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1574401,
+     "holds_every_seal": false,
+     "journal": "journal-83886079.u32"
+    },
+    {
+     "home": 4194304,
+     "level_home": "4194304",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310208,
+     "holds_every_seal": false,
+     "journal": "journal-4194304.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310719,
+     "holds_every_seal": false,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 8388608,
+     "level_home": "8388608",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310208,
+     "holds_every_seal": false,
+     "journal": "journal-8388608.u32"
+    },
+    {
+     "home": 4194301,
+     "level_home": "4194301",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-4194301.u32"
+    },
+    {
+     "home": 4194302,
+     "level_home": "4194302",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-4194302.u32"
+    },
+    {
+     "home": 4194300,
+     "level_home": "4194300",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-4194300.u32"
+    },
+    {
+     "home": 83886077,
+     "level_home": "83886077",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-83886077.u32"
+    },
+    {
+     "home": 83886078,
+     "level_home": "83886078",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-83886078.u32"
+    },
+    {
+     "home": 83886076,
+     "level_home": "83886076",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-83886076.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": null,
+    "digests_equal": null,
+    "last_versions_equal": null,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 152.487,
+   "bytes": 1880525999,
+   "zip": {
+    "path": "zips/janus-observers-L11-R1024.zip",
+    "bytes": 1120681347,
+    "sha256": "dc22ccf19d7521b1cb71e0c1451e0395b600046ebd9da42d0c91450a5aacabf4"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1832,
+     "sha256": "f9ecfd6f2e350eb3c79a03d55fc1869daf47a2cbde663d8bf8417756f8e803fc"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12752,
+     "sha256": "155282eb1bd8cfbf2450c096a36334e4b33f3b2ccc3703c126ff8f430e6b8cc9"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1042,
+     "sha256": "5ba060b2ee4d6ed7944b7a6262c43987d1bfd796fc59ff635bdbe883f756fe2b"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 8759640,
+     "sha256": "ba0bd96f28575a7d531871b220de658f8551d4608eafe717b9c9baed6f849a43"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 8744128,
+     "sha256": "cf9f2b712c8c842babcf0f972881ad6d25597452c5de318747879103e73d0961"
+    },
+    {
+     "name": "journal-4194300.u32",
+     "bytes": 10483272,
+     "sha256": "c1a7594d45a1f7cdaec744a25e4e308ea431937b5a43c4f30c97fe94433b8825"
+    },
+    {
+     "name": "journal-4194301.u32",
+     "bytes": 10483272,
+     "sha256": "f05dff3dc9f6f8ba0647618b1e80fc169f8e711195de0eab1ad5a325a9772ec5"
+    },
+    {
+     "name": "journal-4194302.u32",
+     "bytes": 10483272,
+     "sha256": "ec9f361d3c3bdca6b79d77a87b474647c7acf9f1d70b26df5122a4066183596e"
+    },
+    {
+     "name": "journal-4194303.u32",
+     "bytes": 10504328,
+     "sha256": "4c5831630fd3afd87ac6062de99f20290b177689273e7619c51020caed83a17c"
+    },
+    {
+     "name": "journal-4194304.u32",
+     "bytes": 8743240,
+     "sha256": "d6ce099b07d557c1fc1b0f47b916f3ebe3807d7065d38ea1eb22801efe2cb074"
+    },
+    {
+     "name": "journal-83886076.u32",
+     "bytes": 10483272,
+     "sha256": "175f916dee76a75231dbb55fdbaf44708fa5221eba02f29d10c13a96794fef31"
+    },
+    {
+     "name": "journal-83886077.u32",
+     "bytes": 10483272,
+     "sha256": "9c5d6d2c8ac0b83d72b20c3d7749324e6fdbef6b7ea1019965b0e568da21c22d"
+    },
+    {
+     "name": "journal-83886078.u32",
+     "bytes": 10483272,
+     "sha256": "7b86469322e88143161ead047fcda2a2d98e248a49c852991b187e2036fbd74a"
+    },
+    {
+     "name": "journal-83886079.u32",
+     "bytes": 10504328,
+     "sha256": "28e5296833bce87dc3e6211cb15bf052f1cc7bf80ca1eec809c935c061484fe6"
+    },
+    {
+     "name": "journal-8388608.u32",
+     "bytes": 8743240,
+     "sha256": "3774e1c1dd63b04909850fe041c7623fd664dece9d21ff842306d5b17943ae92"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1851,
+     "sha256": "d3bc6890150778076435dd0412d94e748af35119bf80b9bfbf8c8f42bfde8649"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 2306,
+     "sha256": "3cdc9c2b5fed2238fbe1e1a6e11be2027c2146823705d4e678d48324899fb009"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 335544320,
+     "sha256": "c444756d15cd625dacf6dc43a34987304c34b76ae802200f2b33db59b1280973"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 335544320,
+     "sha256": "56f3e53ddd66451e536e94e9be0ae007105cbdf6986ac42e61e634c47204c5f2"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 335544320,
+     "sha256": "1274a8e338dc9e04a7477da7e554782a318a18c6522ce9cabf76dcb6bed09b99"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 251658240,
+     "sha256": "e511c434d998f8348a68c228cb5cdf64f511e547f209ebe143598628e8f2d7d1"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 251658240,
+     "sha256": "f53340becf1faeda9c6508c4e800e19254870441193311d3025153cd1c288245"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 251658240,
+     "sha256": "de6303d885c685a5f5164402a62b3a34df615b538d28177fcda95f2c426c5f35"
+    }
+   ]
+  },
+  {
+   "run": "observers-L12-R1024",
+   "kind": "sphere",
+   "level": 12,
+   "depth": null,
+   "homes_of_the_screen": "335544320",
+   "homes_in_this_run": 335544320,
+   "index_offset": "0",
+   "delivery": "to the named observers",
+   "radius": 1024,
+   "settled": false,
+   "collecting_homes": 4461571,
+   "growth_moves": 1521528576,
+   "last_version": null,
+   "seeds": [
+    {
+     "seed": 321,
+     "authors": 335544320,
+     "replies": 1006632960,
+     "disagreements": 503330570,
+     "pulses": 7046430720,
+     "sealed": 335544320
+    },
+    {
+     "seed": 881,
+     "authors": 335544320,
+     "replies": 1006632960,
+     "disagreements": 503310593,
+     "pulses": 7046430720,
+     "sealed": 335544320
+    },
+    {
+     "seed": 20261224,
+     "authors": 335544320,
+     "replies": 1006632960,
+     "disagreements": 503315479,
+     "pulses": 7046430720,
+     "sealed": 335544320
+    }
+   ],
+   "observers": [
+    {
+     "home": 0,
+     "level_home": "0",
+     "role": "home 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1312769,
+     "holds_every_seal": false,
+     "journal": "journal-0.u32"
+    },
+    {
+     "home": 16777215,
+     "level_home": "16777215",
+     "role": "centre of face 0",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1574401,
+     "holds_every_seal": false,
+     "journal": "journal-16777215.u32"
+    },
+    {
+     "home": 335544319,
+     "level_home": "335544319",
+     "role": "last home",
+     "primary": true,
+     "last_version": 1028,
+     "seals_held": 1574401,
+     "holds_every_seal": false,
+     "journal": "journal-335544319.u32"
+    },
+    {
+     "home": 16777216,
+     "level_home": "16777216",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310208,
+     "holds_every_seal": false,
+     "journal": "journal-16777216.u32"
+    },
+    {
+     "home": 3,
+     "level_home": "3",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310719,
+     "holds_every_seal": false,
+     "journal": "journal-3.u32"
+    },
+    {
+     "home": 33554432,
+     "level_home": "33554432",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1310208,
+     "holds_every_seal": false,
+     "journal": "journal-33554432.u32"
+    },
+    {
+     "home": 16777213,
+     "level_home": "16777213",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-16777213.u32"
+    },
+    {
+     "home": 16777214,
+     "level_home": "16777214",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-16777214.u32"
+    },
+    {
+     "home": 16777212,
+     "level_home": "16777212",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-16777212.u32"
+    },
+    {
+     "home": 335544317,
+     "level_home": "335544317",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-335544317.u32"
+    },
+    {
+     "home": 335544318,
+     "level_home": "335544318",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-335544318.u32"
+    },
+    {
+     "home": 335544316,
+     "level_home": "335544316",
+     "role": "neighbour of a named home",
+     "primary": false,
+     "last_version": 1027,
+     "seals_held": 1571329,
+     "holds_every_seal": false,
+     "journal": "journal-335544316.u32"
+    }
+   ],
+   "journals": "the named homes, one file each",
+   "check": {
+    "ok": true,
+    "method": "contact distance by breadth-first search",
+    "homes_checked": null,
+    "digests_equal": null,
+    "last_versions_equal": null,
+    "journals": 12,
+    "journals_equal": 12
+   },
+   "threads": 192,
+   "seconds": 211.05,
+   "bytes": 7165349191,
+   "zip": {
+    "path": "zips/janus-observers-L12-R1024.zip",
+    "bytes": 4331854989,
+    "sha256": "e5ac02799be2926860e043b0c4212b2f60089a7f01ccc7c6f70169c33d745c3a"
+   },
+   "files": [
+    {
+     "name": "SHA256SUMS",
+     "bytes": 1842,
+     "sha256": "7b4a5e02a09c4a14bbb1dc287aac0dc0f9670b57dcbd6c5cf6b1da5d3816a346"
+    },
+    {
+     "name": "analysis.json",
+     "bytes": 12853,
+     "sha256": "83f3d8490bbe79aa8dc578be2866c70b14f78523d06c0261e86c97b2cc209a08"
+    },
+    {
+     "name": "check.json",
+     "bytes": 1053,
+     "sha256": "b42cf0a12f69228f4b885f7d1a92bd9b4068a4827b87bbcf9a308ccfe5eb6edf"
+    },
+    {
+     "name": "journal-0.u32",
+     "bytes": 8759640,
+     "sha256": "d0938ebf5723eb7a8f57c806a129b3965ec50b2663aa4df46d30913673f7d3e6"
+    },
+    {
+     "name": "journal-16777212.u32",
+     "bytes": 10483272,
+     "sha256": "c0f1aa22e3bcbf3a83d06102c7073ada5494f1cc62c1cd27cb99105525f464d7"
+    },
+    {
+     "name": "journal-16777213.u32",
+     "bytes": 10483272,
+     "sha256": "f11fcf99fe4b7f5db5b6a8eb7acac137ed7930d85d44cea78bcabe3e8d39f882"
+    },
+    {
+     "name": "journal-16777214.u32",
+     "bytes": 10483272,
+     "sha256": "82953d2e30a9aa04659b9d6aa200fefbb73c0a87f1a3557ebd45847d8c8fe1a7"
+    },
+    {
+     "name": "journal-16777215.u32",
+     "bytes": 10504328,
+     "sha256": "8ef0278494a2ec4569d088c4cf07e781e6b0234130305091b63f46854160acb6"
+    },
+    {
+     "name": "journal-16777216.u32",
+     "bytes": 8743240,
+     "sha256": "63edc47adfd57149b6177aaa308834337bd1c11a54534001715bd41b14e72184"
+    },
+    {
+     "name": "journal-3.u32",
+     "bytes": 8744128,
+     "sha256": "630e9a38d28bbac38fba02056fc34d1fb1213a154d0a239425ed117d4a3ab9f3"
+    },
+    {
+     "name": "journal-335544316.u32",
+     "bytes": 10483272,
+     "sha256": "348251616684f2737d47574449e064c4c7154c4ab756dcced6f060d66f52f819"
+    },
+    {
+     "name": "journal-335544317.u32",
+     "bytes": 10483272,
+     "sha256": "ad7fdb35cc9fa2c8fdafbf860c105ff472b43c00956af324a0112af9016ba9e6"
+    },
+    {
+     "name": "journal-335544318.u32",
+     "bytes": 10483272,
+     "sha256": "20d215e321ce5d98ca4762f64d39157dcea56d90e9c40bdb1fdea1cefb1173ce"
+    },
+    {
+     "name": "journal-335544319.u32",
+     "bytes": 10504328,
+     "sha256": "6c744162e8a43b2990eb943e655cd56c8e6b23756d2f0626d848fd82b628d7d4"
+    },
+    {
+     "name": "journal-33554432.u32",
+     "bytes": 8743240,
+     "sha256": "adf3e68c06e8666f138b5417aa91af05ce88ded1621eb4bd0c85e2334b1bfd3a"
+    },
+    {
+     "name": "kernel.json",
+     "bytes": 1874,
+     "sha256": "859d260c5dd3201f3329bccdc33223ca1827c59c7783389d6bd3871597f989d1"
+    },
+    {
+     "name": "kernel.log",
+     "bytes": 2313,
+     "sha256": "43889a7b451e079b58940b5ee4d50be8b192b8183e044614962e1e30ab1100c5"
+    },
+    {
+     "name": "opening-20261224.bin",
+     "bytes": 1342177280,
+     "sha256": "d5f476795e27ed5b923db8a54e828515f9ac21ffe532627dfee1b005a4262f3b"
+    },
+    {
+     "name": "opening-321.bin",
+     "bytes": 1342177280,
+     "sha256": "54233988cd0948a42813a054ab274dac4db727d868ce5eba1a5be07c18377ba2"
+    },
+    {
+     "name": "opening-881.bin",
+     "bytes": 1342177280,
+     "sha256": "556f841b066eaf70833dda4f952f8c0ad92c945d57556844a859305536c9552e"
+    },
+    {
+     "name": "pages-20261224.bin",
+     "bytes": 1006632960,
+     "sha256": "9578f9465df4f2a92b4d71fe63f4142750936776d217dae10f65cf088f99f4c2"
+    },
+    {
+     "name": "pages-321.bin",
+     "bytes": 1006632960,
+     "sha256": "eb1173d8eb22972eb61a29a863b700cfbc091caffbece15a495be30f50a0d51e"
+    },
+    {
+     "name": "pages-881.bin",
+     "bytes": 1006632960,
+     "sha256": "fb71c98af148df0237aae14be8b9d5fd68b0c691b61c5edaf6d00c3b9fcb1b01"
+    }
+   ]
+  }
+ ],
+ "bytes": 13333512150,
+ "zip_bytes": 6803622152
+}

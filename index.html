@@ -2,191 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050c0d">
-<title>2+1D continuum · Universes</title>
-<meta name="description" content="A particle catalogue for two spatial dimensions. Compare what two observers can detect, how long it lasts and the clock used to time it.">
-<link rel="canonical" href="https://universes.floatingpragma.ai/">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css?v=11">
-<link rel="stylesheet" href="motion.css?v=5">
-<script defer src="motion.js?v=5"></script>
-<script defer src="laws.js"></script>
-<script defer src="readings.js?v=8"></script>
-<script defer src="reach.js?v=2"></script>
-<script defer src="catalogue.js?v=15"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081215">
+<title>Janus · 2+1D surface particle spectrum — Universes</title>
+<meta name="description" content="Explore the Janus observer journals in the 2+1D surface description. One loop passes the continuity test over three intervals. No stable particle species has been identified.">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="atlas.js"></script>
 </head>
-<body data-view="surface">
+<body data-view="index">
+<a class="skip" href="#main">Skip to results</a>
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Universes</span></a><nav aria-label="Main navigation"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://ldc.floatingpragma.ai/">Simulator</a><a href="https://github.com/muellerberndt/universes">GitHub</a></nav></header>
-<main class="page" id="main">
-<div class="heading">
-<h1>Unison</h1>
-<nav class="laws switch" aria-label="Law">
-<a data-law="spindle" href="?law=spindle">Spindle</a>
-<a data-law="loom" href="?law=loom">Loom</a>
+<main id="main">
+<header class="intro">
+<div class="eyebrow"><i></i> Observer records &nbsp; / &nbsp; 24 Dec 2026</div>
+<h1>Janus <span>particle spectrum</span></h1>
+<p>One loop passes the continuity test over three intervals. No stable particle species has been identified.</p>
+</header>
+<nav class="tabs" aria-label="Effective description">
+<a href="./" id="surface">2+1D surface</a>
+<a href="3d.html" id="curved">Curved 3+1D</a>
 </nav>
-<nav class="fields" aria-label="Field reading">
-<a data-page="surface" href="./" aria-current="page">2+1D continuum</a>
-<a data-page="depth" href="3d.html">3+1D continuum with gravity</a>
-</nav>
-</div>
-<section class="panel" aria-label="Settled sphere">
-<div class="panel-head">
-<label for="pick">Sphere</label>
-<select id="pick" aria-label="Settled sphere"></select>
-<span class="status" id="sphereInfo" role="status">Reading the records…</span>
-<a class="record" id="record">Sphere record ↗</a>
-</div>
-<div class="panel-body" id="reading" hidden>
-<div class="finding">
-<h2>Particle catalogue</h2>
-<strong id="result"></strong> <button type="button" class="info" aria-label="Particle criterion" data-info="A stable species needs a lasting, shared signal with independently measured energies at different surface momenta. The coloured paths show finite charge tests.">i</button>
-</div>
-<p class="summary" id="consensus"></p>
-<section id="motion" aria-label="Observer map" hidden></section>
-<div id="tracks"></div>
-<p class="note" id="lawDifference"></p>
-<details class="checks prose" id="transfers" hidden>
-<summary>Charge motion and field response</summary>
-<div class="interval"><div class="switch" aria-label="Contact sample" role="group">
-<button id="single" type="button">This sphere</button><button id="pooled" type="button">Same level</button>
-</div><button class="info" type="button" aria-label="Transfer test" data-info="Follow every charge present at write 5 until it cancels, meets a like charge or the history ends. Select contacts before revealing which side wins. Compare the measured signal on the same route under two decay assumptions.">i</button></div>
-<h3>Does the signal fade?</h3>
-<p id="transferResult" class="summary"></p>
-<div id="transferTable"></div>
-<p class="note" id="transferScale"></p>
-<h3>Does the direction last? <button class="info" type="button" aria-label="Direction test" data-info="The bars compare two forecasts on the longest replay paths. Each uses one interval to predict the next. Shorter bars mean smaller root mean square errors on the map. The heading test separately follows all eligible marks on the recorded contact schedule, including paths that end early.">i</button></h3>
-<div id="routeErrors"></div>
-<p class="note" id="headings"></p>
-<p class="note" id="direction"></p>
-<div id="response" hidden>
-<h3>One write later <button class="info" type="button" aria-label="Outside response" data-info="A launch is a choice of which home gets the larger share. The observers compare that choice with the next electric readings on nearby contacts sharing neither home. They remove each listener’s own transfer. Loops give a second estimate. The error is descriptive. This test gives no travel speed.">i</button></h3>
-<p class="summary" id="arrival"></p>
-<p class="note" id="responseValues"></p>
-</div>
-<div id="turn" hidden>
-<h3>What turns the field? <button class="info" type="button" aria-label="Loop turn test" data-info="Two electric readings predict the change of phase around a loop. Bars show the size of the disagreement score. The line marks the rejection threshold. A short bar means that model remains possible. Delayed uses the previous closing field. Omit drops this write’s net transfer around the loop.">i</button></h3>
-<p id="turnResult"></p>
-<div id="turnChart" role="group" aria-label="Turn comparisons"></div>
-<p class="note" id="turnValue"></p>
-<p class="note"><span id="fluxResult"></span> <button class="info" type="button" aria-label="Closed sphere flux test" data-info="If the signed loop readings were magnetic flux, their total over a closed sphere should stay fixed. We allow any fixed linear mixture of both channels, the same at every corner. Direction-dependent sensitivity and nonlinear phases remain possible.">i</button> <a href="FIELD.md">Method</a> · <a id="fieldRecord">Field data</a></p>
-</div>
-<div id="angular" hidden>
-<h3>Field response by quarter <button type="button" class="info" aria-label="Response by quarter" data-info="Observers use the real loop readings to estimate the response to a small turn. Each range covers every mixture of the 15 smoothest nonconstant patterns, including detector uncertainty. Quarters divide each active history by write count.">i</button></h3>
-<p id="angularResult"></p>
-<div id="angularChart" role="group" aria-label="Response bounds"></div>
-<p class="note"><a href="ANGULAR.md">Method</a> · <a id="angularRecord">Readings</a></p>
-</div>
-<p class="note"><a href="TRANSFERS.md">Strength</a> · <a href="ROUTES.md">Motion</a> · <a href="RESPONSE.md">Field response</a> · <a id="measures" href="comparisons.json">Readings</a></p>
-</details>
-<details class="checks prose" id="reach" hidden>
-<summary>Field signal by distance</summary>
-<div class="interval"><span id="reachSample"></span><button class="info" type="button" aria-label="Field reach" data-info="On even splits the first comparison sign leaves the loads unchanged. Can receivers read that sign in later loop reports? Each row tests a different group of sources. Steps count links between neighbouring rings. A dot marks a score beyond ±5.03. This tests a shared signal. It gives no speed or particle identity.">i</button></div>
-<p class="summary" id="reachResult"></p>
-<div class="reach-chart">
-<div class="reach-axes"><span>Steps</span><span>Active write →</span></div>
-<div id="reachGrid" role="group" aria-label="Signed response by ring distance and active write. Use the arrow keys to explore."></div>
-<div class="reach-legend"><span>+ <b>Positive</b> 　 − <b>Negative</b> 　 • Detected</span></div>
-<output id="reachValue" aria-live="polite"></output>
-</div>
-<p class="note" id="reachCheck"></p>
-<p class="note" id="matchedLaunch" hidden><a href="LOCATION.md">Same sources</a> · One step detected, two unresolved. <button type="button" class="info" aria-label="Two distances" data-info="We checked 48,812 starting signs against electric readings after subtracting direct transfers. Patterns learned on Levels 3–5 passed both tests at one step. At two steps the scores were 2.22 and 4.48, below 4.80. No travel time follows.">i</button></p>
-<p class="note"><a href="REACH.md">Method</a> · <a href="reach.json">All levels</a> · <a id="reachRecord">This sphere</a></p>
-<div id="oneMove" hidden>
-<h3>One transfer <button type="button" class="info" aria-label="One transfer at a distance" data-info="Keep all other transfers fixed. Test dropping this contribution, reversing it, shifting it one write each way, or moving it to another edge with either sign. Letters mark meters that distinguish all six alternatives. Home 0 uses only its own detector sites for scoring. The predictions use the survey. Delays are measured from the transfer, without assuming a flight speed.">i</button></h3>
-<p class="summary" id="oneWhere"></p>
-<div class="reach-chart">
-<div class="reach-axes"><span>Steps</span><span>Delay in writes →</span></div>
-<table id="oneGrid" aria-label="Meters resolving the selected transfer by distance and delay">
-<thead><tr><th scope="col" aria-label="Steps"></th><th scope="col">1–4</th><th scope="col">5–8</th><th scope="col">9–16</th><th scope="col">17–32</th><th scope="col">33–64</th></tr></thead>
-<tbody></tbody></table>
-<div class="reach-legend"><span><b>E</b> Electric 　 <b>L</b> Loop</span><span>· Unresolved</span></div>
-</div>
-<p class="note"><a href="SINGLE.md">Method</a> · <a id="oneRecord">Readings</a></p>
-</div>
-</details>
-<details class="checks prose" id="time">
-<summary>Clock comparison</summary>
-<p class="note" id="timeLine"></p>
-<div id="hands"></div>
-<p class="note" id="signs"></p>
-<p class="note" id="control"></p>
-<p>One observer can time every measurement with the same clock. Home 0 starts counting at the opening. Each active write adds one tick and records three load comparisons. Several answers can share one tick. Spindle’s free hand turn advances its modular parameter by Δu = π/(6 ln 3). The same tick scale is supplied for Loom.</p>
-<div class="interval">
-<label for="endWrite">Opening to write <output id="endLabel" for="endWrite"></output></label>
-<input type="range" min="0" step="1" id="endWrite">
-<output for="endWrite" id="clock"></output>
-</div>
-<p id="homeForecast" class="note" hidden><a href="HOME.md">Four ticks ahead</a> · <span id="homeResult"></span> <button class="info" id="homeInfo" type="button" aria-label="Observer 0’s local forecast">i</button> · <a id="homeRecord">Readings</a></p>
-<p class="note">The surface has two spatial coordinates. Its time coordinate is t = n δ<sub>L</sub> for n local ticks, with δ<sub>L</sub> = √(3/2) 2<sup>−L</sup> / 3. We set the original edge length and the free long-wave speed to one. This is the <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/screen_microphysics_and_observer_synchronization.tex#L906-L944">free field’s continuum scaling</a>. Applying it to these driven measurements is a calibration. Seconds require another standard.</p>
-</details>
-<h3>Surface spectrum <button type="button" class="info" aria-label="Wave measurements" data-info="These fits use the full history. A lasting line passes three retrospective checks. K is surface wavenumber. The model assigns angular frequency ω. If quantized the energy spacing is ℏω. The two rows show the lowest bands.">i</button></h3>
-<p class="summary" id="counts"></p>
-<p class="note" id="sensitivity" hidden><a href="FULL_MODES.md#sensitivity">Low sensitivity</a> · Even the controls yielded no recurring family. <button type="button" class="info" aria-label="Sensitivity at Level 6" data-info="We switched damping off in two synthetic records per start. Only two of four starts yielded any lasting lines. A family needs three. The test can miss persistent signals.">i</button></p>
-<div id="bands"></div>
-<p class="note" id="source" hidden><a href="SOURCE.md">Transfer signal</a> <span id="sourceResult"></span> <button type="button" class="info" id="sourceInfo" aria-label="Transfer signal in the lowest bands">i</button></p>
-
-</div>
-<div class="panel-body plots" hidden>
-<div class="grid2">
-<figure><div class="figtop"><div class="switch" id="yUnit" role="group" aria-label="Vertical axis"><button type="button" data-y="life" aria-pressed="true">τ / period</button><button type="button" data-y="sn" aria-pressed="false">signal / noise</button></div><span id="specCount"></span></div><div id="spec"></div>
-<figcaption>Dot size gives the number of modes.</figcaption></figure>
-<figure><div class="figtop"><span>Frequency against surface wavenumber</span></div><div id="disp"></div>
-<figcaption>Dashed curve · bare speed. <span id="waveNote"></span></figcaption></figure>
-</div>
-<div class="legend" id="legend"></div>
-<details class="checks" id="groups"><summary>All mode groups</summary>
-<div class="table-head"><h3>Filter</h3>
-<select id="scope" aria-label="Filter mode groups"></select></div>
-<div class="scroll tablewrap"><table id="table" aria-label="Mode group readings"></table></div>
-<p class="more" id="more"></p>
-<p class="note">Period and lifetime τ use continuum time t. The same phase advance is θ per active write, θ/Δu per modular unit and ω per unit of t.</p>
-</details>
-<details class="checks"><summary>Measurements and controls</summary>
-<ul class="analysis" id="analysis"></ul>
-<p class="note" id="rotationCheck" hidden><a href="FULL_MODES.md#level-6">Close frequencies</a> · <a href="audit.json">Rotation checks</a></p>
-</details>
-</div>
-</section>
-<details hidden class="methods" id="compare"><summary>Compare spheres</summary>
-<p class="status" id="compareInfo"></p>
-<p class="summary" id="chargeComparison"></p>
-<h3 id="sameTitle">Same level</h3>
-<div id="overlay"></div>
-<div class="legend" id="seedLegend"></div>
-<p class="note" id="familyLine"></p>
-<h3>Across levels</h3>
-<div class="grid3">
-<figure><div id="collapse"></div><figcaption>Lowest 40 model frequencies, assuming a gapless wave.</figcaption></figure>
-<figure><div id="speedChart"></div><figcaption>Filled dots pass. Hollow dots have a control failure. Crosses fail.</figcaption></figure>
-<figure><div id="gainChart"></div><figcaption>Check A's gain b per sphere, same marks. b = 1 is the bare law.</figcaption></figure>
-</div>
-<div class="legend" id="levelLegend"></div>
-<div class="scroll" style="margin-top:.8rem"><table id="levelTable"></table></div>
-<p class="note" id="pending"></p>
-</details>
-
-<details class="methods"><summary>Methods</summary>
-<p><b>Memory.</b> Later reports enter the calibration of the wave fits. Omitting one contribution changes a memory decision on L2-41003. <a href="MEMORY.md">Worked example</a></p>
-<p><b>Returns.</b> At Levels 3–5 the contact records show 22 round trips to home 0. The electric meters alone leave their direction unresolved. <a href="RETURNS.md">Test</a> · <a href="returns/scores.json">Records</a></p>
-<p><b>Records.</b> Every reading comes from the records home 0 holds after delivery. The last home reconstructs the same active history. Each sphere record includes both digests. Only spheres the law's own repair settled enter. On matched preparations Spindle and its control Loom give identical loads, loops and electrical readings. We verify that match before sharing Checks A, B and D and the charge tracks. Check C uses each law’s own signs. <a href="hands.json">Paired counts</a> · <a href="tools/compare_hands.py">Comparison code</a></p>
-<p><b>Modes.</b> The detector combines loop and electric reports on the sphere. Modes within the specified frequency tolerance form a multiplet. Check B assigns θ = 2 asin(k√⟨s′⟩ / 6) from the mesh wavenumber k, the measured stiffness and the early gain (or a fallback gain of one). These frequencies are model values. The uniform mode is excluded, so the fit cannot measure a rest gap.</p>
-<p><b>Check A</b> tests whether changes in loop reports follow electric reports. The gain b in the second half must exceed five standard errors. The two halves must agree within three combined standard errors. The fitted speed is √(b s̄) in units of the bare speed. <b>Check B</b> needs a period in each half. B1 requires the filter to beat zero field and persistence by ln 20 each on later writes. B2 requires a fitted lifetime of at least one period. B3 requires the earlier history to beat a reset by ln 20 over the later segments. These are retrospective tests. A lasting line passes all three. A family requires the same group and dimension to last on at least 3 of the 4 seeds of a level. <b>Check C</b> fits the Spindle hand angles to the signs through write 52 or the earlier stop. It compares Spindle with the Loom turn and a stopped hand. <b>Check D</b> compares the electric reports with load moves and counts defects.</p>
-<p><b>Controls.</b> Four time-shuffled and four phase-randomized records must give no lasting group and no Check A pass. Two synthetic records with explicit damping switched off give the sensitivity. Two with lines that live half a period give the false-lasting rate. Above 5% across a level, its lasting groups count as unresolved. Where the shuffled controls pass Check A, the page reports A as unresolved on that sphere.</p>
-<p><b>Amendment of 19 December.</b> After a comparison of two machines and before reading Levels 4 to 6, the method was revised to make readings independent of the basis inside each multiplet. The <a href="tools/test_basis.py">rotation test</a> and <a href="tools/compare_records.py">Level 2 comparison</a> check this on small spheres. Modes with very close but distinct frequencies require a separate <a href="FULL_MODES.md">numerical check</a>.</p>
-<p><b>Detector agreement.</b> Home 0 and the last home verify identical active reports. This checks shared records once. The <a href="TRACKS.md">charge comparison</a> also separates the two electrical readings on the lowest two spatial bands. The shared contact reports supply the proposed paths. Each must resolve the same sign over the full track and in each half to support a persistent charge on that interval. Cancellation ends a track. A meeting of like charges leaves its continuation ambiguous. A track reaching the stop says nothing about its later life.</p>
-<p><b>Observer time.</b> A home orders its answers in local writes. One write can hold several answers. The hand takes one free step per version, including delivery. Only active writes enter this spectrum. On the supplied reference each step advances the modular parameter u by π/(6 ln 3). The signs test the angles. Assigning a Planck time per write is optional and unused here.</p>
-<p><b>Particle interpretation.</b> The surface wavenumber K = k / (√(3/2) 2<sup>−L</sup>) uses a finite approximation to the Laplacian on the faceted sphere. The model rate ω = θ/δ<sub>L</sub> uses the same time coordinate as the charge readings. The free-field theorem concerns fixed modes under refinement. It does not prove that the driven fits converge. The round chart only names the two lowest bands. A particle species needs a signal both observers can distinguish over time, with reproducible energies at different surface momenta and measurable detector response. A track can end at an interaction even for a stable species. These data alone do not establish stability in free motion. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1224-L1229">Particle criterion</a></p>
-</details>
-<details class="methods"><summary>What modular flow predicts</summary>
-<p>An observer’s algebra describes the questions available and how they compose. Together with a faithful reference it fixes one modular flow. A recorded answer in the centre stays fixed under that flow. Each new write adds answers to the history.</p>
-<p>On the five-level Spindle hand, σ ∝ 3<sup>−G</sup> and α<sub>u</sub>(A) = σ<sup>−iu</sup>Aσ<sup>iu</sup>. The free turn S gives S†AS = α<sub>Δu</sub>(A) for every hand observable A. Loom leaves the triplet fixed and turns the doublet by π/6. The same modular step represents this turn if its generator G is the doublet projector. Different observables can change at different rates along the same time axis. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/paper/executable_observer_construction.tex#L629-L701">Hand theorem</a></p>
-<p>If the free rotation of each angular oscillator also follows this flow, its thermal reference must have adjacent weight ratio exp(−θ/Δu) on the principal branch. Its quiet variance relative to vacuum is coth(θ/(2Δu)). These predictions use the model phase at mean stiffness. An independent measurement of fluctuations, with the drive and detector noise separated, could test them. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/43072edd049d2304172a01a640fa20a64c781974/model/candidate_laws/unison_spindle/THERMAL.md#measuring-the-thermal-noise">Thermal calculation on separate preparations</a></p>
-<div id="thermal"></div>
-</details>
-<p class="plainline"><a href="README.md">Reproduce</a> · <a href="PLAN.md">Analysis plan</a> · <span id="release"></span></p>
+<div id="app"><p role="status">Loading the released journals…</p>
+<noscript>Interactive charts need JavaScript. <a href="https://github.com/muellerberndt/universes">Read the analysis and download the tables.</a></noscript></div>
 </main>
-<div id="explain" role="tooltip" hidden></div>
-<div id="tip" role="tooltip" hidden></div>
+<footer><span>Pragma Research &nbsp; / &nbsp; Universes</span><a href="https://floatingpragma.ai/experiments/">Published experiments ↗</a></footer>
 </body>
 </html>

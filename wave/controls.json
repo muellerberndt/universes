@@ -1,1 +1,0 @@
-{"geometry": "L1 independent dense", "step": 0.037, "max_rel_gram": 1.9059444490534008e-15, "blocks": [1, 17, 32, 96], "directions": 16, "planted_retained": true, "noisy_retained": true, "reversed_rejects_planted": true, "reversed_excluded": true, "zero_source": [[0, 281474976710656]]}

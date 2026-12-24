@@ -1,0 +1,606 @@
+{
+  "event_order": "seal to final collection, counted once per size",
+  "levels": [
+    {
+      "cone_margin_lower": "1/22",
+      "delivery_events": 120,
+      "homes": 20,
+      "incomparable_pairs": 3820,
+      "last_version_max": 9,
+      "last_version_min": 9,
+      "level": 0,
+      "ordered_pairs": 3320,
+      "run": "sphere-L0-every-journal",
+      "seeds": [
+        {
+          "example": [],
+          "longest_consecutive": 0,
+          "nontrivial_zeros": 0,
+          "null_commands": 0,
+          "observer0_U": [
+            -1,
+            2,
+            0,
+            4,
+            5,
+            6
+          ],
+          "sampled_zeros": 0,
+          "seed": 321,
+          "wrong_forecasts": 0,
+          "zero_versions": {}
+        },
+        {
+          "example": [],
+          "longest_consecutive": 0,
+          "nontrivial_zeros": 0,
+          "null_commands": 0,
+          "observer0_U": [
+            -3,
+            0,
+            6,
+            4,
+            7,
+            8
+          ],
+          "sampled_zeros": 0,
+          "seed": 881,
+          "wrong_forecasts": 0,
+          "zero_versions": {}
+        },
+        {
+          "example": [],
+          "longest_consecutive": 0,
+          "nontrivial_zeros": 0,
+          "null_commands": 0,
+          "observer0_U": [
+            -1,
+            -2,
+            0,
+            -8,
+            -7,
+            -6
+          ],
+          "sampled_zeros": 0,
+          "seed": 20261224,
+          "wrong_forecasts": 0,
+          "zero_versions": {}
+        }
+      ],
+      "short_tube_control": {
+        "false_link_to": 5,
+        "first_actual_version": 6,
+        "path": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "receiver": 3
+      },
+      "withheld_versions": 80,
+      "wrong_source_arrivals": 0
+    },
+    {
+      "cone_margin_lower": "1/34",
+      "delivery_events": 960,
+      "homes": 80,
+      "incomparable_pairs": 285880,
+      "last_version_max": 15,
+      "last_version_min": 15,
+      "level": 1,
+      "ordered_pairs": 174440,
+      "run": "sphere-L1-every-journal",
+      "seeds": [
+        {
+          "example": [],
+          "longest_consecutive": 0,
+          "nontrivial_zeros": 0,
+          "null_commands": 0,
+          "observer0_U": [
+            -1,
+            0,
+            0,
+            8,
+            9,
+            20,
+            25,
+            28,
+            16,
+            20,
+            19,
+            20
+          ],
+          "sampled_zeros": 0,
+          "seed": 321,
+          "wrong_forecasts": 0,
+          "zero_versions": {}
+        },
+        {
+          "example": [],
+          "longest_consecutive": 0,
+          "nontrivial_zeros": 0,
+          "null_commands": 0,
+          "observer0_U": [
+            -3,
+            0,
+            0,
+            8,
+            11,
+            14,
+            15,
+            10,
+            8,
+            12,
+            15,
+            12
+          ],
+          "sampled_zeros": 0,
+          "seed": 881,
+          "wrong_forecasts": 0,
+          "zero_versions": {}
+        },
+        {
+          "example": [],
+          "longest_consecutive": 0,
+          "nontrivial_zeros": 0,
+          "null_commands": 0,
+          "observer0_U": [
+            -1,
+            0,
+            -2,
+            -2,
+            -1,
+            10,
+            -1,
+            -6,
+            -2,
+            0,
+            1,
+            0
+          ],
+          "sampled_zeros": 0,
+          "seed": 20261224,
+          "wrong_forecasts": 0,
+          "zero_versions": {}
+        }
+      ],
+      "short_tube_control": {
+        "false_link_to": 5,
+        "first_actual_version": 6,
+        "path": [
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "receiver": 1
+      },
+      "withheld_versions": 800,
+      "wrong_source_arrivals": 0
+    },
+    {
+      "cone_margin_lower": "1/58",
+      "delivery_events": 7220,
+      "homes": 320,
+      "incomparable_pairs": 17636030,
+      "last_version_max": 27,
+      "last_version_min": 25,
+      "level": 2,
+      "ordered_pairs": 8424560,
+      "run": "sphere-L2-every-journal",
+      "seeds": [
+        {
+          "example": [],
+          "longest_consecutive": 0,
+          "nontrivial_zeros": 0,
+          "null_commands": 0,
+          "observer0_U": [
+            -1,
+            0,
+            4,
+            4,
+            11,
+            18,
+            28,
+            28,
+            13,
+            12,
+            9,
+            16,
+            31,
+            22,
+            25,
+            38,
+            54,
+            36,
+            35,
+            26,
+            22,
+            28,
+            31,
+            28
+          ],
+          "sampled_zeros": 0,
+          "seed": 321,
+          "wrong_forecasts": 0,
+          "zero_versions": {}
+        },
+        {
+          "example": [
+            [
+              263,
+              5
+            ]
+          ],
+          "longest_consecutive": 1,
+          "nontrivial_zeros": 1,
+          "null_commands": 0,
+          "observer0_U": [
+            -3,
+            -2,
+            6,
+            6,
+            3,
+            -4,
+            0,
+            16,
+            23,
+            24,
+            21,
+            26,
+            13,
+            22,
+            29,
+            28,
+            30,
+            22,
+            15,
+            16,
+            20,
+            20,
+            25,
+            24
+          ],
+          "sampled_zeros": 1,
+          "seed": 881,
+          "wrong_forecasts": 0,
+          "zero_versions": {
+            "5": 1
+          }
+        },
+        {
+          "example": [],
+          "longest_consecutive": 0,
+          "nontrivial_zeros": 0,
+          "null_commands": 0,
+          "observer0_U": [
+            -1,
+            0,
+            0,
+            -2,
+            -1,
+            4,
+            -4,
+            2,
+            13,
+            6,
+            11,
+            10,
+            5,
+            4,
+            -7,
+            -2,
+            -2,
+            0,
+            -1,
+            8,
+            4,
+            6,
+            3,
+            2
+          ],
+          "sampled_zeros": 0,
+          "seed": 20261224,
+          "wrong_forecasts": 0,
+          "zero_versions": {}
+        }
+      ],
+      "short_tube_control": {
+        "false_link_to": 5,
+        "first_actual_version": 6,
+        "path": [
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "receiver": 1
+      },
+      "withheld_versions": 6580,
+      "wrong_source_arrivals": 0
+    },
+    {
+      "cone_margin_lower": "1/106",
+      "delivery_events": 56140,
+      "homes": 1280,
+      "incomparable_pairs": 1105396010,
+      "last_version_max": 51,
+      "last_version_min": 45,
+      "level": 3,
+      "ordered_pairs": 470425720,
+      "run": "sphere-L3-every-journal",
+      "seeds": [
+        {
+          "example": [
+            [
+              386,
+              5
+            ]
+          ],
+          "longest_consecutive": 1,
+          "nontrivial_zeros": 3,
+          "null_commands": 0,
+          "observer0_U": [
+            -1,
+            0,
+            -2,
+            -2,
+            3,
+            4,
+            10,
+            4,
+            11,
+            14,
+            26,
+            34,
+            35,
+            20,
+            32,
+            10,
+            -7,
+            -22,
+            -31,
+            -36,
+            -43,
+            -52,
+            -55,
+            -52,
+            -57,
+            -28,
+            -25,
+            -20,
+            -25,
+            -30,
+            -43,
+            -40,
+            -56,
+            -62,
+            -79,
+            -96,
+            -110,
+            -102,
+            -105,
+            -104,
+            -88,
+            -92,
+            -91,
+            -90,
+            -90,
+            -92,
+            -91,
+            -90
+          ],
+          "sampled_zeros": 3,
+          "seed": 321,
+          "wrong_forecasts": 0,
+          "zero_versions": {
+            "5": 3
+          }
+        },
+        {
+          "example": [
+            [
+              263,
+              5
+            ]
+          ],
+          "longest_consecutive": 1,
+          "nontrivial_zeros": 3,
+          "null_commands": 0,
+          "observer0_U": [
+            -3,
+            4,
+            2,
+            -2,
+            -5,
+            0,
+            14,
+            12,
+            19,
+            22,
+            34,
+            26,
+            13,
+            24,
+            34,
+            22,
+            31,
+            24,
+            33,
+            20,
+            9,
+            2,
+            3,
+            10,
+            19,
+            28,
+            31,
+            34,
+            41,
+            60,
+            47,
+            46,
+            46,
+            52,
+            61,
+            52,
+            72,
+            80,
+            97,
+            82,
+            70,
+            72,
+            75,
+            78,
+            76,
+            84,
+            81,
+            82
+          ],
+          "sampled_zeros": 3,
+          "seed": 881,
+          "wrong_forecasts": 0,
+          "zero_versions": {
+            "5": 3
+          }
+        },
+        {
+          "example": [
+            [
+              1064,
+              5
+            ]
+          ],
+          "longest_consecutive": 1,
+          "nontrivial_zeros": 1,
+          "null_commands": 0,
+          "observer0_U": [
+            -1,
+            0,
+            0,
+            0,
+            -5,
+            -4,
+            -14,
+            -8,
+            -15,
+            4,
+            -4,
+            -6,
+            -7,
+            -4,
+            -8,
+            2,
+            3,
+            28,
+            55,
+            66,
+            67,
+            66,
+            63,
+            56,
+            69,
+            76,
+            67,
+            64,
+            57,
+            74,
+            73,
+            72,
+            46,
+            56,
+            71,
+            80,
+            60,
+            50,
+            47,
+            40,
+            38,
+            44,
+            49,
+            46,
+            54,
+            54,
+            51,
+            54
+          ],
+          "sampled_zeros": 1,
+          "seed": 20261224,
+          "wrong_forecasts": 0,
+          "zero_versions": {
+            "5": 1
+          }
+        }
+      ],
+      "short_tube_control": {
+        "false_link_to": 5,
+        "first_actual_version": 6,
+        "path": [
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "receiver": 1
+      },
+      "withheld_versions": 53580,
+      "wrong_source_arrivals": 0
+    }
+  ],
+  "manifest_sha256": "1fbbb43b4047ebe05820a0b051f195b08a27d1792c22b53c7c4394d038757a1b",
+  "measured_channels": [
+    "U",
+    "12 X bins",
+    "12 Y bins"
+  ],
+  "release": "20261224-janus-v1"
+}
