@@ -79,6 +79,12 @@ if __name__ == "__main__":
     parser.add_argument("release", type=Path)
     parser.add_argument("--out", type=Path, default=Path("examples.json"))
     args = parser.parse_args()
+    single = check(args.release, 3, 321, [[101, 103, 102, 108, 111, 109]], 7, 10)
+    loop = single["receipts"][0]
+    assert [loop["degree"][v] for v in range(6, 12)] == [1, -1, -1, -1, -1, 1]
+    assert all(loop["simpleZeros"][v] == [(0, 1)] for v in range(7, 11))
+    assert all(len(single["protected"][v]) == 6 for v in range(7, 10))
+    args.out.with_name("core420.json").write_text(json.dumps(single, indent=2) + "\n")
     cases = [
         check(
             args.release,

@@ -24,6 +24,8 @@ For the [Janus detector](https://github.com/FloatingPragma/observer-patch-hologr
 
 **[Inspect L3, seed 321, v7–10](https://universes.floatingpragma.ai/?level=3&seed=321&v=7&mode=wind).** Homes 101, 103, 102, 108, 111 and 109 enclose net winding −1. To check the interval, take the four commands at each contact's two ends and two versions. A common strict sign of one component of the polarized quadratic form excludes a zero on their convex hull. The [interval reader](tools/hulls.py) subdivides where necessary. For any continuous interpolation within each tested hull connecting the endpoint fields, the boundary stays clear and the winding is constant by homotopy invariance. This protects the net index only. Individual cores may form or cancel in the interior.
 
+**[One connected set of zeros through four readings](CORE.md).** All fourteen triangulations give one simple negative core at each of v7–10. With continuous fields and the stated boundary restriction, the continuation theorem connects these four samples. [Exact endpoint counts and all 18 interval checks](data/core420.json).
+
 The [certificate counts](data/hulls.json) cover 389 of 1,429 repeating single intervals, with just one run of three certified intervals. Of 265 repeating pair intervals, 25 pass, all isolated. An inconclusive certificate says nothing about an actual crossing. At full collection all observers have the same seals and the same commands. A constant nonzero Z has zero winding. A constant zero Z makes winding undefined. This detector cannot give a permanent surface winding after full collection.
 
 **[Follow the eight readings](https://universes.floatingpragma.ai/?level=3&seed=321&v=4&mode=move).** The match uses a stay or one contact per matched version. Without uniqueness, an apparent path spans 41 readings. Its 21 forks and 19 merges leave several assignments consistent with the observations. A distinguishing test would predict another response carried with that same excitation, controlling for repeated reports.
@@ -63,7 +65,7 @@ python tools/map.py "$RELEASE" --out data
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-The optional comparisons below require a checkout of [the OPH detector revision](https://github.com/FloatingPragma/observer-patch-holography/tree/ce9af6416fa61418ca6238bc0e4b4abfb52d02f6). Set `PYTHONPATH` to its root. The parity test compares selected loops to the reference crossing routine. The map check compares every displayed U and the reconstructed winding spectra. The final test checks three [pair examples](data/examples.json).
+The optional comparisons below require a checkout of [the OPH detector revision](https://github.com/FloatingPragma/observer-patch-holography/tree/ce9af6416fa61418ca6238bc0e4b4abfb52d02f6). Set `PYTHONPATH` to its root. The parity test compares selected loops to the reference crossing routine. The map check compares every displayed U and the reconstructed winding spectra. The final test checks loop 420 and three [pair examples](data/examples.json).
 
 ```sh
 python tools/verify_parity.py "$RELEASE"
