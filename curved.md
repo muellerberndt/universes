@@ -1,5 +1,7 @@
 # What can a curved 3+1D description distinguish?
 
+This page covers the complete L0–L3 journals. See [the early reconstruction](EARLY.md) for the wider detector scan and [the boundary test](EARLY.md#what-the-surrounding-loops-prove) for the surface interpretation of the Level 202 links.
+
 [Counts by level and seed](data/curved.json) · [Reproduce the checks](tools/curved.py) · [Release](https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/README.md)
 
 **Eight exact hits at v5, none at v6.** There are 193,320 sampled events across four levels and three seeds. None of the eight hits has a consecutive continuation. A stable particle and a rest mass remain unidentified by this detector. This does not exclude a core between samples.

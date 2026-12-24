@@ -1,7 +1,7 @@
 // This is a chart of receiver addresses in both views. Depth is for display only.
-export function globe(canvas, tip) {
+export function globe(canvas, tip, onLoop) {
   const g=canvas.getContext("2d")
-  let yaw=0,pitch=0,drag,frame,picks=[]
+  let start,loops=[],yaw=0,pitch=0,drag,frame,picks=[]
   const mint="#68ffcd", ember="#ff986c", gold="#ffe397"
   function centre([x,y,z]){
     yaw=Math.atan2(-x,z)
@@ -41,6 +41,7 @@ export function globe(canvas, tip) {
       if(z<0)continue
       line(a,b,`rgba(109,188,193,${.09+.32*z})`)
     }
+    loops=mode==="wind"?vertices:[]
     picks=[]
     homes.forEach(([x,y,z],i)=>{
       if(z<0)return
@@ -81,12 +82,24 @@ export function globe(canvas, tip) {
     yaw+=dx;pitch=Math.min(Math.PI/2,Math.max(-Math.PI/2,pitch+dy));draw()
   }
   canvas.onpointerdown=e=>{
-    drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);tip.hidden=true
+    start=drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);tip.hidden=true
   }
-  canvas.onpointerup=canvas.onpointercancel=()=>{drag=null}
+  canvas.onpointercancel=()=>{drag=start=null}
+  canvas.onpointerup=e=>{
+    drag=null
+    if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return
+    let best=canvas.clientHeight/Math.sqrt(loops.length),id
+    loops.forEach(([x,y,z],i)=>{
+      const d=Math.hypot(e.offsetX-x,e.offsetY-y)
+      if(z>=0&&d<best){best=d;id=i}
+    })
+    if(id!==undefined)onLoop(id)
+  }
   canvas.onpointerleave=()=>{tip.hidden=true}
   canvas.onpointermove=e=>{
     if(drag){
+      if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<=5)return
+      start=null
       rotate((e.clientX-drag[0])*.009,(e.clientY-drag[1])*.009)
       drag=[e.clientX,e.clientY];return
     }

@@ -1,5 +1,7 @@
 # Retrospective winding from a receiver's final book
 
+[Cross-check against two other seeds and direct interpolation of the field](EARLY.md#repeated-surface-readings). Of the 53 protected endpoints, 51 keep the same index. The two exceptions are L9 v6 at home 0 on loop 3 and Level 202 v93 at observer 0 on loop 2, both at seed 881.
+
 The download and journal reader must already have supplied the versioned release manifest, the original input files, the named receivers' text tables and `rings.json`. The seven archives used here are the six settled spheres L4 through L9 and the largest Level 202 slice (radius 3072). The reader verifies the manifest pin and all relevant journal and page file hashes. Run beside the surface, field, hull and release readers.
 
 ```sh

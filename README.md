@@ -10,6 +10,14 @@
 
 The [list](standard-model.html) shows each proposed mapping at a glance. Open a specific entry using its ID, for example [the electron](https://universes.floatingpragma.ai/standard-model.html#electron). Keep the published measurements separate from hypotheses and link a primary source for each change.
 
+## Compare seeds and reconstructions
+
+- [L2 loop 86](https://universes.floatingpragma.ai/?level=2&seed=881&v=16&mode=wind&loop=86) has one negative core at v16 and v17 in two seeds under the stated interpolation. The address control gives little evidence of a preferred location.
+- [L8 and L9](https://universes.floatingpragma.ai/#tests) keep their signs under both spatial interpolations. On Level 202 the sign at v93 depends on that choice.
+- [Early readings](https://universes.floatingpragma.ai/3d.html#early) give 49 distinct rank-three links from v5 to v6 after removing duplicate inputs. All reuse earlier reports. [Three Level 202 regions](https://universes.floatingpragma.ai/#regions) have a connected zero under bilinear boundary interpolation. Which sampled hits connect remains open.
+
+[Method, proof and reproduction](EARLY.md) · [Check the displayed results](tools/check_survey.py)
+
 ## Large spheres and the Standard Model search
 
 [Full named histories](https://universes.floatingpragma.ai/#large) · [Lepton and quark tests](CHARGE.md) · [Methods and reproduction](LARGE.md)

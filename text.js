@@ -21,19 +21,20 @@ export function findings(curved,hits){
     ${external(repo+"/blob/main/curved.md","Curved reconstruction")}
   </details>`
   return `<div class="cases" role="group" aria-label="Small-sphere examples">
-    <span class="tag">Examples</span>
+    <button data-repeat>L2 · Two seeds</button>
     <button data-case="wind">L3 · Loop 420</button>
     <button data-case="pair">L2 · Opposite pair</button>
     <button data-case="peak">L3 · Peak</button>
-    <button data-case="move">L3 · Eight readings</button>
+    <button data-case="move">L3 · Moving peak</button>
   </div>`
 }
 
 export function methods(){
   return `<details id="method"><summary>Methods and data</summary>
-  <p>Each observer starts with its own seal at v4. The charts compare local journal versions. Counts include tracks cut off by the first or last record. No conversion to seconds or mass has been established.</p>
-  <p>The scalar sums signed decisions. The winding measures how the two-sign field turns around a loop. The curved view checks for exact zeros at sampled receivers. The same delivery order admits other geometries.</p>
+  <p>v4 marks each observer’s own seal. We align local versions for comparison. The observations supply no conversion to seconds or mass. Tracks can start or end at a journal boundary.</p>
+  <p>Winding counts turns around a loop. A track keeps the same nonzero winding. The scalar sums signed decisions. The curved view tests projected commands at individual receivers. Other geometries fit the same delivery order.</p>
   <div class="downloads">
+  ${external(repo+"/blob/main/EARLY.md","Reconstruction and controls")}
   ${external(law+"/PAIR.md","Winding detector")}
   ${external(repo+"/blob/main/CORE.md","Loop 420")}
   ${external(repo+"/blob/main/SCALAR.md","Scalar controls")}
@@ -42,5 +43,5 @@ export function methods(){
   ${external(data+"README.md","Release notes")}
   ${external(repo+"#reproduce","Reproduce")}
   </div>
-  <div class="downloads">${Object.entries({manifest:"Manifest",inputs:"Checksums",surface:"Windings & pairs",core420:"Loop 420",hulls:"Interval tests",scalar:"Scalar peaks",motion:"Motion",curved:"Delivery order",hits:"Exact hits",survey:"Large runs"}).map(([file,label])=>`<a href="data/${file}.json" download>${label} ↓</a>`).join("")}</div></details>`
+  <div class="downloads">${Object.entries({manifest:"Manifest",inputs:"Checksums",surface:"Windings & pairs",core420:"Loop 420",hulls:"Interval tests",scalar:"Scalar peaks",motion:"Motion",curved:"Delivery order",hits:"Exact hits",survey:"Large runs",recurrence:"Core persistence",interpolation:"Interpolation",early:"Early readings",controls:"Link controls"}).map(([file,label])=>`<a href="data/${file}.json" download>${label} ↓</a>`).join("")}</div></details>`
 }
