@@ -11,6 +11,7 @@ import argparse
 import json
 import re
 from download import PIN
+import measurement_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -176,6 +177,7 @@ def main():
     if not __debug__:
         raise ValueError("Keep assertions enabled")
     receipts()
+    measurement_checks.verify()
     target = ROOT / "standard-model.html"
     old = target.read_text()
     assert old.count(START) == old.count(END) == 1
@@ -187,6 +189,18 @@ def main():
         + "\n"
         + END
         + old.split(END)[1]
+    )
+    start = "<!-- BEGIN paths -->"
+    end = "<!-- END paths -->"
+    assert new.count(start) == new.count(end) == 1
+    new = (
+        new.split(start)[0]
+        + start
+        + "\n"
+        + measurement_checks.cards()
+        + "\n"
+        + end
+        + new.split(end)[1]
     )
     if args.check:
         if old != new:

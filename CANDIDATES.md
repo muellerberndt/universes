@@ -18,6 +18,15 @@ A direct observation or a finite implication with every premise established on t
 
 **Current result.** All 30 channels tie at 0/5. Removing any one design leaves the scores unchanged. No species-specific charge, independent field excitation, material representation or flavour has been recovered from these records. The 150 entries are questions, many shared across conjugate hypotheses. Only the documented checks have been executed. See [the Janus gauge and matter premises](https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/SCORECARD.md#L38-L40).
 
+## Measurements on the current leads
+
+- **Electron and positron.** The [three moving cores](FOLLOW.md) span four L3 readings each. One crosses three contacts. No nonconstant weighting of the four sign pairs gives an exactly conserved mean on any of these paths, including after neighbourhood subtraction. The [cycle check](PAIR_CYCLES.md) finds ambiguous counts somewhere on every moving two-sign cycle. A winding sign remains a provisional way to label a search for a charge response.
+- **Photon.** The [five-angle experiment](POLARIZATION.md) isolates the first harmonic. A scalar product fits the readings. The native double-angle response vanishes.
+- **Quarks and gluons.** The [colour test](COLOUR.md) finds eight directions in 5,084 of 5,100 command pairs. Those directions are common in the apparatus. A triplet response or a radiated octet requires a further comparison.
+- **Weak channels.** [Observer 0 at L9 and L202](TURNS.md) resolves signed memory. Mirror turns give no resolved difference. A motion axis and a polarized reaction remain uncalibrated.
+
+Each report links the data, reader and reproduction commands. The new checks use the same Janus release. The table retains the earlier measurements below.
+
 ## New arrivals and single cores
 
 Use the [189 maximal protected stretches](EARLY.md#repeated-surface-readings) with one simple core per sampled reading under all allowed triangulations. The archive is Janus v1, L0–L3, seeds 321, 881 and 20261224. Start at each receiver’s own seal v4, align equal local versions and retain every arriving author once. No conversion to physical time enters the test.

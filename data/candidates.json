@@ -15,22 +15,22 @@
     "fresh": [
       "New arrivals",
       "Three stretches keep their sign under both arrival filters. Boundary crossings prevent a continuity certificate in all six filtered cases.",
-      "#experiments"
+      "https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md#new-arrivals-and-single-cores"
     ],
     "probe": [
       "Source reversal",
       "Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.",
-      "#experiments"
+      "https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md#does-reversing-a-source-winding-change-an-independent-reply"
     ],
     "charge": [
       "Central sums",
       "No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.",
-      "#experiments"
+      "https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md#can-two-central-sums-carry-the-same-charge"
     ],
     "colour": [
       "Joint cores",
       "No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.",
-      "#experiments"
+      "https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md#do-the-colour-and-weak-detectors-locate-one-core"
     ],
     "half": [
       "Axis reversal",
@@ -71,6 +71,36 @@
       "Interpolation",
       "Changing the spatial interpolation removes the second negative winding at Level 202 v93.",
       "./?large=negative#large"
+    ],
+    "pairWeight": [
+      "Charge check",
+      "No fixed, nonconstant weighting of the four sign pairs has a conserved mean on this path, with or without neighbour subtraction.",
+      "https://github.com/muellerberndt/universes/blob/main/FOLLOW.md#can-the-signs-carry-an-exactly-conserved-charge"
+    ],
+    "moveNegative": [
+      "Four readings",
+      "Three crossings connect a negative core under the tested interpolation. Changing one local clock by one entry preserves 22 of 32 reconstructions.",
+      "#experiments"
+    ],
+    "movePositive": [
+      "Four readings",
+      "Two positive cores each cross one contact. Their paths survive 14 of 20 and 9 of 20 clock shifts, respectively.",
+      "#experiments"
+    ],
+    "polarizer": [
+      "Port rotation",
+      "The double-angle coefficient vanishes exactly for the L0 reply. The L9 measurement agrees. The physical analyzer angle is uncalibrated.",
+      "https://github.com/muellerberndt/universes/blob/main/POLARIZATION.md"
+    ],
+    "bracket": [
+      "Colour commands",
+      "5,084 of 5,100 pairs generate all eight directions. The test compares local commands, leaving transport order open.",
+      "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+    ],
+    "mirror": [
+      "Mirror test",
+      "At L9 and L202 the final reply changes with the middle question. Mirrors give no resolved difference. A physical helicity axis is missing.",
+      "https://github.com/muellerberndt/universes/blob/main/TURNS.md"
     ]
   },
   "families": [
@@ -86,21 +116,21 @@
           "branch": "Lepton · Generation I",
           "spin": "½",
           "colour": "singlet",
-          "proposal": "Stable charged spin-½ defect",
-          "hypothesis": "In OPH’s proposed weak pair the lower member has no colour and carries one negative unit of charge. If a moving Janus defect kept that response, the lightest stable mode with spin ½ would be the electron lead.",
-          "record": "L3 loop 420 connects four readings. L2 loop 86 has a single negative core in two seeds under the same interpolation. Neither sign establishes charge or spin.",
+          "proposal": "Moving core · negative winding",
+          "hypothesis": "In OPH’s proposed weak pair the lower member has no colour and carries one negative unit of charge. If a moving Janus defect kept that response, the lightest stable mode with spin ½ would be the electron lead. The choice of winding sign is provisional.",
+          "record": "At L3 one negative core crosses three contacts in four readings. Winding gives an orientation. Its electric response and spin remain unmeasured.",
           "links": [
             [
-              "Loop 420",
-              "./?level=3&seed=321&v=7&mode=wind"
+              "View paths",
+              "#experiments"
             ],
             [
-              "Loop 86",
-              "./?level=2&seed=881&v=16&mode=wind&loop=86"
+              "Core test",
+              "https://github.com/muellerberndt/universes/blob/main/FOLLOW.md"
             ],
             [
-              "Charge and spin",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md"
+              "Pair cycles",
+              "https://github.com/muellerberndt/universes/blob/main/PAIR_CYCLES.md"
             ],
             [
               "PDG",
@@ -116,8 +146,8 @@
             "Resolve the lightest charged lepton mass in recoil and predict the electron energy in pair production."
           ],
           "controls": {
-            "0": "cores",
-            "1": "fresh",
+            "0": "pairWeight",
+            "1": "moveNegative",
             "2": "probe",
             "3": "half"
           },
@@ -132,21 +162,21 @@
           "branch": "Lepton · Generation I",
           "spin": "½",
           "colour": "singlet",
-          "proposal": "Stable positive spin-½ defect",
-          "hypothesis": "The conjugate mode would have the electron mass and the opposite electric response. Both signs need a separate calibration against a blank.",
-          "record": "Loop 420 has negative winding, and the L8 example has positive winding. The apparent sign can reverse while the same central pulses arrive. A positron needs a measured positive charge.",
+          "proposal": "Moving core · positive winding",
+          "hypothesis": "The conjugate mode would have the electron mass and the opposite electric response. Both signs need a separate calibration against a blank. The choice of winding sign is provisional.",
+          "record": "Two L3 preparations show a positive core crossing a contact in four readings. Neither record establishes the opposite electric response to an electron.",
           "links": [
             [
-              "Loop 420",
-              "./?level=3&seed=321&v=7&mode=wind"
+              "View paths",
+              "#experiments"
             ],
             [
-              "Loop 86",
-              "./?level=2&seed=881&v=16&mode=wind&loop=86"
+              "Core test",
+              "https://github.com/muellerberndt/universes/blob/main/FOLLOW.md"
             ],
             [
-              "Charge and spin",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md"
+              "Pair cycles",
+              "https://github.com/muellerberndt/universes/blob/main/PAIR_CYCLES.md"
             ],
             [
               "PDG",
@@ -162,8 +192,8 @@
             "Resolve the lightest charged lepton mass in recoil and predict the positron energy in pair production."
           ],
           "controls": {
-            "0": "cores",
-            "1": "fresh",
+            "0": "pairWeight",
+            "1": "movePositive",
             "2": "probe",
             "3": "half"
           },
@@ -373,7 +403,8 @@
           ],
           "controls": {
             "0": "neutral",
-            "1": "pulse"
+            "1": "pulse",
+            "3": "mirror"
           },
           "passes": {},
           "partner": "electron-antineutrino"
@@ -413,7 +444,8 @@
           ],
           "controls": {
             "0": "neutral",
-            "1": "pulse"
+            "1": "pulse",
+            "3": "mirror"
           },
           "passes": {},
           "partner": "electron-neutrino"
@@ -453,7 +485,8 @@
           ],
           "controls": {
             "0": "neutral",
-            "1": "pulse"
+            "1": "pulse",
+            "3": "mirror"
           },
           "passes": {},
           "partner": "muon-antineutrino"
@@ -493,7 +526,8 @@
           ],
           "controls": {
             "0": "neutral",
-            "1": "pulse"
+            "1": "pulse",
+            "3": "mirror"
           },
           "passes": {},
           "partner": "muon-neutrino"
@@ -533,7 +567,8 @@
           ],
           "controls": {
             "0": "neutral",
-            "1": "pulse"
+            "1": "pulse",
+            "3": "mirror"
           },
           "passes": {},
           "partner": "tau-antineutrino"
@@ -573,7 +608,8 @@
           ],
           "controls": {
             "0": "neutral",
-            "1": "pulse"
+            "1": "pulse",
+            "3": "mirror"
           },
           "passes": {},
           "partner": "tau-neutrino"
@@ -596,6 +632,10 @@
           "hypothesis": "Combining two anticolour levels in the five-level model gives a colour triplet. The pair describes how the response transforms under colour rotations. The upper weak choice adds zero charge, leaving +⅔. The lightest such response inside a colour-neutral composite is the up-quark hypothesis.",
           "record": "An eight-dimensional command comparison vanishes at L3 home 411 for one reading. This tests the colour apparatus. The proposed matter response would transform as a triplet.",
           "links": [
+            [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
             [
               "Eight-direction test",
               "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare"
@@ -637,6 +677,10 @@
           "record": "The colour detector has an isolated zero on L3. That reading cannot separate a colour triplet from its conjugate.",
           "links": [
             [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
+            [
               "Eight-direction test",
               "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare"
             ],
@@ -676,6 +720,10 @@
           "hypothesis": "A second up-type mode could couple more strongly to the settled doublet and leave a higher rest energy. Its weak transitions should connect it predominantly to the strange channel.",
           "record": "The port algebra allows colour comparisons. Observers have yet to distinguish even one moving colour triplet. A second up-type mode would require a second energy at the same charge and spin.",
           "links": [
+            [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
             [
               "Apparatus and matter",
               "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606"
@@ -717,6 +765,10 @@
           "record": "The port algebra allows colour comparisons. Observers have yet to distinguish even one moving colour triplet. A second up-type mode would require a second energy at the same charge and spin.",
           "links": [
             [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
+            [
               "Apparatus and matter",
               "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606"
             ],
@@ -757,6 +809,10 @@
           "record": "The small-sphere zeros disappear by v6. The larger reconstruction gives 49 distinct links to v6. No event has a measured decay time or identified products.",
           "links": [
             [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
+            [
               "Early links",
               "3d.html#early"
             ],
@@ -796,6 +852,10 @@
           "hypothesis": "The conjugate of the proposed top response would transform as a colour antitriplet and carry charge −⅔. A detector must resolve it inside a colour-neutral event.",
           "record": "The small-sphere zeros disappear by v6. The larger reconstruction gives 49 distinct links to v6. No event has a measured decay time or identified products.",
           "links": [
+            [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
             [
               "Early links",
               "3d.html#early"
@@ -843,6 +903,10 @@
           "record": "On L4, the two winding signals have separate cores. At four other receivers the three tests vanish together, but port symmetry forces the cubic zero. No colour charge follows.",
           "links": [
             [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
+            [
               "L4 records",
               "./?large=both#large"
             ],
@@ -886,6 +950,10 @@
           "hypothesis": "The conjugate of the proposed down response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.",
           "record": "On L4, the two winding signals have separate cores. At four other receivers the three tests vanish together, but port symmetry forces the cubic zero. No colour charge follows.",
           "links": [
+            [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
             [
               "L4 records",
               "./?large=both#large"
@@ -931,6 +999,10 @@
           "record": "Janus has yet to distinguish two down-type modes. Two windings of opposite sign can arise from the same central pulse history, so those signs cannot supply a strange–antistrange tag.",
           "links": [
             [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
+            [
               "Sign control",
               "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge"
             ],
@@ -970,6 +1042,10 @@
           "hypothesis": "The conjugate of the proposed strange response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.",
           "record": "Janus has yet to distinguish two down-type modes. Two windings of opposite sign can arise from the same central pulse history, so those signs cannot supply a strange–antistrange tag.",
           "links": [
+            [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
             [
               "Sign control",
               "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge"
@@ -1011,6 +1087,10 @@
           "record": "The longest fixed scalar peak lasts ten readings. Exact one-version delivery delays account for it. The survey has no independent decay clock or heavy-flavour tag.",
           "links": [
             [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
+            [
               "Delivery control",
               "./?large=l9#large"
             ],
@@ -1050,6 +1130,10 @@
           "hypothesis": "The conjugate of the proposed bottom response would transform as a colour antitriplet and carry charge +⅓. A detector must resolve it inside a colour-neutral event.",
           "record": "The longest fixed scalar peak lasts ten readings. Exact one-version delivery delays account for it. The survey has no independent decay clock or heavy-flavour tag.",
           "links": [
+            [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
             [
               "Delivery control",
               "./?large=l9#large"
@@ -1094,7 +1178,7 @@
           "colour": "singlet",
           "proposal": "Transverse wave in the unbroken U(1)",
           "hypothesis": "If a weak doublet settles, the combination Q = T₃ + Y leaves it unchanged. A freely propagating quantum of that unbroken electromagnetic field could be the photon. The common port signal alone cannot select Q.",
-          "record": "Observers can predict when signed reports arrive. The measured scalar front has a hexagonal shape in the screen limit. No transverse electromagnetic wave has been identified.",
+          "record": "Observer 0 sees a strong single-angle response in 2,732,485 L9 replies. A scalar projection accounts for it. Two transverse polarizations remain unobserved.",
           "links": [
             [
               "Arrival field",
@@ -1109,7 +1193,7 @@
               "https://pdg.lbl.gov/2025/tables/rpp2025-sum-gauge-higgs-bosons.pdf"
             ]
           ],
-          "next": "Resolve two transverse polarizations",
+          "next": "Calibrate the polarization axes",
           "tests": [
             "Vary a calibrated charge and detect an outgoing electromagnetic signal at the source.",
             "Match emission to energy deposited at another observer using an independent light clock.",
@@ -1119,7 +1203,8 @@
           ],
           "controls": {
             "1": "pulse",
-            "2": "probe"
+            "2": "probe",
+            "3": "polarizer"
           },
           "passes": {},
           "conjugation": "The photon is its own antiparticle."
@@ -1134,8 +1219,12 @@
           "colour": "octet",
           "proposal": "Quantum of colour transport",
           "hypothesis": "An excitation of the field that transports colour between observers could be a gluon. One field has eight components, g₁, g₂, g₃, g₄, g₅, g₆, g₇ and g₈. Their names depend on the colour basis.",
-          "record": "The port response has eight colour directions. A zero in this sector at home 411 disappears by v6. Counting apparatus directions alone cannot establish radiation.",
+          "record": "Observer 411’s commands generate eight colour directions, as do almost all pairs at the first update. Observer 383 supplies a commuting control. Colour radiation remains unmeasured.",
           "links": [
+            [
+              "Colour control",
+              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+            ],
             [
               "Loop prediction",
               "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1235-L1267"
@@ -1159,7 +1248,8 @@
           ],
           "controls": {
             "0": "sector",
-            "3": "colour"
+            "3": "colour",
+            "2": "bracket"
           },
           "passes": {},
           "conjugation": "Conjugation stays within the same colour octet."
@@ -1200,7 +1290,8 @@
           "controls": {
             "0": "cores",
             "1": "charge",
-            "2": "probe"
+            "2": "probe",
+            "3": "mirror"
           },
           "passes": {},
           "partner": "w-minus"
@@ -1241,7 +1332,8 @@
           "controls": {
             "0": "interpolate",
             "1": "charge",
-            "2": "probe"
+            "2": "probe",
+            "3": "mirror"
           },
           "passes": {},
           "partner": "w-plus"
@@ -1281,7 +1373,8 @@
           ],
           "controls": {
             "0": "neutral",
-            "1": "links"
+            "1": "links",
+            "3": "mirror"
           },
           "passes": {},
           "conjugation": "The Z boson is its own antiparticle."

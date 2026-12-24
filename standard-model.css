@@ -119,3 +119,11 @@ body[data-view="candidates"]{--muted:#4a6368;--test:#eeb471}
   .sheet{display:table-row}
   #particles thead th{position:static}
 }
+#experiments h2{font-size:20px;letter-spacing:-.5px;margin:22px 0 6px}
+#experiments .findings{border-top:1px solid var(--line);padding-top:20px}
+.core-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px}
+#experiments .core-steps a{display:flex;flex-direction:column;gap:4px;text-decoration:none;align-items:center;background:#13292d;border-radius:5px;padding:9px 0;margin:0;font:16px var(--mono)}
+#experiments .core-steps a:hover,#experiments .core-steps a:focus-visible{background:#214046}
+#experiments .core-steps span{font-size:11px;color:var(--dim)}
+#experiments .paths article:first-child .core-steps a{color:#ffa584}
+#experiments .paths article p{font-size:13px;margin:8px 0 0;color:var(--dim)}

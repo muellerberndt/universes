@@ -1,0 +1,620 @@
+{
+  "manifestSha256": "1fbbb43b4047ebe05820a0b051f195b08a27d1792c22b53c7c4394d038757a1b",
+  "summary": {
+    "all": {
+      "readings": 193320,
+      "bothNonzero": 193319,
+      "independent": 191725,
+      "noncommuting": 191669,
+      "independentCommuting": 56,
+      "colourZeros": 1,
+      "noncommutingZeros": 1
+    },
+    "v5": {
+      "readings": 5100,
+      "bothNonzero": 5099,
+      "independent": 5085,
+      "noncommuting": 5084,
+      "independentCommuting": 1,
+      "colourZeros": 1,
+      "noncommutingZeros": 1
+    },
+    "v5Dimensions": {
+      "1": 15,
+      "2": 1,
+      "8": 5084
+    }
+  },
+  "runs": [
+    {
+      "level": 0,
+      "seed": 321,
+      "all": {
+        "readings": 120,
+        "bothNonzero": 120,
+        "independent": 116,
+        "noncommuting": 115,
+        "independentCommuting": 1,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 20,
+        "bothNonzero": 20,
+        "independent": 20,
+        "noncommuting": 20,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "8": 20
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 0,
+      "seed": 881,
+      "all": {
+        "readings": 120,
+        "bothNonzero": 120,
+        "independent": 112,
+        "noncommuting": 112,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 20,
+        "bothNonzero": 20,
+        "independent": 20,
+        "noncommuting": 20,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "8": 20
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 0,
+      "seed": 20261224,
+      "all": {
+        "readings": 120,
+        "bothNonzero": 120,
+        "independent": 115,
+        "noncommuting": 115,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 20,
+        "bothNonzero": 20,
+        "independent": 20,
+        "noncommuting": 20,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "8": 20
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 1,
+      "seed": 321,
+      "all": {
+        "readings": 960,
+        "bothNonzero": 960,
+        "independent": 936,
+        "noncommuting": 934,
+        "independentCommuting": 2,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 80,
+        "bothNonzero": 80,
+        "independent": 80,
+        "noncommuting": 80,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "8": 80
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 1,
+      "seed": 881,
+      "all": {
+        "readings": 960,
+        "bothNonzero": 960,
+        "independent": 935,
+        "noncommuting": 935,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 80,
+        "bothNonzero": 80,
+        "independent": 80,
+        "noncommuting": 80,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "8": 80
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 1,
+      "seed": 20261224,
+      "all": {
+        "readings": 960,
+        "bothNonzero": 960,
+        "independent": 932,
+        "noncommuting": 931,
+        "independentCommuting": 1,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 80,
+        "bothNonzero": 80,
+        "independent": 80,
+        "noncommuting": 80,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "8": 80
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 2,
+      "seed": 321,
+      "all": {
+        "readings": 7220,
+        "bothNonzero": 7220,
+        "independent": 7120,
+        "noncommuting": 7115,
+        "independentCommuting": 5,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 320,
+        "bothNonzero": 320,
+        "independent": 319,
+        "noncommuting": 319,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "1": 1,
+        "8": 319
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 2,
+      "seed": 881,
+      "all": {
+        "readings": 7220,
+        "bothNonzero": 7220,
+        "independent": 7125,
+        "noncommuting": 7121,
+        "independentCommuting": 4,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 320,
+        "bothNonzero": 320,
+        "independent": 320,
+        "noncommuting": 320,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "8": 320
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 2,
+      "seed": 20261224,
+      "all": {
+        "readings": 7220,
+        "bothNonzero": 7220,
+        "independent": 7124,
+        "noncommuting": 7122,
+        "independentCommuting": 2,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 320,
+        "bothNonzero": 320,
+        "independent": 319,
+        "noncommuting": 319,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "1": 1,
+        "8": 319
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 3,
+      "seed": 321,
+      "all": {
+        "readings": 56140,
+        "bothNonzero": 56140,
+        "independent": 55739,
+        "noncommuting": 55724,
+        "independentCommuting": 15,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 1280,
+        "bothNonzero": 1280,
+        "independent": 1273,
+        "noncommuting": 1273,
+        "independentCommuting": 0,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "1": 7,
+        "8": 1273
+      },
+      "controls": [],
+      "targets": []
+    },
+    {
+      "level": 3,
+      "seed": 881,
+      "all": {
+        "readings": 56140,
+        "bothNonzero": 56140,
+        "independent": 55734,
+        "noncommuting": 55718,
+        "independentCommuting": 16,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5": {
+        "readings": 1280,
+        "bothNonzero": 1280,
+        "independent": 1278,
+        "noncommuting": 1277,
+        "independentCommuting": 1,
+        "colourZeros": 0,
+        "noncommutingZeros": 0
+      },
+      "v5Dimensions": {
+        "1": 2,
+        "2": 1,
+        "8": 1277
+      },
+      "controls": [
+        {
+          "home": 383,
+          "v": 5,
+          "x": [
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            2,
+            -2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "commutator120": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "targets": []
+    },
+    {
+      "level": 3,
+      "seed": 20261224,
+      "all": {
+        "readings": 56140,
+        "bothNonzero": 56139,
+        "independent": 55737,
+        "noncommuting": 55727,
+        "independentCommuting": 10,
+        "colourZeros": 1,
+        "noncommutingZeros": 1
+      },
+      "v5": {
+        "readings": 1280,
+        "bothNonzero": 1279,
+        "independent": 1276,
+        "noncommuting": 1276,
+        "independentCommuting": 0,
+        "colourZeros": 1,
+        "noncommutingZeros": 1
+      },
+      "v5Dimensions": {
+        "1": 4,
+        "8": 1276
+      },
+      "controls": [],
+      "targets": [
+        {
+          "readings": [
+            {
+              "home": 411,
+              "v": 4,
+              "x": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "commutator120": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "home": 411,
+              "v": 5,
+              "x": [
+                0,
+                2,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0
+              ],
+              "y": [
+                0,
+                2,
+                0,
+                -2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "commutator120": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  120,
+                  120,
+                  360,
+                  360,
+                  -720,
+                  0,
+                  -480,
+                  240
+                ],
+                [
+                  -48,
+                  48,
+                  -48,
+                  48,
+                  -120,
+                  -120,
+                  120,
+                  120,
+                  144,
+                  -96,
+                  -384,
+                  336
+                ]
+              ]
+            },
+            {
+              "home": 411,
+              "v": 6,
+              "x": [
+                -1,
+                1,
+                -2,
+                1,
+                1,
+                -2,
+                -1,
+                -1,
+                1,
+                1,
+                0,
+                0
+              ],
+              "y": [
+                -1,
+                1,
+                0,
+                1,
+                -1,
+                0,
+                -1,
+                1,
+                -1,
+                1,
+                0,
+                -2
+              ],
+              "commutator120": [
+                [
+                  -780,
+                  -540,
+                  -540,
+                  300,
+                  -60,
+                  1020,
+                  300,
+                  -540,
+                  60,
+                  180,
+                  660,
+                  -60
+                ],
+                [
+                  -180,
+                  60,
+                  -180,
+                  -60,
+                  -180,
+                  180,
+                  -60,
+                  60,
+                  180,
+                  -180,
+                  300,
+                  60
+                ]
+              ]
+            }
+          ],
+          "origins": [
+            408,
+            409,
+            410,
+            411
+          ]
+        }
+      ]
+    }
+  ]
+}

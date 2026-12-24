@@ -2,13 +2,15 @@
 
 [2+1D surface](https://universes.floatingpragma.ai/) · [Curved 3+1D](https://universes.floatingpragma.ai/3d.html) · [Standard Model Candidates](https://universes.floatingpragma.ai/standard-model.html) · [Published simulations](https://floatingpragma.ai/experiments/) · [Reference law](https://github.com/FloatingPragma/observer-patch-holography/tree/80ca094d3c003cfe24343ce0c02244e93c341a54/model/candidate_laws/janus)
 
-**The released records show localized signals. No stable particle species or mass has been established.** The spectra measure consecutive observer readings. No duration in seconds, binding energy, physical speed or common clock has been calibrated here. The survey uses naturally occurring signals. The separate charge control uses prepared inputs.
+**The released records show localized signals. No stable particle species or mass has been established.** The spectra measure consecutive observer readings. No duration in seconds, binding energy, physical speed or common clock has been calibrated here. The survey uses naturally occurring signals. The charge reversal, port rotation and middle-question controls also use prepared inputs.
 
 ## Standard Model Candidates
 
 [Table](https://universes.floatingpragma.ai/standard-model.html) · [Five questions per entry](https://universes.floatingpragma.ai/standard-model.html#scoring) · [Experiments and reproduction](CANDIDATES.md) · [Table data](data/candidates.json)
 
 Filter the 30 particle and conjugate channels by family. Each row gives the OPH hypothesis, the proposed measurement and the current evidence score. Open a row for its tests, observer records and sources. Links such as [the electron](https://universes.floatingpragma.ai/standard-model.html#electron) and [all entries](https://universes.floatingpragma.ai/standard-model.html#all) preserve the selected view. No Janus measurement yet earns an identification point. The indirect checks narrow specific detector proposals.
+
+The [latest measurements](CANDIDATES.md#measurements-on-the-current-leads) include [three moving cores](FOLLOW.md) across four readings. Select any of the [12 rings in the path display](https://universes.floatingpragma.ai/standard-model.html#experiments) to inspect the measured winding on the sphere. The colour, polarization and mirror controls test which particle interpretations remain possible.
 
 ## Compare seeds and reconstructions
 
