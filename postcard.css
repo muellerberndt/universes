@@ -1,0 +1,22 @@
+.lab-trail{display:flex;flex-wrap:wrap;gap:.5rem 1.15rem;margin:0 0 1rem}
+.lab-trail a{font-weight:720;color:#165860;text-decoration:underline;text-underline-offset:.2em}
+#cosmic-postcard{scroll-margin-top:1rem;border:1px solid #bdcdcb;border-radius:18px;padding:clamp(1rem,2.8vw,2.4rem);background:#eef4f0;margin-bottom:1.25rem}
+#cosmic-postcard header h3{font:770 clamp(1.65rem,3vw,2.65rem)/1.05 var(--sans);letter-spacing:-.045em;color:#1b3348;max-width:22ch;margin-bottom:.6rem}
+#cosmic-postcard header p{max-width:65ch}
+.postcard-controls,.postcard-print [role=group]{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem}
+.postcard-controls{margin:1rem 0}
+.postcard-controls label{font-weight:680;display:flex;align-items:center;gap:.4rem}
+.postcard-controls select,#cosmic-postcard button{font:inherit;border:1px solid #aabcb8;border-radius:8px;padding:.45rem .65rem;background:#fffefa;color:#183a45;min-height:42px}
+#cosmic-postcard button{font-weight:680;cursor:pointer}
+#cosmic-postcard button[aria-pressed=true]{color:#fff;background:#245760;border-color:#245760}
+.postcard-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.postcard-pair figure{margin:0;min-width:0}
+.postcard-paper{padding:10px;background:repeating-linear-gradient(117deg,#356979 0 9px,#f8f3e0 9px 18px,#d98266 18px 27px,#f8f3e0 27px 36px);border-radius:9px}
+.postcard-address{font:760 .83rem/1.2 var(--sans);letter-spacing:.035em;padding:10px 12px 0;color:#185762;background:#faf9ef}
+.earth-card .postcard-address{color:#694832}
+.postcard-paper canvas{position:static;inset:auto;cursor:default;touch-action:auto;display:block;width:100%;height:clamp(165px,18vw,226px);background-color:#faf9ef;background-image:linear-gradient(#56899216 1px,transparent 1px),linear-gradient(90deg,#56899216 1px,transparent 1px);background-size:16px 16px}
+.postcard-pair figcaption{font-size:.88rem;line-height:1.5;padding:.5rem .2rem}
+.postcard-print,#cosmic-postcard details{margin-top:1rem}
+#postcard-result{border-left:3px solid #458579;padding:.35rem .8rem;margin:.65rem 0}
+#cosmic-postcard details{color:#354e59}#cosmic-postcard details summary{cursor:pointer;font-weight:700}#cosmic-postcard details p{margin:.5rem 0}
+@media(max-width:640px){.postcard-pair{grid-template-columns:1fr}.postcard-paper canvas{height:170px}.postcard-print [role=group]{gap:.4rem}.postcard-controls label{font-size:.86rem}.postcard-controls{gap:.45rem}}

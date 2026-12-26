@@ -1,0 +1,18 @@
+#curvature-detective {margin:22px 0;padding:clamp(16px,3vw,30px);background:#f6f7fb;border:1px solid #c9cfdc;border-radius:13px;color:#202f43}
+#curvature-detective h3 {margin:0;font-size:clamp(1.3rem,2.8vw,1.9rem)}
+#curvature-detective p {max-width:74ch;line-height:1.5;margin:8px 0}
+.curve-choices {display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.curve-choices label {display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:650}
+.curve-choices select,.curve-open {font:inherit;border:1px solid #8996ae;border-radius:6px;padding:7px 10px;color:#293a51;background:white}
+.curve-open {background:#244666;color:white;cursor:pointer;border-color:#244666;margin:8px 0}
+.curve-models {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:730px}
+.curve-models div {background:#fff;border:1px solid #bdc9d8;border-radius:7px;padding:10px}
+.curve-models b,.curve-models span {display:block}.curve-models span {font-size:.88rem;margin-top:3px}
+.curve-answer {padding:9px 0;font-size:1.04rem;font-weight:650}
+.curve-tracks {margin:8px 0;width:min(100%,700px)}
+.curve-tracks svg {width:100%;height:auto;display:block}
+.curve-tracks figcaption,.curve-foot {font-size:.85rem;color:#46566e}
+.curve-earth {margin:14px 0 0;padding:10px 0 0;border-top:1px solid #c9cfdc}
+#curvature-detective summary {cursor:pointer}
+#curvature-detective button:focus-visible,#curvature-detective select:focus-visible {outline:3px solid #ad671c;outline-offset:3px}
+@media(max-width:570px){.curve-models{grid-template-columns:1fr}.curve-choices{gap:6px}.curve-models div{padding:8px}}
