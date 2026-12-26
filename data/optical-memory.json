@@ -1,0 +1,1562 @@
+{
+  "axes": {
+    "X": "XX",
+    "Y": "XY",
+    "Z": "ZZ"
+  },
+  "signOrder": "lexicographic - then + on R1,O1,R2,O2",
+  "heldOrder": [
+    "H/-",
+    "H/+",
+    "V/-",
+    "V/+"
+  ],
+  "ticketsPerSetting": 16,
+  "apparatus": {
+    "fresh": {
+      "mounts": {
+        "XX": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "XY": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "XZ": [
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        "YX": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "YY": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "YZ": [
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        "ZX": [
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ZY": [
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ZZ": [
+          4,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          4
+        ]
+      },
+      "held": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "journals": {
+        "fixed": [
+          [
+            "fresh/fixed/0",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "fresh/fixed/1",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "fresh/fixed/2",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "fresh/fixed/3",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "fresh/fixed/4",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "fresh/fixed/5",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "fresh/fixed/6",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "fresh/fixed/7",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "fresh/fixed/8",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "fresh/fixed/9",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "fresh/fixed/10",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "fresh/fixed/11",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "fresh/fixed/12",
+            "V",
+            "X",
+            1
+          ],
+          [
+            "fresh/fixed/13",
+            "V",
+            "X",
+            1
+          ],
+          [
+            "fresh/fixed/14",
+            "V",
+            "X",
+            1
+          ],
+          [
+            "fresh/fixed/15",
+            "V",
+            "X",
+            1
+          ]
+        ],
+        "feedback": [
+          [
+            "fresh/feedback/0",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "fresh/feedback/1",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "fresh/feedback/2",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "fresh/feedback/3",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "fresh/feedback/4",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "fresh/feedback/5",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "fresh/feedback/6",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "fresh/feedback/7",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "fresh/feedback/8",
+            "V",
+            "-X",
+            -1
+          ],
+          [
+            "fresh/feedback/9",
+            "V",
+            "-X",
+            -1
+          ],
+          [
+            "fresh/feedback/10",
+            "V",
+            "-X",
+            -1
+          ],
+          [
+            "fresh/feedback/11",
+            "V",
+            "-X",
+            -1
+          ],
+          [
+            "fresh/feedback/12",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "fresh/feedback/13",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "fresh/feedback/14",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "fresh/feedback/15",
+            "V",
+            "-X",
+            1
+          ]
+        ]
+      },
+      "basisComparisons": 64,
+      "processKernel": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    "remember": {
+      "mounts": {
+        "XX": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "XY": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "XZ": [
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        "YX": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "YY": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "YZ": [
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        "ZX": [
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          4
+        ],
+        "ZY": [
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ZZ": [
+          4,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          4
+        ]
+      },
+      "held": [
+        0,
+        8,
+        8,
+        0
+      ],
+      "journals": {
+        "fixed": [
+          [
+            "remember/fixed/0",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/fixed/1",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/fixed/2",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/fixed/3",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/fixed/4",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/fixed/5",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/fixed/6",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/fixed/7",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/fixed/8",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "remember/fixed/9",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "remember/fixed/10",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "remember/fixed/11",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "remember/fixed/12",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "remember/fixed/13",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "remember/fixed/14",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "remember/fixed/15",
+            "V",
+            "X",
+            -1
+          ]
+        ],
+        "feedback": [
+          [
+            "remember/feedback/0",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/feedback/1",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/feedback/2",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/feedback/3",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/feedback/4",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/feedback/5",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/feedback/6",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/feedback/7",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "remember/feedback/8",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "remember/feedback/9",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "remember/feedback/10",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "remember/feedback/11",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "remember/feedback/12",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "remember/feedback/13",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "remember/feedback/14",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "remember/feedback/15",
+            "V",
+            "-X",
+            1
+          ]
+        ]
+      },
+      "basisComparisons": 64,
+      "processKernel": [
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "1"
+        ]
+      ]
+    },
+    "turn": {
+      "mounts": {
+        "XX": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "XY": [
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        "XZ": [
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2
+        ],
+        "YX": [
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "YY": [
+          4,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          4
+        ],
+        "YZ": [
+          4,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          4
+        ],
+        "ZX": [
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ZY": [
+          4,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          4
+        ],
+        "ZZ": [
+          4,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          4
+        ]
+      },
+      "held": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "journals": {
+        "fixed": [
+          [
+            "turn/fixed/0",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "turn/fixed/1",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "turn/fixed/2",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "turn/fixed/3",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "turn/fixed/4",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "turn/fixed/5",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "turn/fixed/6",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "turn/fixed/7",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "turn/fixed/8",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "turn/fixed/9",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "turn/fixed/10",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "turn/fixed/11",
+            "V",
+            "X",
+            -1
+          ],
+          [
+            "turn/fixed/12",
+            "V",
+            "X",
+            1
+          ],
+          [
+            "turn/fixed/13",
+            "V",
+            "X",
+            1
+          ],
+          [
+            "turn/fixed/14",
+            "V",
+            "X",
+            1
+          ],
+          [
+            "turn/fixed/15",
+            "V",
+            "X",
+            1
+          ]
+        ],
+        "feedback": [
+          [
+            "turn/feedback/0",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "turn/feedback/1",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "turn/feedback/2",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "turn/feedback/3",
+            "H",
+            "X",
+            -1
+          ],
+          [
+            "turn/feedback/4",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "turn/feedback/5",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "turn/feedback/6",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "turn/feedback/7",
+            "H",
+            "X",
+            1
+          ],
+          [
+            "turn/feedback/8",
+            "V",
+            "-X",
+            -1
+          ],
+          [
+            "turn/feedback/9",
+            "V",
+            "-X",
+            -1
+          ],
+          [
+            "turn/feedback/10",
+            "V",
+            "-X",
+            -1
+          ],
+          [
+            "turn/feedback/11",
+            "V",
+            "-X",
+            -1
+          ],
+          [
+            "turn/feedback/12",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "turn/feedback/13",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "turn/feedback/14",
+            "V",
+            "-X",
+            1
+          ],
+          [
+            "turn/feedback/15",
+            "V",
+            "-X",
+            1
+          ]
+        ]
+      },
+      "basisComparisons": 64,
+      "processKernel": [
+        [
+          "1",
+          "-I",
+          "-I",
+          "-1"
+        ],
+        [
+          "I",
+          "1",
+          "1",
+          "-I"
+        ],
+        [
+          "I",
+          "1",
+          "1",
+          "-I"
+        ],
+        [
+          "-1",
+          "I",
+          "I",
+          "1"
+        ]
+      ]
+    }
+  },
+  "thirdPassBright": [
+    "1/2",
+    "1"
+  ],
+  "levels": {
+    "4": {
+      "books": [
+        "L4/optical-memory/fresh",
+        "L4/optical-memory/remember",
+        "L4/optical-memory/turn"
+      ],
+      "localClock": [
+        {
+          "tag": "L4/thermal/epoch/survey-0/pilot/modular-hand",
+          "parentTag": "L4/thermal/epoch/survey-0/pilot",
+          "home": 1,
+          "homeZeroTag": "L4/thermal/epoch/survey-0/edge-0/send",
+          "windings": "0",
+          "sector": 3,
+          "xPlusCode": 55964320,
+          "yPlusCode": 99642994,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L4/thermal/epoch/survey-1/pilot/modular-hand",
+          "parentTag": "L4/thermal/epoch/survey-1/pilot",
+          "home": 1,
+          "homeZeroTag": "L4/thermal/epoch/survey-0/edge-0/send",
+          "windings": "0",
+          "sector": 10,
+          "xPlusCode": 74579465,
+          "yPlusCode": 6458642,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L4/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "parentTag": "L4/thermal/epoch/survey-2/companion-pilot",
+          "home": 1,
+          "homeZeroTag": "L4/thermal/epoch/survey-0/edge-0/send",
+          "windings": "1",
+          "sector": 2,
+          "xPlusCode": 63887747,
+          "yPlusCode": 98032598,
+          "firstSeenEdition": 3
+        }
+      ],
+      "handTicks": [
+        "2.765625",
+        "9.984375",
+        "14.46875"
+      ],
+      "firstReceivedEdition": 3,
+      "originalSurveyCounts": [
+        4,
+        5,
+        26,
+        44,
+        62,
+        80,
+        82,
+        83
+      ]
+    },
+    "5": {
+      "books": [
+        "L5/optical-memory/fresh",
+        "L5/optical-memory/remember",
+        "L5/optical-memory/turn"
+      ],
+      "localClock": [
+        {
+          "tag": "L5/thermal/epoch/survey-0/pilot/modular-hand",
+          "parentTag": "L5/thermal/epoch/survey-0/pilot",
+          "home": 1,
+          "homeZeroTag": "L5/thermal/epoch/survey-0/edge-0/send",
+          "windings": "0",
+          "sector": 6,
+          "xPlusCode": 1422925,
+          "yPlusCode": 61843468,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L5/thermal/epoch/survey-1/pilot/modular-hand",
+          "parentTag": "L5/thermal/epoch/survey-1/pilot",
+          "home": 1,
+          "homeZeroTag": "L5/thermal/epoch/survey-0/edge-0/send",
+          "windings": "1",
+          "sector": 8,
+          "xPlusCode": 24166005,
+          "yPlusCode": 7191068,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L5/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "parentTag": "L5/thermal/epoch/survey-2/companion-pilot",
+          "home": 1,
+          "homeZeroTag": "L5/thermal/epoch/survey-0/edge-0/send",
+          "windings": "2",
+          "sector": 5,
+          "xPlusCode": 7714781,
+          "yPlusCode": 76682583,
+          "firstSeenEdition": 3
+        }
+      ],
+      "handTicks": [
+        "5.546875",
+        "19.96875",
+        "28.921875"
+      ],
+      "firstReceivedEdition": 3,
+      "originalSurveyCounts": [
+        4,
+        5,
+        26,
+        44,
+        62,
+        80,
+        82,
+        83
+      ]
+    },
+    "6": {
+      "books": [
+        "L6/optical-memory/fresh",
+        "L6/optical-memory/remember",
+        "L6/optical-memory/turn"
+      ],
+      "localClock": [
+        {
+          "tag": "L6/thermal/epoch/survey-0/pilot/modular-hand",
+          "parentTag": "L6/thermal/epoch/survey-0/pilot",
+          "home": 1,
+          "homeZeroTag": "L6/thermal/epoch/survey-0/edge-0/send",
+          "windings": "0",
+          "sector": 11,
+          "xPlusCode": 94389290,
+          "yPlusCode": 26987158,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L6/thermal/epoch/survey-1/pilot/modular-hand",
+          "parentTag": "L6/thermal/epoch/survey-1/pilot",
+          "home": 1,
+          "homeZeroTag": "L6/thermal/epoch/survey-0/edge-0/send",
+          "windings": "3",
+          "sector": 4,
+          "xPlusCode": 26695812,
+          "yPlusCode": 94237030,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L6/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "parentTag": "L6/thermal/epoch/survey-2/companion-pilot",
+          "home": 1,
+          "homeZeroTag": "L6/thermal/epoch/survey-0/edge-0/send",
+          "windings": "4",
+          "sector": 10,
+          "xPlusCode": 71521590,
+          "yPlusCode": 4868845,
+          "firstSeenEdition": 3
+        }
+      ],
+      "handTicks": [
+        "11.09375",
+        "39.921875",
+        "57.84375"
+      ],
+      "firstReceivedEdition": 3,
+      "originalSurveyCounts": [
+        4,
+        5,
+        26,
+        44,
+        62,
+        80,
+        82,
+        83
+      ]
+    },
+    "7": {
+      "books": [
+        "L7/optical-memory/fresh",
+        "L7/optical-memory/remember",
+        "L7/optical-memory/turn"
+      ],
+      "localClock": [
+        {
+          "tag": "L7/thermal/epoch/survey-0/pilot/modular-hand",
+          "parentTag": "L7/thermal/epoch/survey-0/pilot",
+          "home": 1,
+          "homeZeroTag": "L7/thermal/epoch/survey-0/edge-0/send",
+          "windings": "1",
+          "sector": 10,
+          "xPlusCode": 78816364,
+          "yPlusCode": 9139051,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L7/thermal/epoch/survey-1/pilot/modular-hand",
+          "parentTag": "L7/thermal/epoch/survey-1/pilot",
+          "home": 1,
+          "homeZeroTag": "L7/thermal/epoch/survey-0/edge-0/send",
+          "windings": "6",
+          "sector": 8,
+          "xPlusCode": 21723406,
+          "yPlusCode": 8763678,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L7/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "parentTag": "L7/thermal/epoch/survey-2/companion-pilot",
+          "home": 1,
+          "homeZeroTag": "L7/thermal/epoch/survey-0/edge-0/send",
+          "windings": "9",
+          "sector": 8,
+          "xPlusCode": 18527153,
+          "yPlusCode": 11148231,
+          "firstSeenEdition": 3
+        }
+      ],
+      "handTicks": [
+        "22.171875",
+        "79.859375",
+        "115.703125"
+      ],
+      "firstReceivedEdition": 3,
+      "originalSurveyCounts": [
+        4,
+        5,
+        26,
+        44,
+        62,
+        80,
+        82,
+        83
+      ]
+    },
+    "8": {
+      "books": [
+        "L8/optical-memory/fresh",
+        "L8/optical-memory/remember",
+        "L8/optical-memory/turn"
+      ],
+      "localClock": [
+        {
+          "tag": "L8/thermal/epoch/survey-0/pilot/modular-hand",
+          "parentTag": "L8/thermal/epoch/survey-0/pilot",
+          "home": 1,
+          "homeZeroTag": "L8/thermal/epoch/survey-0/edge-0/send",
+          "windings": "3",
+          "sector": 8,
+          "xPlusCode": 33215312,
+          "yPlusCode": 2901441,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L8/thermal/epoch/survey-1/pilot/modular-hand",
+          "parentTag": "L8/thermal/epoch/survey-1/pilot",
+          "home": 1,
+          "homeZeroTag": "L8/thermal/epoch/survey-0/edge-0/send",
+          "windings": "13",
+          "sector": 4,
+          "xPlusCode": 31982630,
+          "yPlusCode": 96640909,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L8/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "parentTag": "L8/thermal/epoch/survey-2/companion-pilot",
+          "home": 1,
+          "homeZeroTag": "L8/thermal/epoch/survey-0/edge-0/send",
+          "windings": "19",
+          "sector": 3,
+          "xPlusCode": 39621603,
+          "yPlusCode": 98911030,
+          "firstSeenEdition": 3
+        }
+      ],
+      "handTicks": [
+        "44.34375",
+        "159.703125",
+        "231.40625"
+      ],
+      "firstReceivedEdition": 3,
+      "originalSurveyCounts": [
+        4,
+        5,
+        26,
+        44,
+        62,
+        80,
+        82,
+        83
+      ]
+    },
+    "202": {
+      "books": [
+        "L202/optical-memory/fresh",
+        "L202/optical-memory/remember",
+        "L202/optical-memory/turn"
+      ],
+      "localClock": [
+        {
+          "tag": "L202/thermal/epoch/survey-0/pilot/modular-hand",
+          "parentTag": "L202/thermal/epoch/survey-0/pilot",
+          "home": "1",
+          "homeZeroTag": "L202/thermal/epoch/survey-0/edge-0/send",
+          "windings": "92788485396739896844029437624290199775055134121413221591714",
+          "sector": 7,
+          "xPlusCode": 13421613,
+          "yPlusCode": 15911562,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L202/thermal/epoch/survey-1/pilot/modular-hand",
+          "parentTag": "L202/thermal/epoch/survey-1/pilot",
+          "home": "1",
+          "homeZeroTag": "L202/thermal/epoch/survey-0/edge-0/send",
+          "windings": "334159525439199735416048147253354526945868615059434919849402",
+          "sector": 10,
+          "xPlusCode": 67434069,
+          "yPlusCode": 3137934,
+          "firstSeenEdition": 3
+        },
+        {
+          "tag": "L202/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "parentTag": "L202/thermal/epoch/survey-2/companion-pilot",
+          "home": "1",
+          "homeZeroTag": "L202/thermal/epoch/survey-0/edge-0/send",
+          "windings": "484172376230653735857179760354955912797169189243230740494731",
+          "sector": 7,
+          "xPlusCode": 2729414,
+          "yPlusCode": 33706085,
+          "firstSeenEdition": 3
+        }
+      ],
+      "handTicks": [
+        "1113461824760878762128353251491482397300661609456958659100575.4375",
+        "4009914305270396824992577767040254323350423380713219038192833.6875",
+        "5810068514767844830286157124259470953566030270918768885936778.640625"
+      ],
+      "firstReceivedEdition": 3,
+      "originalSurveyCounts": [
+        4,
+        5,
+        26,
+        44,
+        62,
+        80,
+        82,
+        83
+      ]
+    }
+  }
+}

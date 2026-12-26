@@ -1,0 +1,2782 @@
+{
+  "lowAcceleration": {
+    "deepCutMS2": 1.2e-11,
+    "eligible": 77,
+    "validCentralAnchors": 74,
+    "overlappingRandomErrorBars": 50,
+    "medianAbsoluteErrorKmS": {
+      "predictedKmS": 15.01045209828452,
+      "flatForecastKmS": 38.125
+    },
+    "rows": [
+      {
+        "galaxy": "CamB",
+        "radiusKpc": [
+          0.16,
+          1.79
+        ],
+        "ordinaryKmS": [
+          3.2389581658304882,
+          12.60563961090432
+        ],
+        "observedKmS": [
+          1.99,
+          20.1
+        ],
+        "randomErrorKmS": [
+          1.5,
+          1.5
+        ],
+        "predictedKmS": null,
+        "predictedForRandomError": [
+          12.60563961090432,
+          13.449605392178409
+        ],
+        "flatForecastKmS": 1.99,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "D512-2",
+        "radiusKpc": [
+          0.96,
+          3.83
+        ],
+        "ordinaryKmS": [
+          11.265329555765334,
+          16.3417043174817
+        ],
+        "observedKmS": [
+          22.9,
+          35.9
+        ],
+        "randomErrorKmS": [
+          2.71,
+          5.98
+        ],
+        "predictedKmS": 37.66693304396827,
+        "predictedForRandomError": [
+          32.87020415279,
+          42.422916190568785
+        ],
+        "flatForecastKmS": 22.9,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "D564-8",
+        "radiusKpc": [
+          0.51,
+          3.07
+        ],
+        "ordinaryKmS": [
+          5.680290485529768,
+          8.878223358307675
+        ],
+        "observedKmS": [
+          8.54,
+          25.0
+        ],
+        "randomErrorKmS": [
+          1.53,
+          2.05
+        ],
+        "predictedKmS": 15.322119008670812,
+        "predictedForRandomError": [
+          11.980498216918496,
+          18.54604979171705
+        ],
+        "flatForecastKmS": 8.54,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "D631-7",
+        "radiusKpc": [
+          0.45,
+          7.19
+        ],
+        "ordinaryKmS": [
+          10.975429376566549,
+          18.238533384019668
+        ],
+        "observedKmS": [
+          8.41,
+          57.3
+        ],
+        "randomErrorKmS": [
+          1.58,
+          3.94
+        ],
+        "predictedKmS": null,
+        "predictedForRandomError": [
+          null,
+          null
+        ],
+        "flatForecastKmS": 8.41,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "DDO064",
+        "radiusKpc": [
+          0.1,
+          2.98
+        ],
+        "ordinaryKmS": [
+          0.802433797892387,
+          25.290333133432625
+        ],
+        "observedKmS": [
+          6.29,
+          46.9
+        ],
+        "randomErrorKmS": [
+          4.62,
+          8.65
+        ],
+        "predictedKmS": 85.64930089387984,
+        "predictedForRandomError": [
+          31.75920612986437,
+          144.93980107005606
+        ],
+        "flatForecastKmS": 6.29,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "DDO154",
+        "radiusKpc": [
+          0.49,
+          5.92
+        ],
+        "ordinaryKmS": [
+          9.473945851650198,
+          16.25433480644471
+        ],
+        "observedKmS": [
+          13.8,
+          45.5
+        ],
+        "randomErrorKmS": [
+          1.6,
+          1.3
+        ],
+        "predictedKmS": 29.404665834383852,
+        "predictedForRandomError": [
+          24.830481955527397,
+          33.81196569224716
+        ],
+        "flatForecastKmS": 13.8,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "DDO161",
+        "radiusKpc": [
+          0.6,
+          13.37
+        ],
+        "ordinaryKmS": [
+          11.214564191264857,
+          29.423462576658103
+        ],
+        "observedKmS": [
+          16.0,
+          66.1
+        ],
+        "randomErrorKmS": [
+          3.53,
+          1.31
+        ],
+        "predictedKmS": 49.78657341675117,
+        "predictedForRandomError": [
+          35.128420561394805,
+          63.49850563192667
+        ],
+        "flatForecastKmS": 16.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "DDO168",
+        "radiusKpc": [
+          0.41,
+          4.12
+        ],
+        "ordinaryKmS": [
+          11.943504510820935,
+          25.51658382307475
+        ],
+        "observedKmS": [
+          15.0,
+          52.0
+        ],
+        "randomErrorKmS": [
+          4.1,
+          2.7
+        ],
+        "predictedKmS": 34.768199256648344,
+        "predictedForRandomError": [
+          25.51658382307475,
+          46.429381389225696
+        ],
+        "flatForecastKmS": 15.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "DDO170",
+        "radiusKpc": [
+          1.87,
+          12.33
+        ],
+        "ordinaryKmS": [
+          15.517101855694575,
+          27.067693843399365
+        ],
+        "observedKmS": [
+          27.7,
+          62.2
+        ],
+        "randomErrorKmS": [
+          3.0,
+          1.0
+        ],
+        "predictedKmS": 55.596822309547406,
+        "predictedForRandomError": [
+          48.85565382569631,
+          62.25563559131971
+        ],
+        "flatForecastKmS": 27.7,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "ESO444-G084",
+        "radiusKpc": [
+          0.26,
+          4.44
+        ],
+        "ordinaryKmS": [
+          7.45628258584665,
+          15.658318875281598
+        ],
+        "observedKmS": [
+          18.3,
+          62.7
+        ],
+        "randomErrorKmS": [
+          1.8,
+          7.36
+        ],
+        "predictedKmS": 51.661777829977524,
+        "predictedForRandomError": [
+          46.10140378668174,
+          57.17318964355095
+        ],
+        "flatForecastKmS": 18.3,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "F565-V2",
+        "radiusKpc": [
+          1.26,
+          8.8
+        ],
+        "ordinaryKmS": [
+          9.8726896031426,
+          30.156646033668927
+        ],
+        "observedKmS": [
+          21.7,
+          83.1
+        ],
+        "randomErrorKmS": [
+          10.0,
+          6.0
+        ],
+        "predictedKmS": 62.64044594836853,
+        "predictedForRandomError": [
+          35.03766545546948,
+          90.74412625866543
+        ],
+        "flatForecastKmS": 21.7,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "F568-3",
+        "radiusKpc": [
+          0.64,
+          17.98
+        ],
+        "ordinaryKmS": [
+          9.660703908101107,
+          52.15391116685306
+        ],
+        "observedKmS": [
+          12.4,
+          120.0
+        ],
+        "randomErrorKmS": [
+          8.6,
+          12.0
+        ],
+        "predictedKmS": 66.70243519691965,
+        "predictedForRandomError": [
+          52.15391116685306,
+          112.5539133139708
+        ],
+        "flatForecastKmS": 12.4,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "F568-V1",
+        "radiusKpc": [
+          0.39,
+          17.63
+        ],
+        "ordinaryKmS": [
+          8.59064316567741,
+          42.9724109167731
+        ],
+        "observedKmS": [
+          17.4,
+          118.0
+        ],
+        "randomErrorKmS": [
+          30.4,
+          14.6
+        ],
+        "predictedKmS": 97.70942420824208,
+        "predictedForRandomError": [
+          42.9724109167731,
+          276.06021817273745
+        ],
+        "flatForecastKmS": 17.4,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "F571-V1",
+        "radiusKpc": [
+          1.95,
+          13.59
+        ],
+        "ordinaryKmS": [
+          18.582752756252233,
+          34.39023407887768
+        ],
+        "observedKmS": [
+          32.0,
+          83.9
+        ],
+        "randomErrorKmS": [
+          10.0,
+          6.0
+        ],
+        "predictedKmS": 67.07048901885742,
+        "predictedForRandomError": [
+          43.130371359198875,
+          90.07658496258453
+        ],
+        "flatForecastKmS": 32.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "F574-1",
+        "radiusKpc": [
+          0.47,
+          12.6
+        ],
+        "ordinaryKmS": [
+          9.188718626663894,
+          46.48352880322233
+        ],
+        "observedKmS": [
+          15.3,
+          99.7
+        ],
+        "randomErrorKmS": [
+          4.4,
+          5.14
+        ],
+        "predictedKmS": 77.97854227119554,
+        "predictedForRandomError": [
+          55.327724734568264,
+          100.57002945414538
+        ],
+        "flatForecastKmS": 15.3,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "F583-1",
+        "radiusKpc": [
+          0.26,
+          16.26
+        ],
+        "ordinaryKmS": [
+          3.542851958521552,
+          41.35500634747866
+        ],
+        "observedKmS": [
+          14.6,
+          85.8
+        ],
+        "randomErrorKmS": [
+          13.0,
+          8.6
+        ],
+        "predictedKmS": 142.2264975344599,
+        "predictedForRandomError": [
+          41.35500634747866,
+          266.2135133585996
+        ],
+        "flatForecastKmS": 14.6,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "F583-4",
+        "radiusKpc": [
+          0.22,
+          7.29
+        ],
+        "ordinaryKmS": [
+          3.98057156699889,
+          30.299004934155843
+        ],
+        "observedKmS": [
+          10.7,
+          69.9
+        ],
+        "randomErrorKmS": [
+          4.9,
+          4.9
+        ],
+        "predictedKmS": 72.38982896061918,
+        "predictedForRandomError": [
+          41.20366881504743,
+          104.3402577540199
+        ],
+        "flatForecastKmS": 10.7,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "IC2574",
+        "radiusKpc": [
+          0.85,
+          10.23
+        ],
+        "ordinaryKmS": [
+          6.781154031578991,
+          32.023262638275945
+        ],
+        "observedKmS": [
+          10.3,
+          67.5
+        ],
+        "randomErrorKmS": [
+          0.2,
+          9.3
+        ],
+        "predictedKmS": 44.83523256013411,
+        "predictedForRandomError": [
+          44.0835107186916,
+          45.58893364374759
+        ],
+        "flatForecastKmS": 10.3,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "KK98-251",
+        "radiusKpc": [
+          0.25,
+          3.13
+        ],
+        "ordinaryKmS": [
+          2.764796556710819,
+          19.5092119266771
+        ],
+        "observedKmS": [
+          4.25,
+          34.2
+        ],
+        "randomErrorKmS": [
+          2.0,
+          2.0
+        ],
+        "predictedKmS": 25.31270312765053,
+        "predictedForRandomError": [
+          19.5092119266771,
+          34.13289980581813
+        ],
+        "flatForecastKmS": 4.25,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC0055",
+        "radiusKpc": [
+          6.14,
+          13.5
+        ],
+        "ordinaryKmS": [
+          47.03185037822773,
+          47.766432774491335
+        ],
+        "observedKmS": [
+          74.2,
+          86.5
+        ],
+        "randomErrorKmS": [
+          2.4,
+          5.5
+        ],
+        "predictedKmS": 85.0983540563127,
+        "predictedForRandomError": [
+          81.9392547703958,
+          88.24265926002973
+        ],
+        "flatForecastKmS": 74.2,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC0100",
+        "radiusKpc": [
+          0.23,
+          9.62
+        ],
+        "ordinaryKmS": [
+          6.783424651309986,
+          35.674418005063515
+        ],
+        "observedKmS": [
+          6.81,
+          91.2
+        ],
+        "randomErrorKmS": [
+          8.19,
+          13.7
+        ],
+        "predictedKmS": 35.84621202163264,
+        "predictedForRandomError": [
+          35.674418005063515,
+          85.79217771223358
+        ],
+        "flatForecastKmS": 6.81,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC0247",
+        "radiusKpc": [
+          1.08,
+          14.54
+        ],
+        "ordinaryKmS": [
+          15.944061590448024,
+          48.218655103600724
+        ],
+        "observedKmS": [
+          34.6,
+          107.0
+        ],
+        "randomErrorKmS": [
+          0.9,
+          9.2
+        ],
+        "predictedKmS": 113.08607129936314,
+        "predictedForRandomError": [
+          110.02889156686967,
+          116.14016709361871
+        ],
+        "flatForecastKmS": 34.6,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC0289",
+        "radiusKpc": [
+          25.75,
+          71.12
+        ],
+        "ordinaryKmS": [
+          96.09645466925406,
+          70.9577014847578
+        ],
+        "observedKmS": [
+          159.0,
+          165.0
+        ],
+        "randomErrorKmS": [
+          6.49,
+          8.75
+        ],
+        "predictedKmS": 157.2466325682432,
+        "predictedForRandomError": [
+          149.14946951776446,
+          165.25985125138902
+        ],
+        "flatForecastKmS": 159.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC0300",
+        "radiusKpc": [
+          4.08,
+          11.8
+        ],
+        "ordinaryKmS": [
+          36.975226165636904,
+          33.04233118289325
+        ],
+        "observedKmS": [
+          84.1,
+          93.5
+        ],
+        "randomErrorKmS": [
+          6.6,
+          12.1
+        ],
+        "predictedKmS": 98.8074811414406,
+        "predictedForRandomError": [
+          90.23313667698581,
+          107.31364265988388
+        ],
+        "flatForecastKmS": 84.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC1003",
+        "radiusKpc": [
+          7.87,
+          30.24
+        ],
+        "ordinaryKmS": [
+          53.90104034246463,
+          43.51191733307095
+        ],
+        "observedKmS": [
+          103.0,
+          115.0
+        ],
+        "randomErrorKmS": [
+          2.5,
+          1.6
+        ],
+        "predictedKmS": 118.67409066552436,
+        "predictedForRandomError": [
+          115.2323604641658,
+          122.09980596298074
+        ],
+        "flatForecastKmS": 103.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC2915",
+        "radiusKpc": [
+          2.34,
+          10.04
+        ],
+        "ordinaryKmS": [
+          28.161487886828706,
+          23.1362929182702
+        ],
+        "observedKmS": [
+          74.4,
+          86.5
+        ],
+        "randomErrorKmS": [
+          11.6,
+          6.45
+        ],
+        "predictedKmS": 92.76586703914816,
+        "predictedForRandomError": [
+          76.7927635553935,
+          108.4982028413755
+        ],
+        "flatForecastKmS": 74.4,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC3109",
+        "radiusKpc": [
+          0.26,
+          6.45
+        ],
+        "ordinaryKmS": [
+          2.2054931421339763,
+          21.363059237852617
+        ],
+        "observedKmS": [
+          6.1,
+          67.3
+        ],
+        "randomErrorKmS": [
+          1.6,
+          3.0
+        ],
+        "predictedKmS": 44.90989212587155,
+        "predictedForRandomError": [
+          34.62175382324724,
+          55.51706576043613
+        ],
+        "flatForecastKmS": 6.1,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "NGC3198",
+        "radiusKpc": [
+          18.13,
+          44.08
+        ],
+        "ordinaryKmS": [
+          80.84814530958641,
+          64.71316751635636
+        ],
+        "observedKmS": [
+          153.0,
+          149.0
+        ],
+        "randomErrorKmS": [
+          2.0,
+          3.0
+        ],
+        "predictedKmS": 158.89059286090097,
+        "predictedForRandomError": [
+          156.48445371495518,
+          161.29178972392347
+        ],
+        "flatForecastKmS": 153.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "NGC3741",
+        "radiusKpc": [
+          0.23,
+          7.0
+        ],
+        "ordinaryKmS": [
+          8.560519844028166,
+          13.657430212159241
+        ],
+        "observedKmS": [
+          13.1,
+          51.6
+        ],
+        "randomErrorKmS": [
+          2.19,
+          3.24
+        ],
+        "predictedKmS": 32.433769930375135,
+        "predictedForRandomError": [
+          24.272469147292487,
+          39.989640171014905
+        ],
+        "flatForecastKmS": 13.1,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "NGC3769",
+        "radiusKpc": [
+          14.52,
+          37.16
+        ],
+        "ordinaryKmS": [
+          63.78559241709683,
+          45.7104599626825
+        ],
+        "observedKmS": [
+          115.0,
+          113.0
+        ],
+        "randomErrorKmS": [
+          6.4,
+          10.5
+        ],
+        "predictedKmS": 112.19008754471649,
+        "predictedForRandomError": [
+          104.62326966469162,
+          119.67087564188307
+        ],
+        "flatForecastKmS": 115.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC4068",
+        "radiusKpc": [
+          0.21,
+          2.33
+        ],
+        "ordinaryKmS": [
+          4.923332204919753,
+          25.49560060088799
+        ],
+        "observedKmS": [
+          4.68,
+          41.9
+        ],
+        "randomErrorKmS": [
+          3.65,
+          4.97
+        ],
+        "predictedKmS": null,
+        "predictedForRandomError": [
+          25.49560060088799,
+          37.79988953734834
+        ],
+        "flatForecastKmS": 4.68,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC5585",
+        "radiusKpc": [
+          5.48,
+          10.96
+        ],
+        "ordinaryKmS": [
+          44.523800376877084,
+          40.78305530486896
+        ],
+        "observedKmS": [
+          83.1,
+          89.4
+        ],
+        "randomErrorKmS": [
+          3.1,
+          2.7
+        ],
+        "predictedKmS": 89.67053154383355,
+        "predictedForRandomError": [
+          85.9409046362719,
+          93.3845108936037
+        ],
+        "flatForecastKmS": 83.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC6503",
+        "radiusKpc": [
+          9.86,
+          23.5
+        ],
+        "ordinaryKmS": [
+          59.72364397790878,
+          42.8770760430326
+        ],
+        "observedKmS": [
+          116.0,
+          115.0
+        ],
+        "randomErrorKmS": [
+          1.0,
+          10.0
+        ],
+        "predictedKmS": 113.13243204692388,
+        "predictedForRandomError": [
+          111.99517782827976,
+          114.26806724410861
+        ],
+        "flatForecastKmS": 116.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC00128",
+        "radiusKpc": [
+          1.25,
+          53.75
+        ],
+        "ordinaryKmS": [
+          20.85914907181019,
+          41.48112100703162
+        ],
+        "observedKmS": [
+          34.1,
+          125.0
+        ],
+        "randomErrorKmS": [
+          18.8,
+          5.95
+        ],
+        "predictedKmS": 105.87822478758355,
+        "predictedForRandomError": [
+          41.48112100703162,
+          180.385530926947
+        ],
+        "flatForecastKmS": 34.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC00191",
+        "radiusKpc": [
+          4.97,
+          9.98
+        ],
+        "ordinaryKmS": [
+          37.91867877445099,
+          40.58472865500027
+        ],
+        "observedKmS": [
+          76.65,
+          83.85
+        ],
+        "randomErrorKmS": [
+          1.09,
+          1.04
+        ],
+        "predictedKmS": 91.5274286377058,
+        "predictedForRandomError": [
+          90.14232077954989,
+          92.9112821289829
+        ],
+        "flatForecastKmS": 76.65,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC00634",
+        "radiusKpc": [
+          4.51,
+          18.01
+        ],
+        "ordinaryKmS": [
+          36.4105156513884,
+          41.41729228233058
+        ],
+        "observedKmS": [
+          69.75,
+          107.5
+        ],
+        "randomErrorKmS": [
+          4.15,
+          2.32
+        ],
+        "predictedKmS": 98.79650691049177,
+        "predictedForRandomError": [
+          92.10824810887752,
+          105.4318168375985
+        ],
+        "flatForecastKmS": 69.75,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC00731",
+        "radiusKpc": [
+          0.91,
+          10.91
+        ],
+        "ordinaryKmS": [
+          5.587145961937991,
+          36.88315265809039
+        ],
+        "observedKmS": [
+          29.6,
+          73.9
+        ],
+        "randomErrorKmS": [
+          2.38,
+          3.42
+        ],
+        "predictedKmS": 143.78356294927042,
+        "predictedForRandomError": [
+          132.59958437632295,
+          154.99588638440474
+        ],
+        "flatForecastKmS": 29.6,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC00891",
+        "radiusKpc": [
+          1.48,
+          7.39
+        ],
+        "ordinaryKmS": [
+          16.319522051824926,
+          24.051213067119917
+        ],
+        "observedKmS": [
+          24.35,
+          63.75
+        ],
+        "randomErrorKmS": [
+          2.92,
+          0.95
+        ],
+        "predictedKmS": 40.66955563971591,
+        "predictedForRandomError": [
+          34.83938633628353,
+          46.37241976917107
+        ],
+        "flatForecastKmS": 24.35,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC01281",
+        "radiusKpc": [
+          0.38,
+          4.99
+        ],
+        "ordinaryKmS": [
+          3.6245896319445596,
+          24.182184558058438
+        ],
+        "observedKmS": [
+          7.71,
+          56.9
+        ],
+        "randomErrorKmS": [
+          4.0,
+          4.0
+        ],
+        "predictedKmS": 41.283294518863926,
+        "predictedForRandomError": [
+          24.493335396968966,
+          59.852722756226854
+        ],
+        "flatForecastKmS": 7.71,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC02259",
+        "radiusKpc": [
+          1.02,
+          8.14
+        ],
+        "ordinaryKmS": [
+          17.846307741378887,
+          34.980692531738136
+        ],
+        "observedKmS": [
+          56.1,
+          90.0
+        ],
+        "randomErrorKmS": [
+          3.4,
+          3.0
+        ],
+        "predictedKmS": 129.9496172824941,
+        "predictedForRandomError": [
+          121.81368107238028,
+          138.0697425245526
+        ],
+        "flatForecastKmS": 56.1,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC03580",
+        "radiusKpc": [
+          12.07,
+          27.06
+        ],
+        "ordinaryKmS": [
+          64.24899493377309,
+          48.998875191171486
+        ],
+        "observedKmS": [
+          112.0,
+          124.0
+        ],
+        "randomErrorKmS": [
+          1.21,
+          1.92
+        ],
+        "predictedKmS": 109.59580128456703,
+        "predictedForRandomError": [
+          108.18229776371325,
+          111.00636691491904
+        ],
+        "flatForecastKmS": 112.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC04278",
+        "radiusKpc": [
+          0.14,
+          6.69
+        ],
+        "ordinaryKmS": [
+          2.8966014568801146,
+          45.51625863359158
+        ],
+        "observedKmS": [
+          5.23,
+          92.8
+        ],
+        "randomErrorKmS": [
+          5.31,
+          8.75
+        ],
+        "predictedKmS": 64.27696552201328,
+        "predictedForRandomError": [
+          45.51625863359158,
+          115.0112302213534
+        ],
+        "flatForecastKmS": 5.23,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC04325",
+        "radiusKpc": [
+          0.7,
+          5.59
+        ],
+        "ordinaryKmS": [
+          15.10322316593382,
+          43.46634272629801
+        ],
+        "observedKmS": [
+          41.3,
+          91.5
+        ],
+        "randomErrorKmS": [
+          3.05,
+          3.05
+        ],
+        "predictedKmS": 117.9246119311603,
+        "predictedForRandomError": [
+          109.23814362243803,
+          126.61266527467218
+        ],
+        "flatForecastKmS": 41.3,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC04483",
+        "radiusKpc": [
+          0.08,
+          1.21
+        ],
+        "ordinaryKmS": [
+          3.131285678439449,
+          13.372875532210715
+        ],
+        "observedKmS": [
+          5.11,
+          24.2
+        ],
+        "randomErrorKmS": [
+          2.79,
+          1.23
+        ],
+        "predictedKmS": 21.20573493538365,
+        "predictedForRandomError": [
+          13.372875532210715,
+          32.44323943143279
+        ],
+        "flatForecastKmS": 5.11,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC04499",
+        "radiusKpc": [
+          1.82,
+          8.18
+        ],
+        "ordinaryKmS": [
+          25.71796551051424,
+          39.87276514113361
+        ],
+        "observedKmS": [
+          45.1,
+          74.3
+        ],
+        "randomErrorKmS": [
+          3.02,
+          2.67
+        ],
+        "predictedKmS": 78.1112276314584,
+        "predictedForRandomError": [
+          72.36013095232433,
+          83.82537861029193
+        ],
+        "flatForecastKmS": 45.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC05005",
+        "radiusKpc": [
+          0.78,
+          28.61
+        ],
+        "ordinaryKmS": [
+          11.578095698343487,
+          43.08011838423846
+        ],
+        "observedKmS": [
+          14.5,
+          99.1
+        ],
+        "randomErrorKmS": [
+          8.1,
+          10.0
+        ],
+        "predictedKmS": 59.77447054184491,
+        "predictedForRandomError": [
+          43.08011838423846,
+          101.70980182797422
+        ],
+        "flatForecastKmS": 14.5,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC05414",
+        "radiusKpc": [
+          0.68,
+          4.11
+        ],
+        "ordinaryKmS": [
+          13.559059701911487,
+          33.680883301956314
+        ],
+        "observedKmS": [
+          20.5,
+          61.4
+        ],
+        "randomErrorKmS": [
+          2.47,
+          2.44
+        ],
+        "predictedKmS": 50.77482794599793,
+        "predictedForRandomError": [
+          44.68663764602978,
+          56.866385644396495
+        ],
+        "flatForecastKmS": 20.5,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC05716",
+        "radiusKpc": [
+          1.03,
+          12.37
+        ],
+        "ordinaryKmS": [
+          15.744849951650856,
+          29.68314168008501
+        ],
+        "observedKmS": [
+          39.15,
+          74.7
+        ],
+        "randomErrorKmS": [
+          4.06,
+          2.09
+        ],
+        "predictedKmS": 96.30843133622619,
+        "predictedForRandomError": [
+          85.4754975795342,
+          107.0511759941481
+        ],
+        "flatForecastKmS": 39.15,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC05721",
+        "radiusKpc": [
+          2.67,
+          6.74
+        ],
+        "ordinaryKmS": [
+          28.542278290283697,
+          27.869685143539026
+        ],
+        "observedKmS": [
+          81.4,
+          79.5
+        ],
+        "randomErrorKmS": [
+          4.57,
+          4.57
+        ],
+        "predictedKmS": 98.95575856605168,
+        "predictedForRandomError": [
+          93.1151072795174,
+          104.78006427305237
+        ],
+        "flatForecastKmS": 81.4,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC05750",
+        "radiusKpc": [
+          0.31,
+          22.85
+        ],
+        "ordinaryKmS": [
+          3.0333562270198335,
+          41.4579111871305
+        ],
+        "observedKmS": [
+          3.1,
+          78.9
+        ],
+        "randomErrorKmS": [
+          4.5,
+          11.0
+        ],
+        "predictedKmS": 42.03238208919819,
+        "predictedForRandomError": [
+          41.4579111871305,
+          86.11994190160601
+        ],
+        "flatForecastKmS": 3.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC05764",
+        "radiusKpc": [
+          0.36,
+          3.62
+        ],
+        "ordinaryKmS": [
+          4.68838458320134,
+          21.159426977118258
+        ],
+        "observedKmS": [
+          21.45,
+          49.9
+        ],
+        "randomErrorKmS": [
+          1.99,
+          2.77
+        ],
+        "predictedKmS": 81.96265627102666,
+        "predictedForRandomError": [
+          74.51690284330752,
+          89.42222766911749
+        ],
+        "flatForecastKmS": 21.45,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC05829",
+        "radiusKpc": [
+          0.63,
+          6.91
+        ],
+        "ordinaryKmS": [
+          4.791408978578223,
+          37.43390041125824
+        ],
+        "observedKmS": [
+          14.8,
+          68.6
+        ],
+        "randomErrorKmS": [
+          5.06,
+          5.06
+        ],
+        "predictedKmS": 80.46623421701763,
+        "predictedForRandomError": [
+          57.11327592618316,
+          104.94122116897589
+        ],
+        "flatForecastKmS": 14.8,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC05918",
+        "radiusKpc": [
+          0.56,
+          4.46
+        ],
+        "ordinaryKmS": [
+          6.051181702775087,
+          19.715917427297164
+        ],
+        "observedKmS": [
+          16.9,
+          44.5
+        ],
+        "randomErrorKmS": [
+          3.93,
+          3.93
+        ],
+        "predictedKmS": 51.75134640983788,
+        "predictedForRandomError": [
+          39.98515801169367,
+          63.57374902774758
+        ],
+        "flatForecastKmS": 16.9,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC06399",
+        "radiusKpc": [
+          0.87,
+          7.85
+        ],
+        "ordinaryKmS": [
+          14.671487654631347,
+          38.648826631606816
+        ],
+        "observedKmS": [
+          24.8,
+          87.6
+        ],
+        "randomErrorKmS": [
+          6.5,
+          4.9
+        ],
+        "predictedKmS": 68.24384361492977,
+        "predictedForRandomError": [
+          49.40055315883559,
+          86.84856000783762
+        ],
+        "flatForecastKmS": 24.8,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC06446",
+        "radiusKpc": [
+          1.74,
+          10.22
+        ],
+        "ordinaryKmS": [
+          22.638736713871648,
+          36.44171510782663
+        ],
+        "observedKmS": [
+          61.1,
+          80.1
+        ],
+        "randomErrorKmS": [
+          4.1,
+          10.8
+        ],
+        "predictedKmS": 117.86671177835268,
+        "predictedForRandomError": [
+          109.56078244909271,
+          126.1456164553913
+        ],
+        "flatForecastKmS": 61.1,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC06667",
+        "radiusKpc": [
+          0.87,
+          7.85
+        ],
+        "ordinaryKmS": [
+          4.893178925810909,
+          29.77064997610902
+        ],
+        "observedKmS": [
+          26.6,
+          85.7
+        ],
+        "randomErrorKmS": [
+          4.4,
+          3.4
+        ],
+        "predictedKmS": 115.67117692545102,
+        "predictedForRandomError": [
+          97.24030702082338,
+          134.20729314312823
+        ],
+        "flatForecastKmS": 26.6,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC06818",
+        "radiusKpc": [
+          2.61,
+          6.98
+        ],
+        "ordinaryKmS": [
+          29.7403370861865,
+          32.26467650542928
+        ],
+        "observedKmS": [
+          36.7,
+          74.4
+        ],
+        "randomErrorKmS": [
+          4.25,
+          6.0
+        ],
+        "predictedKmS": 43.143687154151465,
+        "predictedForRandomError": [
+          36.605723231619564,
+          49.46582117023544
+        ],
+        "flatForecastKmS": 36.7,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC06983",
+        "radiusKpc": [
+          5.24,
+          15.68
+        ],
+        "ordinaryKmS": [
+          44.00846282250722,
+          49.05923103759373
+        ],
+        "observedKmS": [
+          98.2,
+          109.0
+        ],
+        "randomErrorKmS": [
+          4.4,
+          12.3
+        ],
+        "predictedKmS": 131.40713665947027,
+        "predictedForRandomError": [
+          125.0549589176746,
+          137.737413705236
+        ],
+        "flatForecastKmS": 98.2,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC07089",
+        "radiusKpc": [
+          0.87,
+          9.16
+        ],
+        "ordinaryKmS": [
+          14.208317986306474,
+          41.61832529066974
+        ],
+        "observedKmS": [
+          20.9,
+          79.1
+        ],
+        "randomErrorKmS": [
+          4.7,
+          7.3
+        ],
+        "predictedKmS": 62.96837538493126,
+        "predictedForRandomError": [
+          48.038668842310344,
+          77.7317724314414
+        ],
+        "flatForecastKmS": 20.9,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC07125",
+        "radiusKpc": [
+          1.44,
+          18.68
+        ],
+        "ordinaryKmS": [
+          21.516419311772115,
+          39.10758046721888
+        ],
+        "observedKmS": [
+          26.1,
+          64.9
+        ],
+        "randomErrorKmS": [
+          3.3,
+          3.48
+        ],
+        "predictedKmS": 54.389009887799816,
+        "predictedForRandomError": [
+          43.60943167501311,
+          64.4757738195619
+        ],
+        "flatForecastKmS": 26.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC07524",
+        "radiusKpc": [
+          0.35,
+          10.69
+        ],
+        "ordinaryKmS": [
+          10.907756414588658,
+          43.91588323146877
+        ],
+        "observedKmS": [
+          14.4,
+          79.0
+        ],
+        "randomErrorKmS": [
+          2.82,
+          2.78
+        ],
+        "predictedKmS": 62.4109649587365,
+        "predictedForRandomError": [
+          47.59172340374974,
+          76.67578317650619
+        ],
+        "flatForecastKmS": 14.4,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC07559",
+        "radiusKpc": [
+          0.36,
+          2.53
+        ],
+        "ordinaryKmS": [
+          7.304988021892986,
+          19.755074031751942
+        ],
+        "observedKmS": [
+          9.31,
+          32.1
+        ],
+        "randomErrorKmS": [
+          3.23,
+          3.23
+        ],
+        "predictedKmS": 25.0816847360807,
+        "predictedForRandomError": [
+          19.755074031751942,
+          33.690619366639886
+        ],
+        "flatForecastKmS": 9.31,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC07577",
+        "radiusKpc": [
+          0.19,
+          1.69
+        ],
+        "ordinaryKmS": [
+          1.6144194002798655,
+          12.394468524305509
+        ],
+        "observedKmS": [
+          3.74,
+          17.8
+        ],
+        "randomErrorKmS": [
+          3.17,
+          3.17
+        ],
+        "predictedKmS": 20.35237176657091,
+        "predictedForRandomError": [
+          12.394468524305509,
+          34.45623790800982
+        ],
+        "flatForecastKmS": 3.74,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC07603",
+        "radiusKpc": [
+          2.05,
+          4.11
+        ],
+        "ordinaryKmS": [
+          27.54810610550206,
+          22.656939334340816
+        ],
+        "observedKmS": [
+          60.5,
+          64.0
+        ],
+        "randomErrorKmS": [
+          2.89,
+          2.89
+        ],
+        "predictedKmS": 62.38645611980476,
+        "predictedForRandomError": [
+          59.114880742103345,
+          65.64315163365943
+        ],
+        "flatForecastKmS": 60.5,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC07866",
+        "radiusKpc": [
+          0.33,
+          2.32
+        ],
+        "ordinaryKmS": [
+          7.254357311299189,
+          18.420012214979664
+        ],
+        "observedKmS": [
+          12.2,
+          33.1
+        ],
+        "randomErrorKmS": [
+          4.07,
+          4.07
+        ],
+        "predictedKmS": 31.41754379517654,
+        "predictedForRandomError": [
+          20.73624953318116,
+          42.0378316273876
+        ],
+        "flatForecastKmS": 12.2,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC08286",
+        "radiusKpc": [
+          0.47,
+          8.04
+        ],
+        "ordinaryKmS": [
+          10.743709787591994,
+          32.6828211756574
+        ],
+        "observedKmS": [
+          22.2,
+          84.3
+        ],
+        "randomErrorKmS": [
+          2.81,
+          2.0
+        ],
+        "predictedKmS": 76.2673931860676,
+        "predictedForRandomError": [
+          65.92648439929782,
+          86.52065770483415
+        ],
+        "flatForecastKmS": 22.2,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC08490",
+        "radiusKpc": [
+          3.38,
+          10.15
+        ],
+        "ordinaryKmS": [
+          34.8956773827361,
+          26.95830113341714
+        ],
+        "observedKmS": [
+          78.2,
+          77.6
+        ],
+        "randomErrorKmS": [
+          3.69,
+          3.69
+        ],
+        "predictedKmS": 85.34202538231094,
+        "predictedForRandomError": [
+          80.80150137448642,
+          89.85597780081726
+        ],
+        "flatForecastKmS": 78.2,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC08550",
+        "radiusKpc": [
+          0.49,
+          5.36
+        ],
+        "ordinaryKmS": [
+          12.525062874093686,
+          24.636843344876795
+        ],
+        "observedKmS": [
+          25.0,
+          57.5
+        ],
+        "randomErrorKmS": [
+          2.04,
+          2.0
+        ],
+        "predictedKmS": 60.43516179332574,
+        "predictedForRandomError": [
+          54.91728454567837,
+          65.90187476460083
+        ],
+        "flatForecastKmS": 25.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC08837",
+        "radiusKpc": [
+          0.52,
+          4.2
+        ],
+        "ordinaryKmS": [
+          7.009932239330134,
+          29.322014767065376
+        ],
+        "observedKmS": [
+          7.31,
+          48.0
+        ],
+        "randomErrorKmS": [
+          2.12,
+          3.0
+        ],
+        "predictedKmS": 30.180490474898683,
+        "predictedForRandomError": [
+          29.322014767065376,
+          36.506810207856475
+        ],
+        "flatForecastKmS": 7.31,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC09133",
+        "radiusKpc": [
+          49.84,
+          108.31
+        ],
+        "ordinaryKmS": [
+          130.3196676254202,
+          94.69190736277308
+        ],
+        "observedKmS": [
+          239.0,
+          229.0
+        ],
+        "randomErrorKmS": [
+          2.07,
+          4.12
+        ],
+        "predictedKmS": 227.94721762509005,
+        "predictedForRandomError": [
+          225.62063046305155,
+          230.2702296254156
+        ],
+        "flatForecastKmS": 239.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC09992",
+        "radiusKpc": [
+          0.78,
+          3.89
+        ],
+        "ordinaryKmS": [
+          15.718783349865218,
+          23.475599033890486
+        ],
+        "observedKmS": [
+          28.1,
+          34.3
+        ],
+        "randomErrorKmS": [
+          5.66,
+          5.66
+        ],
+        "predictedKmS": 48.58562910437803,
+        "predictedForRandomError": [
+          37.5033417479467,
+          59.39964641433108
+        ],
+        "flatForecastKmS": 28.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC10310",
+        "radiusKpc": [
+          1.1,
+          7.74
+        ],
+        "ordinaryKmS": [
+          15.437671456537739,
+          39.78895889565345
+        ],
+        "observedKmS": [
+          33.2,
+          73.2
+        ],
+        "randomErrorKmS": [
+          5.06,
+          5.06
+        ],
+        "predictedKmS": 86.54262349217532,
+        "predictedForRandomError": [
+          73.2639541341903,
+          99.80851376032471
+        ],
+        "flatForecastKmS": 33.2,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC11820",
+        "radiusKpc": [
+          0.26,
+          15.82
+        ],
+        "ordinaryKmS": [
+          6.030451890198611,
+          37.361438676796155
+        ],
+        "observedKmS": [
+          16.0,
+          84.45
+        ],
+        "randomErrorKmS": [
+          5.09,
+          1.31
+        ],
+        "predictedKmS": 109.5907105195738,
+        "predictedForRandomError": [
+          73.42122142757658,
+          145.37433087899743
+        ],
+        "flatForecastKmS": 16.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC12632",
+        "radiusKpc": [
+          0.71,
+          10.66
+        ],
+        "ordinaryKmS": [
+          10.082990627784993,
+          36.658348980825636
+        ],
+        "observedKmS": [
+          24.1,
+          73.1
+        ],
+        "randomErrorKmS": [
+          7.55,
+          2.79
+        ],
+        "predictedKmS": 89.96527561966577,
+        "predictedForRandomError": [
+          61.40196251569235,
+          118.42019468459986
+        ],
+        "flatForecastKmS": 24.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC12732",
+        "radiusKpc": [
+          0.96,
+          15.4
+        ],
+        "ordinaryKmS": [
+          14.734561411864284,
+          46.2903494262033
+        ],
+        "observedKmS": [
+          34.2,
+          98.0
+        ],
+        "randomErrorKmS": [
+          3.32,
+          3.18
+        ],
+        "predictedKmS": 118.86271122287916,
+        "predictedForRandomError": [
+          106.81586740617013,
+          130.86040066741964
+        ],
+        "flatForecastKmS": 34.2,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGCA442",
+        "radiusKpc": [
+          0.42,
+          6.33
+        ],
+        "ordinaryKmS": [
+          5.9279929149755235,
+          18.35632588510021
+        ],
+        "observedKmS": [
+          14.2,
+          56.5
+        ],
+        "randomErrorKmS": [
+          1.91,
+          0.65
+        ],
+        "predictedKmS": 48.358098657616516,
+        "predictedForRandomError": [
+          41.59653603775952,
+          55.0858438202338
+        ],
+        "flatForecastKmS": 14.2,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGCA444",
+        "radiusKpc": [
+          0.12,
+          2.62
+        ],
+        "ordinaryKmS": [
+          1.408687332235227,
+          14.300256990697754
+        ],
+        "observedKmS": [
+          6.48,
+          38.3
+        ],
+        "randomErrorKmS": [
+          2.6,
+          7.78
+        ],
+        "predictedKmS": 45.84909811025927,
+        "predictedForRandomError": [
+          28.713394530727367,
+          63.412360946361595
+        ],
+        "flatForecastKmS": 6.48,
+        "randomErrorBarsOverlap": true
+      }
+    ]
+  },
+  "outerStellarDisk": {
+    "deepCutMS2": 1.2e-11,
+    "eligible": 29,
+    "validCentralAnchors": 29,
+    "overlappingRandomErrorBars": 14,
+    "medianAbsoluteErrorKmS": {
+      "predictedKmS": 7.7533674317568,
+      "flatForecastKmS": 9.5
+    },
+    "rows": [
+      {
+        "galaxy": "D631-7",
+        "radiusKpc": [
+          2.25,
+          7.19
+        ],
+        "ordinaryKmS": [
+          24.38059064091762,
+          18.238533384019668
+        ],
+        "observedKmS": [
+          34.7,
+          57.3
+        ],
+        "randomErrorKmS": [
+          1.82,
+          3.94
+        ],
+        "predictedKmS": 33.88135431733481,
+        "predictedForRandomError": [
+          31.360292248222105,
+          36.34946426770123
+        ],
+        "flatForecastKmS": 34.7,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "DDO154",
+        "radiusKpc": [
+          1.48,
+          5.92
+        ],
+        "ordinaryKmS": [
+          14.212957116659432,
+          16.25433480644471
+        ],
+        "observedKmS": [
+          28.9,
+          45.5
+        ],
+        "randomErrorKmS": [
+          0.7,
+          1.3
+        ],
+        "predictedKmS": 41.3823398214531,
+        "predictedForRandomError": [
+          40.26259345750596,
+          42.49895501098668
+        ],
+        "flatForecastKmS": 28.9,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "DDO161",
+        "radiusKpc": [
+          3.9,
+          13.37
+        ],
+        "ordinaryKmS": [
+          31.130924335779046,
+          29.423462576658103
+        ],
+        "observedKmS": [
+          42.7,
+          66.1
+        ],
+        "randomErrorKmS": [
+          3.25,
+          1.31
+        ],
+        "predictedKmS": 48.58500214082102,
+        "predictedForRandomError": [
+          43.51180772764659,
+          53.52285454591692
+        ],
+        "flatForecastKmS": 42.7,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "ESO444-G084",
+        "radiusKpc": [
+          1.81,
+          4.44
+        ],
+        "ordinaryKmS": [
+          21.341009816782336,
+          15.658318875281598
+        ],
+        "observedKmS": [
+          52.8,
+          62.7
+        ],
+        "randomErrorKmS": [
+          1.26,
+          7.36
+        ],
+        "predictedKmS": 54.087861249936225,
+        "predictedForRandomError": [
+          52.67274304098144,
+          55.49976971321592
+        ],
+        "flatForecastKmS": 52.8,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "F583-1",
+        "radiusKpc": [
+          7.96,
+          16.26
+        ],
+        "ordinaryKmS": [
+          29.37,
+          41.35500634747866
+        ],
+        "observedKmS": [
+          80.3,
+          85.8
+        ],
+        "randomErrorKmS": [
+          13.5,
+          8.6
+        ],
+        "predictedKmS": 113.8017318482524,
+        "predictedForRandomError": [
+          94.62761081688565,
+          132.969268404909
+        ],
+        "flatForecastKmS": 80.3,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "NGC0289",
+        "radiusKpc": [
+          25.75,
+          71.12
+        ],
+        "ordinaryKmS": [
+          96.09645466925406,
+          70.9577014847578
+        ],
+        "observedKmS": [
+          159.0,
+          165.0
+        ],
+        "randomErrorKmS": [
+          6.49,
+          8.75
+        ],
+        "predictedKmS": 157.2466325682432,
+        "predictedForRandomError": [
+          149.14946951776446,
+          165.25985125138902
+        ],
+        "flatForecastKmS": 159.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC0300",
+        "radiusKpc": [
+          5.45,
+          11.8
+        ],
+        "ordinaryKmS": [
+          37.243739742405026,
+          33.04233118289325
+        ],
+        "observedKmS": [
+          80.8,
+          93.5
+        ],
+        "randomErrorKmS": [
+          4.0,
+          12.1
+        ],
+        "predictedKmS": 88.33924736726654,
+        "predictedForRandomError": [
+          83.55158360204544,
+          93.10506172832997
+        ],
+        "flatForecastKmS": 80.8,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC1003",
+        "radiusKpc": [
+          7.87,
+          30.24
+        ],
+        "ordinaryKmS": [
+          53.90104034246463,
+          43.51191733307095
+        ],
+        "observedKmS": [
+          103.0,
+          115.0
+        ],
+        "randomErrorKmS": [
+          2.5,
+          1.6
+        ],
+        "predictedKmS": 118.67409066552436,
+        "predictedForRandomError": [
+          115.2323604641658,
+          122.09980596298074
+        ],
+        "flatForecastKmS": 103.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC2915",
+        "radiusKpc": [
+          2.34,
+          10.04
+        ],
+        "ordinaryKmS": [
+          28.161487886828706,
+          23.1362929182702
+        ],
+        "observedKmS": [
+          74.4,
+          86.5
+        ],
+        "randomErrorKmS": [
+          11.6,
+          6.45
+        ],
+        "predictedKmS": 92.76586703914816,
+        "predictedForRandomError": [
+          76.7927635553935,
+          108.4982028413755
+        ],
+        "flatForecastKmS": 74.4,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC3198",
+        "radiusKpc": [
+          18.13,
+          44.08
+        ],
+        "ordinaryKmS": [
+          80.84814530958641,
+          64.71316751635636
+        ],
+        "observedKmS": [
+          153.0,
+          149.0
+        ],
+        "randomErrorKmS": [
+          2.0,
+          3.0
+        ],
+        "predictedKmS": 158.89059286090097,
+        "predictedForRandomError": [
+          156.48445371495518,
+          161.29178972392347
+        ],
+        "flatForecastKmS": 153.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "NGC3741",
+        "radiusKpc": [
+          0.7,
+          7.0
+        ],
+        "ordinaryKmS": [
+          11.392291253299312,
+          13.657430212159241
+        ],
+        "observedKmS": [
+          23.6,
+          51.6
+        ],
+        "randomErrorKmS": [
+          2.21,
+          3.24
+        ],
+        "predictedKmS": 42.49663356320118,
+        "predictedForRandomError": [
+          37.80250142820516,
+          47.11613536995497
+        ],
+        "flatForecastKmS": 23.6,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "NGC3769",
+        "radiusKpc": [
+          14.52,
+          37.16
+        ],
+        "ordinaryKmS": [
+          63.78559241709683,
+          45.7104599626825
+        ],
+        "observedKmS": [
+          115.0,
+          113.0
+        ],
+        "randomErrorKmS": [
+          6.4,
+          10.5
+        ],
+        "predictedKmS": 112.19008754471649,
+        "predictedForRandomError": [
+          104.62326966469162,
+          119.67087564188307
+        ],
+        "flatForecastKmS": 115.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC5585",
+        "radiusKpc": [
+          5.48,
+          10.96
+        ],
+        "ordinaryKmS": [
+          44.523800376877084,
+          40.78305530486896
+        ],
+        "observedKmS": [
+          83.1,
+          89.4
+        ],
+        "randomErrorKmS": [
+          3.1,
+          2.7
+        ],
+        "predictedKmS": 89.67053154383355,
+        "predictedForRandomError": [
+          85.9409046362719,
+          93.3845108936037
+        ],
+        "flatForecastKmS": 83.1,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "NGC6503",
+        "radiusKpc": [
+          9.86,
+          23.5
+        ],
+        "ordinaryKmS": [
+          59.72364397790878,
+          42.8770760430326
+        ],
+        "observedKmS": [
+          116.0,
+          115.0
+        ],
+        "randomErrorKmS": [
+          1.0,
+          10.0
+        ],
+        "predictedKmS": 113.13243204692388,
+        "predictedForRandomError": [
+          111.99517782827976,
+          114.26806724410861
+        ],
+        "flatForecastKmS": 116.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC00128",
+        "radiusKpc": [
+          18.71,
+          53.75
+        ],
+        "ordinaryKmS": [
+          49.44780429907884,
+          41.48112100703162
+        ],
+        "observedKmS": [
+          126.0,
+          125.0
+        ],
+        "randomErrorKmS": [
+          0.55,
+          5.95
+        ],
+        "predictedKmS": 144.28277339613769,
+        "predictedForRandomError": [
+          143.5997196339512,
+          144.96557571398037
+        ],
+        "flatForecastKmS": 126.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC00191",
+        "radiusKpc": [
+          4.97,
+          9.98
+        ],
+        "ordinaryKmS": [
+          37.91867877445099,
+          40.58472865500027
+        ],
+        "observedKmS": [
+          76.65,
+          83.85
+        ],
+        "randomErrorKmS": [
+          1.09,
+          1.04
+        ],
+        "predictedKmS": 91.5274286377058,
+        "predictedForRandomError": [
+          90.14232077954989,
+          92.9112821289829
+        ],
+        "flatForecastKmS": 76.65,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC03580",
+        "radiusKpc": [
+          12.07,
+          27.06
+        ],
+        "ordinaryKmS": [
+          64.24899493377309,
+          48.998875191171486
+        ],
+        "observedKmS": [
+          112.0,
+          124.0
+        ],
+        "randomErrorKmS": [
+          1.21,
+          1.92
+        ],
+        "predictedKmS": 109.59580128456703,
+        "predictedForRandomError": [
+          108.18229776371325,
+          111.00636691491904
+        ],
+        "flatForecastKmS": 112.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC04483",
+        "radiusKpc": [
+          0.57,
+          1.21
+        ],
+        "ordinaryKmS": [
+          11.620215144307785,
+          13.372875532210715
+        ],
+        "observedKmS": [
+          20.8,
+          24.2
+        ],
+        "randomErrorKmS": [
+          1.25,
+          1.23
+        ],
+        "predictedKmS": 26.03554470483602,
+        "predictedForRandomError": [
+          24.35731885942983,
+          27.706678051271364
+        ],
+        "flatForecastKmS": 20.8,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC05005",
+        "radiusKpc": [
+          10.17,
+          28.61
+        ],
+        "ordinaryKmS": [
+          38.62869658686402,
+          43.08011838423846
+        ],
+        "observedKmS": [
+          78.6,
+          99.1
+        ],
+        "randomErrorKmS": [
+          28.4,
+          10.0
+        ],
+        "predictedKmS": 103.05730467277289,
+        "predictedForRandomError": [
+          61.469906185328604,
+          143.10995879313236
+        ],
+        "flatForecastKmS": 78.6,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC05716",
+        "radiusKpc": [
+          4.13,
+          12.37
+        ],
+        "ordinaryKmS": [
+          23.19272730836113,
+          29.68314168008501
+        ],
+        "observedKmS": [
+          59.35,
+          74.7
+        ],
+        "randomErrorKmS": [
+          0.41,
+          2.09
+        ],
+        "predictedKmS": 86.55467190979414,
+        "predictedForRandomError": [
+          85.93187776502553,
+          87.1772878423457
+        ],
+        "flatForecastKmS": 59.35,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC05721",
+        "radiusKpc": [
+          2.67,
+          6.74
+        ],
+        "ordinaryKmS": [
+          28.542278290283697,
+          27.869685143539026
+        ],
+        "observedKmS": [
+          81.4,
+          79.5
+        ],
+        "randomErrorKmS": [
+          4.57,
+          4.57
+        ],
+        "predictedKmS": 98.95575856605168,
+        "predictedForRandomError": [
+          93.1151072795174,
+          104.78006427305237
+        ],
+        "flatForecastKmS": 81.4,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC06446",
+        "radiusKpc": [
+          4.65,
+          10.22
+        ],
+        "ordinaryKmS": [
+          29.064186725246586,
+          36.44171510782663
+        ],
+        "observedKmS": [
+          78.0,
+          80.1
+        ],
+        "randomErrorKmS": [
+          4.1,
+          10.8
+        ],
+        "predictedKmS": 105.19940588586182,
+        "predictedForRandomError": [
+          99.5452381798837,
+          110.8470541241505
+        ],
+        "flatForecastKmS": 78.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC07603",
+        "radiusKpc": [
+          2.05,
+          4.11
+        ],
+        "ordinaryKmS": [
+          27.54810610550206,
+          22.656939334340816
+        ],
+        "observedKmS": [
+          60.5,
+          64.0
+        ],
+        "randomErrorKmS": [
+          2.89,
+          2.89
+        ],
+        "predictedKmS": 62.38645611980476,
+        "predictedForRandomError": [
+          59.114880742103345,
+          65.64315163365943
+        ],
+        "flatForecastKmS": 60.5,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC08286",
+        "radiusKpc": [
+          3.3,
+          8.04
+        ],
+        "ordinaryKmS": [
+          31.301399329742434,
+          32.6828211756574
+        ],
+        "observedKmS": [
+          75.8,
+          84.3
+        ],
+        "randomErrorKmS": [
+          2.01,
+          2.0
+        ],
+        "predictedKmS": 93.99699813988374,
+        "predictedForRandomError": [
+          91.35317460990414,
+          96.6366270656481
+        ],
+        "flatForecastKmS": 75.8,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC08490",
+        "radiusKpc": [
+          3.38,
+          10.15
+        ],
+        "ordinaryKmS": [
+          34.8956773827361,
+          26.95830113341714
+        ],
+        "observedKmS": [
+          78.2,
+          77.6
+        ],
+        "randomErrorKmS": [
+          3.69,
+          3.69
+        ],
+        "predictedKmS": 85.34202538231094,
+        "predictedForRandomError": [
+          80.80150137448642,
+          89.85597780081726
+        ],
+        "flatForecastKmS": 78.2,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC08550",
+        "radiusKpc": [
+          1.47,
+          5.36
+        ],
+        "ordinaryKmS": [
+          22.850342448199765,
+          24.636843344876795
+        ],
+        "observedKmS": [
+          48.0,
+          57.5
+        ],
+        "randomErrorKmS": [
+          2.15,
+          2.0
+        ],
+        "predictedKmS": 65.38721143137988,
+        "predictedForRandomError": [
+          62.129429968378716,
+          68.6290205332897
+        ],
+        "flatForecastKmS": 48.0,
+        "randomErrorBarsOverlap": false
+      },
+      {
+        "galaxy": "UGC09133",
+        "radiusKpc": [
+          49.84,
+          108.31
+        ],
+        "ordinaryKmS": [
+          130.3196676254202,
+          94.69190736277308
+        ],
+        "observedKmS": [
+          239.0,
+          229.0
+        ],
+        "randomErrorKmS": [
+          2.07,
+          4.12
+        ],
+        "predictedKmS": 227.94721762509005,
+        "predictedForRandomError": [
+          225.62063046305155,
+          230.2702296254156
+        ],
+        "flatForecastKmS": 239.0,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC11820",
+        "radiusKpc": [
+          7.91,
+          15.82
+        ],
+        "ordinaryKmS": [
+          33.2887571110728,
+          37.361438676796155
+        ],
+        "observedKmS": [
+          69.15,
+          84.45
+        ],
+        "randomErrorKmS": [
+          1.23,
+          1.31
+        ],
+        "predictedKmS": 85.01006225888982,
+        "predictedForRandomError": [
+          83.42127541438646,
+          86.59742970756608
+        ],
+        "flatForecastKmS": 69.15,
+        "randomErrorBarsOverlap": true
+      },
+      {
+        "galaxy": "UGC12732",
+        "radiusKpc": [
+          6.72,
+          15.4
+        ],
+        "ordinaryKmS": [
+          30.65203419024584,
+          46.2903494262033
+        ],
+        "observedKmS": [
+          76.2,
+          98.0
+        ],
+        "randomErrorKmS": [
+          3.24,
+          3.18
+        ],
+        "predictedKmS": 115.19244224976097,
+        "predictedForRandomError": [
+          110.2925489024752,
+          120.09225443248695
+        ],
+        "flatForecastKmS": 76.2,
+        "randomErrorBarsOverlap": false
+      }
+    ]
+  }
+}
