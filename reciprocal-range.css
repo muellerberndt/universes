@@ -10,3 +10,5 @@
 #reciprocal-range .range-rail::after{content:"";position:absolute;left:var(--reading);top:-.14rem;height:.78rem;border-left:3px solid var(--ink,#075750)}
 #reciprocal-range [data-range-level="202"]{--tint:#c5b7e3;--ink:#694c95}
 #reciprocal-range .earth-probes{width:100%;max-width:16rem;height:auto;display:block;margin:.65rem auto}
+#reciprocal-range .ring-toolbar label,
+#reciprocal-range .ring-toolbar select{min-width:0;max-width:100%}
