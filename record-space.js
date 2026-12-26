@@ -100,6 +100,21 @@
     }
   }
 
+  const envelopes = Array.from(workshop.querySelectorAll("[data-envelope]"));
+  function openEnvelope(m) {
+    envelopes.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.envelope) === m)));
+    for (const [level, suffix] of [[4, "small"], [202, "large"]]) {
+      const rows = data.counts[data.levels[level].tableForCounter[0]];
+      const exits = rows[m].slice(3, 6);
+      const total = exits.reduce((a, b) => a + b, 0);
+      byId("nine-trine-" + suffix).innerHTML = exits.map((n, i) =>
+        '<div class="nine-meter"><b>Exit ' + paths[i] + '</b><i aria-hidden="true"><em style="width:' +
+        (100 * n / total) + '%"></em></i><span>' + n + ' of ' + total + ' marks</span></div>').join("");
+    }
+  }
+  envelopes.forEach(b => b.addEventListener("click", () => openEnvelope(Number(b.dataset.envelope))));
+  openEnvelope(9);
+
   let heard = 0;
   function renderClicks() {
     const total = data.levels[4].clicks.labels.length;
