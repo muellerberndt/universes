@@ -1,0 +1,384 @@
+{
+  "byLevel": {
+    "4": {
+      "receiver": 0,
+      "clockHome": 1,
+      "clockTags": [
+        "L4/thermal/atomic-emission/survey-0/pilot/modular-hand",
+        "L4/thermal/atomic-emission/survey-1/pilot/modular-hand",
+        "L4/thermal/atomic-emission/survey-2/companion-pilot/modular-hand"
+      ],
+      "frequencyCodes": [
+        20000000,
+        12500000,
+        10000000
+      ],
+      "readings": {
+        "oneSixtyFourth": {
+          "matterFractionInterval": [
+            0.30455525745910333,
+            0.3253062060838091
+          ],
+          "opticalClockRatio": [
+            0.6179034663915001,
+            0.6250004678165842
+          ],
+          "decodedFourDecimalMatter": null,
+          "gapTicks": [
+            7.140625,
+            4.4375
+          ],
+          "gapErrorTicks": 0.01562705119520174
+        },
+        "quadratures": {
+          "matterFractionInterval": [
+            0.31529857026957775,
+            0.31530141612894547
+          ],
+          "opticalClockRatio": [
+            0.6216045875360772,
+            0.6216046352538406
+          ],
+          "decodedFourDecimalMatter": 0.3153,
+          "gapTicks": [
+            7.146370655810699,
+            4.4422169543895444
+          ],
+          "gapErrorTicks": 1.0514549082409337e-07
+        }
+      },
+      "checks": {
+        "independentClockFit": 0.3152999925264331,
+        "predictedHeldLampRatio": 1.6273383256367888,
+        "measuredHeldLampRatio": [
+          1.6273381933215325,
+          1.6273385500830946
+        ],
+        "compatibleCoarseClockExamples": [
+          0.3117,
+          0.318
+        ],
+        "microwaveReplayCodes": 3484800,
+        "retainedMicrowaveSha256": "0f2f7654ebc642d1305e9c52b7c17ad2b4ce00b2a6054ebdd976f57955487fe1"
+      }
+    },
+    "5": {
+      "receiver": 0,
+      "clockHome": 1,
+      "clockTags": [
+        "L5/thermal/atomic-emission/survey-0/pilot/modular-hand",
+        "L5/thermal/atomic-emission/survey-1/pilot/modular-hand",
+        "L5/thermal/atomic-emission/survey-2/companion-pilot/modular-hand"
+      ],
+      "frequencyCodes": [
+        20000000,
+        12500000,
+        10000000
+      ],
+      "readings": {
+        "oneSixtyFourth": {
+          "matterFractionInterval": [
+            0.31284622918330607,
+            0.32327724245269185
+          ],
+          "opticalClockRatio": [
+            0.6207647889976553,
+            0.6243156829626543
+          ],
+          "decodedFourDecimalMatter": null,
+          "gapTicks": [
+            14.28125,
+            8.890625
+          ],
+          "gapErrorTicks": 0.01562710227860929
+        },
+        "quadratures": {
+          "matterFractionInterval": [
+            0.3152986000691523,
+            0.31530140122915823
+          ],
+          "opticalClockRatio": [
+            0.6216045957919989,
+            0.6216046312516986
+          ],
+          "decodedFourDecimalMatter": 0.3153,
+          "gapTicks": [
+            14.292741314505019,
+            8.88443394097065
+          ],
+          "gapErrorTicks": 1.5627000231292819e-07
+        }
+      },
+      "checks": {
+        "independentClockFit": 0.31529999874823994,
+        "predictedHeldLampRatio": 1.6273383256367888,
+        "measuredHeldLampRatio": [
+          1.6273381933215325,
+          1.6273385500830946
+        ],
+        "compatibleCoarseClockExamples": [
+          0.3165,
+          0.3196
+        ],
+        "microwaveReplayCodes": 3484800,
+        "retainedMicrowaveSha256": "0f2f7654ebc642d1305e9c52b7c17ad2b4ce00b2a6054ebdd976f57955487fe1"
+      }
+    },
+    "6": {
+      "receiver": 0,
+      "clockHome": 1,
+      "clockTags": [
+        "L6/thermal/atomic-emission/survey-0/pilot/modular-hand",
+        "L6/thermal/atomic-emission/survey-1/pilot/modular-hand",
+        "L6/thermal/atomic-emission/survey-2/companion-pilot/modular-hand"
+      ],
+      "frequencyCodes": [
+        20000000,
+        12500000,
+        10000000
+      ],
+      "readings": {
+        "oneSixtyFourth": {
+          "matterFractionInterval": [
+            0.31185898417886915,
+            0.31703949121327485
+          ],
+          "opticalClockRatio": [
+            0.6204258718513543,
+            0.6221980475069558
+          ],
+          "decodedFourDecimalMatter": null,
+          "gapTicks": [
+            28.59375,
+            17.765625
+          ],
+          "gapErrorTicks": 0.015627204668984155
+        },
+        "quadratures": {
+          "matterFractionInterval": [
+            0.3152986149689395,
+            0.315301386329371
+          ],
+          "opticalClockRatio": [
+            0.621604599306588,
+            0.6216046286372557
+          ],
+          "decodedFourDecimalMatter": 0.3153,
+          "gapTicks": [
+            28.58548261829854,
+            17.76886788814854
+          ],
+          "gapErrorTicks": 2.585190251933394e-07
+        }
+      },
+      "checks": {
+        "independentClockFit": 0.31530000006484143,
+        "predictedHeldLampRatio": 1.6273383256367888,
+        "measuredHeldLampRatio": [
+          1.6273381933215325,
+          1.6273385500830946
+        ],
+        "compatibleCoarseClockExamples": [
+          0.3137,
+          0.3152
+        ],
+        "microwaveReplayCodes": 3484800,
+        "retainedMicrowaveSha256": "0f2f7654ebc642d1305e9c52b7c17ad2b4ce00b2a6054ebdd976f57955487fe1"
+      }
+    },
+    "7": {
+      "receiver": 0,
+      "clockHome": 1,
+      "clockTags": [
+        "L7/thermal/atomic-emission/survey-0/pilot/modular-hand",
+        "L7/thermal/atomic-emission/survey-1/pilot/modular-hand",
+        "L7/thermal/atomic-emission/survey-2/companion-pilot/modular-hand"
+      ],
+      "frequencyCodes": [
+        20000000,
+        12500000,
+        10000000
+      ],
+      "readings": {
+        "oneSixtyFourth": {
+          "matterFractionInterval": [
+            0.31444146000711926,
+            0.3170393273156149
+          ],
+          "opticalClockRatio": [
+            0.6213114071095144,
+            0.6221979907369803
+          ],
+          "decodedFourDecimalMatter": null,
+          "gapTicks": [
+            57.171875,
+            35.546875
+          ],
+          "gapErrorTicks": 0.015627409114394235
+        },
+        "quadratures": {
+          "matterFractionInterval": [
+            0.3152986149689395,
+            0.315301386329371
+          ],
+          "opticalClockRatio": [
+            0.6216046009921418,
+            0.6216046272582935
+          ],
+          "decodedFourDecimalMatter": 0.3153,
+          "gapTicks": [
+            57.17096522308754,
+            35.53773577666356
+          ],
+          "gapErrorTicks": 4.6301707093414514e-07
+        }
+      },
+      "checks": {
+        "independentClockFit": 0.31530000051327867,
+        "predictedHeldLampRatio": 1.6273383256367888,
+        "measuredHeldLampRatio": [
+          1.6273381933215325,
+          1.6273385500830946
+        ],
+        "compatibleCoarseClockExamples": [
+          0.3154,
+          0.3161
+        ],
+        "microwaveReplayCodes": 3484800,
+        "retainedMicrowaveSha256": "0f2f7654ebc642d1305e9c52b7c17ad2b4ce00b2a6054ebdd976f57955487fe1"
+      }
+    },
+    "8": {
+      "receiver": 0,
+      "clockHome": 1,
+      "clockTags": [
+        "L8/thermal/atomic-emission/survey-0/pilot/modular-hand",
+        "L8/thermal/atomic-emission/survey-1/pilot/modular-hand",
+        "L8/thermal/atomic-emission/survey-2/companion-pilot/modular-hand"
+      ],
+      "frequencyCodes": [
+        20000000,
+        12500000,
+        10000000
+      ],
+      "readings": {
+        "oneSixtyFourth": {
+          "matterFractionInterval": [
+            0.31429039106403256,
+            0.3155889969229605
+          ],
+          "opticalClockRatio": [
+            0.6212596949843465,
+            0.6217029236694696
+          ],
+          "decodedFourDecimalMatter": null,
+          "gapTicks": [
+            114.34375,
+            71.0625
+          ],
+          "gapErrorTicks": 0.015627818116994277
+        },
+        "quadratures": {
+          "matterFractionInterval": [
+            0.3152986149689395,
+            0.315301386329371
+          ],
+          "opticalClockRatio": [
+            0.6216046014366637,
+            0.6216046261705572
+          ],
+          "decodedFourDecimalMatter": 0.3153,
+          "gapTicks": [
+            114.34193045983636,
+            71.07547152504586
+          ],
+          "gapErrorTicks": 8.72013162610134e-07
+        }
+      },
+      "checks": {
+        "independentClockFit": 0.31529999957247995,
+        "predictedHeldLampRatio": 1.6273383256367888,
+        "measuredHeldLampRatio": [
+          1.6273381933215325,
+          1.6273385500830946
+        ],
+        "compatibleCoarseClockExamples": [
+          0.3148,
+          0.3151
+        ],
+        "microwaveReplayCodes": 3484800,
+        "retainedMicrowaveSha256": "0f2f7654ebc642d1305e9c52b7c17ad2b4ce00b2a6054ebdd976f57955487fe1"
+      }
+    },
+    "202": {
+      "receiver": 0,
+      "clockHome": 1,
+      "clockTags": [
+        "L202/acoustic-massive/pilot-0",
+        "L202/acoustic-massive/pilot-1",
+        "L202/acoustic-massive/pilot-2"
+      ],
+      "frequencyCodes": [
+        20000000,
+        12500000,
+        10000000
+      ],
+      "readings": {
+        "oneSixtyFourth": {
+          "matterFractionInterval": [
+            0.31529854301363025,
+            0.31530156340938753
+          ],
+          "opticalClockRatio": [
+            0.6215963399889061,
+            0.6215963399889061
+          ],
+          "decodedFourDecimalMatter": 0.3153,
+          "gapTicks": [
+            2.870991018783644e+60,
+            1.7845975094169337e+60
+          ],
+          "gapErrorTicks": 0.015627
+        },
+        "quadratures": {
+          "matterFractionInterval": [
+            0.31529854301363025,
+            0.31530156340938753
+          ],
+          "opticalClockRatio": [
+            0.6215963399889061,
+            0.6215963399889061
+          ],
+          "decodedFourDecimalMatter": 0.3153,
+          "gapTicks": [
+            2.870991018783644e+60,
+            1.7845975094169337e+60
+          ],
+          "gapErrorTicks": 5.402097896942638e-08
+        }
+      },
+      "checks": {
+        "independentClockFit": 0.3153000000005853,
+        "predictedHeldLampRatio": 1.6273773348459433,
+        "measuredHeldLampRatio": [
+          1.627377210286074,
+          1.6273775670520212
+        ],
+        "compatibleCoarseClockExamples": [],
+        "microwaveReplayCodes": 3484800,
+        "retainedMicrowaveSha256": "0f2f7654ebc642d1305e9c52b7c17ad2b4ce00b2a6054ebdd976f57955487fe1"
+      }
+    }
+  },
+  "earth": {
+    "matterFraction": 0.3153,
+    "oneSigma": 0.0073,
+    "source": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf"
+  },
+  "assumptions": [
+    "Flat homogeneous thermal expansion and a stable comoving optical pilot.",
+    "Constant clock gain over the two measured intervals. The fine readout uses both calibrated modular hand probes.",
+    "Earlier radiation and thermal relic calibration. All matter is expressed as a fraction of critical density."
+  ],
+  "withheld": "All flux readings. The recovered input predicts the independent lamp distance ratio and preserves the earlier microwave replay."
+}
