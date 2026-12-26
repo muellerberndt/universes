@@ -61,9 +61,10 @@
     film(get("long"), f.extended, "#087168");
     get("hot-size").textContent = f.hot === null ? "No earlier frame" : (100*f.hot).toFixed(1) + "% of today’s width";
     get("long-size").textContent = (100*f.extended).toFixed(1) + "% of today’s width";
-    const age = Math.round(100*f.lookback) + "% of the hot fit’s inferred age";
+    const share = Math.round(100*f.lookback);
+    const when = share === 0 ? "Today." : share <= 100 ? "Rewound " + share + "% of the way to the first frame of the Hot Big Bang film." : "Rewound past the first frame of the Hot Big Bang film, to " + share + "% of its age.";
     const mapmaker = get("chair").value === "bea" ? "Bea" : "Ada";
-    get("position").textContent = age + (f.lookback <= data.movie.joinAtLookback ? " ago. Both films agree here." : " ago. The earlier histories diverge here.") + " From " + mapmaker + "’s chair, all six separations are the same as from the other chair.";
+    get("position").textContent = when + (f.lookback <= data.movie.joinAtLookback ? " Both films agree here." : " Here the two films tell different pasts.") + " Drawn from " + mapmaker + "’s chair. The six distances are the same from either chair.";
     slider.setAttribute("aria-valuetext",get("position").textContent);
   }
   function advance(now) {
@@ -86,8 +87,9 @@
   function changeLevel() {
     const n = get("level").value;
     const row=data.byLevel[n];
-    const age=n==="202" ? (row.ageFitSeconds/(365.25*86400*1e9)).toFixed(2)+" billion years" : row.ageFitSeconds.toExponential(2)+" seconds";
-    get("age").textContent="Level "+n+" · On the calibrated fine clock the hot-history fit gives "+age+". Both films give the same eightfold growth between the first and last surveyed volumes.";
+    const [digits,power]=row.ageFitSeconds.toExponential(2).split("e");
+    const age=n==="202" ? (row.ageFitSeconds/(365.25*86400*1e9)).toFixed(2)+" billion years" : digits+" × 10<sup>"+power.replace("-","−")+"</sup> seconds";
+    get("age").innerHTML="Level "+n+" · The Hot Big Bang film makes this universe "+age+" old on Ada’s clock. That is about 1% more than in the tables, because this film was made with OPH’s own triangle size. <a href=\"#level-202\">The two sizes</a>. In both films the pyramid between her beacons grows eightfold in volume from her first survey to her last.";
   }
   get("level").onchange=changeLevel;
   get("post").onclick=() => {

@@ -15,7 +15,7 @@
       report: "Edwin Hubble finds that the farther away a galaxy is, the faster it moves away from us.",
       logic: "Space is a container with galaxies in it, and the container is growing. Run the film backwards on one clock for the whole box, and everything starts in a single point.",
       patch: "None needed. Yet.",
-      side: "The film now has a first frame. Someone will ask what came before it.",
+      side: "The film now has a first frame. Someone will ask what came before it. Note the one clock for the whole box. It comes back in the known issues.",
       bar: [100, 0, 0], seen: 100, sticker: null, office: ["rewind", "The Big Rewind"]},
     {tag: "v1.1", year: "1933 and 1970", title: "Hotfix: galaxies are too fast",
       report: "Fritz Zwicky clocks the galaxies of the Coma cluster. Vera Rubin and Kent Ford clock the outer parts of the Andromeda galaxy. Both are too fast for the gravity of everything that shines.",
@@ -24,7 +24,7 @@
       side: "It has never shown up in a detector.",
       bar: [16, 84, 0], seen: 16, sticker: "matter", office: ["pull", "Missing matter"]},
     {tag: "v1.2", year: "1981", title: "Hotfix: the sky is too even",
-      report: "The microwave sky has almost exactly the same temperature in every direction. In the film of the box, opposite sides of the sky never had time to trade heat.",
+      report: "The microwave sky has almost exactly the same temperature in every direction. Yet light from one side has only just reached us. It has not had time to reach the other side, and nothing travels faster than light. So in the film of the box, the two sides never had time to trade heat.",
       logic: "They must have been neighbours once.",
       patch: "Added <b>inflation</b>: in the first fraction of a second, space blew up by a factor of 10²⁶.",
       side: "What drove it, and what switched it off, is unknown.",
@@ -67,11 +67,11 @@
   }
   function bar() {
     const r = RELEASES[at], [atoms, matter, energy] = r.bar;
-    const part = (cls, share, label) => `<span class="${cls}${share ? "" : " zero"}" style="flex-basis:${share}%"${share ? "" : ' aria-hidden="true"'}><b>${share}%</b><i>${label}</i></span>`;
+    const part = (cls, share, label) => `<span class="${cls}${share ? "" : " zero"}${share && share < 8 ? " slim" : ""}" style="flex-basis:${share}%"${share ? "" : ' aria-hidden="true"'}><b>${share}%</b><i>${label}</i></span>`;
     return `<p class="kp-count"><strong>${r.seen}%</strong> of the contents has been seen by anyone</p>
       <div class="kp-bar" role="img" aria-label="${atoms}% atoms${matter ? `, ${matter}% dark matter` : ""}${energy ? `, ${energy}% dark energy` : ""}">
         ${part("atoms", atoms, "atoms")}${part("matter", matter, "dark matter")}${part("energy", energy, "dark energy")}</div>
-      <p class="kp-key">${at < 3 ? "The bar shows all the matter in the box." : "The bar shows everything in the box, matter and energy."}${at === 2 ? " Inflation adds no slice. It adds a chapter before the first frame." : ""}</p>`;
+      <p class="kp-key">${at < 3 ? "The bar shows all the matter in the box." : at === 3 ? "The bar now counts energy as well as matter. The atoms did not shrink. Their solid slice looks smaller because the bar got a new, bigger one." : "The bar shows everything in the box, matter and energy. The solid slice is the atoms."}${at === 2 ? " Inflation adds no slice. It adds a chapter before the first frame." : ""}</p>`;
   }
   function note() {
     const r = RELEASES[at];
@@ -82,7 +82,13 @@
       <dl><dt>Works</dt><dd>The patched box fits the microwave sky and the galaxy maps in fine detail, and the patches have passed tests they were never designed for.</dd>
       <dt>Open</dt><dd>About 95% of the contents has never been seen directly.</dd>
       <dt>Was it silly?</dt><dd>No. If you live in a box, every patch was the careful move. We gave the astronomers on our screens the same sky, and they reach for the same patches. <a href="#gravity">Watch them weigh the atoms →</a></dd>
-      <dt>OPH’s bet</dt><dd>The box is the bug. Space is what observers reconstruct from the notes they share, and a reconstruction owes nobody a container. If that is right, the patches are bookkeeping for something the box left out. Nobody has shown that yet: the universes on this site still get all three patches typed in, and the plan is to take them out one at a time.</dd></dl>`;
+      <dt>OPH’s bet</dt><dd>The box is the bug. In OPH, space is a picture that observers draw from the notes they share. The film of the universe is that picture run backwards. Nothing makes it the past of a container with one clock. If that is right, each patch stands in for something the box leaves out.</dd></dl>
+      <ul class="kp-bets">
+        <li><b>Instead of dark matter</b><span>Gravity from shared notes. A list of what shines leaves out the notes that neighbouring regions share. OPH proves, under stated conditions, that those pull like matter. With one fitted number its forecasts for other galaxies typically land within a factor of 1.4 of the measured pull, about as close as other simple formulas get. Several dwarf galaxies come out about twice too fast.</span></li>
+        <li><b>Instead of dark energy</b><span>The size of the screen. A screen with a fixed number of triangles gives every observer a horizon. In Einstein’s equations a horizon of that size is a constant push. With OPH’s own triangle size the amount lands 1.7% below the Planck satellite’s fit. That is close enough for the microwave sky and too low for the newest galaxy map. <a href="#level-202">How close is that? →</a></span></li>
+        <li><b>Instead of inflation</b><span>No burst needed for the two sides of the sky to agree. On a screen, today’s sky traces back to repairs of the whole screen, made before any astronomer existed. The ripples in the sky are the hard part. OPH has a first guess at their pattern and nothing yet that produces it.</span></li>
+      </ul>
+      <p class="kp-status">None of the three has been shown on a screen. Our astronomers still get the box (Einstein’s expanding space) and all three patches typed in. The plan is to take them out one at a time.</p>`;
   }
   function draw() {
     host.querySelector("[data-box]").innerHTML = box();
@@ -93,7 +99,7 @@
     next.textContent = at === RELEASES.length - 1 ? "Start again" : at === RELEASES.length - 2 ? "Read the known issues →" : "Install the next patch →";
   }
   host.innerHTML = `<h2 class="kid-h">Patch notes for a universe in a box</h2>
-    <p class="kid-lead">Astronomers picture space as a box with things in it. That works so well that nobody thinks of it as an assumption. Each time the sky disagreed with the box, the box got a patch. Install them one by one and watch how much of the universe is left that anyone has seen.</p>
+    <p class="kid-lead">Astronomers picture space as a box: a container that is simply there, with galaxies inside and one clock for all of it. The box has no walls. It works so well that nobody thinks of it as an assumption. Each time the sky disagreed with the box, the box got a patch. Install them one by one and watch how much of the universe is left that anyone has seen.</p>
     <div class="kp-stage">
       <figure class="kp-box" data-box></figure>
       <div class="kp-side"><div data-bar></div>

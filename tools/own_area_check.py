@@ -33,3 +33,10 @@ print(f"(b) Om h^2 frozen at 0.1430:    H0 {100*hb:.2f}  Om {omb:.4f}  age {age(
 hc = brentq(lambda h: h*h - 0.09633 / h - OR_H2 - olh2, 0.5, 0.9); omc = 0.09633 / hc**3
 print(f"(c) Om h^3 frozen at 0.09633:   H0 {100*hc:.2f}  Om {omc:.4f}  Om h^2 {omc*hc*hc:.5f}  age {age(hc, omc):.3f}  -> {(age(hc, omc)-13.797)/0.023:+.2f} on age, {(100*hc-67.36)/0.54:+.2f} on H0, {(omc-0.3153)/0.0073:+.2f} on Om, {(omc*hc*hc-0.1430)/0.0011:+.2f} on Om h^2")
 print("level offset of the own area against the measured Lambda:", round(math.log(olh2 / (h0**2 * (1 - om0 - OR_H2 / h0**2))) / math.log(4), 4), "levels; chance of landing this close to a whole level:", round(2 * abs(math.log(olh2 / (h0**2 * (1 - om0 - OR_H2 / h0**2))) / math.log(4)), 3))
+# (d) with galaxy distances added. DESI DR2 + CMB in flat LambdaCDM (arXiv:2503.14738, Eq. 21 and Table 5):
+#     Om = 0.3027 +- 0.0036, H0 = 68.17 +- 0.28 km/s/Mpc, correlation -0.975.
+omd, sd_om, hd, sd_h, rho = 0.3027, 0.0036, 0.6817, 0.0028, -0.975
+old_h2 = hd**2 * (1 - omd - OR_H2 / hd**2)
+ga, gb = -hd**2 * sd_om, 2 * hd * (1 - omd) * sd_h   # error propagation for (1 - Om) h^2
+sd = math.sqrt(ga**2 + gb**2 + 2 * rho * ga * gb)
+print(f"(d) DESI DR2 + CMB joint fit:   Omega_L h^2 {old_h2:.5f} +- {sd:.5f}  -> OPH's own area sits {(olh2 - old_h2)/sd:+.2f} error bars away")

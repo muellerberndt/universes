@@ -397,13 +397,13 @@
         ${world("screen", "An OPH screen", "this site", true, [
           ["Made of", "triangles on a sphere, each with a notebook"],
           ["The rule", "copy what is new from the last page of your three neighbours. A gold flash is a home writing a page. The greener a home, the more homes it has heard from"],
-          ["Who keeps time", "every observer has a clock of its own. The numbers on the triangles count pages"],
+          ["Who keeps time", "every observer has a clock of its own. The computer picks one home at a time, so homes can be on different pages. The number on a triangle says how many pages it has written"],
           ["The world is", "what the observers inside can record and agree on"]])}
       </div>
       <p class="kw-swipe">Swipe sideways for the other two worlds.</p>
-      <div class="kd-jumps kw-buttons"><button type="button" data-kw="play" aria-pressed="${!still}">${still ? "Play" : "Pause"}</button><button type="button" data-kw="again">Serve the homes in a new order</button></div>
+      <div class="kd-jumps kw-buttons"><button type="button" data-kw="play" aria-pressed="${!still}">${still ? "Play" : "Pause"}</button><button type="button" data-kw="again">Pick the homes in a new order</button></div>
       <p class="kf-p">In the third world the computer picks the next home at random. Run it twice and every notebook still comes out the same, page for page, so nobody inside can tell which order was used. Wolfram looks for the same property in his networks and calls it ${tip("invariance", "causal invariance")}.</p>
-      <p class="kf-p">All three worlds share one nuisance. For most rules of this kind there is no shortcut: to find out what happens you have to run every step. That is ${tip("irreducible", "computational irreducibility")}, and it is the reason this site builds baby universes. <a href="#related">Who else works on ideas like these? →</a></p>`;
+      <p class="kf-p">All three worlds share one nuisance. For most rules of this kind there is no shortcut: to find out what happens you have to run every step. That is ${tip("irreducible", "computational irreducibility")}. The Level 202 screen has far too many steps to run. So we run small screens step by step, follow one patch of the big one, and use a shortcut only where we have one, such as the doubling rule for size. <a href="#related">Who else works on ideas like these? →</a></p>`;
     let playing = !still;
     const live = key => host.querySelector(`[data-live="${key}"]`), stage = key => host.querySelector(`[data-world="${key}"]`);
     const worlds = {life: lifeWorld(stage("life"), live("life")), rewrite: rewriteWorld(stage("rewrite"), live("rewrite")), screen: screenWorld(stage("screen"), live("screen"))};
@@ -543,7 +543,7 @@
       boards.forEach(b => { b.label.textContent = `· ${whole(b.topples)} topples`; });
       const busy = boards.some(unstable), same = boards[0].h.every((v, i) => v === boards[1].h[i]);
       const text = busy ? "Toppling…" : boards[0].topples === 0 && boards[0].h.every(v => v === 0) ? "Two empty boards. Pour some sand."
-        : same ? `Both boards have come to rest with <b>the same pile in all ${N * N} squares</b>. Each square toppled equally often on both: ${whole(boards[0].topples)} topples on board A, ${whole(boards[1].topples)} on board B.`
+        : same ? `Both boards have come to rest with <b>the same pile in all ${N * N} squares</b>. Each square toppled equally often on both: ${whole(boards[0].topples)} topples on board A, ${whole(boards[1].topples)} on board B. The sharing rule needs the same property: the computer may pick the homes in any order, and nobody inside can tell.`
           : "The boards have come to rest with different piles.";
       if (text !== said) { said = text; out.innerHTML = text; out.classList.toggle("hit", !busy && same && boards[0].topples > 0); }
     }
@@ -597,7 +597,7 @@
       s += F.seg(L, ya, w - R, ya, {stroke: GREY}) + F.txt(L + (w - L - R) / 2, h - 4, "bits, each step a factor of ten", {anchor: "middle", size: 11});
       const last = sel === things.length - 1;
       out.innerHTML = `Fill ${things[sel][2]} with the smallest cubes physics allows, one bit in each, and you count 10${sup(Math.round(cubes))} bits. The true limit is set by the surface: about <b>10${sup(Math.round(bits))} bits</b>. Try to pack in more and the ball collapses into a black hole.` +
-        (last ? ` The Level 202 screen has ${F.sciText(20 * 4 ** 202, 2)} triangles. The two numbers are close because the screen has the area of that horizon.` : "");
+        (last ? ` The cosmic horizon is the edge beyond which no news can ever reach us. The Level 202 screen has ${F.sciText(20 * 4 ** 202, 2)} triangles. The two numbers are close because the screen has the area of that horizon.` : "");
       return F.frame(w, h, s, `Two bars on a scale of powers of ten. Counting every smallest cube inside ${things[sel][2]} gives 10 to the ${Math.round(cubes)} bits. Its surface allows 10 to the ${Math.round(bits)}.`);
     });
     host.addEventListener("click", e => {
@@ -670,7 +670,7 @@
     "causal-sets": {
       title: "Causal sets", tag: "a universe made of before and after",
       icon: icon('<circle cx="13" cy="21" r="2"/><circle cx="6" cy="13" r="2"/><circle cx="20" cy="13" r="2"/><circle cx="13" cy="5" r="2"/><path d="M11.700 19.500 7.300 14.500M14.300 19.500l4.400-5M7.300 11.500l4.400-5M18.700 11.500l-4.400-5"/>'),
-      what: "Take spacetime apart until two things are left: events, and which event came before which. Rafael Sorkin and his colleagues proposed in 1987 that this is all there is. Their motto: order plus number equals geometry.",
+      what: "Take spacetime apart until two things are left: events, and which event came before which. Rafael Sorkin and his colleagues proposed in 1987 that this is all there is. Their motto: order plus number equals geometry. Know which event came before which, count the events, and you get sizes and durations.",
       meets: "OPH observers also begin with an order: which notes could have reached whom. The Sharing notes page shows homes agreeing on one.",
       differs: "A causal set contains no observers, and it counts time in links. In OPH every observer brings a clock, because an order alone does not say how long anything took."},
     "bit-strings": {
@@ -678,7 +678,7 @@
       icon: icon('<rect x="3" y="8" width="5.500" height="10" rx="2.700"/><path d="M13 8v10"/><rect x="17.500" y="8" width="5.500" height="10" rx="2.700"/>'),
       what: "Start with strings of 0s and 1s and one move: compare two strings bit by bit. Counting how many strings such comparisons can keep apart gives the numbers 3, 7 and 127. Their sum is 137, and the strength of the electric force is 1/137.036. Pierre Noyes at Stanford and a small group built a research programme on this.",
       meets: "Both start from the same place: a physical fact is a comparison of records. The question OPH takes from it: which differences can a later experiment still use?",
-      differs: "On this site 1/α is part of the kit. Whether the 137 of the bit strings is a clue or a coincidence is debated."},
+      differs: "On this site the strength of the electric force, written 1/α, is part of the kit. Whether the 137 of the bit strings is a clue or a coincidence is debated."},
     "quantum-memory": {
       title: "Quantum experiments with a memory", tag: "what happens when you ask three times",
       icon: icon('<circle cx="5" cy="15" r="2.500"/><circle cx="13" cy="15" r="2.500"/><circle cx="21" cy="15" r="2.500"/><path d="M7.500 15h3M15.500 15h3M5 11.500c2-6 14-6 16 0"/>'),
@@ -695,30 +695,30 @@
       title: "Wolfram’s rewriting networks", tag: "space as a web that rewrites itself",
       icon: icon('<circle cx="6" cy="20" r="1.800"/><circle cx="13" cy="5" r="1.800"/><circle cx="20" cy="20" r="1.800"/><circle cx="13" cy="14" r="1.800"/><path d="M6.800 18.300 12.200 6.700M13.800 6.700l5.400 11.600M7.800 20h10.400M13 6.800v5.400M11.500 15 7.500 19M14.500 15l4 4"/>'),
       what: `Stephen Wolfram, Jonathan Gorard and Max Piskunov launched the Wolfram Physics Project in 2020. Space is a network of points, a ${tip("hypergraph", "hypergraph")}. One rule finds a small pattern in it and swaps that for another, over and over. There is no master clock. What counts is the web of causes: which swap needed which.`,
-      meets: "Neither has a master clock. Wolfram looks for rules whose swaps can be done in any order and still give one web of causes. He calls that causal invariance, and the sharing rule of this site has it. Both also say that the laws of physics depend on what kind of observer is asking.",
+      meets: "Neither has a master clock. Wolfram looks for rules whose swaps can be done in any order and still give one web of causes. He calls that causal invariance, and the sharing rule of this site has it. Both also start from the observer. Wolfram argues that we find the laws we do because of the kind of observers we are: limited in how much we can compute, and sure that we stay the same from one moment to the next. In OPH a law is a statement about what observers can record and agree on.",
       differs: "Wolfram’s network is space itself and keeps growing. An OPH screen is a surface whose notes come to rest, and three-dimensional space is a picture that its observers work out."},
     sandpiles: {
       title: "Sandpiles", tag: "when the order does not matter",
       icon: icon('<path d="M3 22h20"/><circle cx="8" cy="19" r="2"/><circle cx="13" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="10.500" cy="15" r="2"/><circle cx="15.500" cy="15" r="2"/><circle cx="13" cy="11" r="2"/>'),
       what: `Drop sand on a board. A square with four grains topples and hands one to each neighbour, which can set off an avalanche. Per Bak, Chao Tang and Kurt Wiesenfeld studied this in 1987. Deepak Dhar proved in 1990 that the final pile is the same whatever order the topples happen in. Mathematicians call such systems ${tip("abelian", "abelian")} networks.`,
-      meets: "A computer has to serve the homes of a screen in some order, and no observer may ever find out which. Abelian networks say when that is guaranteed and when the work is sure to stop.",
+      meets: "A computer has to work through the homes of a screen in some order, and no observer may ever find out which. Abelian networks say when that is guaranteed and when the work is sure to stop.",
       differs: "Sand keeps no notebook. For a screen the same final pile is too little: every note taken on the way has to come out the same as well."},
     settling: {
       title: "Networks that settle", tag: "Hopfield networks and the free energy principle",
       icon: icon('<path d="M3 6c4 0 4 13 10 13S19 6 23 6"/><circle cx="13" cy="15.500" r="2.300" fill="currentColor" stroke="none"/>'),
       what: "A Hopfield network stores memories as valleys in a landscape. Show it a damaged picture and it rolls downhill into the nearest valley: the picture is repaired. John Hopfield shared the 2024 Nobel Prize in Physics for it. Karl Friston’s free energy principle says something similar about living things: they keep predicting what they will sense and correct their mistakes.",
-      meets: "Repair on a screen is a settling process: neighbours adjust until they agree. An OPH observer is a region with a boundary through which all its news arrives, much like the “blanket” around a living thing in Friston’s theory.",
+      meets: "Repair on a screen is a settling process: neighbours trade notes until nothing is missing. An OPH observer, whether one home or a group of homes, gets all its news through its edge. Friston says the same of a living thing and calls that edge its “blanket”.",
       differs: "Knowing the valley floor does not tell you which path the ball took. OPH needs the path too: the exact rule for each repair."},
     holography: {
       title: "Holography", tag: "a world written on a surface",
       icon: icon('<circle cx="13" cy="13" r="9.500"/><path d="M3.500 13h19M13 3.500c-5.500 3-5.500 16 0 19M13 3.500c5.500 3 5.500 16 0 19"/>'),
       what: `A black hole can hold only as much information as fits on its surface. Gerard ’t Hooft and Leonard Susskind proposed in the 1990s that this is true of every region: all that happens inside can be written on its boundary. In 1997 Juan Maldacena found an exact example, known as AdS/CFT. It became one of the most cited results in physics.`,
-      meets: "OPH takes the idea literally. The universe is written on a spherical screen, and the three-dimensional world is the observers’ reading of it. In Maldacena’s example the inside turned out to be protected like a message in an error-correcting code, which is close to what repair does.",
+      meets: "OPH takes the idea literally. The universe is written on a spherical screen, and the three-dimensional world is the observers’ reading of it. In Maldacena’s example the inside turned out to be protected like a message in an error-correcting code, the trick that lets a scratched QR code still scan. That is close to what repair does.",
       differs: `Maldacena’s universe is shaped like a tin can with the screen on its wall. Our universe expands, and every observer has a ${tip("horizon", "horizon")} around it. Holography for such a universe is an open problem. OPH puts the screen at that horizon.`},
     "heat-gravity": {
       title: "Gravity from heat", tag: "Einstein’s equations as a summary",
       icon: icon('<path d="M13 3c3 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.500 2.500-5 .5 2 1.500 3 2.500 3 0-3-1-5 1-9z"/>'),
-      what: `Ted Jacobson showed in 1995 that Einstein’s equations of gravity follow from two older ideas: every horizon has an ${tip("entropy", "entropy")} in proportion to its area, and heat flows the way thermodynamics says. Gravity then resembles the pressure of a gas: a summary of something smaller.`,
+      what: `Ted Jacobson showed in 1995 that Einstein’s equations of gravity follow from two older ideas: every horizon has an ${tip("entropy", "entropy")}, a count of what it hides, in proportion to its area, and heat flows the way the laws of heat say. Gravity then resembles the pressure of a gas: a summary of something smaller.`,
       meets: "This is OPH’s route to gravity. If the entropy on a screen behaves as Jacobson requires, its observers measure Einstein’s gravity.",
       differs: "In the sketch on this site Einstein’s equations are part of the kit. Getting them out of the repair rule is the open job."},
     "fermion-systems": {
@@ -744,27 +744,27 @@
       icon: icon('<path d="M9 9.500a4 4 0 117 2.600c-1.500 1.200-3 2-3 4"/><circle cx="13" cy="20.500" r=".900" fill="currentColor"/>'),
       what: "Is the universe made of information? Konrad Zuse, Edward Fredkin and John Wheeler thought so. Wheeler’s motto was “it from bit”: every thing owes its existence to answers to yes-or-no questions.",
       meets: "A screen holds a finite number of notes, and everything its observers call real is read from them.",
-      differs: "Digital physics often pictures the universe as the memory of a giant computer. OPH’s motto runs the other way: the state is not the universe. The universe is what observers inside can record and agree on."}
+      differs: "Digital physics often pictures the universe as the memory of a giant computer. OPH’s motto runs the other way. What sits in the computer’s memory is only the paper. The universe is what observers inside can record and agree on."}
   };
   const GROUPS = [
     {id: "record", n: "1", step: "Record", short: "A home writes down a reading.", title: "What is a fact, and what came first?",
       lead: "OPH starts from records: who noted what, and in which order the notes could have met. These fields start in the same place.",
-      demo: ["order", "Try it: a universe made of before and after", "Sixty events. Time runs upwards, and a signal can climb no flatter than the diagonal. A causal set forgets where the events sit and keeps only which could have reached which. Point at an event."],
+      demo: ["order", "Try it: a universe made of before and after", "Sixty events. Time runs upwards. Nothing travels faster than light, and in this picture that means a signal’s path is never flatter than a diagonal. A thin line joins two events when one could have signalled the other with no event in between. A causal set forgets where the events sit and keeps only those lines. Point at an event."],
       cards: ["causal-sets", "bit-strings", "quantum-memory"]},
-    {id: "repair", n: "2", step: "Repair", short: "Neighbours settle what differs.", title: "One small rule, used everywhere",
-      lead: "On a screen, neighbours compare notes and settle what differs. Small local rules that build large, orderly worlds have a long history.",
+    {id: "repair", n: "2", step: "Repair", short: "Neighbours copy what they were missing.", title: "One small rule, used everywhere",
+      lead: "On a screen, neighbours compare notes and copy what they were missing. Small local rules that build large, orderly worlds have a long history.",
       demo: ["sand", "Try it: does the order matter?", "Both boards get the same grains. A square with four grains topples and hands one to each of its four neighbours. Grains that leave the board are gone. Board A topples row by row. Board B picks at random."],
       cards: ["automata", "wolfram", "sandpiles", "settling"]},
     {id: "reconstruct", n: "3", step: "Reconstruct", short: "Observers work out a world.", title: "From a surface to a world with gravity",
       lead: "The notes sit on a two-dimensional screen. The astronomers describe a three-dimensional universe with gravity. These fields study that step.",
-      demo: ["surface", "Try it: how much fits inside?", `You might expect the room for information to grow with the volume of a ball. Black holes say otherwise: the limit grows with the surface, at about one bit for every three squares a ${tip("planck", "Planck length")} wide.`],
+      demo: ["surface", "Try it: how much fits inside?", `You might expect the room for information to grow with the volume of a ball. Black holes say otherwise: the limit grows with the surface, at about one bit for every three squares a ${tip("planck", "Planck length")} wide. Sharp readers will do the sum: a home on our screens covers 1.6 such squares, so it gets about half a bit, and no notebook fits into half a bit. In our sketch storage is free and a home keeps as many pages as we like. Whether a real screen can afford such notebooks is something the sketch has not shown.`],
       cards: ["holography", "heat-gravity", "fermion-systems"]},
     {id: "compute", n: "", step: "On a computer", short: "Someone has to run it.", title: "Running a universe on a machine",
       lead: "This site computes small universes and follows the trend to a large one. Others have done that for decades, and some have asked how hard it can get.",
-      demo: ["shortcut", "Try it: can you skip ahead?", "Each row of squares is computed from the row above by one tiny rule. For some rules you can jump straight to any row. For others you have to do all the work."],
+      demo: ["shortcut", "Try it: can you skip ahead?", "Each row of squares is computed from the row above by one tiny rule. Rules 250 and 90 let you jump straight to any row. For Rules 30 and 110 nobody knows a way, and you have to do all the work."],
       cards: ["lattice", "complexity", "it-from-bit"]}
   ];
-  const linkList = (label, list) => list && list.length ? `<p><span>${label}</span>${list.map(([text, url, kind]) => `<a href="${url}" target="_blank" rel="noopener">${text}${kind ? ` <small>${kind}</small>` : ""} ↗</a>`).join("")}</p>` : "";
+  const linkList = (label, list) => list && list.length ? `<p><span>${label}</span>${list.map(([text, url, kind]) => `<a href="${url}" target="_blank" rel="noopener">${text}${kind ? ` <small>(${kind})</small>` : ""} ↗</a>`).join("")}</p>` : "";
   function related() {
     const host = $("kid-related");
     if (!host) return;
@@ -802,8 +802,8 @@
     place("kid-alpha", "afterend", note("Who else studies this?", "The number 137 has puzzled physicists for a century. One small school gets it by counting strings of 0s and 1s.", "bit-strings", "Bit-string physics"));
     const firstDive = $("particles") && $("particles").querySelector(":scope > details.dive");
     if (firstDive) firstDive.insertAdjacentHTML("beforebegin", note("Who else studies this?", "How do you compute a proton from its quarks? On a grid, with a supercomputer.", "lattice", "Lattice QCD"));
-    foot("gravity", note("Where could gravity come from?", "In this sketch Einstein’s gravity is handed over. Ted Jacobson showed in 1995 how it could follow from heat and horizons.", "heat-gravity", "Gravity from heat"));
-    foot("laboratory", note("Who else studies this?", "A computer serves the homes in some order, and no notebook may show which. Sandpiles are the classic case.", "sandpiles", "Try the sandpile"));
+    foot("gravity", note("Where could gravity come from?", "In this sketch Einstein’s gravity is handed over. Ted Jacobson showed in 1995 how it could follow from heat and horizons. A horizon is an edge that no signal from beyond can cross to reach you.", "heat-gravity", "Gravity from heat"));
+    foot("laboratory", note("Who else studies this?", "A computer works through the homes in some order, and no notebook may show which. Sandpiles are the classic case.", "sandpiles", "Try the sandpile"));
   }
 
   function start() {

@@ -287,3 +287,23 @@
 /* ---------- Press office: room between the paragraphs ---------- */
 .rw-dispatch p{margin:.75rem 0}
 .rw-dispatch blockquote{margin:.8rem 0}
+
+/* ---------- Quick words: one-line definitions at the top of Quantum clicks ---------- */
+.kq-quick{margin:14px 0 24px;padding:12px 18px 11px}
+.kq-quick summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:start;cursor:pointer;list-style:none;font:680 1rem/1.3 var(--sans);color:var(--ink)}
+.kq-quick summary::-webkit-details-marker{display:none}
+.kq-quick summary b,.kq-quick summary span{grid-column:1}
+.kq-quick summary::after{content:"+";grid-column:2;grid-row:1/span 2;font:400 1.3rem/1 var(--sans);color:var(--sea)}
+.kq-quick[open] summary::after{content:"\2212"}
+.kq-quick summary span{font:400 .86rem/1.4 var(--sans);color:var(--muted)}
+.kq-quick[open] summary{margin-bottom:8px}
+.kq-quick[open] summary span{display:none}
+.kq-quick summary:focus-visible{outline:3px solid #d38846;outline-offset:3px;border-radius:6px}
+.kq-quick dl{columns:2;column-gap:30px;margin:0}
+.kq-quick dl div{break-inside:avoid;margin:0 0 5px;font-size:.9rem;line-height:1.45;color:#3e586a}
+.kq-quick dt{display:inline;font-weight:680;color:var(--ink)}
+.kq-quick dt::after{content:": "}
+.kq-quick dd{display:inline;margin:0}
+.kq-quick p{margin:8px 0 0;font-size:.88rem}
+.ksl-quick{margin:10px 0 0}
+@media(max-width:720px){.kq-quick dl{columns:1}}

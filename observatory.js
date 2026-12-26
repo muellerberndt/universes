@@ -201,7 +201,7 @@
         {label:"Size",hint:"how far its astronomer can see",cell:sizeCell},
         {label:"Sky temperature",short:"Sky",hint:"of the glow that fills its sky",cell:skyCell}],
       gap:"Each level up doubles the age and the size, and cools the sky. 194 doublings separate Level 8 from Level 202.",
-      note:`The highlighted row is the baby universe that the close-ups on the other tabs show. Pick another row to switch. A tick is one step of an astronomer’s clock, ${Kid.sci(Kid.TICK,3)} seconds. K stands for kelvin, degrees above absolute zero. The Level 202 values match ours because we chose the size of a triangle and the early sky from our own measurements. So this row shows that the Level 202 astronomer measures those values back correctly. It is no forecast. <a href="#kit">See what we handed the astronomers.</a>`});
+      note:`The highlighted row is the baby universe that the close-ups on the other tabs show. Pick another row to switch. A tick is one step of an astronomer’s clock, ${Kid.sci(Kid.TICK,3)} seconds. K stands for kelvin, degrees above absolute zero. The Level 202 values match ours because we chose the size of a triangle and the early sky from our own measurements. So this row shows that the Level 202 astronomer measures those values back correctly. It is no forecast. <a href="#kit">See what we handed the astronomers.</a> How can anyone see 46.1 billion light-years in a universe 13.8 billion years old? Space kept stretching while the light was on its way.`});
     Kid.board(get("age-comparison"),{
       columns:[
         {label:"Age",hint:"from two timed waits and Einstein’s growth curve",cell:ageCell},

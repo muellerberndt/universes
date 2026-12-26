@@ -6,9 +6,9 @@
   const input = panel.querySelector("#face-input");
   const letters = ["A", "B", "C"];
   const explanations = {
-    bypass: "Their doors match every time. Each local notebook still looks perfectly fair.",
+    bypass: "Their doors match every time: the two triangles copy each other. Each notebook alone still looks perfectly fair.",
     merged: "Their doors match five times in nine. Grouping the two winding patterns leaves some of their old agreement.",
-    full: "Their doors match one time in three. Even after the two phase readings are shared, each of the nine possible door pairs has equal odds."
+    full: "Their doors match one time in three, which is plain luck. Even after both readings are shared, all nine door pairs are equally likely. This needs the ideal door detector."
   };
   function showPairs() {
     const body = panel.querySelector("#face-pairs tbody");

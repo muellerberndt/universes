@@ -15,7 +15,7 @@
     <figure><figcaption>Far from any planet</figcaption><div id="no-tide"></div></figure>
     <figure><figcaption>Near Earth</figcaption><div id="yes-tide"></div></figure>
     <div><label for="fall-time">Time since release</label><input type="range" min="0" max="100" value="95" id="fall-time">
-    <p>Slide to let both rings fall. The stretch is exaggerated so you can see it.</p></div></div>`;
+    <p>Slide to let both rings fall. The dashed outline is the ring at release. The stretch is exaggerated so you can see it.</p></div></div>`;
   function beads(t,curved) {
     const s=curved ? .23*t*t : 0;
     const rx=73*(1+2*s),ry=42*(1-s);

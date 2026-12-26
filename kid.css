@@ -379,3 +379,14 @@
   #grow-read{grid-column:1/-1;min-width:0;text-align:left}
   #expanding-maps .snapshots{flex-wrap:wrap}
 }
+
+/* Patch notes: what OPH puts in the place of each patch */
+.kp-bets{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kp-bets li{border:1px solid var(--line);border-top:3px solid #c89b58;border-radius:10px;background:#fffdf8;padding:10px 12px 12px;font:.9rem/1.5 var(--sans);color:var(--ink)}
+.kp-bets b{display:block;margin-bottom:4px;font:700 .72rem/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8a6a36}
+.kp-status{margin:12px 0 0;font:.92rem/1.5 var(--sans);color:var(--muted);max-width:76ch}
+@media (max-width:760px){.kp-bets{grid-template-columns:1fr}}
+.kp-bar .slim i{display:none}
+.kp-bar .slim{padding:0;align-items:center}
+.kp-bar .slim b{font-size:.68rem;letter-spacing:-.02em}
+.welcome-copy .lead + .lead{margin-top:.75em}
