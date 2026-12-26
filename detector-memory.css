@@ -1,0 +1,55 @@
+#memory-lab { color: #223c40; }
+#memory-diagram {
+  display: block;
+  position: static;
+  inset: auto;
+  cursor: default;
+  touch-action: pan-y;
+  min-width: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 340px;
+  border-radius: 14px;
+  background: #15343c;
+}
+#memory-lab [data-memory-start], #memory-follow, #memory-level {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .48rem .85rem;
+  border: 1px solid #73908e;
+  border-radius: 8px;
+  background: #fff;
+  color: #24494a;
+  font: inherit;
+  font-weight: 625;
+  cursor: pointer;
+}
+#memory-lab [data-memory-start][aria-pressed="true"] { border-color: #155c59; background: #e1f4ed; color: #134e4c; }
+#memory-follow { border-color: #154f50; background: #155857; color: #fff; }
+#memory-lab [data-memory-start]:focus-visible, #memory-follow:focus-visible, #memory-level:focus-visible {
+  outline: 3px solid #a7510e;
+  outline-offset: 3px;
+}
+#memory-reading { color: #27494b; line-height: 1.5; min-height: 2.8em; }
+#memory-level-counts { line-height: 1.55; color: #294a4d; font-variant-numeric: tabular-nums; }
+#memory-bars { display: grid; gap: .6rem; max-width: 46rem; }
+#memory-bars .memory-seed-row { display: grid; grid-template-columns: 4.8rem minmax(2rem, 1fr) auto; gap: .8rem; align-items: center; }
+.memory-seed-name, .memory-seed-value { color: #28474a; font-size: .92rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.memory-seed-name { font-weight: 625; }
+.memory-bar-track { display: block; overflow: hidden; height: .65rem; border-radius: 999px; background: #d9e6e2; }
+.memory-bar-track > span { display: block; height: 100%; border-radius: inherit; background: #277768; }
+.memory-seed-row:nth-child(2) .memory-bar-track > span { background: #846539; }
+@media (max-width: 480px) {
+  #memory-diagram { border-radius: 10px; }
+  #memory-bars .memory-seed-row { grid-template-columns: auto minmax(1.2rem, 1fr) auto; gap: .45rem; }
+  .memory-seed-name, .memory-seed-value { font-size: .84rem; }
+}
+@media print {
+  #memory-lab [data-memory-start], #memory-follow { display: none; }
+  #memory-diagram, #memory-bars { break-inside: avoid; }
+}
+.memory-workbench { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: 1.2rem; align-items: center; margin: 1rem 0 1.6rem; }
+.memory-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 .5rem; }
+#memory-lab .face-compare h4 { margin: .2rem 0 .6rem; }
+#memory-lab .face-compare label { display: block; }

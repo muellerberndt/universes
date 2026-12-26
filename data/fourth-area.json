@@ -1,0 +1,3399 @@
+{
+  "archiveInputs": {
+    "native-ball.json": "d5ccfe081d5976b9e94adbd412b30cf0888fc785fb4510c0f40e1a52aba97458",
+    "records.json": "f813f3ba0d9a7b6aa9a6a2f2841a1204b3903578ca439d1270930a61faa4397e"
+  },
+  "levels": {
+    "4": {
+      "replay": {
+        "0": {
+          "home": "0",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L4/fourth-area/wing/1": 3,
+            "L4/fourth-area/wing/12": 4,
+            "L4/fourth-area/whole/training": 3,
+            "L4/fourth-area/fine/training": 3,
+            "L4/fourth-area/whole/forecast/0": 4,
+            "L4/fourth-area/fine/forecast/0": 4,
+            "L4/fourth-area/whole/forecast/3": 4,
+            "L4/fourth-area/fine/forecast/3": 4,
+            "L4/fourth-area/whole/nine": 8,
+            "L4/fourth-area/fine/nine": 8,
+            "L4/fourth-area/whole/timer-forecast/0": 8,
+            "L4/fourth-area/fine/timer-forecast/0": 8,
+            "L4/fourth-area/whole/timer-forecast/3": 8,
+            "L4/fourth-area/fine/timer-forecast/3": 8,
+            "L4/fourth-area/whole/held": 12,
+            "L4/fourth-area/fine/held": 12
+          },
+          "copySha256": "51a0d2b7440c3cc69fcf1c9e7fad0a9e5fede1183de4d43f2abb210e172c2b9e",
+          "reversePriorityAgrees": true,
+          "coneHomes": 396,
+          "editionCounts": [
+            0,
+            0,
+            3,
+            8,
+            8,
+            8,
+            8,
+            14,
+            14,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "3": {
+          "home": "3",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L4/fourth-area/wing/1": 2,
+            "L4/fourth-area/wing/12": 3,
+            "L4/fourth-area/whole/training": 2,
+            "L4/fourth-area/fine/training": 2,
+            "L4/fourth-area/whole/forecast/0": 5,
+            "L4/fourth-area/fine/forecast/0": 5,
+            "L4/fourth-area/whole/forecast/3": 3,
+            "L4/fourth-area/fine/forecast/3": 3,
+            "L4/fourth-area/whole/nine": 7,
+            "L4/fourth-area/fine/nine": 7,
+            "L4/fourth-area/whole/timer-forecast/0": 9,
+            "L4/fourth-area/fine/timer-forecast/0": 9,
+            "L4/fourth-area/whole/timer-forecast/3": 7,
+            "L4/fourth-area/fine/timer-forecast/3": 7,
+            "L4/fourth-area/whole/held": 11,
+            "L4/fourth-area/fine/held": 11
+          },
+          "copySha256": "51a0d2b7440c3cc69fcf1c9e7fad0a9e5fede1183de4d43f2abb210e172c2b9e",
+          "reversePriorityAgrees": true,
+          "coneHomes": 404,
+          "editionCounts": [
+            0,
+            3,
+            6,
+            6,
+            8,
+            8,
+            12,
+            12,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "modes": {
+        "whole": {
+          "referenceTicks": "26",
+          "clockAnchor": "L4/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "586246075/613121184",
+                "27396271309/25751089728"
+              ],
+              "approx": [
+                0.9561667257610202,
+                1.063887843131203
+              ],
+              "width": 0.10772111737018293
+            },
+            "01": {
+              "exact": [
+                "2395123675/2452484736",
+                "27970595059/25751089728"
+              ],
+              "approx": [
+                0.9766110426058937,
+                1.0861907342347015
+              ],
+              "width": 0.10957969162880779
+            },
+            "10": {
+              "exact": [
+                "2395123675/2452484736",
+                "27970595059/25751089728"
+              ],
+              "approx": [
+                0.9766110426058937,
+                1.0861907342347015
+              ],
+              "width": 0.10957969162880779
+            }
+          },
+          "forecast": {
+            "exact": [
+              "11450662933/12875544864",
+              "3914856871/3218886216"
+            ],
+            "approx": [
+              0.8893342420805843,
+              1.216214742708383
+            ],
+            "width": 0.3268805006277985
+          },
+          "held": {
+            "exact": [
+              "1222631525/1226242368",
+              "28544918809/25751089728"
+            ],
+            "approx": [
+              0.9970553594507673,
+              1.1084936253381998
+            ],
+            "width": 0.11143826588743266
+          },
+          "heldVolume": {
+            "exact": [
+              "6034460379865/6592278970368",
+              "21130517711/19619877888"
+            ],
+            "approx": [
+              0.9153830423423569,
+              1.0769953733465356
+            ],
+            "width": 0.16161233100417877
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-5643592943/25751089728",
+              "5643592943/25751089728"
+            ],
+            "approx": [
+              -0.21915938325761558,
+              0.21915938325761558
+            ],
+            "width": 0.43831876651523116
+          },
+          "control": {
+            "exact": [
+              "1222631525/1226242368",
+              "28544918809/25751089728"
+            ],
+            "approx": [
+              0.9970553594507673,
+              1.1084936253381998
+            ],
+            "width": 0.11143826588743266
+          },
+          "controlVolume": {
+            "exact": [
+              "6034460379865/6592278970368",
+              "21130517711/19619877888"
+            ],
+            "approx": [
+              0.9153830423423569,
+              1.0769953733465356
+            ],
+            "width": 0.16161233100417877
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "-5643592943/25751089728",
+              "5643592943/25751089728"
+            ],
+            "approx": [
+              -0.21915938325761558,
+              0.21915938325761558
+            ],
+            "width": 0.43831876651523116
+          },
+          "controlExcluded": false,
+          "controlCounterSha256": "d69d84ec0ecb0b36d5f29b9da52cf5846ee340710116478dc52903d07d472144",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "3348259909/9537440639999999999999999999999999999999982832606848",
+            "forecast": {
+              "exact": [
+                "229013258659999999999999999999999999999999497373116869/257510897279999999999999999999999999999999536480384896",
+                "313188549679999999999999999999999999999999526663628119/257510897279999999999999999999999999999999536480384896"
+              ],
+              "approx": [
+                0.8893342420805843,
+                1.216214742708383
+              ],
+              "width": 0.3268805006277985
+            },
+            "oneClock": [
+              "0",
+              "19"
+            ],
+            "controlExcluded": false
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "0",
+              "19"
+            ],
+            "observed": "12",
+            "controlAllowed": [
+              "0",
+              "19"
+            ],
+            "controlObserved": "12",
+            "controlExcluded": false
+          }
+        },
+        "fine": {
+          "referenceTicks": "1664",
+          "clockAnchor": "L4/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "52681524603593/52738231762944",
+                "105540887835289/105476463525888"
+              ],
+              "approx": [
+                0.9989247428771239,
+                1.0006107932257815
+              ],
+              "width": 0.001686050348657656
+            },
+            "01": {
+              "exact": [
+                "13255069225355/13184557940736",
+                "212438450990135/210952927051776"
+              ],
+              "approx": [
+                1.0053480203838419,
+                1.0070419688369359
+              ],
+              "width": 0.001693948453093965
+            },
+            "10": {
+              "exact": [
+                "13255069225355/13184557940736",
+                "212438450990135/210952927051776"
+              ],
+              "approx": [
+                1.0053480203838419,
+                1.0070419688369359
+              ],
+              "width": 0.001693948453093965
+            }
+          },
+          "forecast": {
+            "exact": [
+              "106540219770391/105476463525888",
+              "107075401782949/105476463525888"
+            ],
+            "approx": [
+              1.0100852475419022,
+              1.0151591947967478
+            ],
+            "width": 0.005073947254845586
+          },
+          "held": {
+            "exact": [
+              "53359029199247/52738231762944",
+              "53448781577423/52738231762944"
+            ],
+            "approx": [
+              1.01177129789056,
+              1.0134731444480902
+            ],
+            "width": 0.001701846557530274
+          },
+          "heldVolume": {
+            "exact": [
+              "3852172695248429/3857424951803904",
+              "4770615141949597/4765054352228352"
+            ],
+            "approx": [
+              0.9986384034372415,
+              1.0011669939753456
+            ],
+            "width": 0.0025285905381041206
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-13234940165/3906535686144",
+              "13234940165/3906535686144"
+            ],
+            "approx": [
+              -0.00338789690618793,
+              0.00338789690618793
+            ],
+            "width": 0.00677579381237586
+          },
+          "control": {
+            "exact": [
+              "108012267255799/105476463525888",
+              "108193335152275/105476463525888"
+            ],
+            "approx": [
+              1.0240414178210346,
+              1.0257580841788478
+            ],
+            "width": 0.0017166663578131716
+          },
+          "controlVolume": {
+            "exact": [
+              "321003294043985/321452079316992",
+              "81097612833347819/81005923987881984"
+            ],
+            "approx": [
+              0.9986038812567006,
+              1.0011318782744771
+            ],
+            "width": 0.0025279970177765434
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "52048081825/5859803529216",
+              "45919871719/2929901764608"
+            ],
+            "approx": [
+              0.008882223024286902,
+              0.01567283663694566
+            ],
+            "width": 0.006790613612658758
+          },
+          "controlExcluded": true,
+          "controlCounterSha256": "d7601b5f1eb5591417d3bbb5b70c2930994972fa680c723785c8067c8f4dff83",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "30041273259/1370714275839999999999999999999999999999997532714303488",
+            "forecast": {
+              "exact": [
+                "2130804395407819999999999999999999999999996118318568720323/2109529270517759999999999999999999999999996202847313068032",
+                "305929719379854285714285714285714285714285170217007908491/301361324359679999999999999999999999999999457549616152576"
+              ],
+              "approx": [
+                1.0100852475419022,
+                1.0151591947967478
+              ],
+              "width": 0.005073947254845586
+            },
+            "oneClock": [
+              "730",
+              "750"
+            ],
+            "controlExcluded": true
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "730",
+              "750"
+            ],
+            "observed": "740",
+            "controlAllowed": [
+              "707",
+              "727"
+            ],
+            "controlObserved": "754",
+            "controlExcluded": true
+          }
+        }
+      },
+      "trials": {
+        "turn-0": "00",
+        "turn-1": "01",
+        "turn-2": "01",
+        "turn-3": "10",
+        "turn-4": "11",
+        "turn-5": "11",
+        "turn-6": "10",
+        "turn-7": "11",
+        "turn-8": "11"
+      },
+      "archivedClockAnchors": {
+        "1": "L4/thermal/epoch/survey-2/companion-pilot/modular-hand",
+        "12": "L4/thermal/epoch/hand-reference/12/modular-hand"
+      },
+      "archivedEvidence": {
+        "0": {
+          "copySha256": "e18c26ab3748361caef1a68a6a382c580ca56b4eb49115f4bfb5889b08159116",
+          "firstSeen": {
+            "L4/regional-ball/shell/fine": 16,
+            "L4/regional-ball/shell/whole": 16,
+            "L4/regional-ball/wing/1": 16,
+            "L4/regional-ball/wing/12": 18
+          }
+        },
+        "3": {
+          "copySha256": "e18c26ab3748361caef1a68a6a382c580ca56b4eb49115f4bfb5889b08159116",
+          "firstSeen": {
+            "L4/regional-ball/shell/fine": 15,
+            "L4/regional-ball/shell/whole": 15,
+            "L4/regional-ball/wing/1": 15,
+            "L4/regional-ball/wing/12": 17
+          }
+        }
+      },
+      "commonArchiveNotebookSha256": "7b5847c8c84af6ac70f3c88b98b980746dc3ce028c59dbf5b67669423baa9e8c"
+    },
+    "5": {
+      "replay": {
+        "0": {
+          "home": "0",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L5/fourth-area/wing/1": 3,
+            "L5/fourth-area/wing/12": 4,
+            "L5/fourth-area/whole/training": 3,
+            "L5/fourth-area/fine/training": 3,
+            "L5/fourth-area/whole/forecast/0": 4,
+            "L5/fourth-area/fine/forecast/0": 4,
+            "L5/fourth-area/whole/forecast/3": 4,
+            "L5/fourth-area/fine/forecast/3": 4,
+            "L5/fourth-area/whole/nine": 8,
+            "L5/fourth-area/fine/nine": 8,
+            "L5/fourth-area/whole/timer-forecast/0": 8,
+            "L5/fourth-area/fine/timer-forecast/0": 8,
+            "L5/fourth-area/whole/timer-forecast/3": 8,
+            "L5/fourth-area/fine/timer-forecast/3": 8,
+            "L5/fourth-area/whole/held": 12,
+            "L5/fourth-area/fine/held": 12
+          },
+          "copySha256": "c2b554de77a0be6532d961901fc027f003cd1fdd6952271ba22ef2fc907fec74",
+          "reversePriorityAgrees": true,
+          "coneHomes": 396,
+          "editionCounts": [
+            0,
+            0,
+            3,
+            8,
+            8,
+            8,
+            8,
+            14,
+            14,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "3": {
+          "home": "3",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L5/fourth-area/wing/1": 2,
+            "L5/fourth-area/wing/12": 3,
+            "L5/fourth-area/whole/training": 2,
+            "L5/fourth-area/fine/training": 2,
+            "L5/fourth-area/whole/forecast/0": 5,
+            "L5/fourth-area/fine/forecast/0": 5,
+            "L5/fourth-area/whole/forecast/3": 3,
+            "L5/fourth-area/fine/forecast/3": 3,
+            "L5/fourth-area/whole/nine": 7,
+            "L5/fourth-area/fine/nine": 7,
+            "L5/fourth-area/whole/timer-forecast/0": 9,
+            "L5/fourth-area/fine/timer-forecast/0": 9,
+            "L5/fourth-area/whole/timer-forecast/3": 7,
+            "L5/fourth-area/fine/timer-forecast/3": 7,
+            "L5/fourth-area/whole/held": 11,
+            "L5/fourth-area/fine/held": 11
+          },
+          "copySha256": "c2b554de77a0be6532d961901fc027f003cd1fdd6952271ba22ef2fc907fec74",
+          "reversePriorityAgrees": true,
+          "coneHomes": 404,
+          "editionCounts": [
+            0,
+            3,
+            6,
+            6,
+            8,
+            8,
+            12,
+            12,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "modes": {
+        "whole": {
+          "referenceTicks": "52",
+          "clockAnchor": "L5/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "101230509571/103004358912",
+                "247281683/238436016"
+              ],
+              "approx": [
+                0.9827788905271916,
+                1.037098703242886
+              ],
+              "width": 0.054319812715694325
+            },
+            "01": {
+              "exact": [
+                "101230509571/103004358912",
+                "247281683/238436016"
+              ],
+              "approx": [
+                0.9827788905271916,
+                1.037098703242886
+              ],
+              "width": 0.054319812715694325
+            },
+            "10": {
+              "exact": [
+                "101230509571/103004358912",
+                "247281683/238436016"
+              ],
+              "approx": [
+                0.9827788905271916,
+                1.037098703242886
+              ],
+              "width": 0.054319812715694325
+            }
+          },
+          "forecast": {
+            "exact": [
+              "6831095149/7357454208",
+              "112420864541/103004358912"
+            ],
+            "approx": [
+              0.9284590778114973,
+              1.0914185159585803
+            ],
+            "width": 0.162959438147083
+          },
+          "held": {
+            "exact": [
+              "101230509571/103004358912",
+              "247281683/238436016"
+            ],
+            "approx": [
+              0.9827788905271916,
+              1.037098703242886
+            ],
+            "width": 0.054319812715694325
+          },
+          "heldVolume": {
+            "exact": [
+              "1461999365705/1521295147008",
+              "41210794456565/39553673822208"
+            ],
+            "approx": [
+              0.9610228288576219,
+              1.0418954922317882
+            ],
+            "width": 0.08087266337416626
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-5595177485/51502179456",
+              "5595177485/51502179456"
+            ],
+            "approx": [
+              -0.10863962543138865,
+              0.10863962543138865
+            ],
+            "width": 0.2172792508627773
+          },
+          "control": {
+            "exact": [
+              "51955940723/51502179456",
+              "2283661397/2145924144"
+            ],
+            "approx": [
+              1.008810525531015,
+              1.0641855181065525
+            ],
+            "width": 0.0553749925755375
+          },
+          "controlVolume": {
+            "exact": [
+              "1461226303205/1521295147008",
+              "41190046456565/39553673822208"
+            ],
+            "approx": [
+              0.9605146680963651,
+              1.0413709391879102
+            ],
+            "width": 0.08085627109154507
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "-8508983095/103004358912",
+              "6990207485/51502179456"
+            ],
+            "approx": [
+              -0.08260799042756534,
+              0.13572644029505515
+            ],
+            "width": 0.2183344307226205
+          },
+          "controlExcluded": false,
+          "controlCounterSha256": "e9922d88d8d8a360c07f76fd9eea0e5a8485499228ed3a47826428c9cb7f8d61",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "5595177485/38149762559999999999999999999999999999999931330427392",
+            "forecast": {
+              "exact": [
+                "4327390592126696832579185520361990950226235871014617/4660830719999999999999999999999999999999991610504704",
+                "1124208645409999999999999999999999999999998127494230357/1030043589119999999999999999999999999999998145921539584"
+              ],
+              "approx": [
+                0.9284590778114973,
+                1.0914185159585803
+              ],
+              "width": 0.162959438147083
+            },
+            "oneClock": [
+              "9",
+              "31"
+            ],
+            "controlExcluded": false
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "9",
+              "31"
+            ],
+            "observed": "23",
+            "controlAllowed": [
+              "4",
+              "30"
+            ],
+            "controlObserved": "24",
+            "controlExcluded": false
+          }
+        },
+        "fine": {
+          "referenceTicks": "3328",
+          "clockAnchor": "L5/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "10041948080557/10045377478656",
+                "52764699278075/52738231762944"
+              ],
+              "approx": [
+                0.9996586093348621,
+                1.0005018658048674
+              ],
+              "width": 0.0008432564700054602
+            },
+            "01": {
+              "exact": [
+                "282917556309673/281270569402368",
+                "4083978052463/4056787058688"
+              ],
+              "approx": [
+                1.0058555252005372,
+                1.0067025933039222
+              ],
+              "width": 0.0008470681033849424
+            },
+            "10": {
+              "exact": [
+                "282917556309673/281270569402368",
+                "4083978052463/4056787058688"
+              ],
+              "approx": [
+                1.0058555252005372,
+                1.0067025933039222
+              ],
+              "width": 0.0008470681033849424
+            }
+          },
+          "forecast": {
+            "exact": [
+              "60947867814917/60272264871936",
+              "213852807764455/210952927051776"
+            ],
+            "approx": [
+              1.0112091845962068,
+              1.0137465772729821
+            ],
+            "width": 0.002537392676775345
+          },
+          "held": {
+            "exact": [
+              "142330283181875/140635284701184",
+              "53418730085963/52738231762944"
+            ],
+            "approx": [
+              1.0120524410662122,
+              1.0129033208029767
+            ],
+            "width": 0.0008508797367644244
+          },
+          "heldVolume": {
+            "exact": [
+              "23131225335289631/23144549710823424",
+              "4768337366332535/4765054352228352"
+            ],
+            "approx": [
+              0.9994242974825489,
+              1.0006889772626932
+            ],
+            "width": 0.0012646797801443746
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-714765983285/421905854103552",
+              "714765983285/421905854103552"
+            ],
+            "approx": [
+              -0.0016941362067698848,
+              0.0016941362067698848
+            ],
+            "width": 0.0033882724135397696
+          },
+          "control": {
+            "exact": [
+              "144070347958325/140635284701184",
+              "432573221569969/421905854103552"
+            ],
+            "approx": [
+              1.0244253301327593,
+              1.025283762627761
+            ],
+            "width": 0.0008584324950018532
+          },
+          "controlVolume": {
+            "exact": [
+              "323838500659413715/324023695951527936",
+              "162124087682086535/162011847975763968"
+            ],
+            "approx": [
+              0.9994284513928205,
+              1.0006927870259177
+            ],
+            "width": 0.0012643356330971547
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "4505428346065/421905854103552",
+              "2969073432775/210952927051776"
+            ],
+            "approx": [
+              0.010678752859777086,
+              0.014074578031554284
+            ],
+            "width": 0.0033958251717771983
+          },
+          "controlExcluded": true,
+          "controlCounterSha256": "fcd77530ef6ac66a42667e34f86714b3e0be6457554c79910862015677f2c79d",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "1485949036379/78130713722879999999999999999999999999999859364715298816",
+            "forecast": {
+              "exact": [
+                "533293843380523749999999999999999999999999030040925919499/527382317629439999999999999999999999999999050711828267008",
+                "125795769273208823529411764705882352941176246515887307179/124089957089279999999999999999999999999999776638077239296"
+              ],
+              "approx": [
+                1.0112091845962068,
+                1.0137465772729821
+              ],
+              "width": 0.002537392676775345
+            },
+            "oneClock": [
+              "1470",
+              "1490"
+            ],
+            "controlExcluded": true
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "1470",
+              "1490"
+            ],
+            "observed": "1480",
+            "controlAllowed": [
+              "1425",
+              "1445"
+            ],
+            "controlObserved": "1509",
+            "controlExcluded": true
+          }
+        }
+      },
+      "trials": {
+        "turn-0": "00",
+        "turn-1": "01",
+        "turn-2": "01",
+        "turn-3": "10",
+        "turn-4": "11",
+        "turn-5": "11",
+        "turn-6": "10",
+        "turn-7": "11",
+        "turn-8": "11"
+      },
+      "archivedClockAnchors": {
+        "1": "L5/thermal/epoch/survey-2/companion-pilot/modular-hand",
+        "12": "L5/thermal/epoch/hand-reference/12/modular-hand"
+      },
+      "archivedEvidence": {
+        "0": {
+          "copySha256": "63e03e55a45af3444df6ec8729d2d33a08441e2669b6c584e0d6e53f057eb25c",
+          "firstSeen": {
+            "L5/regional-ball/shell/fine": 16,
+            "L5/regional-ball/shell/whole": 16,
+            "L5/regional-ball/wing/1": 16,
+            "L5/regional-ball/wing/12": 18
+          }
+        },
+        "3": {
+          "copySha256": "63e03e55a45af3444df6ec8729d2d33a08441e2669b6c584e0d6e53f057eb25c",
+          "firstSeen": {
+            "L5/regional-ball/shell/fine": 15,
+            "L5/regional-ball/shell/whole": 15,
+            "L5/regional-ball/wing/1": 15,
+            "L5/regional-ball/wing/12": 17
+          }
+        }
+      },
+      "commonArchiveNotebookSha256": "be8e3da3bc7c4d916614f8d4a91cbdb10eac37bff4f4fe9fb3f7b707223c64b2"
+    },
+    "6": {
+      "replay": {
+        "0": {
+          "home": "0",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L6/fourth-area/wing/1": 3,
+            "L6/fourth-area/wing/12": 4,
+            "L6/fourth-area/whole/training": 3,
+            "L6/fourth-area/fine/training": 3,
+            "L6/fourth-area/whole/forecast/0": 4,
+            "L6/fourth-area/fine/forecast/0": 4,
+            "L6/fourth-area/whole/forecast/3": 4,
+            "L6/fourth-area/fine/forecast/3": 4,
+            "L6/fourth-area/whole/nine": 8,
+            "L6/fourth-area/fine/nine": 8,
+            "L6/fourth-area/whole/timer-forecast/0": 8,
+            "L6/fourth-area/fine/timer-forecast/0": 8,
+            "L6/fourth-area/whole/timer-forecast/3": 8,
+            "L6/fourth-area/fine/timer-forecast/3": 8,
+            "L6/fourth-area/whole/held": 12,
+            "L6/fourth-area/fine/held": 12
+          },
+          "copySha256": "58b0f7ede51035e25a1b4a278538279f76f0b235cbf94dff77ce5740ce84bf27",
+          "reversePriorityAgrees": true,
+          "coneHomes": 396,
+          "editionCounts": [
+            0,
+            0,
+            3,
+            8,
+            8,
+            8,
+            8,
+            14,
+            14,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "3": {
+          "home": "3",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L6/fourth-area/wing/1": 2,
+            "L6/fourth-area/wing/12": 3,
+            "L6/fourth-area/whole/training": 2,
+            "L6/fourth-area/fine/training": 2,
+            "L6/fourth-area/whole/forecast/0": 5,
+            "L6/fourth-area/fine/forecast/0": 5,
+            "L6/fourth-area/whole/forecast/3": 3,
+            "L6/fourth-area/fine/forecast/3": 3,
+            "L6/fourth-area/whole/nine": 7,
+            "L6/fourth-area/fine/nine": 7,
+            "L6/fourth-area/whole/timer-forecast/0": 9,
+            "L6/fourth-area/fine/timer-forecast/0": 9,
+            "L6/fourth-area/whole/timer-forecast/3": 7,
+            "L6/fourth-area/fine/timer-forecast/3": 7,
+            "L6/fourth-area/whole/held": 11,
+            "L6/fourth-area/fine/held": 11
+          },
+          "copySha256": "58b0f7ede51035e25a1b4a278538279f76f0b235cbf94dff77ce5740ce84bf27",
+          "reversePriorityAgrees": true,
+          "coneHomes": 404,
+          "editionCounts": [
+            0,
+            3,
+            6,
+            6,
+            8,
+            8,
+            12,
+            12,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "modes": {
+        "whole": {
+          "referenceTicks": "103",
+          "clockAnchor": "L6/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "30599506033/31087085904",
+                "204400744283/202066058376"
+              ],
+              "approx": [
+                0.9843156778185741,
+                1.0115540725927146
+              ],
+              "width": 0.027238394774140463
+            },
+            "01": {
+              "exact": [
+                "61530352691/62174171808",
+                "411003062941/404132116752"
+              ],
+              "approx": [
+                0.9896449104462834,
+                1.0170017326121508
+              ],
+              "width": 0.027356822165867337
+            },
+            "10": {
+              "exact": [
+                "61530352691/62174171808",
+                "411003062941/404132116752"
+              ],
+              "approx": [
+                0.9896449104462834,
+                1.0170017326121508
+              ],
+              "width": 0.027356822165867337
+            }
+          },
+          "forecast": {
+            "exact": [
+              "391093096417/404132116752",
+              "424212547453/404132116752"
+            ],
+            "approx": [
+              0.9677357482998523,
+              1.0496877874057275
+            ],
+            "width": 0.08195203910587513
+          },
+          "held": {
+            "exact": [
+              "15465423329/15543542952",
+              "103301159329/101033029188"
+            ],
+            "approx": [
+              0.9949741430739928,
+              1.022449392631587
+            ],
+            "width": 0.02747524955759421
+          },
+          "heldVolume": {
+            "exact": [
+              "17849628425353/18257262686208",
+              "316089110608825/310373465665536"
+            ],
+            "approx": [
+              0.9776727613629103,
+              1.0184153788115646
+            ],
+            "width": 0.040742617448654386
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-1052930519/19244386512",
+              "1052930519/19244386512"
+            ],
+            "approx": [
+              -0.05471364433173467,
+              0.05471364433173467
+            ],
+            "width": 0.10942728866346935
+          },
+          "control": {
+            "exact": [
+              "15793023791/15543542952",
+              "22203493969/21270111408"
+            ],
+            "approx": [
+              1.0160504487149693,
+              1.043882354121048
+            ],
+            "width": 0.027831905406078657
+          },
+          "controlVolume": {
+            "exact": [
+              "17849628425353/18257262686208",
+              "316089110608825/310373465665536"
+            ],
+            "approx": [
+              0.9776727613629103,
+              1.0184153788115646
+            ],
+            "width": 0.040742617448654386
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "-215776649/6414795504",
+              "732697357/9622193256"
+            ],
+            "approx": [
+              -0.03363733869075805,
+              0.07614660582119574
+            ],
+            "width": 0.1097839445119538
+          },
+          "controlExcluded": false,
+          "controlCounterSha256": "1cf786a8bf0aa72b4d678eab4947e944f25a0187e281bf195b008017e4fd1578",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "19656971/222735954999999999999999999999999999999999599075281",
+            "forecast": {
+              "exact": [
+                "1955465482084999999999999999999999999999996301834091335/2020660583759999999999999999999999999999996362810949232",
+                "2121062737264999999999999999999999999999996360415113835/2020660583759999999999999999999999999999996362810949232"
+              ],
+              "approx": [
+                0.9677357482998523,
+                1.0496877874057275
+              ],
+              "width": 0.08195203910587513
+            },
+            "oneClock": [
+              "35",
+              "55"
+            ],
+            "controlExcluded": false
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "35",
+              "55"
+            ],
+            "observed": "46",
+            "controlAllowed": [
+              "31",
+              "52"
+            ],
+            "controlObserved": "47",
+            "controlExcluded": false
+          }
+        },
+        "fine": {
+          "referenceTicks": "6592",
+          "clockAnchor": "L6/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "1654910128426489/1655325150216192",
+                "61319064745693/61308338896896"
+              ],
+              "approx": [
+                0.9997492808046511,
+                1.000174949264488
+              ],
+              "width": 0.0004256684598370138
+            },
+            "01": {
+              "exact": [
+                "416334162554545/413831287554048",
+                "1110696348564239/1103550100144128"
+              ],
+              "approx": [
+                1.0060480564804326,
+                1.0064756900653424
+              ],
+              "width": 0.0004276335849099188
+            },
+            "10": {
+              "exact": [
+                "416334162554545/413831287554048",
+                "1110696348564239/1103550100144128"
+              ],
+              "approx": [
+                1.0060480564804326,
+                1.0064756900653424
+              ],
+              "width": 0.0004276335849099188
+            }
+          },
+          "forecast": {
+            "exact": [
+              "1675058552302649/1655325150216192",
+              "419294729316557/413831287554048"
+            ],
+            "approx": [
+              1.011921163696377,
+              1.0132020993260338
+            ],
+            "width": 0.0012809356296568514
+          },
+          "held": {
+            "exact": [
+              "239394738858553/236475021459456",
+              "279412382926501/275887525036032"
+            ],
+            "approx": [
+              1.012346832156214,
+              1.0127764308661968
+            ],
+            "width": 0.00042959870998282373
+          },
+          "heldVolume": {
+            "exact": [
+              "30258766036622173/30268802746810368",
+              "423893242443055379/423763238455345152"
+            ],
+            "approx": [
+              0.9996684140343393,
+              1.0003067844869793
+            ],
+            "width": 0.0006383704526400615
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-1415745256357/1655325150216192",
+              "1415745256357/1655325150216192"
+            ],
+            "approx": [
+              -0.0008552671698198376,
+              0.0008552671698198376
+            ],
+            "width": 0.0017105343396396752
+          },
+          "control": {
+            "exact": [
+              "1696397308932421/1655325150216192",
+              "565704916294073/551775050072064"
+            ],
+            "approx": [
+              1.0248121396034275,
+              1.0252455529118065
+            ],
+            "width": 0.0004334133083789004
+          },
+          "controlVolume": {
+            "exact": [
+              "24918690567939395/24927249320902656",
+              "423888194671428881/423763238455345152"
+            ],
+            "approx": [
+              0.9996566507257548,
+              1.000294872713686
+            ],
+            "width": 0.0006382219879312766
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "19218391666193/1655325150216192",
+              "648711664105/48686033829888"
+            ],
+            "approx": [
+              0.01161004027739384,
+              0.013324389215429593
+            ],
+            "width": 0.0017143489380357518
+          },
+          "controlExcluded": true,
+          "controlCounterSha256": "221884db4fc8637cd92eafbdb1efc5d0ba70517362510c5fab608d8cf1be9c5d",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "90157039837/4964237967359999999999999999999999999999991064371658752",
+            "forecast": {
+              "exact": [
+                "33501171046052979999999999999999999999999939096634818431683/33106503004323839999999999999999999999999940408294592217088",
+                "33543578345324559999999999999999999999999940222816277088745/33106503004323839999999999999999999999999940408294592217088"
+              ],
+              "approx": [
+                1.011921163696377,
+                1.0132020993260338
+              ],
+              "width": 0.0012809356296568514
+            },
+            "oneClock": [
+              "2922",
+              "2942"
+            ],
+            "controlExcluded": true
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "2922",
+              "2942"
+            ],
+            "observed": "2932",
+            "controlAllowed": [
+              "2831",
+              "2851"
+            ],
+            "controlObserved": "2989",
+            "controlExcluded": true
+          }
+        }
+      },
+      "trials": {
+        "turn-0": "00",
+        "turn-1": "01",
+        "turn-2": "01",
+        "turn-3": "10",
+        "turn-4": "11",
+        "turn-5": "11",
+        "turn-6": "10",
+        "turn-7": "11",
+        "turn-8": "11"
+      },
+      "archivedClockAnchors": {
+        "1": "L6/thermal/epoch/survey-2/companion-pilot/modular-hand",
+        "12": "L6/thermal/epoch/hand-reference/12/modular-hand"
+      },
+      "archivedEvidence": {
+        "0": {
+          "copySha256": "107134bf333acaec9d6faa89cea75167c9b5a62e0b6a6f348e17e60997d96709",
+          "firstSeen": {
+            "L6/regional-ball/shell/fine": 16,
+            "L6/regional-ball/shell/whole": 16,
+            "L6/regional-ball/wing/1": 16,
+            "L6/regional-ball/wing/12": 18
+          }
+        },
+        "3": {
+          "copySha256": "107134bf333acaec9d6faa89cea75167c9b5a62e0b6a6f348e17e60997d96709",
+          "firstSeen": {
+            "L6/regional-ball/shell/fine": 15,
+            "L6/regional-ball/shell/whole": 15,
+            "L6/regional-ball/wing/1": 15,
+            "L6/regional-ball/wing/12": 17
+          }
+        }
+      },
+      "commonArchiveNotebookSha256": "5be775187696efb796967b0854bfb25e7bbbc697e1656a2c925d6f9f9917d2b8"
+    },
+    "7": {
+      "replay": {
+        "0": {
+          "home": "0",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L7/fourth-area/wing/1": 3,
+            "L7/fourth-area/wing/12": 4,
+            "L7/fourth-area/whole/training": 3,
+            "L7/fourth-area/fine/training": 3,
+            "L7/fourth-area/whole/forecast/0": 4,
+            "L7/fourth-area/fine/forecast/0": 4,
+            "L7/fourth-area/whole/forecast/3": 4,
+            "L7/fourth-area/fine/forecast/3": 4,
+            "L7/fourth-area/whole/nine": 8,
+            "L7/fourth-area/fine/nine": 8,
+            "L7/fourth-area/whole/timer-forecast/0": 8,
+            "L7/fourth-area/fine/timer-forecast/0": 8,
+            "L7/fourth-area/whole/timer-forecast/3": 8,
+            "L7/fourth-area/fine/timer-forecast/3": 8,
+            "L7/fourth-area/whole/held": 12,
+            "L7/fourth-area/fine/held": 12
+          },
+          "copySha256": "59e07f7efc4982643f1a0e53147bdf9db0317488f728c42fbb55b4202817ce0b",
+          "reversePriorityAgrees": true,
+          "coneHomes": 396,
+          "editionCounts": [
+            0,
+            0,
+            3,
+            8,
+            8,
+            8,
+            8,
+            14,
+            14,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "3": {
+          "home": "3",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L7/fourth-area/wing/1": 2,
+            "L7/fourth-area/wing/12": 3,
+            "L7/fourth-area/whole/training": 2,
+            "L7/fourth-area/fine/training": 2,
+            "L7/fourth-area/whole/forecast/0": 5,
+            "L7/fourth-area/fine/forecast/0": 5,
+            "L7/fourth-area/whole/forecast/3": 3,
+            "L7/fourth-area/fine/forecast/3": 3,
+            "L7/fourth-area/whole/nine": 7,
+            "L7/fourth-area/fine/nine": 7,
+            "L7/fourth-area/whole/timer-forecast/0": 9,
+            "L7/fourth-area/fine/timer-forecast/0": 9,
+            "L7/fourth-area/whole/timer-forecast/3": 7,
+            "L7/fourth-area/fine/timer-forecast/3": 7,
+            "L7/fourth-area/whole/held": 11,
+            "L7/fourth-area/fine/held": 11
+          },
+          "copySha256": "59e07f7efc4982643f1a0e53147bdf9db0317488f728c42fbb55b4202817ce0b",
+          "reversePriorityAgrees": true,
+          "coneHomes": 404,
+          "editionCounts": [
+            0,
+            3,
+            6,
+            6,
+            8,
+            8,
+            12,
+            12,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "modes": {
+        "whole": {
+          "referenceTicks": "206",
+          "clockAnchor": "L7/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "1605384373525/1616528467008",
+                "67808869351/67355352792"
+              ],
+              "approx": [
+                0.9931061569836587,
+                1.0067331925407697
+              ],
+              "width": 0.013627035557110905
+            },
+            "01": {
+              "exact": [
+                "3236310139199/3233056934016",
+                "1093535659235/1077685644672"
+              ],
+              "approx": [
+                1.0010062319499455,
+                1.0147074563360488
+              ],
+              "width": 0.01370122438610318
+            },
+            "10": {
+              "exact": [
+                "3236310139199/3233056934016",
+                "1093535659235/1077685644672"
+              ],
+              "approx": [
+                1.0010062319499455,
+                1.0147074563360488
+              ],
+              "width": 0.01370122438610318
+            }
+          },
+          "forecast": {
+            "exact": [
+              "229842467825/230932638144",
+              "418805651045/404132116752"
+            ],
+            "approx": [
+              0.9952792713591215,
+              1.0363087556884387
+            ],
+            "width": 0.041029484329317266
+          },
+          "held": {
+            "exact": [
+              "815462882837/808264233504",
+              "61229411603/59871424704"
+            ],
+            "approx": [
+              1.0089063069162325,
+              1.0226817201313279
+            ],
+            "width": 0.013775413215095456
+          },
+          "heldVolume": {
+            "exact": [
+              "1229128057356245/1241493862662144",
+              "33011653371043/32670891122688"
+            ],
+            "approx": [
+              0.9900395759674696,
+              1.010430148570951
+            ],
+            "width": 0.02039057260348139
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-22148419253/808264233504",
+              "22148419253/808264233504"
+            ],
+            "approx": [
+              -0.02740244877220636,
+              0.02740244877220636
+            ],
+            "width": 0.05480489754441272
+          },
+          "control": {
+            "exact": [
+              "820825626587/808264233504",
+              "277338048151/269421411168"
+            ],
+            "approx": [
+              1.0155411962602177,
+              1.029383844990937
+            ],
+            "width": 0.013842648730719357
+          },
+          "controlVolume": {
+            "exact": [
+              "1229228248014995/1241493862662144",
+              "1254533131551509/1241493862662144"
+            ],
+            "approx": [
+              0.9901202776622289,
+              1.0105028863061833
+            ],
+            "width": 0.020382608643954598
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "-16785675503/808264233504",
+              "55131014131/1616528467008"
+            ],
+            "approx": [
+              -0.020767559428221227,
+              0.0341045736318154
+            ],
+            "width": 0.054872133060036625
+          },
+          "controlExcluded": false,
+          "controlCounterSha256": "681dae55eadd6441bf5cfb157554a5e67d41dcc8597924cb3df64f8b3a25073b",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "4108131215/70436970239999999999999999999999999999999873213453568",
+            "forecast": {
+              "exact": [
+                "32177945495499999999999999999999999999999940194065880415/32330569340159999999999999999999999999999941804975187712",
+                "2577265544892307692307692307692307692307687813662959785/2486966872319999999999999999999999999999995523459629824"
+              ],
+              "approx": [
+                0.9952792713591215,
+                1.0363087556884387
+              ],
+              "width": 0.041029484329317266
+            },
+            "oneClock": [
+              "82",
+              "101"
+            ],
+            "controlExcluded": false
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "82",
+              "101"
+            ],
+            "observed": "92",
+            "controlAllowed": [
+              "80",
+              "100"
+            ],
+            "controlObserved": "93",
+            "controlExcluded": false
+          }
+        },
+        "fine": {
+          "referenceTicks": "13184",
+          "clockAnchor": "L7/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "275869349480275/275887525036032",
+                "26810824765027/26806885023744"
+              ],
+              "approx": [
+                0.999934119689701,
+                1.0001469675152301
+              ],
+              "width": 0.00021284782552916204
+            },
+            "01": {
+              "exact": [
+                "1110338910618793/1103550100144128",
+                "6663449206119115/6621300600864768"
+              ],
+              "approx": [
+                1.0061517918160474,
+                1.0063656081780734
+              ],
+              "width": 0.00021381636202592863
+            },
+            "10": {
+              "exact": [
+                "1110338910618793/1103550100144128",
+                "6663449206119115/6621300600864768"
+              ],
+              "approx": [
+                1.0061517918160474,
+                1.0063656081780734
+              ],
+              "width": 0.00021381636202592863
+            }
+          },
+          "forecast": {
+            "exact": [
+              "65065953499649/64284471853056",
+              "479002430336545/472950042918912"
+            ],
+            "approx": [
+              1.0121566161168647,
+              1.0127970966664457
+            ],
+            "width": 0.0006404805495810193
+          },
+          "held": {
+            "exact": [
+              "558600211658243/551775050072064",
+              "6704624695276561/6621300600864768"
+            ],
+            "approx": [
+              1.012369463942394,
+              1.0125842488409167
+            ],
+            "width": 0.00021478489852269522
+          },
+          "heldVolume": {
+            "exact": [
+              "5084393315812504123/5085158861464141824",
+              "158938014640698095/158911214420754432"
+            ],
+            "approx": [
+              0.9998494549192083,
+              1.0001686490160016
+            ],
+            "width": 0.0003191940967931868
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-1415742406357/3310650300432384",
+              "1415742406357/3310650300432384"
+            ],
+            "approx": [
+              -0.00042763272405185726,
+              0.00042763272405185726
+            ],
+            "width": 0.0008552654481037145
+          },
+          "control": {
+            "exact": [
+              "161576551549087/157650014306304",
+              "3393825018846875/3310650300432384"
+            ],
+            "approx": [
+              1.0249066722896325,
+              1.025123377846228
+            ],
+            "width": 0.00021670555659542175
+          },
+          "controlVolume": {
+            "exact": [
+              "2542138672446650483/2542579430732070912",
+              "5085900091172245687/5085158861464141824"
+            ],
+            "approx": [
+              0.9998266491579012,
+              1.0001457633337123
+            ],
+            "width": 0.0003191141758111157
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "1431806077679/118237510729728",
+              "5050401601759/389488270639104"
+            ],
+            "approx": [
+              0.012109575623186784,
+              0.012966761729363225
+            ],
+            "width": 0.000857186106176441
+          },
+          "controlExcluded": true,
+          "controlCounterSha256": "6b91393d746377ad2a51ef50f261b0c941be0e19b08a0b29fad415947733e323",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "42584818592515/2452333555875839999999999999999999999999995585799599423488",
+            "forecast": {
+              "exact": [
+                "67017932104638469999999999999999999999999878217932109652849/66213006008647679999999999999999999999999880816589184434176",
+                "67060340247116299999999999999999999999999880441177657188565/66213006008647679999999999999999999999999880816589184434176"
+              ],
+              "approx": [
+                1.0121566161168647,
+                1.0127970966664457
+              ],
+              "width": 0.0006404805495810193
+            },
+            "oneClock": [
+              "5853",
+              "5873"
+            ],
+            "controlExcluded": true
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "5853",
+              "5873"
+            ],
+            "observed": "5863",
+            "controlAllowed": [
+              "5671",
+              "5690"
+            ],
+            "controlObserved": "5978",
+            "controlExcluded": true
+          }
+        }
+      },
+      "trials": {
+        "turn-0": "00",
+        "turn-1": "01",
+        "turn-2": "01",
+        "turn-3": "10",
+        "turn-4": "11",
+        "turn-5": "11",
+        "turn-6": "10",
+        "turn-7": "11",
+        "turn-8": "11"
+      },
+      "archivedClockAnchors": {
+        "1": "L7/thermal/epoch/survey-2/companion-pilot/modular-hand",
+        "12": "L7/thermal/epoch/hand-reference/12/modular-hand"
+      },
+      "archivedEvidence": {
+        "0": {
+          "copySha256": "148a44a5912fcceadf0544667206a962b5874191cc49b9785f8c06b43a53792c",
+          "firstSeen": {
+            "L7/regional-ball/shell/fine": 16,
+            "L7/regional-ball/shell/whole": 16,
+            "L7/regional-ball/wing/1": 16,
+            "L7/regional-ball/wing/12": 18
+          }
+        },
+        "3": {
+          "copySha256": "148a44a5912fcceadf0544667206a962b5874191cc49b9785f8c06b43a53792c",
+          "firstSeen": {
+            "L7/regional-ball/shell/fine": 15,
+            "L7/regional-ball/shell/whole": 15,
+            "L7/regional-ball/wing/1": 15,
+            "L7/regional-ball/wing/12": 17
+          }
+        }
+      },
+      "commonArchiveNotebookSha256": "028df70e1b1c364be7ff75a0d899f901f758d3ccf8e0f686a5ad4d731998593d"
+    },
+    "8": {
+      "replay": {
+        "0": {
+          "home": "0",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L8/fourth-area/wing/1": 3,
+            "L8/fourth-area/wing/12": 4,
+            "L8/fourth-area/whole/training": 3,
+            "L8/fourth-area/fine/training": 3,
+            "L8/fourth-area/whole/forecast/0": 4,
+            "L8/fourth-area/fine/forecast/0": 4,
+            "L8/fourth-area/whole/forecast/3": 4,
+            "L8/fourth-area/fine/forecast/3": 4,
+            "L8/fourth-area/whole/nine": 8,
+            "L8/fourth-area/fine/nine": 8,
+            "L8/fourth-area/whole/timer-forecast/0": 8,
+            "L8/fourth-area/fine/timer-forecast/0": 8,
+            "L8/fourth-area/whole/timer-forecast/3": 8,
+            "L8/fourth-area/fine/timer-forecast/3": 8,
+            "L8/fourth-area/whole/held": 12,
+            "L8/fourth-area/fine/held": 12
+          },
+          "copySha256": "a30dfe52db092dbe53ea5c1786e612464bbbdcff8489cb01e766163162ee8e57",
+          "reversePriorityAgrees": true,
+          "coneHomes": 396,
+          "editionCounts": [
+            0,
+            0,
+            3,
+            8,
+            8,
+            8,
+            8,
+            14,
+            14,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "3": {
+          "home": "3",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L8/fourth-area/wing/1": 2,
+            "L8/fourth-area/wing/12": 3,
+            "L8/fourth-area/whole/training": 2,
+            "L8/fourth-area/fine/training": 2,
+            "L8/fourth-area/whole/forecast/0": 5,
+            "L8/fourth-area/fine/forecast/0": 5,
+            "L8/fourth-area/whole/forecast/3": 3,
+            "L8/fourth-area/fine/forecast/3": 3,
+            "L8/fourth-area/whole/nine": 7,
+            "L8/fourth-area/fine/nine": 7,
+            "L8/fourth-area/whole/timer-forecast/0": 9,
+            "L8/fourth-area/fine/timer-forecast/0": 9,
+            "L8/fourth-area/whole/timer-forecast/3": 7,
+            "L8/fourth-area/fine/timer-forecast/3": 7,
+            "L8/fourth-area/whole/held": 11,
+            "L8/fourth-area/fine/held": 11
+          },
+          "copySha256": "a30dfe52db092dbe53ea5c1786e612464bbbdcff8489cb01e766163162ee8e57",
+          "reversePriorityAgrees": true,
+          "coneHomes": 404,
+          "editionCounts": [
+            0,
+            3,
+            6,
+            6,
+            8,
+            8,
+            12,
+            12,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "modes": {
+        "whole": {
+          "referenceTicks": "412",
+          "clockAnchor": "L8/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "2151088555073/2155371289344",
+                "341965833025/340321782528"
+              ],
+              "approx": [
+                0.9980129946556431,
+                1.0048308706095377
+              ],
+              "width": 0.006817875953894635
+            },
+            "01": {
+              "exact": [
+                "4322048495771/4310742578688",
+                "3263657227175/3233056934016"
+              ],
+              "approx": [
+                1.0026227307422382,
+                1.0094648172870218
+              ],
+              "width": 0.00684208654478354
+            },
+            "10": {
+              "exact": [
+                "4322048495771/4310742578688",
+                "3263657227175/3233056934016"
+              ],
+              "approx": [
+                1.0026227307422382,
+                1.0094648172870218
+              ],
+              "width": 0.00684208654478354
+            }
+          },
+          "forecast": {
+            "exact": [
+              "462056761417/461865276288",
+              "6601363243481/6466113868032"
+            ],
+            "approx": [
+              1.0004145908749387,
+              1.0209166399184004
+            ],
+            "width": 0.020502049043461715
+          },
+          "held": {
+            "exact": [
+              "361826656783/359228548224",
+              "6557278081225/6466113868032"
+            ],
+            "approx": [
+              1.0072324668288333,
+              1.0140987639645056
+            ],
+            "width": 0.006866297135672446
+          },
+          "heldVolume": {
+            "exact": [
+              "182821189872143/183925016690688",
+              "831149180974297/827662575108096"
+            ],
+            "approx": [
+              0.9939984954825295,
+              1.0042125933575596
+            ],
+            "width": 0.010214097875030047
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-88483421387/6466113868032",
+              "88483421387/6466113868032"
+            ],
+            "approx": [
+              -0.01368417308956708,
+              0.01368417308956708
+            ],
+            "width": 0.02736834617913416
+          },
+          "control": {
+            "exact": [
+              "367096144825/359228548224",
+              "6652586098939/6466113868032"
+            ],
+            "approx": [
+              1.021901367917157,
+              1.0288383772251375
+            ],
+            "width": 0.006937009307980534
+          },
+          "controlVolume": {
+            "exact": [
+              "1644937379495537/1655325150216192",
+              "1661838546171719/1655325150216192"
+            ],
+            "approx": [
+              0.9937246342694073,
+              1.0039348136253934
+            ],
+            "width": 0.010210179355986128
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "6367363369/6466113868032",
+              "183791439101/6466113868032"
+            ],
+            "approx": [
+              0.0009847279987566851,
+              0.028423786350198935
+            ],
+            "width": 0.02743905835144225
+          },
+          "controlExcluded": true,
+          "controlCounterSha256": "ba3b6642b0fbfab4e132ff76b441fbbdfdd1fd1e209f009e855c6b2079f493e3",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "74048789131/2394856988159999999999999999999999999999995689257421312",
+            "forecast": {
+              "exact": [
+                "64687946598379999999999999999999999999999881562378816379/64661138680319999999999999999999999999999883609950375424",
+                "66013632434809999999999999999999999999999883174778923879/64661138680319999999999999999999999999999883609950375424"
+              ],
+              "approx": [
+                1.0004145908749387,
+                1.0209166399184004
+              ],
+              "width": 0.020502049043461715
+            },
+            "oneClock": [
+              "173",
+              "192"
+            ],
+            "controlExcluded": true
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "173",
+              "192"
+            ],
+            "observed": "183",
+            "controlAllowed": [
+              "166",
+              "186"
+            ],
+            "controlObserved": "187",
+            "controlExcluded": true
+          }
+        },
+        "fine": {
+          "referenceTicks": "26368",
+          "clockAnchor": "L8/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "26484118740352711/26485202403459072",
+                "8828979123158297/8828400801153024"
+              ],
+              "approx": [
+                0.9999590842052157,
+                1.0000655069947886
+              ],
+              "width": 0.00010642278957293812
+            },
+            "01": {
+              "exact": [
+                "26649613702633471/26485202403459072",
+                "1366792062253783/1358215507869696"
+              ],
+              "approx": [
+                1.006207666328913,
+                1.0063145755105822
+              ],
+              "width": 0.0001069091816692212
+            },
+            "10": {
+              "exact": [
+                "26649613702633471/26485202403459072",
+                "1366792062253783/1358215507869696"
+              ],
+              "approx": [
+                1.006207666328913,
+                1.0063145755105822
+              ],
+              "width": 0.0001069091816692212
+            }
+          },
+          "forecast": {
+            "exact": [
+              "201596165682647/199136860176384",
+              "13410385843772413/13242601201729536"
+            ],
+            "approx": [
+              1.0123498256630374,
+              1.0126700668159487
+            ],
+            "width": 0.0003202411529113805
+          },
+          "held": {
+            "exact": [
+              "26815108664914231/26485202403459072",
+              "4469658843070441/4414200400576512"
+            ],
+            "approx": [
+              1.0124562484526103,
+              1.0125636440263759
+            ],
+            "width": 0.00010739557376550428
+          },
+          "heldVolume": {
+            "exact": [
+              "1564536640423828145/1564664265065889792",
+              "968677267345091089/968601687897931776"
+            ],
+            "approx": [
+              0.9999184332096597,
+              1.0000780294398655
+            ],
+            "width": 0.00015959623020569204
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-5663022630595/26485202403459072",
+              "5663022630595/26485202403459072"
+            ],
+            "approx": [
+              -0.0002138183633384424,
+              0.0002138183633384424
+            ],
+            "width": 0.0004276367266768848
+          },
+          "control": {
+            "exact": [
+              "6786511911830221/6621300600864768",
+              "377068296939133/367850033381376"
+            ],
+            "approx": [
+              1.0249514892805012,
+              1.0250598415691858
+            ],
+            "width": 0.00010835228868468839
+          },
+          "controlVolume": {
+            "exact": [
+              "20339066735772289601/20340635445856567296",
+              "3390385377049268989/3390105907642761216"
+            ],
+            "approx": [
+              0.9999228780197917,
+              1.000082436777529
+            ],
+            "width": 0.0001595587577371116
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "162637979888029/13242601201729536",
+              "19801608460325/1557953082556416"
+            ],
+            "approx": [
+              0.012281422464552345,
+              0.012710015906148413
+            ],
+            "width": 0.0004285934415960689
+          },
+          "controlExcluded": true,
+          "controlCounterSha256": "99cb8c4b78bf0a49ba73be1f5f6cb1511ace2fb360acbdaf5da719ebd01df86c",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "336652947192115/19618668447006719999999999999999999999999964686396795387904",
+            "forecast": {
+              "exact": [
+                "536245800715841019999999999999999999999999025667929137299059/529704048069181439999999999999999999999999046532713475473408",
+                "536415433750896519999999999999999999999999043541848822573369/529704048069181439999999999999999999999999046532713475473408"
+              ],
+              "approx": [
+                1.0123498256630374,
+                1.0126700668159487
+              ],
+              "width": 0.0003202411529113805
+            },
+            "oneClock": [
+              "11717",
+              "11737"
+            ],
+            "controlExcluded": true
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "11717",
+              "11737"
+            ],
+            "observed": "11727",
+            "controlAllowed": [
+              "11353",
+              "11373"
+            ],
+            "controlObserved": "11956",
+            "controlExcluded": true
+          }
+        }
+      },
+      "trials": {
+        "turn-0": "00",
+        "turn-1": "01",
+        "turn-2": "01",
+        "turn-3": "10",
+        "turn-4": "11",
+        "turn-5": "11",
+        "turn-6": "10",
+        "turn-7": "11",
+        "turn-8": "11"
+      },
+      "archivedClockAnchors": {
+        "1": "L8/thermal/epoch/survey-2/companion-pilot/modular-hand",
+        "12": "L8/thermal/epoch/hand-reference/12/modular-hand"
+      },
+      "archivedEvidence": {
+        "0": {
+          "copySha256": "66676dc5e3e0946a54fdf45aae934a0331a255342d9061143de6d4cfd6e03d1a",
+          "firstSeen": {
+            "L8/regional-ball/shell/fine": 16,
+            "L8/regional-ball/shell/whole": 16,
+            "L8/regional-ball/wing/1": 16,
+            "L8/regional-ball/wing/12": 18
+          }
+        },
+        "3": {
+          "copySha256": "66676dc5e3e0946a54fdf45aae934a0331a255342d9061143de6d4cfd6e03d1a",
+          "firstSeen": {
+            "L8/regional-ball/shell/fine": 15,
+            "L8/regional-ball/shell/whole": 15,
+            "L8/regional-ball/wing/1": 15,
+            "L8/regional-ball/wing/12": 17
+          }
+        }
+      },
+      "commonArchiveNotebookSha256": "edc0552d0f3873d6ad5f3b35cdaa61c7b5fed1bb45a39ca7f341b9f48ac362cf"
+    },
+    "202": {
+      "replay": {
+        "0": {
+          "home": "0",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L202/fourth-area/wing/1": 3,
+            "L202/fourth-area/wing/12": 4,
+            "L202/fourth-area/whole/training": 3,
+            "L202/fourth-area/fine/training": 3,
+            "L202/fourth-area/whole/forecast/0": 4,
+            "L202/fourth-area/fine/forecast/0": 4,
+            "L202/fourth-area/whole/forecast/3": 4,
+            "L202/fourth-area/fine/forecast/3": 4,
+            "L202/fourth-area/whole/nine": 8,
+            "L202/fourth-area/fine/nine": 8,
+            "L202/fourth-area/whole/timer-forecast/0": 8,
+            "L202/fourth-area/fine/timer-forecast/0": 8,
+            "L202/fourth-area/whole/timer-forecast/3": 8,
+            "L202/fourth-area/fine/timer-forecast/3": 8,
+            "L202/fourth-area/whole/held": 12,
+            "L202/fourth-area/fine/held": 12
+          },
+          "copySha256": "9ab4cd51a468bbf52c504498c8891203a65c9055b33e60e786910bc4c68b11b2",
+          "reversePriorityAgrees": true,
+          "coneHomes": 396,
+          "editionCounts": [
+            0,
+            0,
+            3,
+            8,
+            8,
+            8,
+            8,
+            14,
+            14,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "3": {
+          "home": "3",
+          "lastEdition": 18,
+          "openingCount": 2,
+          "firstSeen": {
+            "L202/fourth-area/wing/1": 2,
+            "L202/fourth-area/wing/12": 3,
+            "L202/fourth-area/whole/training": 2,
+            "L202/fourth-area/fine/training": 2,
+            "L202/fourth-area/whole/forecast/0": 5,
+            "L202/fourth-area/fine/forecast/0": 5,
+            "L202/fourth-area/whole/forecast/3": 3,
+            "L202/fourth-area/fine/forecast/3": 3,
+            "L202/fourth-area/whole/nine": 7,
+            "L202/fourth-area/fine/nine": 7,
+            "L202/fourth-area/whole/timer-forecast/0": 9,
+            "L202/fourth-area/fine/timer-forecast/0": 9,
+            "L202/fourth-area/whole/timer-forecast/3": 7,
+            "L202/fourth-area/fine/timer-forecast/3": 7,
+            "L202/fourth-area/whole/held": 11,
+            "L202/fourth-area/fine/held": 11
+          },
+          "copySha256": "9ab4cd51a468bbf52c504498c8891203a65c9055b33e60e786910bc4c68b11b2",
+          "reversePriorityAgrees": true,
+          "coneHomes": 404,
+          "editionCounts": [
+            0,
+            3,
+            6,
+            6,
+            8,
+            8,
+            12,
+            12,
+            14,
+            14,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "modes": {
+        "whole": {
+          "referenceTicks": "10355996408785516000000000000000000000000000000000000000000000",
+          "clockAnchor": "L202/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "81707645158982810407061964187332489999359999999999999999999990986943211230568139358936759697605819043000146408865330580464080057/81707645158982810407061964187332489999360000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "6324121142336130836459904348864743808000000000000000000000001016014645034701393552312371540957450042870891834430853695871115889/6324121142336130836459904348864743808000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "approx": [
+                1.0,
+                1.0
+              ],
+              "width": 2.7096566006202835e-61
+            },
+            "01": {
+              "exact": [
+                "1934548657440622422873084740317725130867199999999999999999999774160885705592130207970097321903652013424092224905007307437190427/1922532827270183774283810922054882117632000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "4110915897061322648605305073175165903092800000000000000000000632153269169102873308496796150385617814863746305665550243699635484909/4085382257949140520353098209366624499968000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "approx": [
+                1.00625,
+                1.00625
+              ],
+              "width": 2.722049778526658e-61
+            },
+            "10": {
+              "exact": [
+                "1934548657440622422873084740317725130867199999999999999999999774160885705592130207970097321903652013424092224905007307437190427/1922532827270183774283810922054882117632000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "4110915897061322648605305073175165903092800000000000000000000632153269169102873308496796150385617814863746305665550243699635484909/4085382257949140520353098209366624499968000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "approx": [
+                1.00625,
+                1.00625
+              ],
+              "width": 2.722049778526658e-61
+            }
+          },
+          "forecast": {
+            "exact": [
+              "30415070118922829241599352477821377251599999999999999999999988116458114384922449625581776489941237715866145814734923302024400371/30039575426096621473184545657107533088000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "73865170288812585301026998874709059039600000000000000000000030624274603154952493732977755640909726385312237337282749256715481553/72953254606234652149162468024404008928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.0125,
+              1.0125
+            ],
+            "width": 8.1537561576736e-61
+          },
+          "held": {
+            "exact": [
+              "41364495361735047768575119369837073062175999999999999999999994908366036872381464159260756332102301049023846354030145275848553119/40853822579491405203530982093666244999680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "1034112384043376194214377984245926826554400000000000000000000151990269411447161595549950071328180725508224121572192249966632526381/1021345564487285130088274552341656124992000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.0125,
+              1.0125
+            ],
+            "width": 2.7344429564330323e-61
+          },
+          "heldVolume": {
+            "exact": [
+              "74704132716784283800742367256989705142271999999999999999999982117854382285911434312905711673260639604927688420851826550432181792777/74704132716784283800742367256989705142272000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "627514714820987983926235884958713523195084800000000000000000104785043527870243263305985544887771682378301528351914863797890796297329/627514714820987983926235884958713523195084800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.0,
+              1.0
+            ],
+            "width": 4.063571111466468e-61
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-14257197269804097392520004350530004580594071158047979611735841100353/26188347807366285386878834675427080128000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "14257197269804097392520004350530004580594071158047979611735841100353/26188347807366285386878834675427080128000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              -5.444099557053316e-61,
+              5.444099557053316e-61
+            ],
+            "width": 1.0888199114106632e-60
+          },
+          "control": {
+            "exact": [
+              "1395838938132623011120641888200263370822399999999999999999999782842829511574334609064609043106546556839697745891933170429757003953/1361794085983046840117699403122208166656000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "23928667510844965904925289512004514928384000000000000000000002717723130660061206942968105398594028200606115412483672848950095643/23345041473995088687731989767809282856960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.025,
+              1.025
+            ],
+            "width": 2.7587946198615396e-61
+          },
+          "controlVolume": {
+            "exact": [
+              "116206428670553330356710349066428430221311999999999999999999981667511088373103868468187423340997086963576442554505395510230189372347/116206428670553330356710349066428430221312000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "224112398150352851402227101770969115426816000000000000000000055692565932946333667357048964039022816977871227198380312587266219494251/224112398150352851402227101770969115426816000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.0,
+              1.0
+            ],
+            "width": 4.0626079152225226e-61
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "51067278224364256504413727617082806249599999999999999999997633569110758045664178147072813428694992941607946787965552913204044891/4085382257949140520353098209366624499968000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "1309417390368314269343941733771354006400000000000000000000053634954982286186104254879406208255041173032676061043414858742263771/104753391229465141547515338701708320512000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              0.0125,
+              0.0125
+            ],
+            "width": 1.091255077753514e-60
+          },
+          "controlExcluded": true,
+          "controlCounterSha256": "9e9c7bbb1afedba34295578b33aaae2f318d9e777264baec3477429dce01d6d5",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "8511213037394042750735621269513801041600000000000000000000360935369535858155446849986055168442287571246328407427904892143827353/504368179993721051895444223378595617279999092137276011302106588200397918527888896000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "forecast": {
+              "exact": [
+                "41364495361735047768575119369837073062175924854500092847996537593582847026145135204391216026320083293577813453643076890005306231500683980024778288722444527247460380617876199/40853822579491405203530982093666244999679926463119356915470633644232231400759000576000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "41364495361735047768575119369837073062175926233316604905831496523964234890659768943267543158909446775773219405010763902238181676972782606821096876217365020649045494444610169/40853822579491405203530982093666244999679926463119356915470633644232231400759000576000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "approx": [
+                1.0125,
+                1.0125
+              ],
+              "width": 3.375e-44
+            },
+            "oneClock": [
+              "4605696967559727832235245235668837326640183405771908571172931",
+              "4605696967559727832235245235668837326640184031283821941607367"
+            ],
+            "controlExcluded": true
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "4605696967559727832235245235668837326640183718527865256390139",
+              "4605696967559727832235245235668837326640183718527865256390159"
+            ],
+            "observed": "4605696967559727832235245235668837326640183718527865256390149",
+            "controlAllowed": [
+              "4462511606049484911773127673897682482978386160061241123551290",
+              "4462511606049484911773127673897682482978386160061241123551310"
+            ],
+            "controlObserved": "4695532281478834588372347068486891718975012249657792781986797",
+            "controlExcluded": true
+          }
+        },
+        "fine": {
+          "referenceTicks": "662783770162273024000000000000000000000000000000000000000000000",
+          "clockAnchor": "L202/thermal/epoch/survey-2/companion-pilot/modular-hand",
+          "training": {
+            "00": {
+              "exact": [
+                "16733725728559679571366290265565693951868927999999999999999999974241244971116350754005347332621900781360070866751959824259660964317899/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "2788954288093279928561048377594282325311488000000000000000000007514856029915537853847258731763151162499154091707716663600711765605101/2788954288093279928561048377594282325311488000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "approx": [
+                1.0,
+                1.0
+              ],
+              "width": 4.233838438469193e-63
+            },
+            "01": {
+              "exact": [
+                "33676623028726355137374659159450959078136217599999999999999999928474933998142672545117287297804870332854488154519411675030282475662549/33467451457119359142732580531131387903737856000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "140319262619693146405727746497712329492234240000000000000000000295078298082778253800154211389568483606273727485293500494170494615327/139447714404663996428052418879714116265574400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "approx": [
+                1.00625,
+                1.00625
+              ],
+              "width": 4.253202778947903e-63
+            },
+            "10": {
+              "exact": [
+                "33676623028726355137374659159450959078136217599999999999999999928474933998142672545117287297804870332854488154519411675030282475662549/33467451457119359142732580531131387903737856000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "140319262619693146405727746497712329492234240000000000000000000295078298082778253800154211389568483606273727485293500494170494615327/139447714404663996428052418879714116265574400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "approx": [
+                1.00625,
+                1.00625
+              ],
+              "width": 4.253202778947903e-63
+            }
+          },
+          "forecast": {
+            "exact": [
+              "996641017656863268588727581993250889780428799999999999999999993140341048155849730707866759248586079874091976721947746672118346001879/984336807562334092433311192092099644227584000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "2420413900023810795144052699126466446609612800000000000000000013796792366964347165433094771553505040592231961388354327763036820480083/2390532246937097081623755752223670564552704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.0125,
+              1.0125
+            ],
+            "width": 1.2740243996365e-62
+          },
+          "held": {
+            "exact": [
+              "338857946003333511320167377877705302525345791999999999999999999084673780540526435822238799303659391029888345755349037015412430226893/334674514571193591427325805311313879037378560000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "134467438890211710841336261062581469256089600000000000000000000204203613971218680864709986848551818178656905128763016960290858047999/132807347052060948979097541790203920252928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.0125,
+              1.0125
+            ],
+            "width": 4.272567119426613e-63
+          },
+          "heldVolume": {
+            "exact": [
+              "12851501359533833910809310923954452955035336703999999999999999963736419807233800740980824601264881477918389619819368302705372210331239667/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "12078478721366385254520029063866967063003136000000000000000000042607933417826831437787264494972973512238158348136025704279264217994789/12078478721366385254520029063866967063003136000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.0,
+              1.0
+            ],
+            "width": 6.349329861666357e-63
+          },
+          "heldMinusForecast": {
+            "exact": [
+              "-142343857541724108366919723435691565732651206441951028443570636232015931/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "142343857541724108366919723435691565732651206441951028443570636232015931/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              -8.506405557895806e-63,
+              8.506405557895806e-63
+            ],
+            "width": 1.7012811115791612e-62
+          },
+          "control": {
+            "exact": [
+              "595557946936585818078140538965445704884223999999999999999999999011847728383702616996870343636104873234356540673834052046166804103/581032143352766651783551745332142151106560000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "1319389913213359350819265194015756638512742400000000000000000003359530028817003741717746441608278194314079607447306666624256312677793/1287209671427667659335868481966591842451456000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.025,
+              1.025
+            ],
+            "width": 4.3106165935336556e-63
+          },
+          "controlVolume": {
+            "exact": [
+              "305988127607948426447840736284629832262746111999999999999999999104056860991716319266331676374241513839757345904424000170256792236736031/305988127607948426447840736284629832262746112000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "642575067976691695540465546197722647751766835200000000000000002197473403843163844521240920598193252950446052741068572189364823562962383/642575067976691695540465546197722647751766835200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              1.0,
+              1.0
+            ],
+            "width": 6.347824867535191e-63
+          },
+          "controlMinusForecast": {
+            "exact": [
+              "209171571606995994642078628319571174398361599999999999999999874963668008700205211478202495845285065003844641687940404588346214805819/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "104585785803497997321039314159785587199180800000000000000000080144046277985801610148484416840826584111735646270937486344660091389683/8366862864279839785683145132782846975934464000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "approx": [
+              0.0125,
+              0.0125
+            ],
+            "width": 1.7050860589898656e-62
+          },
+          "controlExcluded": true,
+          "controlCounterSha256": "8d1f0f927f7dc22cea729452ad5b6d9352b394a9775389719b83def784392c69",
+          "approximateTransfer": {
+            "absoluteAreaAllowance": "104585785803497997321039314159785587199180800000000000000000061168150798817039702013158034126317251392776431483260235040798389521341/6197676195762844285691218616876182945136628844182847626880285755806489622870698754048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "forecast": {
+              "exact": [
+                "169428973001666755660083688938852651262672588204032380305393883015156405937511327031242949072259633578596083558298813184170567857824178522093770922891473035963172230229606348819/167337257285596795713662902655656939518688978792936885925767715406775219817508866359296000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "13032997923205135050775668379911742404820968757820370284175826191015142928226375626691187231441950218573550033955241038133975939917808897610051767979731931952388304532087429673/12872096714276676593358684819665918424514536830225914301982131954367324601346835873792000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "approx": [
+                1.0125,
+                1.0125
+              ],
+              "width": 3.375e-44
+            },
+            "oneClock": [
+              "294764605923822581263055695082805588904971737969402148555068182",
+              "294764605923822581263055695082805588904971778002164604262870880"
+            ],
+            "controlExcluded": true
+          },
+          "oneClock": {
+            "mount": "1,9/10",
+            "allowed": [
+              "294764605923822581263055695082805588904971757985783376408969521",
+              "294764605923822581263055695082805588904971757985783376408969541"
+            ],
+            "observed": "294764605923822581263055695082805588904971757985783376408969531",
+            "controlAllowed": [
+              "285600742787167034353480171129451678910616714243919431907283125",
+              "285600742787167034353480171129451678910616714243919431907283145"
+            ],
+            "controlObserved": "300514066014645413655830212383161070014400783978098738047155001",
+            "controlExcluded": true
+          }
+        }
+      },
+      "trials": {
+        "turn-0": "00",
+        "turn-1": "01",
+        "turn-2": "01",
+        "turn-3": "10",
+        "turn-4": "11",
+        "turn-5": "11",
+        "turn-6": "10",
+        "turn-7": "11",
+        "turn-8": "11"
+      },
+      "archivedClockAnchors": {
+        "1": "L202/thermal/epoch/survey-2/companion-pilot/modular-hand",
+        "12": "L202/thermal/epoch/hand-reference/12/modular-hand"
+      },
+      "archivedEvidence": {
+        "0": {
+          "copySha256": "56c480796febfd5e7aac192ea764c16a5a6bb019cb68eda64842f46e40f99b62",
+          "firstSeen": {
+            "L202/regional-ball/shell/fine": 16,
+            "L202/regional-ball/shell/whole": 16,
+            "L202/regional-ball/wing/1": 16,
+            "L202/regional-ball/wing/12": 18
+          }
+        },
+        "3": {
+          "copySha256": "56c480796febfd5e7aac192ea764c16a5a6bb019cb68eda64842f46e40f99b62",
+          "firstSeen": {
+            "L202/regional-ball/shell/fine": 15,
+            "L202/regional-ball/shell/whole": 15,
+            "L202/regional-ball/wing/1": 15,
+            "L202/regional-ball/wing/12": 17
+          }
+        }
+      },
+      "commonArchiveNotebookSha256": "3ba7954327fb8af003bd6ee7c28e1679c178af90f15301292ad8bd7a0663746d"
+    }
+  },
+  "stationaryCoupledRival": {
+    "rootOf": "r^4-r-2=0 on (1,2)",
+    "ratio": {
+      "exact": [
+        "230236744779372258819581940063662460591/170141183460469231731687303715884105728",
+        "460473489558744517639163880127324921183/340282366920938463463374607431768211456"
+      ],
+      "approx": [
+        1.3532099641993245,
+        1.3532099641993245
+      ],
+      "width": 2.938735877055719e-39
+    },
+    "weights": [
+      0.1416504852539792,
+      0.19168284807935412,
+      0.19168284807935412,
+      0.4749838185873126
+    ],
+    "singleMarginal": "2/3",
+    "oddsRatio": 1.831177207208337,
+    "area11": "41/40",
+    "referenceArea11": "81/80",
+    "volume": "1"
+  },
+  "approximateStationaryTransfer": {
+    "jointTVAtMost": "1/100000000000000000000000000000000000000000000",
+    "acceptedProbabilityErrorAtMost": "1/20000000000000000000000000000000000000000000",
+    "mixedLogOddsAtMost": 1.8000000000000004e-42,
+    "mixedAreaOverSouthAtMost": 2.7000000000000003e-42,
+    "scope": "Bare, independently capped stack and pair-only ensembles with assumed full sector stationarity on a common calibration; distinct from a selected empirical seed and from the rotor continuation."
+  },
+  "sourcedScreens": {
+    "oph-frozen-tree-v1": {
+      "family": "frozen-tree",
+      "archiveSha256": "6a05ef06e9e3b57c2f083e35caa01517f33448e3f63fb81c33c3328687d3005c",
+      "referenceError": "1e-280",
+      "campaigns": {
+        "L4-wide/321": {
+          "counts": {
+            "00": 7,
+            "01": 12,
+            "10": 16,
+            "11": 29
+          },
+          "sampleOddsRatio": 1.0572916666666667,
+          "conditional95OddsRatio": [
+            0.2904115660993557,
+            3.6429283608660485
+          ],
+          "twoSidedFisherP": 1.0,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "1cf96f5bd03068392ba059068f48692588fcb519548b191f9b5c79db92618cc7"
+        },
+        "L4-wide/881": {
+          "counts": {
+            "00": 6,
+            "01": 23,
+            "10": 14,
+            "11": 21
+          },
+          "sampleOddsRatio": 0.391304347826087,
+          "conditional95OddsRatio": [
+            0.10467714165134216,
+            1.352218062491084
+          ],
+          "twoSidedFisherP": 0.1128477741027014,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "e0729ec24e2d5f48ac2cc2e8ddd856837150b8582e1af12c2b89c6ceaf9156fc"
+        },
+        "L202-wide/321": {
+          "counts": {
+            "00": 6,
+            "01": 15,
+            "10": 12,
+            "11": 31
+          },
+          "sampleOddsRatio": 1.0333333333333334,
+          "conditional95OddsRatio": [
+            0.26421949094122044,
+            3.722776528335881
+          ],
+          "twoSidedFisherP": 1.0,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "ccad1548f5a5c231332e3595f6e2d4a9956f668fd8517e3e03e774799edfd9f9"
+        },
+        "L202-wide/881": {
+          "counts": {
+            "00": 14,
+            "01": 8,
+            "10": 14,
+            "11": 28
+          },
+          "sampleOddsRatio": 3.5,
+          "conditional95OddsRatio": [
+            1.0516900039104515,
+            11.957367596702065
+          ],
+          "twoSidedFisherP": 0.033063092714929083,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "83141809611d4cc55ae4f35b0c713e68843da21ff1436cf420bb21fba676764b"
+        }
+      },
+      "matchedPayloads": {
+        "L4-wide/321": "e7461f7957e88bcbee76d8726deff053cda12b80098d44a55d6bd09e9d366e22",
+        "L4-wide/881": "eac87aed701e9a626a06160f608f0298b71f9b7b63f1dea349f6538bfa8c0137",
+        "L202-wide/321": "e0b21c3553c7de2af55c31c85907b9f25d057361af69849fd1d30420b2e8eceb",
+        "L202-wide/881": "78a5d32d0f0c7e2730b4637573e5cb809adf29f3d2600efcb1cbf604170318c0",
+        "L202-0-3-rehearsal/321": "c4a05fc4d1157b3e9e240b0d913c223d0c5417010dd128acaa965802027c7641",
+        "L202-0-3-rehearsal/881": "ea27b374343d1131bf164c873e38b611498342e4d59d1ea92b9defaab83cd5ff"
+      }
+    },
+    "oph-bare-tree-v1": {
+      "family": "bare-tree",
+      "archiveSha256": "eb1269d62cb71622b1db393593079e4ff2e25695efd6f98f3942431734122440",
+      "referenceError": "1e-44",
+      "campaigns": {
+        "L4-wide/321": {
+          "counts": {
+            "00": 12,
+            "01": 9,
+            "10": 18,
+            "11": 25
+          },
+          "sampleOddsRatio": 1.8518518518518519,
+          "conditional95OddsRatio": [
+            0.5692916110290371,
+            6.113374067369315
+          ],
+          "twoSidedFisherP": 0.2936705072010678,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "06de0a9cb89c626afbca64715373f2bed61de3410ce89b43a20a9366b42ad333"
+        },
+        "L4-wide/881": {
+          "counts": {
+            "00": 6,
+            "01": 18,
+            "10": 15,
+            "11": 25
+          },
+          "sampleOddsRatio": 0.5555555555555556,
+          "conditional95OddsRatio": [
+            0.14805982101596604,
+            1.9135419428073328
+          ],
+          "twoSidedFisherP": 0.41162467598571173,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "710403817322a1ed4cc32d27bb5b20bca3f6e11273ef75346f6edf55ae8e89ae"
+        },
+        "L202-wide/321": {
+          "counts": {
+            "00": 5,
+            "01": 18,
+            "10": 11,
+            "11": 30
+          },
+          "sampleOddsRatio": 0.7575757575757576,
+          "conditional95OddsRatio": [
+            0.17736865651818182,
+            2.8726800653026947
+          ],
+          "twoSidedFisherP": 0.7683410814234374,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "eaa6ad7a066eec84179c992e59e745d655ea3ead21eae2cdab4c180227f6e760"
+        },
+        "L202-wide/881": {
+          "counts": {
+            "00": 6,
+            "01": 14,
+            "10": 17,
+            "11": 27
+          },
+          "sampleOddsRatio": 0.680672268907563,
+          "conditional95OddsRatio": [
+            0.17940383021695716,
+            2.3712810729575113
+          ],
+          "twoSidedFisherP": 0.5824352368942036,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "61a0e6a741f794d7335956e6f121671dd31f3cb3cb4088993bd4b849ba97a70f"
+        }
+      },
+      "matchedPayloads": {
+        "L4-wide/321": "9461f48f4f1836d852f847937e7e18df600f561da9e45d50bf40cce52a4f47c4",
+        "L4-wide/881": "3919c7ccb513852bc2d71f3c9d81e55c246503ba3dfd1dbed1e069287fc4550c",
+        "L202-wide/321": "81e1e8f19ec184a827474abe722e7de707b9cdae725a45c987d0531eab561f9b",
+        "L202-wide/881": "63f3618d91adaffa67cd4ce4a9a54d0b96b861d5aa5bc7bb25b16c9d56936488",
+        "L202-0-3-rehearsal/321": "5cb5f18318a9ba93ae64f3b04c28e98f2fdd405123868dcafe8dbd08caea3681",
+        "L202-0-3-rehearsal/881": "ab0c6830dadd5face85b5d49e5250391ffb1f0c4c3d3de9ab2a714205831372e"
+      }
+    },
+    "oph-stack-tree-v1": {
+      "family": "stack-tree",
+      "archiveSha256": "517a76bd0aa0572e08f6b7601718e51cba1b4e23497f2aa06498f4573e2ceec4",
+      "referenceError": "1e-44",
+      "campaigns": {
+        "L4-wide/321": {
+          "counts": {
+            "00": 8,
+            "01": 8,
+            "10": 18,
+            "11": 30
+          },
+          "sampleOddsRatio": 1.6666666666666667,
+          "conditional95OddsRatio": [
+            0.4526420046583926,
+            6.0790342849018755
+          ],
+          "twoSidedFisherP": 0.3956912769122717,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "65fd486052c5d0f4960c18d2272ec3e9a486f3b581cc9f264bd910fb5139d619"
+        },
+        "L4-wide/881": {
+          "counts": {
+            "00": 6,
+            "01": 18,
+            "10": 16,
+            "11": 24
+          },
+          "sampleOddsRatio": 0.5,
+          "conditional95OddsRatio": [
+            0.13399383101855594,
+            1.7122353726063364
+          ],
+          "twoSidedFisherP": 0.2821064663972746,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "7fe462f29a7f9d43c67596f093828e0eafa90ce50effbcf5167988ce6c3f2af0"
+        },
+        "L202-wide/321": {
+          "counts": {
+            "00": 8,
+            "01": 15,
+            "10": 18,
+            "11": 23
+          },
+          "sampleOddsRatio": 0.6814814814814815,
+          "conditional95OddsRatio": [
+            0.20320854511639969,
+            2.195528198377218
+          ],
+          "twoSidedFisherP": 0.598042445186143,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "17c7af8f9ea0437850dd20c75294f69065e900b1296dac0f8035c39bbc0341ac"
+        },
+        "L202-wide/881": {
+          "counts": {
+            "00": 8,
+            "01": 21,
+            "10": 12,
+            "11": 23
+          },
+          "sampleOddsRatio": 0.7301587301587301,
+          "conditional95OddsRatio": [
+            0.21416684634596098,
+            2.409891582666268
+          ],
+          "twoSidedFisherP": 0.5996061973888623,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "f6b7834471f185682d1500f990ff612a5e328dc6aed2ea5e4f1e5b6a25755b10"
+        }
+      },
+      "matchedPayloads": {
+        "L4-wide/321": "97e650e8846cdab8ce3e252bcabbcbcafb4396317f2879d7dc5c4d7caf0ac42e",
+        "L4-wide/881": "be3f4844d18dcbacf721515759629176791e41d8ada430e8f538e7196e692b14",
+        "L202-wide/321": "fd9e83be96e3f8b1f3ef6462dde2eaebd9330a9a9a0ef47ab4f99d32876b8551",
+        "L202-wide/881": "279d45d94126a5b68cb5f1381f10df98898c89c43dc5a10c72ddbe357100ccb6",
+        "L202-0-3-rehearsal/321": "fec86c5fafe1e2f3a525d63fc5e682350e42d3c7124e4bfa812bbfa4c1f7c4a4",
+        "L202-0-3-rehearsal/881": "d311558dc564e6c3eda17aa3a770da2d78970ea96b824d480833f621654b0213"
+      }
+    },
+    "oph-rotor-tree-v1": {
+      "family": "rotor-tree",
+      "archiveSha256": "5a04d75af902846f436fce9c03f5048e034c5c99806e44cd1f3db418eae78fd8",
+      "referenceError": null,
+      "campaigns": {
+        "L4-wide/321": {
+          "counts": {
+            "00": 3,
+            "01": 18,
+            "10": 12,
+            "11": 31
+          },
+          "sampleOddsRatio": 0.4305555555555556,
+          "conditional95OddsRatio": [
+            0.0696849725324546,
+            1.9256424509646806
+          ],
+          "twoSidedFisherP": 0.34777515685122506,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "0fa6243e7a16d533ebfc3973332cfc3cd1288e2a617fdfebce5c7746203e89b0"
+        },
+        "L4-wide/881": {
+          "counts": {
+            "00": 7,
+            "01": 16,
+            "10": 12,
+            "11": 29
+          },
+          "sampleOddsRatio": 1.0572916666666667,
+          "conditional95OddsRatio": [
+            0.29041156609935614,
+            3.642928360866043
+          ],
+          "twoSidedFisherP": 1.0,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "11744b8be1d20eae091f54ea5f7b91335581b8834c772d957c8e52adb67e9ac8"
+        },
+        "L202-wide/321": {
+          "counts": {
+            "00": 7,
+            "01": 15,
+            "10": 16,
+            "11": 26
+          },
+          "sampleOddsRatio": 0.7583333333333333,
+          "conditional95OddsRatio": [
+            0.21379477335833708,
+            2.5351479232994714
+          ],
+          "twoSidedFisherP": 0.7849497329966766,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "4db2fe1db97a31603b0f9ed6af20a54e8d92ae94d3bf08b11e7a8e4e2bb12343"
+        },
+        "L202-wide/881": {
+          "counts": {
+            "00": 16,
+            "01": 7,
+            "10": 12,
+            "11": 29
+          },
+          "sampleOddsRatio": 5.523809523809524,
+          "conditional95OddsRatio": [
+            1.6034030293002486,
+            19.809538455040606
+          ],
+          "twoSidedFisherP": 0.003430603396869389,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "03d59bd1b826f2a65ecdd19d5d71e51e3e55aac36a707b08b24d09f19617a8e4"
+        }
+      },
+      "matchedPayloads": {
+        "L4-wide/321": "3d9d381caadf48a75ae49adea26501fa777c5b5459d7e673f07cdc8b403a1f77",
+        "L4-wide/881": "9973b89555ab6a64b7be5240f8cbe8d3e5462cc79688a3b30c7fc00205008daf",
+        "L202-wide/321": "2f641adb950b27379b258187b62e2c44ebbb3b92905485f19139c9a00af0c4c0",
+        "L202-wide/881": "074cb81983add7849e750cc85c1e67355bc8fd928b918a4e92d443304d3c00a6",
+        "L202-0-3-rehearsal/321": "272174b1cf951f565991ffdddb531825d535edad94b95b9f0a2223a8db16ec93",
+        "L202-0-3-rehearsal/881": "11b50018141ffd1d225bc7325cb6109192b4b8dcc312dd36e881540e596541c9"
+      }
+    },
+    "oph-pairs-tree-v1": {
+      "family": "pairs-tree",
+      "archiveSha256": "5518951c4be10128b24c7fdcc0dba773aa620a33eb0ad738ae3b7e750151a1e8",
+      "referenceError": "1e-44",
+      "campaigns": {
+        "L4-wide/321": {
+          "counts": {
+            "00": 8,
+            "01": 8,
+            "10": 18,
+            "11": 30
+          },
+          "sampleOddsRatio": 1.6666666666666667,
+          "conditional95OddsRatio": [
+            0.4526420046583926,
+            6.0790342849018755
+          ],
+          "twoSidedFisherP": 0.3956912769122717,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "46412467d80b552210fef9409da023c668f16a3a7ebf26830885990486e4ec19"
+        },
+        "L4-wide/881": {
+          "counts": {
+            "00": 6,
+            "01": 18,
+            "10": 16,
+            "11": 24
+          },
+          "sampleOddsRatio": 0.5,
+          "conditional95OddsRatio": [
+            0.13399383101855594,
+            1.7122353726063364
+          ],
+          "twoSidedFisherP": 0.2821064663972746,
+          "receiverHomes": [
+            "0",
+            "3"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 89,
+              "home": "5118",
+              "journalSha256": "4aa624da4481379b37af3d2d8a0f7ff4b8edacce9c5b389245a9b7afcdcbd2b7",
+              "seals": 5120
+            },
+            {
+              "edition": 89,
+              "home": "5119",
+              "journalSha256": "b5899aa989411adc5540782334e0d284d3ed615cce1e9d6310e26318e73110f2",
+              "seals": 5120
+            }
+          ],
+          "sharedCopySha256": "03427d6d17860e6dd41d6e9a3a71e15509b0f7bc6c8f246afdecec1e99692ebe"
+        },
+        "L202-wide/321": {
+          "counts": {
+            "00": 8,
+            "01": 15,
+            "10": 18,
+            "11": 23
+          },
+          "sampleOddsRatio": 0.6814814814814815,
+          "conditional95OddsRatio": [
+            0.20320854511639969,
+            2.195528198377218
+          ],
+          "twoSidedFisherP": 0.598042445186143,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "b415179d50b0cfaa47b4b60e339f7dd33c8ac4bb2aad242fe8739a084bc68af2"
+        },
+        "L202-wide/881": {
+          "counts": {
+            "00": 8,
+            "01": 21,
+            "10": 12,
+            "11": 23
+          },
+          "sampleOddsRatio": 0.7301587301587301,
+          "conditional95OddsRatio": [
+            0.21416684634596098,
+            2.409891582666268
+          ],
+          "twoSidedFisherP": 0.5996061973888623,
+          "receiverHomes": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015"
+          ],
+          "nativeWitnesses": [
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014",
+              "journalSha256": "50ad3aace114c394ef1fc8c11f35058bd573332fb797b36b5de47b8e8d8fec20",
+              "seals": 901
+            },
+            {
+              "edition": 28,
+              "home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+              "journalSha256": "07431291d49b934088831e31739f7759dfd014dea7bed3a27a598e0267661036",
+              "seals": 901
+            }
+          ],
+          "sharedCopySha256": "505b20baad79130a6a859824806e849b7d236e202e1545d4ecbf3dac0832078c"
+        }
+      },
+      "matchedPayloads": {
+        "L4-wide/321": "97e650e8846cdab8ce3e252bcabbcbcafb4396317f2879d7dc5c4d7caf0ac42e",
+        "L4-wide/881": "be3f4844d18dcbacf721515759629176791e41d8ada430e8f538e7196e692b14",
+        "L202-wide/321": "fd9e83be96e3f8b1f3ef6462dde2eaebd9330a9a9a0ef47ab4f99d32876b8551",
+        "L202-wide/881": "279d45d94126a5b68cb5f1381f10df98898c89c43dc5a10c72ddbe357100ccb6",
+        "L202-0-3-rehearsal/321": "fec86c5fafe1e2f3a525d63fc5e682350e42d3c7124e4bfa812bbfa4c1f7c4a4",
+        "L202-0-3-rehearsal/881": "d311558dc564e6c3eda17aa3a770da2d78970ea96b824d480833f621654b0213"
+      }
+    }
+  },
+  "pairsAndFullStackSameReplayedBodies": true,
+  "descriptiveTests": {
+    "count": 20,
+    "minimumSingleP": 0.003430603396869389,
+    "bonferroniMinimum": 0.06861206793738778
+  }
+}

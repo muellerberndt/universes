@@ -37,7 +37,7 @@
   const humanMatter = matterData.planck;
   const percent = value => value.toFixed(1) + "%";
   const peer = {
-    dark: [percent(humanMatter.residualOfMatterPercent) + " of all matter is nonbaryonic today.",
+    dark: [percent(humanMatter.residualOfMatterPercent) + " of the matter budget in Planck’s fit is nonbaryonic today.",
       "Planck’s flat ΛCDM fit to CMB temperature, polarization and lensing counts the late massive-neutrino contribution in that remainder. Cold dark matter alone is about " + percent(humanMatter.coldOfMatterPercent) + " of all matter. As shares of today’s total energy budget the figures are " + percent(humanMatter.residualOfTotalEnergyPercent) + " and " + percent(humanMatter.coldOfTotalEnergyPercent) + ", respectively. These are central estimates from Planck’s published parameters.", planck],
     age: [earth.ageGyr + " ± " + earth.ageUncertaintyGyr + " billion years", "Human cosmologists fit ΛCDM to sky measurements. That age is about " + scientific(earth.ageSeconds, 3) + " seconds.", planck],
     sky: [earth.temperatureK + " ± " + earth.temperatureErrorK + " K", "Our sky’s microwave spectrum gives this temperature. COBE/FIRAS measured brightness across many bands.", receipt("Measured CMB temperature", skySource) + " · " + receipt("FIRAS spectrum", "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html")],
@@ -72,7 +72,7 @@
     const control = row.ageInference.prehistoryControl;
     return {
       lead:"I place my Big Bang about", value:scientific(fit.ageSeconds), unit:"seconds ago.",
-      body:"That’s about " + Math.round(fit.ageSeconds / clocks.reference.planckSeconds) + " ticks at my companion’s clock rate. I wasn’t there. My companion timed two changes in a beacon’s signal. The first gap sets the scale of my flat ΛCDM history. The second checks it. I wind that fitted history back to zero size.",
+      body:"That’s about " + Math.round(fit.ageSeconds / clocks.reference.planckSeconds) + " ticks at my companion’s clock rate. I wasn’t there. My companion timed two changes in a beacon’s signal. The first gap sets the scale of my flat ΛCDM history. The second checks it. I turn the calendar back until its scale factor hits zero. Bea asked for a photograph of my first birthday. All I could show her was the calendar.",
       evidence:[
         "Home 1 recorded gaps of " + first + " and " + second + " modular ticks at three appointments, beginning with " + address(fit.sourceClockStamps[0]) + ". The second gap " + (fit.checkAccepted ? "passed" : "failed") + " the reserved check.",
         "Assigning " + scientific(clocks.reference.planckSeconds, 6) + " s per tick puts the fit at about " + (fit.ageSeconds / clocks.reference.planckSeconds).toFixed(1) + " ticks before my late gate. The conditional age interval is " + scientific(interval[0], 3) + " to " + scientific(interval[1], 3) + " s, including the stated clock and unit allowances.",
@@ -176,7 +176,7 @@
     const source = receipt("Open the matter inventory and follow-up counts", "data/dark_budget.js") + " · " + (branch ? clockBook : surveyBook(n)) + " · " + receipt("Compare two cross-level calibrations", "#dark-transfer");
     if (choice === "original") return {
       lead:"On the book I started with, I can defend", value:ranges.matterIntervalPercent.join("–") + "%", unit:"of all matter.",
-      body:"My scales weigh the whole cold inventory. Give me the calibrated baryon meter in the follow-up and I infer " + percent(followup.darkOfMatterPercent) + " of all matter is unseen. " + evolution,
+      body:"I asked Bea to label the missing ingredient. She wrote “total minus ordinary” on an empty jar. My scales weigh the whole cold inventory. With the calibrated baryon meter I assign " + percent(followup.darkOfMatterPercent) + " of the matter in my model to that remainder. " + evolution,
       evidence:proof.concat(["If the components are allowed to exchange matter while preserving the total, the counterexample changes the dark share from " + ranges.separateConservation.conversionControlDarkOfMatterPercent.map(percent).join(" to ") + " between a = 0.5 and a = 1. The old total-density observations still agree.", "The original book allows " + energyRange[0] + "–" + percent(energyRange[1]) + " of the total energy budget in unseen matter. Under the primary follow-up its share of that budget is " + percent(followup.darkOfTotalEnergyPercent) + ". " + energyScope, earlyScope]), source,
     };
     const reading = book[choice];
