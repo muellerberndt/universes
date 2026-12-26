@@ -39,7 +39,7 @@ export async function survey(read){
     <p id="spokes"></p>
     ${external(repo+"/blob/main/LARGE.md","Methods and controls")}</details>
     <details><summary>Coverage by archive</summary><div class="tablebox"><table aria-label="Larger archive coverage"><thead><tr><th>Archive</th><th>Receivers</th><th>Last v</th><th>Readings</th><th>Longest peak</th><th>Exact hits</th></tr></thead><tbody>${archives.join("")}</tbody></table></div>
-    <p>Totals include nested Level 202 slices and the shared L9 history. Removing those prefixes leaves 349,158 readings and 16,144 peak tracks. Last v is the latest version of any named receiver. The chart stops when the first of its four journals ends.</p><a href="data/survey.json" download>Readings and peak counts ↓</a></details>
+    <p>Totals include nested Level 202 patches and the shared L9 history. Removing those prefixes leaves 349,158 readings and 16,144 peak tracks. Last v is the latest version of any named receiver. The chart stops when the first of its four journals ends.</p><a href="data/survey.json" download>Readings and peak counts ↓</a></details>
     `
   if($("early")){
     const [data,controls]=await Promise.all(["early","controls"].map(read))

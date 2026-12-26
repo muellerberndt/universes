@@ -23,7 +23,7 @@
       row(1, "Before the click", cell("Ada · home 0", 36, ""), cell("Bea · home 3", 36, ""),
         "Two observers with the same information. Both forecasts read 36 to 64. Neither notebook holds an answer.") +
       row(2, "Ada’s detector clicks V", cell("Ada · home 0", 0, "click: V", ["hot", "jumped"]), cell("Bea · home 3", 36, "", ["cold", "unchanged"]),
-        "Ada’s forecast jumps. Bea’s stays where it was, and Bea is right to keep it. From her notebook, 36 to 64 is the best forecast anyone can make. Nothing has reached her.") +
+        "Ada’s forecast jumps. Bea’s stays where it was, and Bea is right to keep it. Nothing has reached her, and with only her notebook to go on, 36 to 64 is the best forecast anyone could make.") +
       row(3, "One page later, Ada’s note arrives", cell("Ada · home 0", 0, "click: V"), cell("Bea · home 3", 0, "Ada’s click: V", ["hot", "jumped"]),
         "Bea reads the note and her forecast jumps too. Both notebooks hold the same line. From here on it is a shared fact.") +
       `</div>
@@ -40,6 +40,8 @@
     const IDEAL = [80, 80, 90, 90];
     const books = window.OPH_OPTICAL_APPOINTMENTS.pairs;
     const levels = Object.keys(books).map(Number).sort((a, b) => a - b);
+    // Angle between the two dial directions in box s of the 2 × 2 grid.
+    const apart = s => { const [a, b] = books[202].syntheticRepeatedPreparations.settingOrder[s]; return Math.round(Math.abs(DEG[a] - DEG[b])); };
     let level = 202;
     const sheet = {Z: 1, X: 1, "tilt+": 1, "tilt-": 1};
 
@@ -64,6 +66,19 @@
     }
     const runs = Object.fromEntries(levels.map(n => [n, tally(n)]));
     for (const n of levels) if (runs[n].fits !== books[n].syntheticRepeatedPreparations.wins) console.warn("pair recount differs at Level " + n);
+    // Scores in level order, the long-run limit of the quantum rules (1/2 + √2/4), how far
+    // luck moves one notebook, and the notebooks that landed above the limit by luck.
+    const rounds = runs[202].total, scores = levels.map(n => runs[n].fits), shares = scores.map(f => 100 * f / rounds);
+    const limit = 50 + 100 * Math.SQRT2 / 4, spread = 100 * Math.sqrt(.85 * .15 / rounds);
+    const over = levels.filter((n, i) => shares[i] > limit);
+    const above = [Math.round(Math.min(...shares) - 75), Math.round(Math.max(...shares) - 75)];
+    const crossing = shares.every(p => Math.abs(p - limit) < 2 * spread);
+    const called = n => n === 202 ? "the Level 202 OPH Universe" : "Level " + n;
+    const listed = names => names.length < 3 ? names.join(" and ") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+    const capital = s => s[0].toUpperCase() + s.slice(1);
+    const COUNT = ["no", "one", "two", "three", "four", "five", "six"], best = Math.max(...shares).toFixed(1) + "%";
+    const beat = over.length > 1 ? `<b>Did ${COUNT[over.length] || over.length} notebooks just beat the limit?</b> ${capital(listed(over.map(called)))} landed above the 85.4% line, the highest at ${best}. That is luck. The line limits the long-run share. `
+      : over.length ? `<b>Did ${called(over[0])} just beat the limit?</b> It landed at ${best}, a little above the 85.4% line. That is luck. The line limits the long-run share. ` : "";
 
     host.innerHTML = `
       <h3 class="kid-h" id="q-pair">Spooky action at a distance?</h3>
@@ -75,20 +90,25 @@
         <section><h4><b>2</b>Two notebooks side by side: a pattern</h4><div data-part="grid"></div></section>
         <section><h4><b>3</b>Did each particle carry an answer sheet?</h4><div data-part="sheet"></div></section>
         <section><h4><b>4</b>What the notebooks say</h4><div class="kid-fig" data-fig="ruler"></div>
-          <p class="kq-take">Level 7 fits the pattern in ${nice(runs[7].fits)} of ${nice(runs[7].total)} rounds and the Level 202 OPH Universe in ${nice(runs[202].fits)} of ${nice(runs[202].total)}. The whiskers show how far luck moves such a count. Both sit about ten points above anything an answer sheet can do, at the 85% mean the quantum rules forecast for these dial positions. Earth experiments used different apparatus and also beat the local answer-sheet limit. A <a href="https://arxiv.org/abs/1508.05949">2015 experiment in Delft</a> with laboratories 1.3 km apart came out near 80%. A <a href="https://arxiv.org/abs/quant-ph/9810080">1998 experiment in Innsbruck</a> came out near 84%. The <a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">2022 Nobel Prize in Physics</a> went to experiments of this kind. No sheet of answers written beforehand can do that. The answers were written when the detectors clicked.</p></section>
+          <p class="kq-take">Each notebook holds ${nice(rounds)} rounds. Between ${nice(Math.min(...scores))} and ${nice(Math.max(...scores))} of them fit the pattern. That puts every notebook ${above[0] === above[1] ? "about " + above[0] : above[0] + " to " + above[1]} points above anything an answer sheet can do. For these dial positions the quantum rules forecast 85% in the long run. With the best possible dial positions they reach 85.4% in the long run, and no more.</p>
+          <p class="kq-take">${beat}A notebook of ${nice(rounds)} rounds lands about one point to either side of its forecast, and more than one notebook in three lands above the line. The whisker of each notebook reaches two such points to either side${crossing ? ", and " + (levels.length === 2 ? "both" : "all " + (COUNT[levels.length] || levels.length)) + " cross the line" : ""}. The two Earth whiskers are the error bars their authors published.</p>
+          <p class="kq-take">Laboratories on Earth used different apparatus, and they too came out above anything an answer sheet can do. A <a href="https://arxiv.org/abs/1508.05949">2015 experiment in Delft</a> with laboratories 1.3 km apart came out near 80%. A <a href="https://arxiv.org/abs/quant-ph/9810080">1998 experiment in Innsbruck</a> came out near 84%. The <a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">2022 Nobel Prize in Physics</a> went to experiments of this kind. No sheet of answers written beforehand can do that. The answers were written when the detectors clicked.</p></section>
       </div>
       <h4 class="kq-h">So does something travel faster than light?</h4>
       <div class="kq-tell">
         <article class="spooky"><h5>The spooky telling</h5>
           <p>Picture each particle as a little thing that carries its own answers. Then the pattern is impossible, unless Cleo’s particle tells Dan’s which question it was asked. The news would have to cross the gap at once. Einstein called that “spooky action at a distance” and refused to believe it.</p></article>
         <article class="oph"><h5>The notebook telling</h5>
-          <p><b>One forecast for the pair.</b> No little things are carrying answers. There is one forecast, and it is about the pair: a table that says how often the two notes will match for each pair of questions. It cannot be cut into one forecast for Cleo’s particle and another for Dan’s. Physicists call such a pair <b>entangled</b>.</p>
+          <p><b>One forecast for the pair.</b> No little things are carrying answers. There is one forecast, and it is about the pair: a table that says how often the two notes will match for each pair of dial positions. It cannot be cut into one forecast for Cleo’s particle and another for Dan’s. Physicists call such a pair <b>entangled</b>.</p>
           <p><b>One line per click.</b> A click writes one line, in the laboratory where it happens. Cleo’s click lets Cleo sharpen her forecast of Dan’s note. That is collapse again, and it happens in Cleo’s bookkeeping. In Dan’s laboratory nothing changes, as step 1 showed.</p>
-          <p><b>The match is a fact where the notebooks meet.</b> It is written for the first time at Ada’s home, when the second list arrives on her page 4. Both lists travelled there page by page, like any other note.</p>
-          <p><b>No line, no answer.</b> A question nobody asked has no line in any notebook. So there never was an answer sheet, and the 75% limit has nothing to bite on.</p></article>
+          <p><b>The match is a fact where the notebooks meet.</b> In OPH a fact is a line that observers can compare and agree on. “They matched” is written for the first time at Ada’s home, when the second list arrives on her page ${books[202].nativePublication.firstSharedAtHome0}. Both lists travelled there page by page, like any other note.</p>
+          <p><b>So how do the clicks know to match?</b> Neither click knows anything. Each notebook alone shows coin flips, whatever the other dial did. The 75% limit is a theorem about answers fixed in advance, one for each dial position. Here nothing of the kind was fixed: a question nobody asked has no line in any notebook. So the limit has nothing to say, and the forecast for the pair decides how often the compared lists match.</p>
+          <p><b>Still strange?</b> You are in good company. The forecast predicts the match. It tells no story about one click informing the other, and no notebook holds such a story.</p></article>
       </div>
-      <p class="kf-p">Would the scientists who live on the screen find the pattern spooky? Very likely. Their notes add up to a picture of particles, laboratories and distances, and inside that picture the pattern looks as uncanny to them as it did to Einstein. On the screen itself nothing uncanny happened. Every line was written in one home, and every comparison waited for the notes to arrive.</p>
-      <p class="kid-note">What we typed in: the source of pairs and their storage, the coin-picked dials, the far-apart appointment and the square rule for clicks. The sharing rule carried both lists to Ada. Each of the six screens supplies 1,024 paired entries. These are repeated preparations at the same two local appointments. OPH proves that one laboratory’s choice never changes the other’s odds, and that the highest possible <em>average</em> success across many trials with fair dial choices is about 85.4%. A finite notebook can score higher by chance. <a href="#q-proofs">What is proved and what is typed in</a> · <a href="data/optical-appointments.js">All 6,144 recorded rounds ↗</a></p>`;
+      <p class="kf-p">Would the scientists who live on the screen find the pattern spooky? Very likely. Their notes add up to a picture of particles, laboratories and distances, and inside that picture the pattern looks as uncanny to them as it did to Einstein. On the screen itself nothing uncanny happened. Every line was written in one home, and every comparison waited for the notes to arrive. OPH says that our universe works the same way: a pattern that looks spooky from inside the picture, and nothing uncanny on the screen.</p>
+      <p class="kid-note"><b>What we typed in.</b> The source of pairs, the place where each particle waits for its detector, the coins that set the dials, the timing that keeps each laboratory out of reach of the other’s news, and the square rule for clicks. So the 85% comes out of the kit. How a screen that only passes notes along comes by such pairs is open work.</p>
+      <p class="kid-note"><b>Two shortcuts of our computer.</b> It writes the two signs of a round together, straight from the forecast for the pair, with both dial positions in hand. No particle in a laboratory could know the far dial, and nobody on the screen can use the trick to send a message: each notebook alone stays a list of coin flips. And it replays the round ${nice(rounds)} times at the same two places and moments, with fresh coins and fresh luck each time. An astronomer would run her rounds one after another, and her tally would scatter the same way.</p>
+      <p class="kid-note"><b>What the universes did themselves.</b> On each of the six screens the sharing rule carried both lists to Ada, and she compared them. <b>What OPH proves.</b> One laboratory’s choice never changes the other’s odds, and in the long run no pair fits the pattern in more than 85.4% of the rounds. <a href="#q-proofs">What is proved and what is typed in</a> · <a href="data/optical-appointments.js">All 6,144 recorded rounds ↗</a></p>`;
     const part = key => host.querySelector(`[data-part="${key}"]`), fig = key => host.querySelector(`[data-fig="${key}"]`);
 
     // The two laboratories, the source and the home where the lists meet.
@@ -193,7 +213,7 @@
       part("grid").innerHTML = `<p class="kf-p">Lay the two lists side by side, round by round, and sort the rounds by the two dial positions.</p>
         <div class="kq-gridwrap"><table class="kq-grid"><thead><tr><td></td><th scope="col">Dan’s dial<br><b>leaning right</b></th><th scope="col">Dan’s dial<br><b>leaning left</b></th></tr></thead>
           <tbody><tr><th scope="row">Cleo’s dial<br><b>upright</b></th>${box(0)}${box(1)}</tr><tr><th scope="row">Cleo’s dial<br><b>slanted</b></th>${box(2)}${box(3)}</tr></tbody></table></div>
-        <p class="kq-take">A pattern appears that neither notebook shows alone. The answers agree in three of the boxes and disagree in the fourth. A round <b>fits the pattern</b> when it does what its box says. The forecast comes from the square rule again. The closer the two dial directions are, the more often the answers agree, and here the dials are 27°, 27°, 18° and 72° apart.</p>`;
+        <p class="kq-take">A pattern appears that neither notebook shows alone. The answers agree in three of the boxes and disagree in the fourth. A round <b>fits the pattern</b> when it does what its box says. The forecast comes from the square rule again. The closer the two dial directions are, the more often the answers agree. The dials are ${apart(0)}° apart in both top boxes, ${apart(2)}° apart in the bottom left box and ${apart(3)}° apart in the bottom right one.</p>`;
     }
     part("sheet").innerHTML = sheetHtml();
     host.addEventListener("click", e => {
@@ -225,7 +245,58 @@
       <p class="kid-note">Read on at this level: <a href="https://www.quantamagazine.org/how-bells-theorem-proved-spooky-action-at-a-distance-is-real-20210720/">How Bell’s theorem proved “spooky action at a distance” is real ↗</a> (Quanta Magazine) · <a href="https://www.youtube.com/watch?v=zcqZHYo7ONs">Bell’s theorem in 17 minutes ↗</a> (minutephysics, video) · <a href="https://www.youtube.com/watch?v=ZuvK-od647c">Entanglement in 9 minutes ↗</a> (Veritasium, video) · <a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">The 2022 Nobel Prize in plain words ↗</a> · <a href="#q-proofs">What OPH proves</a></p>`;
   }
 
+  // ---- 4 · The counting game: let chance play ----------------------------------
+  // index.html holds the game and face-turns.js moves the counter by hand. This
+  // adds the rounds that chance plays: left, right and stop with equal chances.
+  function counter() {
+    const reading = $("walk-reading");
+    if (!reading) return;
+    const SPAN = 4, BATCH = 1000;
+    reading.insertAdjacentHTML("afterend", `<div class="kq-auto">
+      <p class="kq-auto-bar"><button type="button" id="walk-auto">Let chance play ${nice(BATCH)} rounds</button><button type="button" id="walk-auto-clear" hidden>Start the count again</button></p>
+      <div class="kq-auto-hist" id="walk-auto-hist" hidden></div>
+      <p id="walk-auto-out" aria-live="polite">Too slow by hand? Let your browser roll a fair three-sided die for every move: left, right or stop.</p>
+      <p class="kq-auto-in">One thing is typed in: the die is fair. A die that stops half the time would give 78.9%.</p>
+    </div>`);
+    const out = $("walk-auto-out"), hist = $("walk-auto-hist"), clear = $("walk-auto-clear");
+    const first = out.textContent;
+    let rounds = 0, agree = 0, ends = new Array(2 * SPAN + 1).fill(0);
+    const draw = () => {
+      const top = Math.max(...ends, 1);
+      hist.innerHTML = ends.map((n, i) => {
+        const k = i - SPAN;
+        const label = k === -SPAN ? "≤ −" + SPAN : k === SPAN ? "≥ " + SPAN : k < 0 ? "−" + -k : String(k);
+        return `<div class="${k >= 0 ? "yes" : "no"}"><span>${(100 * n / rounds).toFixed(1)}%</span><i style="height:${Math.round(108 * n / top)}px"></i><b>${label}</b></div>`;
+      }).join("");
+      hist.setAttribute("role", "img");
+      hist.setAttribute("aria-label", `Where the counter stopped in ${nice(rounds)} rounds. It stopped on zero in ${(100 * ends[SPAN] / rounds).toFixed(1)}% of them.`);
+    };
+    $("walk-auto").addEventListener("click", () => {
+      let a = 0;
+      for (let i = 0; i < BATCH; i++) {
+        let t = 0;
+        for (;;) {
+          const die = Math.floor(3 * Math.random());
+          if (die === 0) break;
+          t += die === 1 ? -1 : 1;
+        }
+        if (t >= 0) a++;
+        ends[Math.max(-SPAN, Math.min(SPAN, t)) + SPAN]++;
+      }
+      rounds += BATCH; agree += a;
+      hist.hidden = false; clear.hidden = false;
+      draw();
+      out.innerHTML = `<b>${nice(a)} of ${nice(BATCH)}</b> rounds in this batch ended in agreement. All ${nice(rounds)} rounds so far: <b>${(100 * agree / rounds).toFixed(2)}%</b> agree. Counting every possible game gives 72.36%. A batch of ${nice(BATCH)} wobbles by a point or two, so keep pressing. The bars show where the counter stopped. Teal bars vote for agreement, grey bars against. Left and right balance, and the tall bar at zero tips the vote.`;
+    });
+    clear.addEventListener("click", () => {
+      rounds = 0; agree = 0; ends = ends.map(() => 0);
+      hist.hidden = true; clear.hidden = true; hist.innerHTML = "";
+      out.textContent = first;
+    });
+  }
+
   collapse();
   pair();
   words();
+  counter();
 })();
