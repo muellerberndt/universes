@@ -18,7 +18,6 @@
   const galaxySource = () => link("Galaxy reach and spectral readings", "data/galaxy_resolution.js");
   const hubbleSource = () => link("Calibrated baryon measurement", "data/dark_budget.js");
   const fullName = "Fixed area per home";
-  const macroName = "Macroscopic mini-universe";
 
   function humanComparison(choice) {
     if (choice === "expansion") {
@@ -41,10 +40,8 @@
     const sites = window.OPH_GALAXY_RESOLUTION.byLevel[n];
     const fits = sites.fixedCell.fits;
     const galaxyTest = fits
-      ? "In a separate supplied galaxy experiment, the fine spectrometer distinguishes an excess local pull under either radius prescription."
-      : sites.halfRadius.primary?.resolved
-        ? "A DDO 154–sized galaxy lies beyond my fixed-area world. On the macroscopic radius prescription, a separate supplied galaxy does fit, and its fine spectrometer resolves the excess."
-        : "The local galaxy question needs an admitted source, two opposed spectral lines and adequate frequency resolution.";
+      ? "In a separate prepared galaxy experiment the fine spectrometer resolves the extra pull."
+      : "A DDO 154-sized galaxy lies beyond the fixed-area reach of my survey.";
     const whole = window.OPH_GRAVITY_RESOLUTION.byLevel[n].integer;
     const tested = n === 202 && branch
       ? "The companion-clock comparison on this page uses a separate follow-up to the frozen 83-record survey."
@@ -59,7 +56,7 @@
         "The clock comparison adds a baryon-sensitive aperture on the matching preparation and compares two late expansion intervals. The galaxy experiment starts a different book with a calibrated source profile, a physical distance and two spectral lines.",
         fits
           ? "The frozen fixed-area radius and age can accommodate the supplied galaxy experiment at this level. An observing campaign is still needed to obtain its two Doppler readings."
-          : "The frozen fixed-area radius and age fail the reach test for the supplied galaxy experiment at this level. Changing the physical radius prescription changes the experiment that can fit there.",
+          : "The frozen fixed-area radius and age fail the reach test for the supplied galaxy experiment at this level.",
       ], source:clockSource() + " · " + galaxySource(),
     };
   }
@@ -69,14 +66,6 @@
     const r = q[mode];
     const other = n === 202 && branch ? "This follow-up uses the frozen 83-record survey, a separate preparation from the selected clock-only interview. " : "";
     const hands = q.receiptTags.hands;
-    if (radius === "halfRadius" && n !== 202) {
-      return {
-        lead:"For this larger radius, my expansion-clock comparison has", value:"no matched receipt", unit:"at this calibration.",
-        body:"The fixed-area experiment records the two intervals at a different physical scale. Transferring its fitted expansion shape would give a forecast for this setup. I would still need appropriately calibrated baryon and clock readings on this larger preparation.",
-        evidence:["The clock and baryon-attenuation originals belong to " + addr(hands[0]) + " and the fixed-area source at this level. Reusing the physical electron-column calibration requires new evidence when the length and density scale change.",
-          "In the independent galaxy book, the macroscopic radius can be tested directly against the required light reach, age and spectral resolution. Use the galaxy option to inspect that test."], source:clockSource() + " · " + galaxySource(),
-      };
-    }
     const word = {integer:"whole-tick", fractional:"fractional-phase", eightTick:"degraded eight-tick"}[mode];
     const seeing = r.excludesBaryonsOnly;
     const inventory = r.gravitatingInventory;
@@ -91,7 +80,7 @@
       value:seeing ? "separates the two forecasts" : "leaves both forecasts possible", unit:"on this preparation.",
       body:other + "My companion used " + measure(r.trainingGapTicks, 3) + " ticks to set the clock scale independently for each model. At the next appointment the hand gave " + measure(r.observedGapTicks, 3) + " ticks. All the gravitating matter predicts " + measure(r.full.forecastTicks, 3) + " ticks. The calibrated ordinary-matter inventory alone predicts " + measure(r.baryonsOnly.forecastTicks, 3) + ". This measures a discrepancy in the homogeneous expansion history.",
       evidence:["Home 1’s three pilot addresses are " + hands.map(addr).join(", ") + ". At " + word + " resolution the check interval spans " + range(r.observedIntervalTicks, 4) + " ticks. Clock calibration assigns one Planck time per tick.",
-        (n === 202 && radius === "halfRadius" ? "Both radius prescriptions coincide at the frozen Level 202 endpoint. " : "") + "The all-matter forecast spans " + range(r.full.forecastIntervalTicks, 4) + " ticks. The baryons-only model, with the measured baryon inventory and the same radiation and vacuum inputs, spans " + range(r.baryonsOnly.forecastIntervalTicks, 4) + " ticks. The first clock interval is available to both fits.",
+        "The all-matter forecast spans " + range(r.full.forecastIntervalTicks, 4) + " ticks. The baryons-only model, with the measured baryon inventory and the same radiation and vacuum inputs, spans " + range(r.baryonsOnly.forecastIntervalTicks, 4) + " ticks. The first clock interval is available to both fits.",
         "The source meter " + addr(q.receiptTags.aperture) + " counted " + q.independentCount.lost.toLocaleString("en-US") + " losses in " + q.independentCount.launched.toLocaleString("en-US") + " launches. Its calibrated electron column supplies the independent baryonic estimate. The clock inputs and final hand were available at editions " + q.publication.readersInputsAvailableEdition + " and " + q.publication.finalHandAvailableEdition + ", respectively. The reserved comparison is retrospective.",
         ...inferred,
         "In the all-baryonic control the original clock intervals agree with the newly measured ordinary-matter forecast. Releasing the separate vacuum-density constraint also allows a baryons-only fit to the original gaps, at " + measure(q.freeVacuumControl.vacuumRatioToReference, 4) + " times the reference vacuum density. The exclusion uses the stated radiation, vacuum, ionization and homogeneous Einstein calibrations."], source:clockSource() + " · " + hubbleSource(),
@@ -101,13 +90,13 @@
   function galaxy(n, branch, radius, mode) {
     const r = window.OPH_GALAXY_RESOLUTION.byLevel[n][radius];
     const h = window.OPH_GALAXY_RESOLUTION.human;
-    const name = radius === "fixedCell" ? fullName : macroName;
+    const name = fullName;
     const other = n === 202 && branch ? "These are separate follow-ups to the frozen Level 202 survey. " : "";
     const reach = name + " assigns a reach of " + measure(r.availableRadiusM, 3) + " m and a fitted age of " + measure(r.availableAgeS, 3) + " s. The specified observation needs a reach of " + measure(r.requiredReachM, 3) + " m, including its source distance. Required light travel is " + measure(r.lightTravelS, 3) + " s. A circular orbit takes " + measure(r.orbitalPeriodS, 3) + " s. The age is scaled from the frozen level survey.";
     if (!r.fits) return {
       lead:"I couldn’t observe this galaxy from here.", value:"It is outside my reach.", unit:"",
       body:other + "For the proposed observation I would need a " + measure(h.testRadiusKpc) + " kpc ring in a galaxy " + measure(h.distanceMpc) + " Mpc away. This radius and age calibration cannot accommodate the experiment. A more precise spectrometer would still have no pair of incoming lines to compare.",
-      evidence:[reach, "This book contains a feasibility calculation. Its spectral result is empty. The radius selector tests whether identical physical dimensions could fit a different calibration. The formation of such a galaxy from the repair law remains open."], source:galaxySource(),
+      evidence:[reach, "This book contains a feasibility calculation. Its spectral result is empty. The formation of such a galaxy from the repair law remains open."], source:galaxySource(),
     };
     const reading = r[mode];
     const disjoint = reading.resolved;

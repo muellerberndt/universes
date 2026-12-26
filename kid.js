@@ -65,7 +65,7 @@
 
   const rowNote = {
     small: n => trianglesShort(n) + " triangles",
-    big: () => 'the sphere of triangles OPH picks for our universe · <a class="kid-what" href="#level-202">why 202?</a>',
+    big: () => 'the fixed reference screen · <a class="kid-what" href="#level-202">compare levels</a>',
     earth: () => "what humans measure and infer"
   };
 

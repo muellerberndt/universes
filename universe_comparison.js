@@ -53,16 +53,24 @@
     footer.insertCell().textContent = content;
   }
 
+  const matched = window.OPH_MATCH_HISTORY;
+  const now = matched.byLevel[202];
+  const area = matched.calibration.areaPerHomePlanckSquared;
+  const rate = matched.calibration.h0KmPerSecondPerMpc;
+  el("age202-summary").textContent = "One fixed triangle gives an age of " + now.ageGyr.toFixed(4) +
+    " billion years in this growth model. Earth’s Planck fit gives " + earth.ageGyr + " ± " + earth.ageUncertaintyGyr +
+    " billion years. The difference is " + matched.comparison.ageResidualGyr.toFixed(3) +
+    " billion years, about " + matched.comparison.ageResidualInQuotedErrors.toFixed(1) + " of Planck’s quoted age errors.";
   const calibration = clocks.age202;
-  el("clock202-branches").textContent = "The original fixed-area patch infers " + fmt(calibration.prior.ageGyr,7) +
-    " Gyr. A new source and modular-clock preparation uses the Planck fit’s H₀ = 67.36 km/s/Mpc and matter fraction 0.3153. " +
-    "It infers " + fmt(calibration.benchmarkBranch.ageGyr,7) + " Gyr without using the quoted age to set its scale. " +
-    "To impose the stipulated age of precisely 13.797 Gyr, the third preparation sets H₀ = " +
+  el("clock202-branches").textContent = "The current comparison uses " + Number(area).toFixed(10) + " Planck areas per triangle and predicts H₀ = " + rate.toFixed(3) + " km/s/Mpc. In an earlier fixed-area experiment with a different matter fraction, the patch inferred " + fmt(calibration.prior.ageGyr,7) +
+    " Gyr. Two archived tuning tests illustrate what fitting a dial can do. One took the Planck fit’s H₀ = 67.36 km/s/Mpc and matter fraction 0.3153. " +
+    "It inferred " + fmt(calibration.benchmarkBranch.ageGyr,7) + " Gyr without using the quoted age to set its scale. " +
+    "To impose the stipulated age of precisely 13.797 Gyr, the other set H₀ = " +
     fmt(calibration.exactTargetFit.H0KmPerSecondPerMpc,7) + " km/s/Mpc and the area per home to " +
-    fmt(calibration.exactTargetFit.cellAreaPlanckSquared,7) + " Planck areas. A second modular-clock interval checks each new preparation.";
+    fmt(calibration.exactTargetFit.cellAreaPlanckSquared,7) + " Planck areas. A second modular-clock interval checked each archived preparation.";
   el("clock202-earth").textContent = "The human CMB fit gives 13.797 ± 0.023 Gyr and H₀ = 67.36 ± 0.54 km/s/Mpc. "+
     "Those two estimates use the same Planck observations. The independent local distance ladder gives 73.04 ± 1.04 km/s/Mpc. "+
-    "The age-matched branch still predicts a lower rate than that ladder. A human observer infers a Hubble radius of about "+
+    "The fixed-area result lies below that ladder value. A human observer infers a Hubble radius of about "+
     fmt(earth.hubbleRadiusM) + " m from the Planck rate. The age table uses a flat matter, radiation and vacuum continuation for the horizon scales.";
   el("earth-survey").textContent = "Planck’s late fit gives a matter-to-vacuum ratio of about " +
     fmt(earth.omegaM/earth.omegaLambda) + ". For a conserved comoving region from a = ½ to a = 1, a human using FLRW likewise infers 8-fold proper-volume growth.";

@@ -11,7 +11,7 @@ the spots sit. The picture has two parts:
                       astronomer at home 0 (data/calibrated_sky.js). It is rebuilt here from its public
                       seed and the eleven Planck band powers, and the rebuild is checked against the
                       7,200 published block means of that camera book.
-  degrees 2 to 29     filled in from the same recipe, the flat LCDM model with the Planck 2018 values
+  degrees 2 to 29     filled in from the fixed-area Level 202 reference and supplied flat fluid
   and 360 to 640      (computed with CAMB), with a second fixed seed.
 
 The whole sky is then smoothed with the 1 degree beam of the WMAP nine-year ILC map and painted with
@@ -60,9 +60,8 @@ N_LAT = 1024  # Gauss-Legendre rings of the grid on which both pictures are read
 N_LON = 2048
 FINE = 2  # the sky is painted from a grid FINE times finer, so sampling adds no blur of its own
 
-# Planck 2018 base LCDM (TT,TE,EE+lowE+lensing). H0 and the matter share are the kit's values:
-# 0.02237 + 0.1200 + 0.00064 (one 0.06 eV neutrino) = 0.3153 * 0.6736**2.
-COSMO = dict(H0=67.36, ombh2=0.02237, omch2=0.1200, mnu=0.06, omk=0.0, tau=0.0544)
+# The unmeasured modes use the published fixed-screen background. The retained
+# camera modes still use their independently verified, supplied Planck bands.
 PRIMORDIAL = dict(As=2.100e-9, ns=0.9649)
 
 
@@ -70,8 +69,17 @@ def kit_spectrum():
     """D_l = l(l+1)C_l/2pi in microkelvin squared for l = 0..LMAX, lensed, from CAMB."""
     import camb
 
-    pars = camb.set_params(lmax=LMAX + 200, lens_potential_accuracy=1, **COSMO, **PRIMORDIAL)
-    powers = camb.get_results(pars).get_cmb_power_spectra(pars, CMB_unit="muK", raw_cl=False)
+    book = (HERE / "data/match_history.js").read_text()
+    baseline = json.loads(book.split("=", 1)[1].strip().rstrip(";"))["calibration"]
+    assert baseline["referenceLevel"] == 202
+    h0 = baseline["h0KmPerSecondPerMpc"]
+    matter_density = baseline["omegaMatter"] * (h0 / 100.0)**2
+    baryons = 0.02237
+    pars = camb.set_params(lmax=LMAX + 200, lens_potential_accuracy=1, H0=h0,
+                           TCMB=baseline["endpointTemperatureK"], ombh2=baryons,
+                           omch2=matter_density-baryons, mnu=0, nnu=baseline["effectiveMasslessNeutrinos"],
+                           num_massive_neutrinos=0, omk=0.0, tau=0.0544, **PRIMORDIAL)
+    powers = camb.get_results(pars).get_cmb_power_spectra(CMB_unit="muK", raw_cl=False)
     return powers["total"][: LMAX + 1, 0]
 
 

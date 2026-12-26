@@ -2,7 +2,7 @@
 
 (() => {
   const el = id => document.getElementById(id);
-  const level = el("constant-level"), family = el("constant-radius");
+  const level = el("constant-level");
   const rulerMode = el("constant-ruler"), book = el("constant-book"), alphaPolicy = el("constant-alpha-policy");
   const link = (name,url) => '<a href="' + url + '">' + name + ' ↗</a>';
   const tag = text => '<code>' + text + '</code>';
@@ -32,8 +32,7 @@
       : " This distance transfer uses the specified radius law. A clock-and-phase echo on this same expanded preparation remains open.";
     el("constant-length").innerHTML = "<strong>How long is the surveyed edge?</strong> From home 1 to home 12 the late optical record gives " + num(row.referenceDistanceUnits,5) + " vacuum-radius units. Under the " + prescription + " prescription, the inferred proper radius is " + num(row.radiusM,5) + " m and the corresponding edge is " + num(row.edgeM,5) + " m." + transfer;
     const calibration = [
-      "The physical anchor at Level 202 uses " + tag(reference.sourceTag) + " on clock home " + reference.clockHome + ". Its calibrated interval and the fitted expansion give an anchor radius of " + num(reference.radiusM,6) + " m under flat FLRW and SI c. Planck’s human Hubble and vacuum fractions imply " + num(survey.observedUniverse.planckRadiusM,5) + " m under the same flat background comparison.",
-      "If we impose Planck’s central vacuum radius at Level 202, the selected level receives radius " + num(row.earthMatchedRadiusM,5) + " m and edge " + num(row.earthMatchedEdgeM,5) + " m. That endpoint choice rescales lengths by " + (100 * (1 - survey.observedUniverse.planckRadiusM / reference.radiusM)).toFixed(2) + "% below the frozen clock calibration. The Planck and frozen radii both assume SI c.",
+      "The physical anchor at Level 202 uses " + tag(reference.sourceTag) + " on clock home " + reference.clockHome + ". Its calibrated interval and the fitted expansion give an anchor radius of " + num(reference.radiusM,6) + " m under flat FLRW and SI c. The Planck team’s flat ΛCDM fit to the microwave sky implies " + num(survey.observedUniverse.planckRadiusM,5) + " m under the same flat background comparison.",
       "For the selected prescription R/R₂₀₂ = " + num(row.radiusRatio,6) + ". The carried optical edge " + tag(row.referenceTag) + " maps to " + bounds(row.edgeIntervalM,7) + " m. The same scale gives the four-beacon region a proper volume of " + num(row.surveyedVolumeM3,5) + " m³. No corresponding pair of Earth galaxies is identified. A native metre standard remains open.",
     ];
     if (original) {
@@ -105,11 +104,11 @@
   }
 
   function display(){
-    const n=Number(level.value), current=family.value, original=book.value === "original";
+    const n=Number(level.value), current="fixedCell", original=book.value === "original";
     ruler(n,window.OPH_SI_RULER.byLevel[n][current],current,original);
     alpha(n,original);gravity(n,current,original);
   }
-  for(const control of [family,rulerMode,book,alphaPolicy])control.addEventListener("change",display);
+  for(const control of [rulerMode,book,alphaPolicy])control.addEventListener("change",display);
   level.value=String(window.ophTestedLevel || 7);
   level.addEventListener("change",()=>{
     const n=Number(level.value);

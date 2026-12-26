@@ -42,8 +42,7 @@
     const panel = node("div", "fit-panel");
     const selectors = node("div", "fit-selectors");
     const [levelWrap, level] = opt("Sphere level", data.levels.map(n => [String(n), "Level " + n]));
-    const [kindWrap, kind] = opt("Size rule", [["fixedCell", "Fixed area per home"], ["halfRadius", "Large-region example"]]);
-    selectors.append(levelWrap, kindWrap);
+    selectors.append(levelWrap);
     level.value = data.levels.includes(Number(window.ophTestedLevel)) ? String(window.ophTestedLevel) : "7";
     const choices = node("fieldset", "fit-objects");
     choices.append(node("legend", "", "Choose a length"));
@@ -98,7 +97,10 @@
     panel.append(selectors,choices,prompt,challenge,feedback,answer,detail);
     lab.replaceChildren(heading,panel);
 
-    function settings() { return data.byLevel[level.value][kind.value]; }
+    function settings() {
+      const row=window.OPH_MATCH_HISTORY.byLevel[level.value];
+      return {diameterM:2*row.radiusM, ageSeconds:row.ageSeconds};
+    }
     function chartRow(label, value, role) {
       const row = node("div","fit-chart-row role-" + role);
       row.append(node("span","fit-chart-key",label));
@@ -114,17 +116,12 @@
     function updateDetail() {
       const row = settings();
       const o = objects.get(selected);
-      const first = node("p", "", "Observers use clocks and light readings to fit a length. A round region has diameter twice its radius. Both size rules use the same Level 202 clock-and-light anchor.");
-      const second = node("p", "", kind.value === "fixedCell"
-        ? "With fixed area per home, each extra level doubles the radius. The estimate uses a flat expanding universe with a constant vacuum term."
-        : "In this large-region example Level 7 is given half the Level 202 radius. This size rule is an assumption. Smaller levels use its distance transfer.");
-      const evidence = node("p", "", "The frozen comparison gives a diameter between " +
-        num(row.diameterIntervalM[0], 7) + " m and " + num(row.diameterIntervalM[1], 7) + " m at this setting. " +
-        (row.ageTransferred ? "The age uses the Level 202 fit scaled to this radius under the same expansion history." : "The age is an inference from the archived observer readings under that expansion history."));
+      const first = node("p", "", "The object’s length comes from a laboratory measurement or the stated standard. The comparison length is a radius the astronomer infers by treating the whole fixed-area screen as a round horizon.");
+      const scale = node("p", "", "One more level gives four times as many triangles of the same area, and twice the horizon radius in this model. At Level " + level.value + " the inferred diameter is " + metres(row.diameterM) + ".");
+      const evidence = node("p", "", "The time shown uses the fitted history in the same observer book.");
       const refs = node("p","fit-links");
-      refs.append(linked("Object source",o.source), linked("Planck sky fit", data.earth.source),
-        linked("Clock and metre readings","data/si_ruler.js"), linked("Game numbers","data/size_play.js"));
-      detailText.replaceChildren(first,second,evidence,refs);
+      refs.append(linked("Object source",o.source), linked("Planck sky fit",data.earth.source), linked("Fixed-area model readings","data/match_history.js"));
+      detailText.replaceChildren(first,scale,evidence,refs);
       if (o.id === "proton") {
         evidence.append(" This game borrows a proton’s charge length from Earth experiments. Identifying a proton in the model would take its own detector.");
       }
@@ -149,7 +146,7 @@
       no.setAttribute("aria-pressed", String(!guess));
       const test = settings();
       const object = objects.get(selected);
-      const fits = test.fits[selected];
+      const fits = object.metres <= test.diameterM;
       const factor = fits ? test.diameterM/object.metres : object.metres/test.diameterM;
       verdict.textContent = guess === fits ? (fits ? "You called it. There’s room!" : "You called it. Too long!") :
         (fits ? "Surprise! There’s room." : "Surprise! The line is too long.");
@@ -161,14 +158,13 @@
         " across the vacuum region inferred from Planck’s sky measurements. That’s a particular cosmic length scale. The whole universe could extend much farther.";
       time.textContent = "And the clock? This model’s fitted cosmic age is " + age(test.ageSeconds) +
         (test.ageSeconds < 1 ? ", less than one second." : ", much longer than one second.") +
-        " Our sky gives about " + Number(data.earth.ageGyr.toFixed(3)) + " billion years.";
+        " The Planck flat ΛCDM fit gives about " + Number(data.earth.ageGyr.toFixed(3)) + " billion years.";
       feedback.textContent = verdict.textContent + " " + why.textContent;
       answer.hidden = false;
     }
     yes.addEventListener("click", () => reveal(true));
     no.addEventListener("click", () => reveal(false));
     level.addEventListener("change", reset);
-    kind.addEventListener("change", reset);
     window.addEventListener("oph:level", e => {
       if (data.levels.includes(Number(e.detail?.level))) {
         level.value = String(e.detail.level);

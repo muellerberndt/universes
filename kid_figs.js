@@ -92,13 +92,15 @@
   // Time for distances to grow from a to b of today's size, for matter-to-vacuum
   // ratio m. The unit cancels in every ratio. Same integrand as the forecast in
   // the data files.
-  const wait = (a, b, m) => simpson(x => x / Math.sqrt(x ** 4 + m * x + rRad), a, b);
+  const wait = (a, b, m, radiation = rRad) => simpson(x => x / Math.sqrt(x ** 4 + m * x + radiation), a, b);
   const wholeHistory = wait(0, 1, mFull);
+  const earthWait = (a, b) => wait(a, b, E.omegaM / E.omegaLambda, E.omegaR / E.omegaLambda);
+  const earthHistory = earthWait(0, 1);
 
   function clock(n) {
     if (n === "earth") {
       const total = E.ageSeconds;
-      return {train: total * wait(.5, .8, mFull) / wholeHistory, test: total * wait(.8, 1, mFull) / wholeHistory, age: total, model: true};
+      return {train: total * earthWait(.5, .8) / earthHistory, test: total * earthWait(.8, 1) / earthHistory, age: total, model: true};
     }
     const f = M.byLevel[n].ordinaryComparison.fractional;
     return {train: f.trainingGapTicks * K.TICK, test: f.observedGapTicks * K.TICK, age: M.byLevel[n].ageSeconds};
@@ -127,7 +129,7 @@
       const pw = w - L - R, ph = h - T - B;
       const total = c.age / u.div, first = c.train / u.div, second = c.test / u.div, early = total - first - second;
       const X = t => L + pw * t / total, Y = a => T + ph * (1 - a);
-      const at = a => [X(total * wait(0, a, mFull) / wholeHistory), Y(a)];
+      const at = a => [X(total * (n === "earth" ? earthWait(0, a) / earthHistory : wait(0, a, mFull) / wholeHistory)), Y(a)];
       const piece = (a, b) => { const p = []; for (let i = 0; i <= 40; i++) p.push(at(a + (b - a) * i / 40)); return p; };
       let s = "";
       for (const [a, label] of [[0, "0"], [.5, "50%"], [.8, "80%"], [1, "100%"]]) {
@@ -172,7 +174,7 @@
     const host = $("kid-brake");
     if (!host) return;
     host.innerHTML = `<h3 class="kid-h">How much unseen matter would Ada put in her forecast?</h3>
-      <p class="kid-lead">Matter pulls on everything and slows the growth of space. Slower growth means every bit of growth takes more time. Dark energy does the opposite. So the more matter Einstein’s forecast contains, the longer the last stretch takes compared with the first. Start with the matter the light meter found in step 1 and add more.</p>
+      <p class="kid-lead">Read Ada’s two clock intervals. In her flat expansion model a matter term slows growth and a cosmological constant can make it accelerate. Changing their proportions changes the forecast for the second wait. Start with the amount of ordinary matter inferred from her gas meter, then try adding an unseen component to the model.</p>
       <div class="kf-panel">
         <div data-kf="pick"></div>
         <figure class="kid-fig"><div data-kf="line"></div></figure>
@@ -334,11 +336,11 @@
     const low = tests(7).mixture.criticalMin, high = tests(7).quartic.criticalMax;
     const alarms = list.filter(n => fit(n).reject);
     host.innerHTML = `<h3 class="kid-h" id="s-rule">Which rule do the clicks follow?</h3>
-      <p class="kid-lead">Quantum mechanics says: add the two arrows, then <b>square</b>. That is the Born rule. Every astronomer ran the experiment a second time, with ${shots} fresh particles. This time the stripe was shifted by one pixel, so every rule had to forecast numbers that nobody had seen yet. Each astronomer counted the hits in the brightest pixel. Three rules predict three different counts.</p>
+      <p class="kid-lead">Quantum mechanics says: add the two arrows, then <b>square</b>. That is the Born rule. This simulated detector uses the square rule. Each astronomer ran the experiment a second time, with ${shots} fresh particles. This time the stripe was shifted by one pixel, so every rule had to forecast numbers that nobody had seen yet. Each astronomer counted the hits in the brightest pixel. Three rules predict three different counts.</p>
       <figure class="kid-fig"><div data-kf="line"></div>
       <div class="kid-keys"><span><i></i>baby universes</span><span><i class="big"></i>Level 202 OPH Universe</span><span><i style="background:#dff1e4;border-radius:3px;width:22px"></i>counts that only the square rule survives</span></div></figure>
       <p class="kid-note">Marbles would put about ${fix(plain, 0)} particles into the brightest pixel, give or take about 7. A count of ${low} or more would turn up by luck in fewer than 1 run in 20, so it rules marbles out. The fourth-power rule wants about ${fix(rival, 0)}, give or take about 10, and a count of ${high} or less rules it out the same way. All six universes land in between. The spread among them is ordinary luck: the square rule sends one particle in three to the brightest pixel, and ${shots} such throws scatter by about nine hits.</p><p class="kid-note">We typed the square rule into these detectors, so the test checks our plumbing: it shows that ${shots} clicks are enough to tell the square rule from its rivals. In our universe nobody typed anything in, and there the test is a real one.</p>
-      <aside class="kid-measure"><b>Our universe:</b> humans ran this kind of test with single photons and three slits. Any departure from the square rule came out smaller than one part in a hundred of the ordinary interference. <a href="https://doi.org/10.1126/science.1190545">Sinha and colleagues, 2010 ↗</a></aside>
+      <aside class="kid-measure"><b>Our universe:</b> humans ran this kind of test with single photons and three slits. They looked for an extra stripe term present only with all three paths open. It was below one part in a hundred of the ordinary two-path interference in that apparatus. <a href="https://doi.org/10.1126/science.1190545">Sinha and colleagues, 2010 ↗</a></aside>
       ${alarms.length ? `<details class="dive"><summary>One alarm rang, and that is normal</summary><div class="dive-body"><p>Each universe also gets a stricter check: 42 pixel-by-pixel comparisons with the Born forecast, with an alarm set to ring by chance in at most 1 run out of 20. We ran it twelve times, on six universes with two ways of sharing out the launches. At ${alarms.map(K.name).join(" and ")} it rang once (odds of 1 in ${Math.round(1 / fit(alarms[0]).pValue)}). With twelve tries, the chance of at least one false alarm is as high as ${Math.round(100 * (1 - .95 ** 12))}%. The other eleven stayed quiet.</p></div></details>` : ""}`;
     figure(host.querySelector('[data-kf="line"]'), w => {
       const narrow = w < 560, L = narrow ? 52 : 178, R = 16, T = 64, rowH = 30, h = T + rowH * list.length + 48;
@@ -420,8 +422,8 @@
     const baselineMly = P.transverseDistanceBounds202 ? P.transverseDistanceBounds202.echoBaselineLowerMpc * 3.2615638 : null;
     const echoYears = P.byLevel[202].echo.quadratures.gapTicks * K.TICK / K.YEAR;
     host.innerHTML = `<h3 class="kid-h">Can two observers weigh a universe with four flashes?</h3>
-      <p class="kid-lead">We built every universe with ${pct(C.omegaMatter)} matter and told the astronomers nothing. Can two of them find the number? Ada and her partner Bea stand apart and point at the same flash. Each writes down an angle. Two angles and the gap between the two make a triangle, and the triangle gives the distance. The colour of the flash tells them how much space stretched while the light was on its way. The flashes can all differ in brightness. Nobody needs to know it.</p>
-      <p class="kid-lead">Each flash gives two numbers: the triangle gives its distance, and the colour gives the stretch of its light. If space grew at a steady speed, distance and stretch would follow one simple pattern. Matter brakes the growth, and dark energy, the name for whatever speeds it up, pushes the other way. So the real pattern bends away from the steady one. Four flashes at four distances show the bend, and the bend tells the two how much of their universe is matter. Most of the rest is dark energy.</p>
+      <p class="kid-lead">In this four-flash preparation the flat expansion model has a supplied matter fraction. Can two observers infer that coefficient from the flash records? Ada and her partner Bea stand apart and point at the same flash. Each writes down an angle. Two angles and the gap between the two make a triangle, and the triangle gives the distance. The colour of the flash tells them how much space stretched while the light was on its way. The flashes can all differ in brightness. Nobody needs to know it.</p>
+      <p class="kid-lead">Ada and Bea write down directions and a colour for each flash. A triangle gives a distance, and the colour gives a redshift. Repeat at four distances and you can see how the two readings vary together. In the flat ΛCDM model the matter term slows expansion and the cosmological constant can make it accelerate. Changing their proportions changes the predicted curve. Which curve fits the four flashes?</p>
       <figure class="kid-fig"><div data-kf="flashes"></div><figcaption>Ada is the astronomer at home 0. Bea, her partner, is home 3, a second home that measures angles. On the screen their two triangles touch. In the space they work out from their notes, they stand far apart and look at the same flashes.</figcaption></figure>
       <p class="kf-p"><b>From a triangle to an age.</b> Triangles give every distance as a multiple of the gap between the two. To learn the gap itself, Ada flashes a light at Bea and times the reply on her own clock. Half the echo time, multiplied by the speed of light, is the gap. With real distances and the growth curve, the age follows. That makes a second way to get the age, next to the two timed waits above.</p>
       <div data-kf="board"></div>
@@ -492,14 +494,14 @@
       who: [`The flashes, the growth of space with ${pct(C.omegaMatter)} matter, light on straight paths through flat space, and calibrated angle meters, colour meters and clocks.`,
         "It delivers the notes to both astronomers: each other’s angles, and the colour each flash set out with.",
         "The distance of each flash, the matter share and the age from one echo."],
-      note: `<b>What the board shows.</b> Every astronomer finds the same matter share, because the baby universes get the same arrangement of flashes, shrunk to their own size. And one echo gives the same age as the two timed waits, to better than a tenth of a percent in every universe. Each astronomer measured ${P.byLevel[7].triangulatedSources} flashes. Four are enough for the matter share. In a baby universe the echo is over in a fraction of a tick. So Ada reads the two fine hands of her clock, which split a tick the way a stopwatch splits a second: to better than a ten-millionth of a tick. The plain display of the clock shows sixty-fourths of a tick, and an echo lasts only a few of those steps. At Level 4 it lasts less than one. The age then comes out rough: ${coarse(7)} at Level 7 and ${coarse(4)} at Level 4.`
+      note: `<b>What the board shows.</b> Every astronomer finds the same matter share, because the baby universes get the same arrangement of flashes, shrunk to their own size. This earlier echo trial used its own calibrated clocks. Compare its inferred age with the matching preparation when testing the clock. Each astronomer measured ${P.byLevel[7].triangulatedSources} flashes. Four are enough for the matter share. In a baby universe the echo is over in a fraction of a tick. So Ada reads the two fine hands of her clock, which split a tick the way a stopwatch splits a second: to better than a ten-millionth of a tick. The plain display of the clock shows sixty-fourths of a tick, and an echo lasts only a few of those steps. At Level 4 it lasts less than one. The age then comes out rough: ${coarse(7)} at Level 7 and ${coarse(4)} at Level 4.`
     });
 
     const rows = P.desi202.shapeRatios.map(r => {
       const model = (r.predicted[0] + r.predicted[1]) / 2, sigma = (r.earthOneSigma[1] - r.earthOneSigma[0]) / 2;
       return {z: r.z, value: 100 * (r.earth / model - 1), err: 100 * sigma / model, pull: (r.earth - model) / sigma};
     });
-    const lookback = z => E.ageGyr * (1 - wait(0, 1 / (1 + z), mFull) / wholeHistory);
+    const lookback = z => E.ageGyr * (1 - earthWait(0, 1 / (1 + z)) / earthHistory);
     figure(part("shape"), w => {
       const narrow = w < 560, h = 250, L = 62, R = 14, T = 16, B = 54, top = 9;
       const X = i => L + (w - L - R) * (i + .5) / rows.length, Y = v => T + (h - T - B) * (1 - (v + top) / (2 * top));
@@ -542,7 +544,7 @@
       s += txt(w / 2, h - 4, "distance from the forecast, in error bars", {anchor: "middle", size: 11});
       return frame(w, h, s, "Thirteen DESI distances against the forecast of the Level 202 OPH Universe, in error bars: " + pulls.map(p => signed(p.pull, 1)).join(", ") + ".");
     });
-    part("ruler-note").innerHTML = `<b>Here the Level 202 OPH Universe and ours differ, and the difference comes from the kit.</b> Level 202 follows the textbook recipe we typed in. Human astronomers know the puzzle: with that recipe, their galaxy maps and their microwave sky disagree by about this much. Each dot is one DESI distance. The shaded band is one error bar wide on each side. ${short.length} of the thirteen sit more than 1.4 error bars on the short side. Those distances come out ${shortBy[0]} to ${shortBy[1]}% smaller in our universe than the Level 202 curve says. Score: ${fix(A.fixedRulerChiSquare, 1)}, where about ${A.fixedRulerDof} would be normal. These readings share part of their error, and the score counts that in. A ruler ${fix(100 * (1 / A.bestOneScale - 1), 1)}% longer would bring the score down to ${fix(A.oneScaleChiSquare, 1)}, which is normal. One idea is that dark energy changes over time. If that holds up, the kit we handed over is missing a piece.`;
+    part("ruler-note").innerHTML = `<b>This earlier galaxy test keeps its own calibration.</b> Its Level 202 forecast uses the flat expansion model and sound ruler specified for that experiment. Human astronomers know the puzzle: with that recipe, their galaxy maps and their microwave sky disagree by about this much. Each dot is one DESI distance. The shaded band is one error bar wide on each side. ${short.length} of the thirteen sit more than 1.4 error bars on the short side. Those distances come out ${shortBy[0]} to ${shortBy[1]}% smaller in our universe than the Level 202 curve says. Score: ${fix(A.fixedRulerChiSquare, 1)}, where about ${A.fixedRulerDof} would be normal. These readings share part of their error, and the score counts that in. A ruler ${fix(100 * (1 / A.bestOneScale - 1), 1)}% longer would bring the score down to ${fix(A.oneScaleChiSquare, 1)}, which is normal. One idea is that dark energy changes over time. If that holds up, the kit we handed over is missing a piece.`;
   }
 
   // ---- 7 · Sky: three more tests of the old light -----------------------------
@@ -607,7 +609,7 @@
       <p class="kid-note">The charts count a miss in <b>error bars</b>. An error bar is the plus-or-minus that comes with a measurement. A miss of one or two error bars is ordinary luck. A miss of five would be a real disagreement.</p>
       <div class="kf-tests">
       <article><h4>1 · Eight knobs come off the camera</h4>
-        <p>Picture the sky camera with eleven knobs, one for each patch size. In the chart at the top of this page we set all eleven by hand, to the Planck satellite’s numbers. Here one recipe for the sound waves in the hot early gas sets ${S.scalarSource.referencePowersRemoved} of them, and ${kept.length} stay hand-set. The purple curve is that recipe.</p>
+        <p>Picture the sky camera with eleven knobs, one for each patch size. The sky camera uses eleven measured Planck bands as inputs. This earlier acoustic experiment uses a separate preparation. Here one recipe for the sound waves in the hot early gas sets ${S.scalarSource.referencePowersRemoved} of them, and ${kept.length} stay hand-set. The purple curve is that recipe.</p>
         <figure class="kid-fig"><div data-kf="hill"></div><figcaption>Taller means the sky is patchier at that patch size. <b>✓</b> the sound recipe sets this size, and it lands ${setWorst <= 1 ? "within one error bar" : "within " + fix(setWorst, 1) + " error bars"} of the orange dot every time · <b>●</b> a hand-set knob stays. The purple curve is the recipe at all eleven sizes, so the chart also shows what the recipe alone would give at those ${kept.length} sizes: misses of ${listOf(kept.map(b => fix(Math.abs(b.singleRemovalSigma), 1)))} error bars. ${keptVerdict}</figcaption></figure></article>
       <article><h4>2 · Which way does the light wiggle?</h4>
         <p>Light can wiggle up and down or side to side. Physicists call the direction its <b>polarization</b>, and sunglasses that cut glare use it. The old light of the sky is slightly lined up, in a pattern tied to the hot and cold patches. The chart shows six readings of that pattern. Each purple dot shows how far the Level 202 reading lands from the Planck satellite’s value.</p>
@@ -637,10 +639,10 @@
     if (!host) return;
     // The first four cards stay open. The rest sit in a fold.
     const items = [
-      ["How much matter there is", "The astronomer looked the number up in the kit: 31.53%.", "The astronomer and a partner measure the angles to four flashes and compare their colours.", "#kid-weigh", "See the four flashes"],
+      ["Matter share in a flat expansion fit", "The original four-flash forecast supplied the matter share of the total cosmic density.", "The astronomer and a partner measure the angles to four flashes and compare their colours.", "#kid-weigh", "See the four flashes"],
       ["Lamps of equal brightness", "Needed to judge a distance by how faint a lamp looks.", "A triangle gives the distance, whatever the brightness of the flash.", "#kid-weigh", "See the triangles"],
       ["A clock that ran steadily through two long waits", "Needed for the age.", "One late echo between the astronomer and a partner, timed on the astronomer’s own clock.", "#kid-weigh", "See the echo"],
-      ["How fast space grows today", "The sound-wave calculation looked the number up in the kit: 67.36 km/s per megaparsec.", "One timed echo between the astronomer and a partner, and the angles of their triangles.", "#kid-ruler", "See the four measurements"],
+      ["Expansion from a light echo", "The earlier sound-wave calculation supplied a present expansion rate.", "One timed echo between the astronomer and a partner, and the angles of their triangles.", "#kid-ruler", "See the four measurements"],
       ["How much light and how many neutrinos", "Both were looked up before the universe could be weighed. Neutrinos are very light particles that fly through almost everything.", "Four measured distances pin down the matter. Both of these can stay unknown.", "#kid-weigh", "See the four flashes"],
       ["One signal colour through all of history", "A lamp that never changes its colour.", "Each flash reports the colour it sent. The receiver compares that with the colour that arrived.", "#kid-weigh", "See the four flashes"],
       ["A perfectly round mark behind a gravity lens", "Needed to see how gravity bends light.", "A mark of unknown shape, turned three times. The fourth view checks the forecast.", "#kid-sky-tests", "See the lens test"],
@@ -656,7 +658,7 @@
     const cardOf = ([what, before, after, link, word]) => `<article><h4>${what}</h4><p class="was"><span>Old way</span>${before}</p><p class="is"><span>New way</span>${after}</p><a href="${link}">${word} →</a></article>`;
     host.innerHTML = `<h2 class="kid-h">What has come out of the kit so far</h2>
       <p class="kid-lead">The plan is to take kit pieces away. A first step: wherever an astronomer used to look a number up in the kit, give it an instrument and let it measure the number. Each card is one such swap, tested on one instrument.</p>
-      <p class="kid-lead">A swap leaves the kit the same size. We build each universe with our numbers, and the astronomer measures them back. The gain is that a measurement can fail, and a lookup cannot.</p>
+      <p class="kid-lead">For each instrument below, the test is whether the supplied preparation produces informative readings. A second preparation or an inaccurate forecast can make the comparison fail.</p>
       <div class="kf-swaps">${items.slice(0, 4).map(cardOf).join("")}</div>
       <details class="dive" data-current><summary>More swaps</summary><div class="dive-body"><div class="kf-swaps">${items.slice(4).map(cardOf).join("")}</div></div></details>
       <p class="kid-note">Every swap leans on kit pieces that remain: flat expanding space, light that travels in straight lines, calibrated meters and clocks. How much the oldest light got stretched is computed from a recipe for how atoms form, and that recipe is in the kit too.</p>`;
@@ -680,29 +682,29 @@
     const chip = (text, ok) => `<span class="kb-chip${ok ? "" : " miss"}">${text}</span>`;
     // A misfit score with its yardstick: about one point per reading is normal.
     const score = (value, readings) => "score " + fix(value, 1) + `<small>about ${readings} is normal for ${readings} readings</small>`;
-    const rows = {typed: [], kit: [], check: []};
+    const rows = {current: [], forecasts: [], typed: [], kit: [], check: []};
     const add = (group, q, sub, mine, ours, how, link, miss) => rows[group].push({q, sub, mine, ours, how, link, miss});
-    add("typed", "Sky temperature today", "K is kelvin, degrees above absolute zero", fix(big.temperatureK, 5) + " K", fix(E.temperatureK, 5) + " ± " + E.temperatureErrorK + " K", gauge((big.temperatureK - E.temperatureK) / E.temperatureErrorK), "#sky");
-    if (P) add("typed", "How much of the universe is matter", "the rest is mostly dark energy; measured back from four distant flashes", fix(50 * (P.byLevel[202].cosmologyFromFourSources[0] + P.byLevel[202].cosmologyFromFourSources[1]), 2) + "%",
+    add("current", "Sky temperature today", "A calibrated microwave spectrum in kelvin. The thermal preparation supplies this value at Level 202.", fix(big.temperatureK, 5) + " K", fix(E.temperatureK, 5) + " ± " + E.temperatureErrorK + " K", gauge((big.temperatureK - E.temperatureK) / E.temperatureErrorK), "#sky");
+    if (P) add("typed", "Matter fraction in the historical flat model", "Two sets of angles and four flash redshifts. A fit to those readings gives the matter share of the total density today.", fix(50 * (P.byLevel[202].cosmologyFromFourSources[0] + P.byLevel[202].cosmologyFromFourSources[1]), 2) + "%",
       fix(100 * P.earth.matterFraction, 1) + " ± " + fix(100 * P.earth.matterSigma, 1) + "%", gauge(((P.byLevel[202].cosmologyFromFourSources[0] + P.byLevel[202].cosmologyFromFourSources[1]) / 2 - P.earth.matterFraction) / P.earth.matterSigma), "#kid-weigh");
-    if (P) add("typed", "How fast space grows today", "we tuned the size of a triangle to hit this", C.h0KmPerSecondPerMpc + " km/s per megaparsec", P.earth.h0KmSecMpc + " ± " + P.earth.h0SigmaKmSecMpc + " km/s per megaparsec", gauge((C.h0KmPerSecondPerMpc - P.earth.h0KmSecMpc) / P.earth.h0SigmaKmSecMpc), "#level-202");
+    if (P) add("current", "Present expansion rate", "The fixed-area history implies this rate. Planck infers its comparison value from a fit to the microwave sky.", fix(C.h0KmPerSecondPerMpc, 2) + " km/s per megaparsec", P.earth.h0KmSecMpc + " ± " + P.earth.h0SigmaKmSecMpc + " km/s per megaparsec", gauge((C.h0KmPerSecondPerMpc - P.earth.h0KmSecMpc) / P.earth.h0SigmaKmSecMpc), "#level-202");
     if (U) { const [lo, hi] = U.byLevel[202].baryonFromEightfold99;
       add("typed", "Amount of ordinary matter", "a density figure: 0.0224 stands for the weight of about one hydrogen atom in every four cubic metres of space. Measured back with a beam of light through gas", fix(lo, 6) + " to " + fix(hi, 6), U.earth.omegaB + " ± " + U.earth.omegaBSigma, gauge(((lo + hi) / 2 - U.earth.omegaB) / U.earth.omegaBSigma), "#kid-ruler"); }
     if (A) add("typed", "Strength of the electric force", "physicists write this number 1/α. Measured back on a very fine dial", fix(A.byLevel[202].inverseAlphaBounds[0], 4) + " to " + fix(A.byLevel[202].inverseAlphaBounds[1], 4), String(A.earth.inverseAlpha), chip("human value inside the range", true), "#kid-alpha");
     if (R) add("typed", "Speed of light", "measured back with a ruler and a timer", K.num(R.byLevel[202].fixedCell.fittedCInterval[0] / 1e3, 6) + " to " + K.num(R.byLevel[202].fixedCell.fittedCInterval[1] / 1e3, 6) + " km/s", K.num(R.cSI / 1e3, 9) + " km/s", chip("human value inside the range", true), "#constants");
     if (N) add("typed", "Strength of gravity", "the constant G, in m³ per kilogram per second squared. Measured back on a laboratory bench", K.sci(N.byLevel[202].bench.fixedCell.interval[0], 4) + " to " + K.sci(N.byLevel[202].bench.fixedCell.interval[1], 4), K.sci(N.earth.value, 5), chip("human value inside the range", true), "#constants");
     if (B) { const t = B.byLevel[202].policies.equal.tests.quartic;
-      add("typed", "The rule for quantum chances", "chance = height of the wave, squared. Test: hits in the brightest strip, out of " + t.n + " shots", t.observed + ` hits<small>the rule expects ${Math.round(t.n * t.born)}, give or take ${Math.round(Math.sqrt(t.n * t.born * (1 - t.born)))}</small>`, "human labs: the rule holds to 1 part in 100", chip("the same rule in both", true), "#kid-slit-rule"); }
-    add("kit", "Age", "from two timed waits and Einstein’s growth curve", fix(big.ageGyr, 3) + " billion years", fix(E.ageGyr, 3) + " ± " + E.ageUncertaintyGyr + " billion years", gauge((big.ageGyr - E.ageGyr) / E.ageUncertaintyGyr), "#history");
+      add("typed", "The rule for quantum chances", "chance = height of the wave, squared. Test: hits in the brightest strip, out of " + t.n + " shots", t.observed + ` hits<small>the rule expects ${Math.round(t.n * t.born)}, give or take ${Math.round(Math.sqrt(t.n * t.born * (1 - t.born)))}</small>`, "Three-slit laboratory test: a limit on extra three-path interference", chip("different tests", true), "#kid-slit-rule"); }
+    add("current", "Inferred age", "Ada fits the delays between light signals to a growth history. The human value comes from Planck’s flat ΛCDM fit.", fix(big.ageGyr, 3) + " billion years", fix(E.ageGyr, 3) + " ± " + E.ageUncertaintyGyr + " billion years", gauge((big.ageGyr - E.ageGyr) / E.ageUncertaintyGyr), "#history");
     { const c = M.comparison;
-      add("kit", "Distance to the place the oldest light came from", "counted in today’s distances. A little less than the 46.1 in the table at the top, because the oldest light set out when the hot early fog cleared, some time after the start", fix(c.sourceComovingDistanceGpc * GLY, 2) + " billion light-years", fix(c.planckComovingDistanceGpc * GLY, 2) + " ± " + fix(c.planckComovingDistanceErrorGpc * GLY, 2) + " billion light-years", gauge((c.sourceComovingDistanceGpc - c.planckComovingDistanceGpc) / c.planckComovingDistanceErrorGpc), "#match-test"); }
+      add("current", "Distance to the source of the oldest light", "Distance today to the region that emitted the microwave light, computed at the supplied emission redshift. Both columns use a model.", fix(c.sourceComovingDistanceGpc * GLY, 2) + " billion light-years", fix(c.planckComovingDistanceGpc * GLY, 2) + " ± " + fix(c.planckComovingDistanceErrorGpc * GLY, 2) + " billion light-years", gauge((c.sourceComovingDistanceGpc - c.planckComovingDistanceGpc) / c.planckComovingDistanceErrorGpc), "#match-test"); }
     if (S) {
       const f = S.massiveFollowup202, e = S.earth;
       add("kit", "How much the oldest light got stretched", "since the hot early fog cleared; worked out from a recipe for how atoms form", K.num(f.redshift + 1, 6) + " times", K.num(e.redshift[0] + 1, 6) + " ± " + e.redshift[1] + " times", gauge(f.residualSigma.redshift), "#kid-sky-thermo");
       add("kit", "Size of the ripples in the old glow", "sound waves in the hot early gas left ripples of one favourite size; this is its angle on the sky", fix(f.theta100 / 100 * 180 / Math.PI, 4) + "°", fix(e.theta100[0] / 100 * 180 / Math.PI, 4) + " ± " + fix(e.theta100[1] / 100 * 180 / Math.PI, 4) + "°", gauge(f.residualSigma.theta100), "#kid-sky-tests");
     }
     if (U) add("kit", "How far those sound waves travelled", "the “sound ruler”, worked out from four kit numbers that the astronomers measured back", fix(U.earlyDragMpc * GLY, 1) + " million light-years", fix(U.earth.dragMpc * GLY, 1) + " ± " + fix(U.earth.dragSigmaMpc * GLY, 1) + " million light-years", gauge((U.earlyDragMpc - U.earth.dragMpc) / U.earth.dragSigmaMpc), "#kid-ruler");
-    add("kit", "Dark matter the astronomer’s model needs", "the share of matter the astronomer assigns to an unseen component when fitting a light meter and a clock", fix(big.ordinaryComparison.darkOfMatterPercent, 1) + "%", "84.4% in the Planck satellite team’s fit", chip("the same", true), "#gravity");
+    if (U && P) add("current", "Matter assigned to the unseen component", "One meter measures total density and a calibrated gas meter estimates ordinary matter. Subtracting gives the unseen share of all matter. The clock independently checks the forecast.", fix(big.ordinaryComparison.darkOfMatterPercent, 1) + "%", fix(100 * (1 - U.earth.omegaB / (P.earth.matterFraction * (P.earth.h0KmSecMpc / 100) ** 2)), 1) + "% in Planck’s flat ΛCDM fit", chip("model-dependent", true), "#gravity");
     if (Q) { const worst = Math.max(...Q.windows.map(r => Math.abs(r.measured - r.earth) / r.earthSigma));
       add("kit", "Which way the old light wiggles", "light waves wiggle in a direction, called polarization. Six readings of it", "largest gap " + fix(worst, 1) + " error bars", "Planck satellite", chip("pass", true), "#kid-sky-tests"); }
     if (G) add("kit", "How gravity bent the old light", "clumps of matter act as weak lenses. Nine readings of that", score(G.jointLensChi2, G.lensBands.length), "Planck satellite", chip("pass", true), "#kid-sky-tests");
@@ -720,25 +722,36 @@
         chip("round in both", true), "#kid-bubble");
       add("check", "How far away that ring is", "measured across the sky and along the line of sight, counted in lengths of the sound ruler. Two of the thirteen distances, measured by the astronomers themselves", fix(own.predictedMean[0], 2) + " across, " + fix(own.predictedMean[1], 2) + " along", fix(ours.values[0], 2) + " ± " + fix(ours.marginalErrors[0], 2) + " across, " + fix(ours.values[1], 2) + " ± " + fix(ours.marginalErrors[1], 2) + " along", chip("miss · 2 to 3% apart", false), "#kid-bubble", true);
     }
+    if (M.fixedSky) {
+      const sky = M.fixedSky, bao = sky.bao;
+      add("forecasts", "Patterns in the microwave sky", "The telescope measured temperature and polarization patterns at different angles. CAMB predicts those same patterns from the supplied expansion and early-universe model.", "χ² = " + fix(sky.highEll.chiSquared, 1), sky.highEll.bands + " correlated Planck bands", chip("visible disagreement", false), "#kid-sky-tests", true);
+      const nearby = bao.rows[0];
+      add("forecasts", "An example from the nearest DESI group", `At redshift ${nearby.z}, DESI combines the angular and line-of-sight spacing into one distance. Each column counts sound-ruler lengths.`, fix(nearby.predicted, 3), fix(nearby.observed, 3) + " ± " + fix(nearby.sigma, 3), gauge((nearby.predicted - nearby.observed) / nearby.sigma), "#area-galaxies");
+      add("forecasts", "Galaxy spacing across and along the sky", "The same model predicts galaxy distances in units of the sound ruler. The score includes the survey’s correlations.", "χ² = " + fix(bao.chiSquared, 1), bao.rows.length + " DESI distance estimates", chip("visible disagreement", false), "#area-galaxies", true);
+    }
+    const firstResolved = K.SMALL.find(n => M.byLevel[n].ordinaryComparison.integer.excludesBaryonsOnly);
     const group = (key, title, text) => rows[key].length ? `<section class="kf-score-group ${key}"><header><h4>${title}</h4><p>${text}</p></header>
       <div class="kf-score-head" aria-hidden="true"><span>Measurement</span><span>Level 202 OPH Universe</span><span>Our universe</span><span>How far apart</span></div>
       ${rows[key].map(r => `<a class="kf-score-row${r.miss ? " miss" : ""}" href="${r.link}"><span class="q"><b>${r.q}</b>${r.sub ? `<small>${r.sub}</small>` : ""}</span><span class="v big"><i>Level 202</i>${r.mine}</span><span class="v earth"><i>Ours</i>${r.ours}</span><span class="g">${r.how}</span></a>`).join("")}</section>` : "";
-    host.innerHTML = `<h2 class="kid-h">Level 202 against our universe: the score card</h2>
-      <p class="kid-lead">If our universe runs on a Level 202 screen, an astronomer there should measure what we measure. The card has three parts, sorted by where the Level 202 number comes from, because a match that we built in proves little. The kit is the physics we handed the astronomers. <a href="#kit">The next section lists it.</a></p>
-      <p class="kid-box kf-score-sum"><b>The short version.</b> Every number we built in is measured back correctly. Everything that follows from the kit agrees with the Planck satellite. In the fair tests against newer galaxy maps, the shapes pass and the distances come out 1 to 4% apart. That is where the Level 202 OPH Universe and ours disagree.</p>
-      <p class="kid-note"><b>How to read the last column.</b> The orange line is the human value. The shaded band around it is one error bar on each side. An error bar says how unsure a measurement is. The purple dot is Level 202. A dot inside the band is closer than humans can measure, and “0.08 error bars apart” means a gap of less than a tenth of that uncertainty. Some rows give a score instead. A score adds up how far a set of readings sits from the forecast. About one point per reading is normal, and a much larger score is a miss.</p>
-      ${group("typed", "We built these in, and the astronomers measured them back", "We typed these numbers into the kit when we built the universe. The astronomers were never told them. A match shows that they can measure the numbers back with their own instruments. It says nothing about where the numbers come from.")}
-      ${group("kit", "These follow from the kit", "Nobody typed these numbers in, but the numbers we did type in fix every one of them. The astronomers get them by measuring and calculating with the kit. The kit is built from the Planck satellite team’s best fit to our sky, so a match with the Planck satellite is expected. It shows that the pieces were put together correctly. It is no new prediction.")}
-      ${group("check", "Checked against data the kit never saw", "DESI is a telescope in Arizona that has mapped millions of galaxies. Its maps came out years after the Planck fit that the kit is built from. These are the fair tests. We ran them after DESI published, so they are checks after the fact. Two rows miss.")}
-      <p class="kid-note">Each time the astronomers replace a kit piece by a measurement of their own, a row can move down towards the fair tests. <a href="#kit-swaps">See what has come out of the kit.</a></p>
-      ${S ? `<p class="kid-note"><b>Two runs.</b> The age and the distance come from the main run, the one every board on this site shows. The stretch and the ripple size come from a follow-up run in which one kind of neutrino, a very light particle, has a small mass, as in the Planck satellite team’s fit. In that run the age is ${fix(S.massiveFollowup202.ageGyr, 4)} billion years and the distance ${fix(S.massiveFollowup202.distanceGpc * GLY, 2)} billion light-years. Those are ${fix(Math.abs(S.massiveFollowup202.residualSigma.ageGyr), 2)} and ${fix(Math.abs(S.massiveFollowup202.residualSigma.distanceGpc), 2)} error bars from the human values.</p>` : ""}`;
+    host.innerHTML = `<h2 class="kid-h">How do the Level 202 readings compare?</h2>
+      <p class="kid-lead">Start with what reached a detector. A thermometer reads the microwave spectrum. Clocks record intervals. To turn those readings into an age, a distance or a matter percentage, the astronomer has to choose a model.</p>
+      ${group("current", "Fixed-area Level 202 compared with Earth", "P stays fixed. The sky temperature is calibrated. The age, distances and present expansion use the supplied horizon and expansion model. The orange line is the human comparison and the shaded band is its quoted uncertainty.")}
+      <p class="kid-note"><b>Could a tiny astronomer tell?</b> Level ${firstResolved} is the first tested screen where whole clock ticks distinguish the second wait from the atoms-only forecast. At Level 7 the fitted unseen share is ${fix(M.byLevel[7].ordinaryComparison.darkOfMatterPercent, 2)}% of all matter. This clock test measures a mismatch in elapsed time. Identifying a new particle would take a different experiment. <a href="#kid-brake">Try the clock</a>.</p>
+      ${group("forecasts", "Test the same model on sky patterns", "A larger score means the pattern disagrees more strongly with the model after allowing for measurement uncertainty. These are forward calculations with P fixed. The angular and galaxy data stay as observed.")}
+      <p class="kid-note">The age and distance differences above use the uncertainty on the Earth estimate alone. They describe this particular cosmological fit. <a href="#area-galaxies">Compare a forecast with galaxy measurements</a>.</p>
+      <details class="dive"><summary>Earlier instrument tests and comparison data</summary><div class="dive-body">
+        ${group("typed", "Calibrating the instruments", "These separate preparations supply reference values, optical channels or detector laws. Compare each instrument with its own stated target.")}
+        ${group("kit", "What their model implies", "These results use the expansion and sound-wave models supplied for the corresponding archived runs.")}
+        ${group("check", "What the galaxy survey reported", "The archived instruments made forecasts for galaxy spacing across the sky and along the line of sight. The comparison data come from DESI. Those instruments keep their original calibrations.")}
+      </div></details>`;
+
   }
 
   // ---- 10 · Start: a row of jumps for a long page ------------------------------
   function jumps() {
     const first = $("quick-view");
     if (!first || document.querySelector("#sketch .kf-jump")) return;
-    const stops = [["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-patches", "Patch notes"], ["kid-rules", "Like the Game of Life?"], ["why-small", "Why baby universes?"], ["level-202", "Why Level 202?"],
+    const stops = [["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-patches", "Patch notes"], ["kid-rules", "Like the Game of Life?"], ["why-small", "Why baby universes?"], ["level-202", "The fixed reference"],
       ["kid-score", "The score card"], ["kit", "What we handed over"], ["kit-swaps", "What has come out"], ["tiny-press-office", "Ada’s press office"]].filter(([id]) => $(id));
     const words = first.previousElementSibling;
     (words && words.id === "kid-words" ? words : first).insertAdjacentHTML("beforebegin", `<nav class="kf-jump" aria-label="On this page"><span>On this page</span>${stops.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav>`);
@@ -751,10 +764,10 @@
     const blink = .1 / K.TICK;
     const list = [
       ["OPH", "Observer Patch Holography, the theory this site explores. In OPH a universe is the history its observers piece together from shared notes."],
-      ["Holographic screen", "A sphere covered in triangles, with a notebook on each. Everything that happens in a universe is written on it, the way a flat hologram holds a picture with depth."],
+      ["Holographic screen", "A sphere of triangular homes that exchange records. Observers test how well a three-dimensional map describes the history they share."],
       ["Home", "One triangle of the screen. It keeps a notebook and a clock, and swaps pages with its three neighbours."],
       ["Page", "A home’s notebook after one more swap with its three neighbours. Page 7 holds every note that could travel seven homes. Page numbers count swaps. They are no clock."],
-      ["The sharing rule", "Each home swaps pages with its three neighbours and keeps every original note once. It is the one new piece of this study. Researchers call it the repair rule."],
+      ["The sharing rule", "Each home swaps pages with its three neighbours and keeps every original note once. This repair rule makes copies of the same original agree."],
       ["Level", "How finely the sphere is cut into triangles. One level up means four times as many triangles and a universe twice as wide."],
       ["Observer", "Anyone who keeps a notebook and compares notes with others. Every home is one."],
       ["Astronomer", "The observer we follow in each universe: home 0, with a telescope, a clock and the rest of the kit. Human-like means one thing here: measuring and reasoning the way a human astronomer would. In the stories the astronomer is called Ada."],
@@ -765,7 +778,7 @@
       ["Tick", `One step of the hand of a home’s clock. We set it to one Planck time, ${K.sci(K.TICK, 3)} seconds. A blink of your eye lasts about ${K.sci(blink, 1)} ticks.`],
       ["Planck", "Max Planck was a physicist. Planck time, Planck length and Planck area are tiny natural units built from the constants of nature. A Planck length is 1.6 × 10<sup>−35</sup> metres, and a Planck area is a square that long on each side. The Planck satellite is a space telescope that mapped the microwave glow of our sky. They share the name and nothing else."],
       ["The kit", "The physics we hand the astronomers so that they can do astronomy at all: Einstein’s expanding space, a hot early sky, quantum detectors and clocks."],
-      ["Sketch", "Our name for this study. The sharing rule is the new piece. The rest of the physics is handed over in the kit."],
+      ["Sketch", "Our name for this study. Start with an Earth-matched response. Remove an input when the observers can recover the same reading from their own records."],
       ["Error bar", "How unsure a measurement is. 13.797 ± 0.023 means the true value probably lies within 0.023 of 13.797. Two results that differ by an error bar or two agree."],
       ["Score", "For a set of readings: how far each one sits from the forecast, counted in error bars, squared and added up. About one point per reading is normal. A much larger score is a miss. Where readings share part of their error, the score counts that in."],
       ["Kelvin (K)", "Degrees above absolute zero, the coldest temperature there is. 0 K is −273.15 °C."],
@@ -774,8 +787,8 @@
       ["Sound ruler", "Sound waves in the hot early gas travelled a fixed distance before the gas cleared. Galaxies bunch slightly at that spacing, about 480 million light-years today. Astronomers use it as a ruler."],
       ["DESI", "A telescope in Arizona that maps millions of galaxies."],
       ["Dark matter", "An unseen component astronomers infer when fitting gravity measurements, including the motion of galaxies and the bending of light."],
-      ["Dark energy", "Whatever makes the growth of space speed up. In the standard recipe it is written Λ."],
-      ["ΛCDM", "The standard recipe for our universe: ordinary matter, cold dark matter (CDM) and dark energy (Λ), in Einstein’s expanding space."],
+      ["Dark energy", "A term used in cosmological models to explain the acceleration inferred from distances and redshifts. In ΛCDM it is the cosmological constant, Λ."],
+      ["ΛCDM", "A cosmological model that fits light and motion using ordinary matter, cold dark matter (CDM), radiation and a cosmological constant (Λ) in Einstein’s equations."],
       ["Standard Model", "The rule book of particle physics: which particles exist and how likely each outcome in a detector is."],
       ["Born rule", "The rule that turns a quantum wave into odds: take the height of the wave and square it."],
       ["Neutrino", "A very light particle that flies through almost everything."],
@@ -789,7 +802,7 @@
 
   // How long light from redshift z travelled, in billions of years, on the
   // curve of the kit.
-  const lookbackGyr = z => E.ageGyr * (1 - wait(0, 1 / (1 + z), mFull) / wholeHistory);
+  const lookbackGyr = z => E.ageGyr * (1 - earthWait(0, 1 / (1 + z)) / earthHistory);
 
   // The drawing helpers, for the exhibits in kid_maps.js.
   window.KidFig = {TONE, INK, MUTED, LINE, GREY, tone, picked, fix, signed, pow10, sciText, txt, seg, dot, path, frame, anchorFor,

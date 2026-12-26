@@ -3,7 +3,6 @@
 (() => {
   const campaign = window.OPH_LATE_LEVELS;
   const cameras = window.OPH_SKY_LEVELS;
-  const units = window.OPH_MINI_UNIVERSE;
   const el = id => document.getElementById(id);
   function value(x, digits=5) {
     const n = Number(x);
@@ -69,12 +68,7 @@
       value(age.predictedCheckGapSeconds,7) + " s. The withheld clock gives " +
       value(age.measuredCheckGapSeconds,7) + " s. The age interval on this branch is [" +
       value(age.intervalSeconds[0],7) + ", " + value(age.intervalSeconds[1],7) + "] s. A changed history before emission can shift the age while preserving the later readings.";
-    const macro = units.byLevel[n].halfRadius;
-    const macroAge = age.estimateSeconds * macro.radiusMetres / run.epoch.vacuumRadiusM;
-    el("alternative-age").textContent = "If each home can represent a different proper area, the macroscopic example gives Level " +
-      n + " an inferred age of " + value(macroAge) + " s (" + value(macroAge/3.15576e16) +
-      " billion years), a vacuum horizon scale of " + value(macro.radiusMetres) + " m and a late temperature of " +
-      value(macro.temperatureK) + " K. These are transfers under the second calibration. Both prescriptions meet at Level 202.";
+    el("alternative-age").textContent = "In a retired illustration, Level 7 was assigned half the radius of Level 202, which required changing the area of a triangle between levels. The current sketch fixes that area at every level.";
   }
   window.addEventListener("oph:level", e => render(e.detail.level));
   render(window.ophTestedLevel || 7);

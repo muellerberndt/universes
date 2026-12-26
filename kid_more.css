@@ -380,3 +380,13 @@
 #five-source-dimension .five-more>table{margin-bottom:.9rem}
 #flash-or-letter .flash-grid{margin-bottom:.9rem}
 #flash-or-letter #flash-controls{margin-bottom:.6rem}
+
+/* Keep the galaxy and distance tests on their own zero-based scales. */
+.gravity-clues {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem;margin:1.25rem 0 2rem}
+.gravity-clues > div {min-width:0;border-top:2px solid #087b77;padding-top:.65rem}
+.gravity-clues h3,.gravity-clues p,.gravity-clues dl,.gravity-clues dd {margin:.35rem 0}
+.gravity-clues dt {font-size:.88rem;margin-top:.65rem}
+.gravity-clues dd {display:grid;gap:.25rem}
+.gravity-clues dd i {display:block;height:.4rem;width:var(--reading);background:#738195;border-radius:.15rem}
+.gravity-clues dd:last-child i {background:#087b77}
+.gravity-clues dd b {font-size:1.02rem}

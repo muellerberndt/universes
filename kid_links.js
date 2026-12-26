@@ -68,7 +68,7 @@
     hypergraph: {title: "Hypergraph", text: "A network in which one link may join more than two points. An ordinary link joins exactly two."},
     universal: {title: "Universal computer", text: "A system that can carry out any computation a laptop can, given enough room and time. The Game of Life is one. So is Rule 110."},
     entropy: {title: "Entropy", text: "A count of how many hidden arrangements fit what you can see. One bit of entropy is one yes-or-no question whose answer you lack."},
-    horizon: {title: "Horizon", text: "The edge beyond which no signal can reach you. A black hole has one. In a universe whose expansion speeds up, so does every observer."},
+    horizon: {title: "Horizon", text: "A limit on the light an observer can receive. If accelerated expansion continues fast enough forever, some signals sent today will never reach that observer. A model is needed to infer that future limit."},
     planck: {title: "Planck length", text: "1.6 × 10⁻³⁵ metres, the length at which gravity and quantum physics matter equally. A proton is a hundred billion billion times larger."}
   };
   const tip = (key, label) => `<button type="button" class="kid-tip" data-tip="${key}" aria-expanded="false">${label}</button>`;
@@ -714,7 +714,7 @@
       icon: icon('<circle cx="13" cy="13" r="9.500"/><path d="M3.500 13h19M13 3.500c-5.500 3-5.500 16 0 19M13 3.500c5.500 3 5.500 16 0 19"/>'),
       what: `A black hole can hold only as much information as fits on its surface. Gerard ’t Hooft and Leonard Susskind proposed in the 1990s that this is true of every region: all that happens inside can be written on its boundary. In 1997 Juan Maldacena found an exact example, known as AdS/CFT. It became one of the most cited results in physics.`,
       meets: "OPH takes the idea literally. The universe is written on a spherical screen, and the three-dimensional world is the observers’ reading of it. In Maldacena’s example the inside turned out to be protected like a message in an error-correcting code, the trick that lets a scratched QR code still scan. That is close to what repair does.",
-      differs: `Maldacena’s universe is shaped like a tin can with the screen on its wall. Our universe expands, and every observer has a ${tip("horizon", "horizon")} around it. Holography for such a universe is an open problem. OPH puts the screen at that horizon.`},
+      differs: `Maldacena’s universe is shaped like a tin can with the screen on its wall. In the fitted late accelerating history, each observer has a ${tip("horizon", "horizon")} around it. Holography for such a universe is an open problem. OPH puts the screen at that horizon.`},
     "heat-gravity": {
       title: "Gravity from heat", tag: "Einstein’s equations as a summary",
       icon: icon('<path d="M13 3c3 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.500 2.500-5 .5 2 1.500 3 2.500 3 0-3-1-5 1-9z"/>'),

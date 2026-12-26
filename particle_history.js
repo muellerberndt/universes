@@ -8,9 +8,7 @@
   view.innerHTML = `
     <div class="campaign-input">
       <label for="particle-epoch">Observer's epoch</label><select id="particle-epoch"></select>
-      <label for="particle-area">Physical size</label><select id="particle-area">
-        <option value="halfRadius">Macroscopic illustration</option>
-        <option value="fixedCell">Fixed proper area per home</option></select>
+      <span>Fixed OPH triangle area</span>
     </div>
     <p id="particle-status" aria-live="polite"></p>
     <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p><span id="particle-earth-epoch"></span> The CMB is a radiation background. Its temperature alone does not specify conditions inside a prepared particle detector. <a href="https://arxiv.org/abs/0911.1955">CMB thermometry ↗</a> · <a href="https://arxiv.org/abs/1807.06209">Planck reconstruction ↗</a></p></div>
@@ -18,7 +16,7 @@
       <thead><tr><th>Sector</th><th>Preparation</th><th>Observer's conditional reading</th><th class="comparison-label">OUR UNIVERSE</th></tr></thead>
       <tbody id="particle-menu"></tbody></table>
     <p id="particle-lab"></p>
-    <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>CERN’s LHC has a circumference of about 27 km and cools its superconducting magnets to 1.9 K. These are measured laboratory dimensions and operating temperatures. A sphere level and its two size assignments have no terrestrial calibration. <a href="https://home.cern/science/accelerators/large-hadron-collider/">CERN accelerator and cryogenics ↗</a></p></div>
+    <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>CERN’s LHC has a circumference of about 27 km and cools its superconducting magnets to 1.9 K. These are measured laboratory dimensions and operating temperatures. A sphere level is a model choice. <a href="https://home.cern/science/accelerators/large-hadron-collider/">CERN accelerator and cryogenics ↗</a></p></div>
     <details id="particle-book" class="more"><summary>A late book at home 0 · three illustrative copies</summary>
       <p id="particle-book-route"></p>
       <table><thead><tr><th>Authored setting and tag</th><th>Ticket and exact response law</th><th>Copied reading</th><th class="comparison-label">OUR UNIVERSE</th></tr></thead>
@@ -66,7 +64,6 @@
   const epoch = document.getElementById("particle-epoch");
   for (const item of data.epochs) epoch.append(new Option(item.label, item.id));
   epoch.value = "late";
-  const area = document.getElementById("particle-area");
   const menu = document.getElementById("particle-menu");
   const calibrations = document.getElementById("particle-calibrations");
   const labels = { photon: "Photon", leptons: "Charged leptons", hadrons: "Quarks through hadrons" };
@@ -124,7 +121,7 @@
 
   let level = Number(window.ophTestedLevel) || 7;
   function render() {
-    const row = data.rows.find(item => item.level === level && item.epoch === epoch.value && item.branch === area.value);
+    const row = data.rows.find(item => item.level === level && item.epoch === epoch.value && item.branch === "fixedCell");
     if (!row) return;
     const label = data.epochs.find(item => item.id === row.epoch).label;
     const temperature = Number(row.ambientK.toPrecision(4)).toLocaleString("en", {
@@ -162,7 +159,6 @@
     }
   }
   epoch.addEventListener("change", render);
-  area.addEventListener("change", render);
   window.addEventListener("oph:level", event => {
     level = Number(event.detail.level);
     render();

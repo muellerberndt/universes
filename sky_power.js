@@ -127,14 +127,14 @@
         picture:(n,big) => n === "earth"
           ? `<figure class="sp-map"><a href="figures/our-sky-wmap.png"><img src="figures/our-sky-wmap.png" width="480" height="240" loading="lazy" alt="The observed pattern of warmer and cooler microwave light across our sky."></a><figcaption>A photograph. <a href="${wmapUrl}">NASA’s WMAP satellite</a> took nine years over it.</figcaption></figure>`
           : big
-          ? `<figure class="sp-map"><a href="figures/level202-sky-kit.png"><img src="figures/level202-sky-kit.png" width="480" height="240" loading="lazy" alt="${kit}"></a><figcaption>A picture we painted from the astronomer’s camera notes. Only the middle-sized spots come from the notes. We filled in the broadest blobs and the finest grain from the same recipe, blurred the picture to WMAP’s sharpness and used NASA’s colours.</figcaption></figure>`
+          ? `<figure class="sp-map"><a href="figures/level202-sky-kit.png"><img src="figures/level202-sky-kit.png" width="480" height="240" loading="lazy" alt="${kit}"></a><figcaption>A picture we painted from the astronomer’s camera notes. Only the middle-sized spots come from the notes. We filled in the broadest blobs and the finest grain with the fixed-area model forecast, blurred the picture to WMAP’s sharpness and used NASA’s colours.</figcaption></figure>`
           : `<figure class="sp-map"><img src="figures/level202-sky-kit-small.webp" width="480" height="240" loading="lazy" alt="${kit}"></figure>`,
         value:n => localTemperature(Kid.temperature(n)),
         caption:n => n === 202 || n === "earth" ? "the glow today" : "",
         note:"<b>Why are the spots in different places?</b> The kit is everything we typed in. Its recipe says how many spots of each size a sky gets. Where they land is a roll of the dice. Our sky is one roll and the simulated sky is another, so compare the kind of pattern: how big the blobs are, how fine the speckle is, how much red there is. Every simulated universe got the same roll, which is why the Level 202 map and the five baby maps look alike. Their glow differs in temperature: a small, young universe has had little time and little room to cool. K stands for kelvin, degrees above absolute zero."});
     }
     const compare = node("p","kid-note sp-how");
-    compare.innerHTML = "The eye says the two big maps are the same kind of sky. The chart below checks that with numbers, one patch size at a time. Two satellites appear on this page. NASA’s WMAP took the photograph. The Planck satellite, a later and sharper one, measured the numbers in the charts.";
+    compare.innerHTML = "The eye says the two big maps are the same kind of sky. The camera chart below checks eleven patch sizes. The fixed-area forecast on the Start scorecard separately compares 613 measured sky bands. Two satellites appear on this page. NASA’s WMAP took the photograph. The Planck satellite, a later and sharper one, measured the numbers in the charts.";
     const section = node("div","sp-section");
     section.append(node("h3","","Do the patch sizes match our sky?"));
     const controls = node("div","switcher");
@@ -176,7 +176,7 @@
     }
     table.append(thead,tbody);
     const painting=node("p");
-    painting.append("How the simulated picture was painted. The spots between half a degree and six degrees across are the ones in the camera book that reached the astronomer. The broadest blobs and the finest grain lie outside that book. We filled them in from the same recipe, the standard model of cosmology with the Planck satellite’s numbers, using a second roll of the dice. Then we blurred everything to one degree, the sharpness of WMAP’s nine-year map, and painted it with NASA’s colours. Read back from the two finished pictures, spots of every size agree in strength to within about a quarter. The broadest blobs differ by the luck of the dice, and NASA’s picture keeps a little more of the finest grain. ",source("The script that paints it","tools/make_kit_sky.py"));
+    painting.append("How the simulated picture was painted. The spots between half a degree and six degrees across are the ones in the camera book that reached the astronomer. The broadest blobs and the finest grain lie outside that book. For those missing sizes we used the fixed-area model’s expansion history, supplied matter and initial fluctuations, and a second roll of the dice. Then we blurred everything to one degree, the sharpness of WMAP’s nine-year map, and painted it with NASA’s colours. Across eleven patch-size bins in the two finished pictures, the simulated power ranges from 72% to 119% of the WMAP image power. This compares two blurred pictures. The camera test below reads the original instrument books. ",source("The script that paints it","tools/make_kit_sky.py"));
     body.append(inputs,painting,means,camera,comparison,table);
     host.replaceChildren(header,grid,compare,section,graph,outcome,details);
     let level = history[window.ophTestedLevel] && Number(window.ophTestedLevel) < 9 ? Number(window.ophTestedLevel) : 7;

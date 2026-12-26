@@ -2,7 +2,7 @@
 
 (() => {
   const byId = id => document.getElementById(id);
-  const level = byId("second-level"), size = byId("second-size");
+  const level = byId("second-level");
   const clock = window.OPH_MODULAR_CLOCKS, earth = window.OPH_OUR_UNIVERSE;
   const ladder = byId("second-ladder"), button = byId("second-start");
   const status = byId("second-finish");
@@ -42,18 +42,13 @@
   function display() {
     cancel();
     const n=Number(level.value);
-    const book=clock.byLevel[n].integer;
-    const target=window.OPH_MINI_UNIVERSE.byLevel[n];
-    const ratio=target[size.value].sameEpochAgeRatio / target.fixedCell.sameEpochAgeRatio;
-    const age=book.ageSeconds*ratio;
-    const transferred=size.value==="halfRadius" && n!==202;
+    const book=window.OPH_MATCH_HISTORY.byLevel[n].clock.integer;
+    const age=book.ageSeconds;
     const ratioPhrase=age<1
       ? "One second could hold about <strong>"+scientific(1/age)+" of these inferred ages</strong> end to end."
       : "You would need about <strong>"+scientific(age)+" one-second waits</strong> to reach this inferred age.";
     byId("second-result").innerHTML="Level "+n+" gives an age of <strong>"+scientific(age)+" seconds.</strong> "+ratioPhrase;
-    byId("second-evidence").textContent=transferred
-      ? "This larger-world reading scales the frozen age in proportion to the chosen radius. It assumes the same expansion history in relative units. A new clock campaign at this physical scale would test the transfer."
-      : "The companion at home 1 counted "+(n===202 ? "about 2.90 × 10⁶⁰" : book.clockGapTicks[0])+" local ticks between two redshift readings. An astronomer fits the supplied expanding cosmology to that interval and continues it back to zero size. The cartoon stopwatch measures a second for the website visitor.";
+    byId("second-evidence").textContent="The companion at home 1 counted "+(n===202 ? Number(book.clockGapTicks[0]).toExponential(2) : book.clockGapTicks[0])+" local ticks between two redshift readings. The fitted expansion model extends back to zero scale. The cartoon stopwatch measures one second for the website visitor.";
     ladder.replaceChildren();
     drawRow("One modular tick",clock.localCalibration.planckSeconds,false);
     drawRow("Level "+n+" fitted age",age,true);
@@ -82,7 +77,6 @@
     if(Number(level.value) !== 202)window.dispatchEvent(new CustomEvent("oph:level",{detail:{level:Number(level.value)}}));
     else display();
   });
-  size.addEventListener("change",display);
   window.addEventListener("oph:level",event=>{
     if (event.detail.level>=4 && event.detail.level<=8) {level.value=String(event.detail.level);display();}
   });

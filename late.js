@@ -5,12 +5,9 @@
   const runs = window.OPH_LATE_LEVELS.byLevel;
   const endpoint = window.OPH_LATE_202_SLICE;
   const physical = window.OPH_OUR_UNIVERSE;
-  const clocks = window.OPH_MODULAR_CLOCKS;
   const histories = window.OPH_MINI_UNIVERSE.byLevel;
   const el = id => document.getElementById(id);
   const level = el("history-level");
-  const calibration = el("history-calibration");
-  const endpointFit = el("endpoint-fit");
   const slider = el("history-epoch");
   const button = el("history-play");
   const canvas = el("history-beacons");
@@ -118,15 +115,12 @@
   }
   function render() {
     const n = Number(level.value);
-    const scale = histories[n][calibration.value];
+    const scale = histories[n].fixedCell;
     const step = Number(slider.value);
     const epoch = rows[step];
     const end = step === last;
-    const alternate = n === 202 && endpointFit.value !== "prior";
-    const active = alternate ? clocks.age202[endpointFit.value] : receiver.calibration;
-    const radiusMetres = alternate ? active.vacuumRadiusM : scale.radiusMetres;
-    el("endpoint-choice").hidden = n !== 202;
-    calibration.disabled = n === 202;
+    const active = receiver.calibration;
+    const radiusMetres = scale.radiusMetres;
     el("history-redshift").textContent = end ? "Late reception · z = 0" : "Source redshift z = " + numeric(epoch.z);
     el("history-temperature").textContent = numeric(scale.temperatureK * epoch.temperatureRatio) + " K";
     el("history-volume").textContent = numeric(Number(epoch.volumeRatio));
@@ -137,30 +131,19 @@
                         - omegaRadiation / (omegaVacuum * epoch.a**4);
     el("history-acceleration").textContent = tidalRate > 0 ? "Increasing faster" :
       tidalRate < 0 ? "Increasing more slowly" : "Constant growth rate";
-    const elapsed = alternate ? physical.endpointAgeCurves[endpointFit.value][step] :
-      end && n === 202 ? endpoint.ageInference.estimateSeconds :
+    const elapsed = end && n === 202 ? endpoint.ageInference.estimateSeconds :
       epoch.ageHLambda * scale.radiusMetres / 299792458;
     el("history-age").textContent = ageReading(elapsed);
     el("history-position").textContent = (step + 1) + " / " + rows.length;
     slider.setAttribute("aria-valuetext", "Reconstructed redshift " + numeric(epoch.z));
-    const branch = calibration.value === "fixedCell"
-      ? "Each home retains the project’s Planck-scale proper area."
-      : "This illustrative calibration chooses a Level 7 horizon half the Level 202 radius and allows each home to represent a different proper area at each level.";
     const available = scale.continuumPhotonsInRadiusBall < 10
       ? " The continuum estimate gives only " + numeric(scale.continuumPhotonsInRadiusBall) +
         " thermal photons in a fiducial horizon-radius ball. A sky camera here is a supplied ideal instrument."
       : "";
-    const standing = alternate ?
-      "This Level 202 preparation settles six new modular-clock, source and calibration records. The animated beacons transfer the shape of the original survey to its new radius. Their physical volume is an extrapolation. " +
-      (endpointFit.value === "exactTargetFit" ? "The human age is an input to this calibration." : "The measured Hubble fit and matter fraction calibrate this branch independently of the quoted age.") :
-      n === 202 ?
-      "The Level 202 receiver’s own six-edge surveys fix this beacon shape and the late volume. Earlier frames reconstruct the motion of those same beacons. Both area prescriptions reach the same physical calibration here." :
-      runs[n] ? (calibration.value === "fixedCell" ?
-      "This is the unit assignment in the Level " + n + " receipt archive." :
-      "The Level " + n + " book supplies the relative readings. The macroscopic example transfers them to a different physical scale.") :
-      "This view projects the normalized history to Level " + n +
-      ". Realizing the corresponding composite and its late book at this level is a separate premise.";
-    el("history-scope").textContent = standing + (n === 202 ? "" : " " + branch) +
+    const standing = n === 202 || runs[n] ?
+      "This archived survey uses the fixed OPH triangle and an earlier matter calibration. Home 0 received six edge measurements at each of three appointments. Other frames interpolate or extrapolate within its supplied expansion history." :
+      "This level projects the archived history with the same fixed OPH triangle area. A composite observer and a settled book at this level are still assumptions.";
+    el("history-scope").textContent = standing +
       " At the late gate, the calibration band corresponds to " +
       numeric(receiver.thermal.training.frequencyHz * scale.temperatureK / receiver.thermal.TlateK / 1e9) + " GHz." + available;
     drawBeacons(Number(epoch.a));
@@ -193,10 +176,9 @@
       if (Number(slider.value) === last) stop();
     }, Math.max(65, Math.floor(12500 / last)));
   });
-  for (const control of [calibration, slider]) {
+  for (const control of [slider]) {
     control.addEventListener(control === slider ? "input" : "change", () => { stop(); render(); });
   }
-  endpointFit.addEventListener("change", () => { stop(); render(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   window.addEventListener("resize", render);
   const editionSlider = el("late-edition");

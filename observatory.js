@@ -175,63 +175,57 @@
   new ResizeObserver(showGlobe).observe(globe);
 
   function summary() {
-    const row=smallBooks[level], ref=matched.comparison;
-    const star=n=>n===202||n==="earth";
-    // Bars compare the baby universes with each other. Each is twice the one above.
-    const share=(n,value,full)=>star(n)?undefined:100*value/full;
+    const row=smallBooks[level], ref=matched.comparison, cal=matched.calibration;
+    const oxygen=window.OPH_REWIND.oxygen;
+    const isLarge=n=>n===202 || n==="earth";
     const ageCell=n=>{
       const s=Kid.age(n);
-      return {html:star(n)?Kid.time(s):Kid.sci(s)+" s", bar:share(n,s,Kid.age(8)),
-        sub:n==="earth"?"from the Planck satellite’s map of the sky, ± 0.023 billion years":
-          n===202?Kid.sci(s/Kid.TICK,3)+" clock ticks":Math.round(s/Kid.TICK)+" clock ticks"};
+      const sub=n==="earth" ? "Planck flat ΛCDM fit, ±0.023 billion years"
+        : n===202 ? "from the sketch’s timed waits and fitted history" : Math.round(s/Kid.TICK)+" ticks in the fitted history";
+      return {html:isLarge(n)?Kid.time(s):Kid.sci(s)+" s", bar:isLarge(n)?undefined:100*s/Kid.age(8), sub};
     };
-    const sizeCell=n=>{
-      const r=Kid.radius(n);
-      return {html:Kid.length(r), bar:share(n,r,Kid.radius(8)),
-        sub:star(n)?(r/Kid.LIGHT_YEAR/1e9).toFixed(1)+" billion light-years"+(n==="earth"?", worked out from the same map":""):""};
-    };
-    const skyCell=n=>{
-      const t=Kid.temperature(n);
-      return {html:Kid.kelvin(t), bar:share(n,t,Kid.temperature(4)),
-        sub:star(n)?(t-273.15).toFixed(2).replace("-","−")+" °C":""};
+    const sizeCell=n=>({html:Kid.length(Kid.radius(n)), sub:n==="earth"?"particle horizon in the Planck fit":"particle horizon in the sketch’s fitted history"});
+    const skyCell=n=>({html:Kid.kelvin(Kid.temperature(n)), sub:n==="earth"?"from microwave brightness across frequency bands":"from the prepared detector’s brightness bands"});
+    const redshiftCell=n=>{
+      if(n==="earth") return {html:(Number(oxygen.restGHz)/Number(oxygen.skyGHz)-1).toFixed(4)+" ± 0.0007",sub:"ALMA · oxygen line in galaxy JADES-GS-z14-0"};
+      return {html:smallBooks[n].thermal.redshift.toFixed(2),sub:"frequency ratio of the sketch’s tagged source, minus one"};
     };
     Kid.board(get("quick-numbers"),{
       columns:[
-        {label:"Age",hint:"what its astronomer infers",cell:ageCell},
-        {label:"Size",hint:"how far its astronomer can see",cell:sizeCell},
-        {label:"Sky temperature",short:"Sky",hint:"of the glow that fills its sky",cell:skyCell}],
-      gap:"Each level up doubles the age and the size, and cools the sky. 194 doublings separate Level 8 from Level 202.",
-      note:`The highlighted row is the baby universe that the close-ups on the other tabs show. Pick another row to switch. A tick is one step of an astronomer’s clock, ${Kid.sci(Kid.TICK,3)} seconds. K stands for kelvin, degrees above absolute zero. The Level 202 values match ours because we chose the size of a triangle and the early sky from our own measurements. So this row shows that the Level 202 astronomer measures those values back correctly. It is no forecast. <a href="#kit">See what we handed the astronomers.</a> How can anyone see 46.1 billion light-years in a universe 13.8 billion years old? Space kept stretching while the light was on its way.`});
+        {label:"Redshift of a line",short:"Redshift",hint:"two frequencies give one ratio",cell:redshiftCell},
+        {label:"Sky temperature",short:"Sky",hint:"thermometer fit to brightness",cell:skyCell},
+        {label:"Age in the astronomer’s model",short:"Fitted age",hint:"inferred with flat ΛCDM",cell:ageCell}],
+      gap:"The OPH rows use the same prepared line stretch. Earth’s row gives a real galaxy observation.",
+      note:`A spectral line is a recognizable colour of light. Divide its emission frequency by its received frequency and subtract one to find its redshift. The sketch fixes its source conditions. For the Earth example ALMA recorded an oxygen line at ${oxygen.skyGHz} ± ${oxygen.quotedErrorGHz} GHz with a laboratory reference near 3,393 GHz. These are different sources measured by the same method. The sky temperature comes from a spectrum, and the age requires a cosmological model. <a href="https://doi.org/10.3847/1538-4357/adbf1b">ALMA observation</a> · <a href="#kit">Sketch assumptions</a>`});
     Kid.board(get("age-comparison"),{
       columns:[
-        {label:"Age",hint:"from two timed waits and Einstein’s growth curve",cell:ageCell},
-        {label:"How far the astronomer can see",short:"Size",hint:"the farthest place a light signal could have come from",cell:sizeCell}],
-      gap:"One level up, twice the age and twice the size. 194 doublings separate Level 8 from Level 202.",
-      who:[`Einstein’s growth curve with ${(100*matched.calibration.omegaMatter).toFixed(2)}% matter, the area of one triangle, and clocks that tick once per Planck time.`,
-        "It carries the companion’s clock readings from home 1 to the astronomer at home 0. They arrive on page 3.",
-        "The age and the size of her universe, from those readings and the curve."],
-      note:`The bars compare the baby universes with each other: each is twice as long as the one above. A tick is one step of the hand of an astronomer’s clock. We set it to one Planck time, ${Kid.sci(Kid.TICK,3)} seconds, a natural unit built from the constants of nature. The ± 0.023 is an error bar. It says how unsure a measurement is. <b>Why are the baby universes so tiny?</b> Because of two choices of ours. Every triangle gets the same small area on every screen, and one tick lasts one Planck time. A universe a few hundred ticks old is then far smaller than a proton. With the other size rule, bigger triangles on the small screens, the same Level 7 notes describe a universe about 7 billion years old. <a href="#fit-lab">Play “Will it fit?” with both size rules</a>. <b>How can the Level 202 astronomer see 46.1 billion light-years in a universe that is 13.8 billion years old?</b> Space kept stretching while the light was on its way. The place the light left has moved much farther away than the distance the light covered.`});
+        {label:"First interval recorded",short:"Clock reading",hint:"the companion’s own hand",cell:n=>n==="earth"?{html:"Different instrument",sub:"Planck recorded microwave sky maps"}:{html:(n===202?Kid.sci(Number(smallBooks[n].receipts.calibratedGapsTicks[0])):Kid.num(Number(smallBooks[n].receipts.calibratedGapsTicks[0])))+" ticks",sub:"between the first two pilot arrivals at home 1"}},
+        {label:"Age in the fitted history",short:"Fitted age",hint:"extrapolated from later readings",cell:ageCell},
+        {label:"Radius inferred",short:"Fitted radius",hint:"particle horizon in that model",cell:sizeCell}],
+      gap:"At fixed P each subdivision quadruples the area of the whole screen. The radius doubles in the round-horizon model.",
+      who:["The sketch supplies flat ΛCDM, its matter share and one Planck time per local tick.","The companion at home 1 dates two waits and sends its records to home 0.","The astronomer finds the age and horizon radius in the model that fits those records."],
+      note:`A clock can time the gap between two arrivals. To infer a Big Bang age, the astronomer extends a fitted history back before either signal was sent. A horizon radius describes how far a signal could have travelled in that history. The sketch’s fixed triangle area is ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas. <a href="#fit-lab">Compare a familiar length with the inferred horizon.</a>`});
     get("age-comparison").insertAdjacentHTML("beforeend",Kid.say(level,
-      `<p>“A proton from your lab is <b>${number(8.4e-16/row.particleHorizonM)} times wider than everything I can see</b>. Good thing nobody asked me to pack one.”</p><p class="kb-sub">The astronomer of Level ${level}, whose universe is ${Math.round(row.ageSeconds/Kid.TICK)} clock ticks old.</p>`));
-    // One gigaparsec in billions of light-years.
-    // The follow-up stretch 1,090.95 in the dive below is OPH_ACOUSTIC_SOURCE.massiveFollowup202.redshift + 1;
-    // that data file loads after this script.
-    const GLY=3.2615638;
-    const gauge=(name,x,centre,error,digits,unit)=>{
-      const z=(x-centre)/error;
-      return `<section><h4>${name}</h4><strong>${x.toFixed(digits)} ${unit}</strong>
-        <div class="sigma-scale" aria-hidden="true"><i style="left:${50+z*25}%"></i></div>
-        <p>Humans &nbsp;${centre.toFixed(digits)} ± ${error.toFixed(digits)} ${unit}</p><b>${Math.abs(z).toFixed(2)} error bars ${z<0?"below":"above"} the human value</b></section>`;
-    };
-    get("match-test").innerHTML=`<div class="intro-row"><h3>Does the Level 202 age match ours?</h3></div>
-      <p class="plain">Two checks against the human values, which come from the <a href="${ref.planckSource}">Planck satellite team’s fit</a> to the microwave sky. The shaded band is the human value with one error bar on each side. The purple dot is the answer of the Level 202 astronomer.</p>
-      <div class="sigma-pair">${gauge("Age",endpoint.ageGyr,earth.ageGyr,earth.ageUncertaintyGyr,3,"billion years")}
-      ${gauge("Distance to the place the oldest light came from",ref.sourceComovingDistanceGpc*GLY,ref.planckComovingDistanceGpc*GLY,ref.planckComovingDistanceErrorGpc*GLY,2,"billion light-years")}</div>
-      <p class="hint">Both dots sit well inside the band. Level 202 and our universe agree on both numbers, closer than humans can measure. The agreement is expected, for two reasons. The kit is built from the Planck satellite team’s numbers. And we set the area of one triangle from those same numbers: 1.604 Planck areas. A Planck area is a square one Planck length, 1.6 × 10<sup>−35</sup> metres, on each side. OPH’s own estimate, 1.631 Planck areas, gave ${ref.frozenAgeGyr.toFixed(3)} billion years, which is ${((ref.frozenAgeGyr-earth.ageGyr)/earth.ageUncertaintyGyr).toFixed(1)} error bars too old. So this check shows that the clock and the growth curve were put together correctly. It is no test of OPH’s own triangle size. The distance says how far away that place is today. It has kept moving away since the light left. It is a little less than the 46.1 billion light-years on the board above, because the oldest light set out when the hot early fog cleared, some time after the start. <a href="#kid-score">The score card on the Start page has more checks.</a></p>
-      <details class="dive"><summary>Which answers did we put in?</summary><div class="dive-body">
-      <p>We typed in how fast space grows (67.36 km/s per megaparsec), matter’s share (31.53%), the temperature of the microwave sky (2.72548 K) and how much the oldest light got stretched (1,090.92 times, which astronomers write as redshift 1089.92). These fix the size of the universe and the place the oldest light came from, in a flat expanding space with matter, light and dark energy. Putting the source of the glow at that stretch is our choice. A follow-up run works the stretch out from a recipe for how atoms form and gets 1,090.95. Getting an early universe that turns clear out of the sharing rule alone is an open problem.</p>
-      <p>Every home has its own clock. We give its turning hand an ideal lap counter, read it to 1/64 of a tick and set each tick to one Planck time. A companion at home 1 times two waits, and the astronomer uses the fitted curve to work out the age. Counting only the errors of the clock and of the time standard, the age lies between ${ref.measuredAgeIntervalGyr.map(v=>v.toFixed(5)).join(" and ")} billion years. The two purple dots show the gaps in human error bars. They add no new evidence, because the kit was built from the same human numbers.</p>
-      <p>The first triangle size was OPH’s own estimate, 1.631 Planck areas. It gave ${ref.frozenAgeGyr.toFixed(3)} billion years, ${((ref.frozenAgeGyr-earth.ageGyr)/earth.ageUncertaintyGyr).toFixed(1)} error bars above the human value. The tuned size is 1.604 Planck areas, set from the Planck satellite team’s growth rate and matter share. We handed out the instruments again and reran the swaps. The earlier results are kept in the boxes below. <a href="data/match_history.js">The new records</a></p></div></details>`;
+      `<p>“A proton from your lab is <b>${number(8.4e-16/row.particleHorizonM)} times wider than the horizon in my fit</b>. Good thing nobody asked me to pack one.”</p><p class="kb-sub">The Level ${level} astronomer’s inferred age is ${Math.round(row.ageSeconds/Kid.TICK)} local ticks.</p>`));
+
+    const glyPerGpc=3.2615638;
+    function gauge(name,value,centre,error,digits,unit) {
+      const z=(value-centre)/error;
+      const range=Math.max(2,Math.ceil(Math.abs(z))+1);
+      const halfBand=50/range;
+      return `<section><h4>${name}</h4><strong>${value.toFixed(digits)} ${unit}</strong>
+        <div class="sigma-scale" style="--band-start:${50-halfBand}%;--band-end:${50+halfBand}%" aria-hidden="true"><i style="left:${50+z*halfBand}%"></i></div>
+        <p>Earth fit · ${centre.toFixed(digits)} ± ${error.toFixed(digits)} ${unit}</p>
+        <b>${Math.abs(z).toFixed(2)} Planck fit uncertainties ${z<0?"below":"above"} its centre</b></section>`;
+    }
+    get("match-test").innerHTML=`<div class="intro-row"><h3>What ages do the two astronomers infer?</h3></div>
+      <p class="plain">Home 0 fits a history to dated signals. On Earth the Planck team fitted flat ΛCDM to patterns of brightness and polarization on the microwave sky. These are model comparisons. The shaded band on each ruler is the uncertainty quoted for the Earth fit.</p>
+      <div class="sigma-pair">${gauge("Age · Level 202 fit",endpoint.ageGyr,earth.ageGyr,earth.ageUncertaintyGyr,3,"billion years")}
+      ${gauge("Present distance to last scattering · Level 202 fit",ref.sourceComovingDistanceGpc*glyPerGpc,ref.planckComovingDistanceGpc*glyPerGpc,ref.planckComovingDistanceErrorGpc*glyPerGpc,2,"billion light-years")}</div>
+      <p class="hint">The triangle area stays at ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas and our reference screen stays at Level 202. With the stated matter mix, the history gives H₀ = ${cal.h0KmPerSecondPerMpc.toFixed(2)} km/s/Mpc. H₀ is the slope in the fitted expansion history. A detector records frequencies and arrival times. <a href="${ref.planckSource}">Planck parameter estimates</a></p>
+      <details class="dive"><summary>What does the Level 202 fit assume?</summary><div class="dive-body">
+      <p>A round horizon identifies an area with a length. The fit uses flat ΛCDM with ${(100*cal.omegaMatter).toFixed(2)}% matter in its total density budget, a calibrated sky temperature of ${cal.endpointTemperatureK} K and an emission epoch selected to give z = ${cal.emissionRedshift}. Each observer has a local modular clock. Assigning one Planck time to its tick gives the unit for the age.</p>
+      <p>The instrument’s timing and unit intervals allow ages from ${ref.measuredAgeIntervalGyr.map(v=>v.toFixed(5)).join(" to ")} billion years within this model. The two plotted offsets use only Planck’s quoted uncertainties. They compare fitted parameters and carry no independent detection significance. <a href="data/match_history.js">Observer readings and fit inputs</a></p></div></details>`;
   }
 
   const mode=get("forecast-mode"), selected=get("trend-n");
@@ -242,14 +236,14 @@
     const reference=key==="volumeM3"?null:earth[key];
     get("trend-readout").textContent=n;
     get("trend-subtitle").textContent={
-      ageSeconds:"Before calibration we fitted Levels 4–8. Each new level roughly doubles the age. The dots are actual checks of that earlier model.",
+      ageSeconds:"In this separate run with its original matter and source settings, each new level roughly doubles the fitted age. The dots mark receiver checks.",
       temperatureK:"Each new level cools the model sky to about 71% of its previous temperature.",
       volumeM3:"Each new level gives the same four-beacon shape about eight times the volume."
     }[key];
     get("trend-cards").innerHTML=triple(["From Levels 4–8", n===202?"Level 202 OPH Universe":"Level "+n+" receiver","Our universe"],
       [metric(key,row.prediction[key]),metric(key,row[key]),reference?metric(key,reference):"No matching survey"].map(label=>`<strong>${label}</strong>`));
     get("trend-difference").textContent= n===202 && key==="ageSeconds" ?
-      "With the original settings, the Level 202 patch is 9.39 million years older than the trend predicts. Its reading falls inside the projected range of 13.42 to 14.75 billion years." :
+      "With this run’s matter and source settings, the Level 202 fitted age is 9.39 million years above the trend. Its reading falls inside the projected range of 13.42 to 14.75 billion years." :
       (n<=8?"This level helped set the trend.":"This receiver was kept out of the fit.")+
       (key==="volumeM3"?" The volume covers only the region between four beacons.":" The model supplies the physical scale and radiation source.");
     const surface=setup(graph);
@@ -339,7 +333,7 @@
       card.querySelector(".model-time").innerHTML=(a===1?"Age today: ":"Age then: ")+
         (Kid.kind(n)==="small" ? Math.round(age/Kid.TICK).toLocaleString("en-US")+" ticks" : time(age,1));
       card.querySelector(".model-space").innerHTML=source ?
-        `Pyramid volume, ${sample?"measured":"on the curve"}: <span>${number(sample?sample.volumeM3:epochs.at(-1).volumeM3*a**3)} m³</span>` : "from the best-fit model";
+        `Pyramid volume, ${sample?"from echo timings":"interpolated fit"}: <span>${number(sample?sample.volumeM3:epochs.at(-1).volumeM3*a**3)} m³</span>` : "flat ΛCDM illustration of four comoving points";
       const c=card.querySelector("canvas");
       const surface=setup(c);
       if (!surface) return;
@@ -434,7 +428,7 @@
       who:["The speed of light, 1/α and G, the lab instruments and the size of each dial.",
         "It carries the readings that the astronomer did not take herself to home 0. The electric check from home 3 arrives on page 2, the last gravity reading on page 8.",
         "A range for each constant, as wide as her instruments allow."],
-      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the distance the Level 8 astronomer can see, so the two experiments that need a metre-wide lab stay shut in every baby universe. That follows from our size rule, and <a href="#fit-lab">with the other size rule a metre fits</a>. The electric measurement compares two resistances. It needs no ruler, so it runs everywhere. Its answer appears on a dial, a readout with a fixed number of binary digits, the 0s and 1s of a computer. Each larger universe got a dial with more digits, which narrows its answer. Handing out the dials was our choice, and the chart below shows what the extra digits buy. ${allInside?"The Level 202 astronomer has room for all three labs, and each human value lies inside her range. Her G comes from a lab bench, where a 2 kg ball pulls on a small probe. The force law and the value of G are typed in. In a control run we typed in half that value, and her answer came out half as large. ":""}The light and gravity labs were run earlier, with a triangle 1.7% larger in area than the one on the rest of the site. That matters only for whether a lab fits, and it changes none of the verdicts. <a href="${alpha.earth.source}">The constants as humans measure them</a>`});
+      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the Level 8 particle horizon in this fit, so the two experiments that need a metre-wide lab stay shut in every baby universe. The screen area is fixed. <a href="#fit-lab">Try other laboratory lengths.</a> The electric measurement compares two resistances. It needs no ruler, so it runs everywhere. Its answer appears on a dial, a readout with a fixed number of binary digits, the 0s and 1s of a computer. Each larger universe got a dial with more digits, which narrows its answer. Handing out the dials was our choice, and the chart below shows what the extra digits buy. ${allInside?"The Level 202 astronomer has room for all three labs, and each human value lies inside her range. Her G comes from a lab bench, where a 2 kg ball pulls on a small probe. The force law and the value of G are typed in. In a control run we typed in half that value, and her answer came out half as large. ":""}The light and gravity labs were run earlier, with a triangle 1.7% larger in area than the one on the rest of the site. That matters only for whether a lab fits, and it changes none of the verdicts. <a href="${alpha.earth.source}">The constants as humans measure them</a>`});
   }
 
   const delivery=get("delivery-compare");

@@ -185,7 +185,7 @@ body{background:white;color:var(--ink);font:16px/1.52 var(--sans)}
 .sigma-pair strong{font-size:1.4rem}
 .sigma-pair p,.sigma-pair b{font-size:.9rem;color:var(--muted)}
 .sigma-pair b{color:#6745ad}
-.sigma-scale{background:linear-gradient(90deg,#f0f3f6 25%,#d8f1eb 25% 75%,#f0f3f6 75%);height:22px;position:relative;margin:10px 0}
+.sigma-scale{background:linear-gradient(90deg,#f0f3f6 var(--band-start,25%),#d8f1eb var(--band-start,25%) var(--band-end,75%),#f0f3f6 var(--band-end,75%));height:22px;position:relative;margin:10px 0}
 .sigma-scale:before{content:"";background:#267563;position:absolute;left:50%;top:0;bottom:0;width:1px}
 .sigma-scale i{position:absolute;width:14px;height:14px;top:4px;transform:translateX(-50%);background:#7157bf;border:2px solid white;border-radius:50%}
 .illustrated{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.45fr);gap:4%;align-items:center;margin:23px 0;padding:18px 22px;background:#f4f8fa;border-radius:10px}
