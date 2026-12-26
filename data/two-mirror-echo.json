@@ -1,0 +1,72 @@
+{
+  "units": "c=1; launch at Ada proper time 0",
+  "armLength": 16,
+  "waveA": "1/4096",
+  "bracketFormat": "[lower numerator, upper numerator, common denominator]",
+  "conditionalOn": "equal comoving arms, wave and polarization, directed instant optical return",
+  "flatBothAxes": {
+    "mirrorU": "11.31370849898476",
+    "returnU": "22.62741699796952",
+    "adaReturnProperTime": "32.0",
+    "certifiedMirrorU": [
+      11313708498984760390413509793676,
+      11313708498984760390413509793679,
+      1000000000000000000000000000000
+    ],
+    "certifiedReturnU": [
+      226274169979695207808269,
+      226274169979695207808272,
+      10000000000000000000000
+    ],
+    "certifiedAdaReturnProperTime": [
+      31999999999998,
+      32000000000001,
+      1000000000000
+    ]
+  },
+  "waveX": {
+    "mirrorU": "11.37297281792006",
+    "returnU": "23.11280684012245",
+    "adaReturnProperTime": "32.68644489781081",
+    "certifiedMirrorU": [
+      11372972817920060817502726177561,
+      11372972817920060817502726177564,
+      1000000000000000000000000000000
+    ],
+    "certifiedReturnU": [
+      231128068401224505204807,
+      231128068401224505204810,
+      10000000000000000000000
+    ],
+    "certifiedAdaReturnProperTime": [
+      32686444897809,
+      32686444897812,
+      1000000000000
+    ]
+  },
+  "waveY": {
+    "mirrorU": "11.25511935878822",
+    "returnU": "22.16918114257465",
+    "adaReturnProperTime": "31.35195663853494",
+    "certifiedMirrorU": [
+      11255119358788216610842364002885,
+      11255119358788216610842364002888,
+      1000000000000000000000000000000
+    ],
+    "certifiedReturnU": [
+      221691811425746526852761,
+      221691811425746526852764,
+      10000000000000000000000
+    ],
+    "certifiedAdaReturnProperTime": [
+      31351956638533,
+      31351956638536,
+      1000000000000
+    ]
+  },
+  "singleClockDifferences": {
+    "waveXMinusY": "1.334488259275868",
+    "waveXMinusFlat": "0.6864448978108091",
+    "waveYMinusFlat": "-0.6480433614650589"
+  }
+}
