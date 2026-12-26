@@ -1,0 +1,170 @@
+{
+ "question": "Does the payment book of the counting desk depend on where the deposit home sits on the sphere?",
+ "recipe": {
+  "screen": "complete Level 6 sphere, 81,920 triangular homes",
+  "preparation": "every home closer than the cashier distance holds one counter, the deposit home receives 32,768 more, homes at the cashier distance keep what they receive",
+  "rule": "a home with more than one counter pays its surplus one counter at a time to the neighbour its hand points at and turns the hand to the next neighbour after each payment",
+  "startingHands": "numpy.random.default_rng(seed).integers(0, 3) per home in breadth-first order from the deposit home, seeds 321 and 881, the recipe of the Level 5 to 8 rows of the counting desk",
+  "cashierDistancesInContacts": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "reading": "payments made by the deposit home",
+  "check": "at home 0 these eight numbers equal the published Level 5 to 8 rows of data/ring-readings.js"
+ },
+ "plainWalkForecast": {
+  "note": "expected payments per deposited counter if every payment went to a neighbour chosen at random; the growth per doubling tends to 0.5732 on flat ground and to six fifths of that, 0.6879, at a corner where five triangles meet",
+  "atAda": [
+   2.07261,
+   2.72227,
+   3.39436,
+   4.07457
+  ],
+  "farFromCorners": [
+   2.0,
+   2.56388,
+   3.13618,
+   3.70931
+  ]
+ },
+ "homes": [
+  {
+   "home": 0,
+   "address": "Ada’s home, at one of the twelve corners of the sphere: five triangles meet at one of its three corners",
+   "runs": [
+    {
+     "startingHands": 321,
+     "paymentsByTheDepositHome": [
+      67913,
+      89200,
+      111226,
+      133513
+     ],
+     "increasePerDoubling": [
+      21287,
+      22026,
+      22287
+     ]
+    },
+    {
+     "startingHands": 881,
+     "paymentsByTheDepositHome": [
+      67916,
+      89200,
+      111229,
+      133513
+     ],
+     "increasePerDoubling": [
+      21284,
+      22029,
+      22284
+     ]
+    }
+   ]
+  },
+  {
+   "home": 3075,
+   "address": "a home far from every corner: six triangles meet at every corner within 32 contacts",
+   "runs": [
+    {
+     "startingHands": 321,
+     "paymentsByTheDepositHome": [
+      65536,
+      84013,
+      102764,
+      121545
+     ],
+     "increasePerDoubling": [
+      18477,
+      18751,
+      18781
+     ]
+    },
+    {
+     "startingHands": 881,
+     "paymentsByTheDepositHome": [
+      65534,
+      84011,
+      102764,
+      121541
+     ],
+     "increasePerDoubling": [
+      18477,
+      18753,
+      18777
+     ]
+    }
+   ]
+  },
+  {
+   "home": 4095,
+   "address": "a second home far from every corner",
+   "runs": [
+    {
+     "startingHands": 321,
+     "paymentsByTheDepositHome": [
+      65536,
+      84014,
+      102768,
+      121542
+     ],
+     "increasePerDoubling": [
+      18478,
+      18754,
+      18774
+     ]
+    },
+    {
+     "startingHands": 881,
+     "paymentsByTheDepositHome": [
+      65534,
+      84011,
+      102762,
+      121539
+     ],
+     "increasePerDoubling": [
+      18477,
+      18751,
+      18777
+     ]
+    }
+   ]
+  },
+  {
+   "home": 1365,
+   "address": "a third home far from every corner",
+   "runs": [
+    {
+     "startingHands": 321,
+     "paymentsByTheDepositHome": [
+      65536,
+      84012,
+      102765,
+      121544
+     ],
+     "increasePerDoubling": [
+      18476,
+      18753,
+      18779
+     ]
+    },
+    {
+     "startingHands": 881,
+     "paymentsByTheDepositHome": [
+      65535,
+      84014,
+      102765,
+      121545
+     ],
+     "increasePerDoubling": [
+      18479,
+      18751,
+      18780
+     ]
+    }
+   ]
+  }
+ ]
+}

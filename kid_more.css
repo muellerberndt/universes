@@ -348,3 +348,20 @@
 #pointer-flight>ol{padding-left:1.3rem}
 #pointer-flight>ol>li{margin:.35rem 0}
 .ring-grid section p+p{margin-top:.5rem}
+/* ---------- Workshop boxes: two delivery books, fifth echo, stopwatch, corner ---------- */
+.ring-toolbar button:disabled{opacity:.45;cursor:default}
+#observer-doors details>p:not(.kid-box),#fifth-echo details>p:not(.kid-box),#stopwatch-letters .dive-body>p:not(.kid-box){margin:.6rem 0;max-width:78ch}
+#observer-doors details>.orbit-radius{margin:.7rem 0}
+.corner-fig{margin:.9rem 0;max-width:27rem}
+.corner-fig svg{display:block;width:100%;height:auto}
+.corner-fig svg text{font:11px var(--sans);fill:#3e586a}
+.corner-fig figcaption{font:.84rem/1.45 var(--sans);color:#3e586a;margin-top:.2rem}
+.corner-bars{display:grid;gap:.4rem;max-width:34rem;margin:.9rem 0}
+.corner-bars .ring-bar span:first-child{font-size:.9rem}
+.corner-bars .corner-flat .ring-track i{background:#8dbfb3}
+.corner-bars .corner-flat{margin-bottom:.45rem}
+.price-wrap{overflow-x:auto;margin:.7rem 0}
+.price-list{border-collapse:collapse;font:.92rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.price-list th,.price-list td{padding:.35rem .9rem .35rem 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:bottom}
+.price-list th{font-weight:650;color:var(--ink)}
+.price-list .price-ideal td{color:#ab5818;font-weight:650}

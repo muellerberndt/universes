@@ -96,9 +96,9 @@
   const short = el("p", "kid-box");
   short.append(el("b", "", "Short answer."), " Yes, if the helper homes reply as soon as they can. Then the moment at which the signal arrives depends on the hidden dials, and a clock gives them away. With fixed appointments for every reply, the signal arrives at the same clock reading whatever the dials say. The appointments, and the two homes that hide the dials, are our choice.");
   body.append(short);
-  body.append(el("p", "", "In a timed replay on the patch of the Level 202 OPH Universe the helper homes replied at once. A signal that reached door 1 after 7,232 clock divisions gave away both hidden dial settings."));
-  body.append(el("p", "", "In a second experiment the helpers asked all three neighbours in private and released their answers only at fixed times. We tried all nine pairs of hidden dial settings. Ada’s book of 188 earlier payments and Bea’s book of 389 were the same in all nine. The signal reached them at 9,770 and 9,642 divisions on their own clocks, every time. Only then did Ada choose her question. For the path question the replies came at 10,858 and 10,730. A division is a fine step of the kit’s clock."));
-  body.append(el("p", "", "On the complete Level 4 sphere the same test left 5,119 and 10,765 earlier payments unchanged. The signal arrived at 14,218 and 14,090 divisions for all nine pairs of settings."));
+  body.append(el("p", "", "In a timed replay on the patch of the Level 202 OPH Universe the helper homes replied at once. A signal that reached door 1 after 7,232 clock marks gave away both hidden dial settings."));
+  body.append(el("p", "", "In a second experiment the helpers asked all three neighbours in private and released their answers only at fixed times. We tried all nine pairs of hidden dial settings. Ada’s book of 188 earlier payments and Bea’s book of 389 were the same in all nine. The signal reached them at 9,770 and 9,642 marks on their own clocks, every time. Only then did Ada choose her question. For the path question the replies came at 10,858 and 10,730. A division is a fine step of the kit’s clock."));
+  body.append(el("p", "", "On the complete Level 4 sphere the same test left 5,119 and 10,765 earlier payments unchanged. The signal arrived at 14,218 and 14,090 marks for all nine pairs of settings."));
   const clockArchive = el("a", "", "Read the clock receipts");
   clockArchive.href = "data/phase-pointer-clocks.json";
   body.append(clockArchive);

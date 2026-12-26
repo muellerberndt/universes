@@ -41,9 +41,9 @@
     const end = Math.max(small.moves.length, patch.moves.length);
     const sample = data.modular[level.value];
     get("modular-level").textContent = "Level " + level.value + " · full sphere";
-    get("modular-small").textContent = "This book has " + sample.portCounts.join(", ") +
-      " arrivals at the three doors. With the calibrated detector, the second phase hand should turn " +
-      sample.secondAngleDegrees.toFixed(1) + "° during the first hand’s 120° turn. This is a prediction for this cohort.";
+    get("modular-small").textContent = "Door counts for Ada’s 60 deliveries: " + sample.portCounts.join(", ") +
+      ". The pointer for doors 3 and 2 should then turn " +
+      sample.secondAngleDegrees.toFixed(1) + "° while the pointer for doors 1 and 2 turns 120°, a third of a circle. This is a forecast for this batch of deliveries.";
     get("door-name").textContent = "Level " + level.value + " · full sphere";
     drawDoors("door-small", small);
     drawDoors("door-big", patch);
@@ -51,8 +51,8 @@
     get("door-reset").disabled = cursor === 0;
     get("door-status").textContent = cursor >= end
       ? "The full Level " + level.value + " run took " + number.format(small.transfers) +
-        " transfers. The patch run took 889. Each board shows crossings at its own doors. These preparations have different stocks of counters."
-      : "Each press advances one recorded crossing on each board that still has one. The two screens keep separate time.";
+        " payments between homes. The patch run released 3 counters and took 889 payments. Each board shows only the crossings at its own doors. The two screens started with different stocks of counters, so their totals cannot be compared."
+      : "Each press shows the next line in each book that still has one. A press is no unit of time: the two screens keep separate books.";
   }
   level.addEventListener("change", () => { cursor = 0; paintDoors(); });
   get("door-next").addEventListener("click", () => { cursor += 1; paintDoors(); });
@@ -87,9 +87,9 @@
       bar("From gas and stars", light.toFixed(3) + " ms", 0, 100*light/3.1));
     const [a,b] = r.shapeEnvelopeMsPerDay;
     get("orbit-shape").textContent = radius.selectedIndex === 0
-      ? "Both clocks are at the starting radius. Their predicted rate difference is zero."
-      : "Allow the speed between each pair of rings to stay anywhere between their two measured speeds. The clock gain could then be " +
-        a.toFixed(3) + "–" + b.toFixed(3) + " milliseconds per inner day, before measurement errors.";
+      ? "Both clocks sit at the innermost ring, so neither gains on the other."
+      : "Astronomers measured speeds only at the rings. If the speed between two rings can be anything between their two measured values, the gain lies in the range " +
+        a.toFixed(3) + "–" + b.toFixed(3) + " milliseconds per day of the inner clock. Measurement errors come on top.";
   }
   radius.addEventListener("change", paintOrbit);
   paintOrbit();

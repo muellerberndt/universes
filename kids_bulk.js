@@ -179,7 +179,7 @@
       <p aria-live="polite" aria-atomic="true" data-fork-reading></p>
     </details>
     <p><a href="data/fork-clocks.json">Open the clock readings from both screen sizes.</a></p>`;
-  workshop.prepend(section);
+  workshop.append(section);
   const buttons = [...section.querySelectorAll("button")];
   const output = section.querySelector("[data-fork-reading]");
   const readings = [
