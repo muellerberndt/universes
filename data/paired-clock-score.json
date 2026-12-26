@@ -1,0 +1,143 @@
+{
+  "forecastSha256": "cf95b075b11242a6d7f568495482c320a95382f399ad61ba2926e159e69dca04",
+  "checked": [
+    {
+      "level": 4,
+      "cases": {
+        "product": {
+          "populations": [
+            16,
+            32,
+            64
+          ],
+          "freshGapReads": 22,
+          "wrong": 0,
+          "fixedHandMisses": 0,
+          "stationaryMisses": 11,
+          "refused": 0,
+          "handPulsesOneMark": [
+            4,
+            5,
+            6
+          ]
+        },
+        "unequal": {
+          "populations": [
+            8,
+            16,
+            64
+          ],
+          "freshGapReads": 24,
+          "wrong": 0,
+          "fixedHandMisses": 8,
+          "stationaryMisses": 8,
+          "refused": 0,
+          "handPulsesOneMark": [
+            3,
+            4,
+            6
+          ]
+        },
+        "permuted": {
+          "populations": [
+            16,
+            64,
+            8
+          ],
+          "freshGapReads": 24,
+          "wrong": 0,
+          "fixedHandMisses": 8,
+          "stationaryMisses": 8,
+          "refused": 0,
+          "handPulsesOneMark": [
+            4,
+            6,
+            3
+          ]
+        },
+        "odd": {
+          "populations": [
+            16,
+            32,
+            48
+          ],
+          "freshGapReads": 0,
+          "wrong": 0,
+          "fixedHandMisses": 0,
+          "stationaryMisses": 0,
+          "refused": 2,
+          "unpairedGateReport": "21"
+        }
+      }
+    },
+    {
+      "level": 202,
+      "cases": {
+        "product": {
+          "populations": [
+            16,
+            32,
+            64
+          ],
+          "freshGapReads": 22,
+          "wrong": 0,
+          "fixedHandMisses": 0,
+          "stationaryMisses": 11,
+          "refused": 0,
+          "handPulsesOneMark": [
+            4,
+            5,
+            6
+          ]
+        },
+        "unequal": {
+          "populations": [
+            8,
+            16,
+            64
+          ],
+          "freshGapReads": 24,
+          "wrong": 0,
+          "fixedHandMisses": 8,
+          "stationaryMisses": 8,
+          "refused": 0,
+          "handPulsesOneMark": [
+            3,
+            4,
+            6
+          ]
+        },
+        "permuted": {
+          "populations": [
+            16,
+            64,
+            8
+          ],
+          "freshGapReads": 24,
+          "wrong": 0,
+          "fixedHandMisses": 8,
+          "stationaryMisses": 8,
+          "refused": 0,
+          "handPulsesOneMark": [
+            4,
+            6,
+            3
+          ]
+        },
+        "odd": {
+          "populations": [
+            16,
+            32,
+            48
+          ],
+          "freshGapReads": 0,
+          "wrong": 0,
+          "fixedHandMisses": 0,
+          "stationaryMisses": 0,
+          "refused": 2,
+          "unpairedGateReport": "21"
+        }
+      }
+    }
+  ]
+}

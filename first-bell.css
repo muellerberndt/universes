@@ -8,3 +8,8 @@
 #first-bell .bell-track { height:.55rem; border-radius:1rem; overflow:hidden; background:#dae2e3; }
 #first-bell .bell-track i { display:block; height:100%; }
 #first-bell .bell-row>span:last-child { text-align:right; white-space:nowrap; }
+#first-bell .bell-native-desk { display:flex; align-items:center; gap:1.1rem; flex-wrap:wrap; margin:.7rem 0; }
+#first-bell .bell-hands { display:flex; gap:.32rem; margin-top:.25rem; }
+#first-bell .bell-hands i { display:grid; place-items:center; width:1.85rem; height:1.85rem; border:1px solid #8ea9ac; border-radius:50%; background:#edf4f3; color:#195a61; font-size:1.2rem; font-style:normal; line-height:1; }
+#first-bell .bell-hands i::after { content:"↑"; transform:rotate(var(--port)); }
+#first-bell #hand-priority { margin:.8rem 0 1rem; }

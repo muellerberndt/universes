@@ -78,7 +78,59 @@
       get("bell-finding").textContent = "Two A gates, two B gates and eight C gates are ready. C gets two thirds of the first bells over a full turn.";
     }
   }
-  source.addEventListener("change", () => { stop = 0; render(); });
+  const hands = window.OPH_FIRST_BELL.handScreens;
+  const mode = get("bell-hand-mode");
+  const handRows = ["bell-hand-small", "bell-hand-large", "bell-hand-earth"]
+    .map(id => buildRows(get(id)));
+  let launch = 0;
+
+  function renderHands() {
+    const raw = mode.value === "raw";
+    const reset = mode.value === "reset";
+    const lineKey = raw ? "blind377" : "ready144";
+    const profile = reset ? "maximumEntropyOnAllPrivateHandStarts" : "stationary";
+    const near = hands["4"].sources[source.value][lineKey];
+    const far = hands["202"].sources[source.value][lineKey];
+    const line = hands["4"].lines[lineKey];
+    const period = line.initialHandsByPhase.length;
+    const attempts = reset ? 243 : period;
+    const start = reset ? launch.toString(3).padStart(5, "0") : line.initialHandsByPhase[launch];
+    const oldPhase = [...start].reduce((sum, port, i) => sum + line.localDials[i][Number(port)], 0) % period;
+    const newPhase = (oldPhase + 1) % period;
+    const outcome = near.firstByPhase[newPhase];
+    const names = { "0": "Door A rang first.", "1": "Door B rang first.", "2": "Door C rang first.",
+      "-": "The chosen address was quiet.", "X": "The dial pointed past the last address." };
+    get("bell-hands").setAttribute("aria-label", "Starting doors " + [...start].map(port => Number(port) + 1).join(", "));
+    get("bell-hands").replaceChildren(...[...start].map(port => {
+      const icon = document.createElement("i");
+      icon.style.setProperty("--port", (120 * Number(port)) + "deg");
+      return icon;
+    }));
+    get("bell-hand-status").textContent = "Start " + (launch + 1) + " of " + attempts + " · " + names[outcome];
+    for (const [row, trial, caption] of [[0, near, "bell-hand-small-caption"], [1, far, "bell-hand-large-caption"]]) {
+      const counts = trial[profile].exits;
+      const clicks = counts.reduce((a, b) => a + b, 0);
+      get(caption).textContent = clicks + " first bells in " + attempts + " trials";
+      showCounts(handRows[row], counts, clicks, false);
+    }
+    const ready = books["4"][source.value].ready;
+    showCounts(handRows[2], ready, ready.reduce((a, b) => a + b, 0), true);
+    const data = near[profile];
+    get("bell-hand-lesson").textContent = raw ?
+      "The six hands have 377 stops. They choose an address before asking whether it will ring. " +
+        data.quiet + " addresses stayed quiet and 107 stops pointed beyond the 270 addresses. The bars count the trials that rang." :
+      reset ? "Each hand has three doors. Trying every starting arrangement once makes 243 trials. Some positions on the dial occur more often this way. Compare the B counts with the five hands that keep turning." :
+      "The hands remember their last payment. During a full round, every ready gate goes first equally often. To use these counts as odds for her next bell, Ada must start without favoring a position on the dial.";
+  }
+
+  mode.addEventListener("change", () => { launch = 0; renderHands(); });
+  get("bell-deposit").addEventListener("click", () => {
+    const trials = mode.value === "reset" ? 243 : mode.value === "raw" ? 377 : 144;
+    launch = (launch + 1) % trials;
+    renderHands();
+  });
+  renderHands();
+  source.addEventListener("change", () => { stop = 0; launch = 0; render(); renderHands(); });
   size.addEventListener("change", () => { stop = 0; render(); });
   get("bell-next").addEventListener("click", () => { stop = (stop + 1) % Number(size.value); render(); });
   render();
