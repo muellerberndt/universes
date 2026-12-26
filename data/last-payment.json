@@ -1,0 +1,517 @@
+{
+  "transferColumns": [
+    "donor",
+    "debit ordinal",
+    "donor side",
+    "recipient",
+    "recipient side",
+    "recipient credit ordinal"
+  ],
+  "cases": [
+    {
+      "preparation": "L2-321-equal-stock-aligned.npz",
+      "donors": 8,
+      "pages": 0,
+      "oblique": 0,
+      "nearDirection": 0,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "20",
+          822,
+          2,
+          "56",
+          0,
+          826
+        ],
+        [
+          "69",
+          822,
+          2,
+          "194",
+          0,
+          859
+        ]
+      ]
+    },
+    {
+      "preparation": "L2-321-equal-stock-original.npz",
+      "donors": 6,
+      "pages": 2,
+      "oblique": 2,
+      "nearDirection": 2,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "56",
+          825,
+          1,
+          "59",
+          2,
+          795
+        ],
+        [
+          "65",
+          627,
+          0,
+          "76",
+          2,
+          707
+        ]
+      ]
+    },
+    {
+      "preparation": "L2-881-equal-stock-aligned.npz",
+      "donors": 8,
+      "pages": 0,
+      "oblique": 0,
+      "nearDirection": 0,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "20",
+          822,
+          2,
+          "56",
+          0,
+          826
+        ],
+        [
+          "69",
+          822,
+          2,
+          "194",
+          0,
+          859
+        ]
+      ]
+    },
+    {
+      "preparation": "L2-881-equal-stock-original.npz",
+      "donors": 9,
+      "pages": 2,
+      "oblique": 2,
+      "nearDirection": 1,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "36",
+          789,
+          2,
+          "8",
+          0,
+          784
+        ],
+        [
+          "43",
+          783,
+          1,
+          "42",
+          1,
+          790
+        ]
+      ]
+    },
+    {
+      "preparation": "L202-321-equal-stock-aligned.npz",
+      "donors": 31,
+      "pages": 0,
+      "oblique": 0,
+      "nearDirection": 0,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "4",
+          471,
+          2,
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894024",
+          0,
+          472
+        ],
+        [
+          "8",
+          468,
+          2,
+          "56",
+          0,
+          487
+        ]
+      ]
+    },
+    {
+      "preparation": "L202-321-equal-stock-original.npz",
+      "donors": 31,
+      "pages": 7,
+      "oblique": 7,
+      "nearDirection": 5,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "8",
+          468,
+          1,
+          "11",
+          2,
+          444
+        ],
+        [
+          "17",
+          519,
+          1,
+          "19",
+          0,
+          517
+        ]
+      ]
+    },
+    {
+      "preparation": "L202-881-equal-stock-aligned.npz",
+      "donors": 31,
+      "pages": 0,
+      "oblique": 0,
+      "nearDirection": 0,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "4",
+          471,
+          2,
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894024",
+          0,
+          472
+        ],
+        [
+          "8",
+          468,
+          2,
+          "56",
+          0,
+          487
+        ]
+      ]
+    },
+    {
+      "preparation": "L202-881-equal-stock-original.npz",
+      "donors": 23,
+      "pages": 6,
+      "oblique": 6,
+      "nearDirection": 4,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "74",
+          315,
+          0,
+          "121",
+          2,
+          340
+        ],
+        [
+          "87",
+          387,
+          1,
+          "86",
+          1,
+          375
+        ]
+      ]
+    },
+    {
+      "preparation": "L4-321-equal-stock-aligned.npz",
+      "donors": 104,
+      "pages": 0,
+      "oblique": 0,
+      "nearDirection": 0,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "71",
+          20046,
+          2,
+          "68",
+          1,
+          20084
+        ],
+        [
+          "81",
+          19644,
+          2,
+          "210",
+          0,
+          19534
+        ]
+      ]
+    },
+    {
+      "preparation": "L4-321-equal-stock-original.npz",
+      "donors": 129,
+      "pages": 28,
+      "oblique": 25,
+      "nearDirection": 18,
+      "aligned": 3,
+      "sampleOldTransfers": [
+        [
+          "16",
+          17181,
+          1,
+          "19",
+          2,
+          16845
+        ],
+        [
+          "54",
+          15567,
+          1,
+          "55",
+          1,
+          15813
+        ]
+      ]
+    },
+    {
+      "preparation": "L4-881-equal-stock-aligned.npz",
+      "donors": 104,
+      "pages": 0,
+      "oblique": 0,
+      "nearDirection": 0,
+      "aligned": 0,
+      "sampleOldTransfers": [
+        [
+          "71",
+          20046,
+          2,
+          "68",
+          1,
+          20084
+        ],
+        [
+          "81",
+          19644,
+          2,
+          "210",
+          0,
+          19534
+        ]
+      ]
+    },
+    {
+      "preparation": "L4-881-equal-stock-original.npz",
+      "donors": 106,
+      "pages": 30,
+      "oblique": 25,
+      "nearDirection": 17,
+      "aligned": 5,
+      "sampleOldTransfers": [
+        [
+          "18",
+          16470,
+          2,
+          "30",
+          0,
+          16074
+        ],
+        [
+          "52",
+          16308,
+          0,
+          "40",
+          2,
+          16551
+        ]
+      ]
+    }
+  ],
+  "prior": "Independently uniform initial hands on the named support. The signed reader obtains each retained direction once.",
+  "observerInterface": "The recipient credit ordinal is reserved for audit. Sender and recipient identify the public report by donor and debit ordinal.",
+  "equalStockRandomHands": {
+    "donors": 304,
+    "pages": 75,
+    "aligned": 8,
+    "oblique": 67,
+    "obliqueFavourable": 47,
+    "freshPairs": 150,
+    "freshEqual": 53,
+    "allSameDonorPairsEqual": true,
+    "referenceObliqueProbability": 0.7236067977499789
+  },
+  "alignedControl": {
+    "donors": 286,
+    "pages": 0,
+    "aligned": 0,
+    "oblique": 0,
+    "obliqueFavourable": 0,
+    "freshPairs": 142,
+    "freshEqual": 142,
+    "allSameDonorPairsEqual": true,
+    "referenceObliqueProbability": 0.7236067977499789
+  },
+  "freshGateAttempts": [
+    {
+      "level": 202,
+      "seed": 321,
+      "complete": false,
+      "sectors": [
+        "00",
+        "10",
+        "11"
+      ],
+      "input": "L202-321-equal-stock-original.npz"
+    },
+    {
+      "level": 202,
+      "seed": 881,
+      "complete": false,
+      "sectors": [
+        "01",
+        "10"
+      ],
+      "input": "L202-881-equal-stock-original.npz"
+    },
+    {
+      "level": 4,
+      "seed": 321,
+      "complete": true,
+      "firstTrials": {
+        "11": 1,
+        "10": 2,
+        "00": 4,
+        "01": 16
+      },
+      "forecasts": {
+        "two-joined": 832,
+        "two-cut": 1024
+      },
+      "returned": {
+        "two-joined": 832,
+        "two-cut": 1024
+      },
+      "input": "L4-321-equal-stock-original.npz"
+    },
+    {
+      "level": 4,
+      "seed": 881,
+      "complete": true,
+      "firstTrials": {
+        "01": 1,
+        "10": 2,
+        "00": 3,
+        "11": 4
+      },
+      "forecasts": {
+        "two-joined": 800,
+        "two-cut": 960
+      },
+      "returned": {
+        "two-joined": 800,
+        "two-cut": 960
+      },
+      "input": "L4-881-equal-stock-original.npz"
+    }
+  ],
+  "controlledDialSettings": [
+    {
+      "level": 202,
+      "seed": 321,
+      "complete": true,
+      "firstTrials": {
+        "00": 1,
+        "01": 2,
+        "10": 4,
+        "11": 5
+      },
+      "forecasts": {
+        "two-joined": 832,
+        "two-cut": 992
+      },
+      "returned": {
+        "two-joined": 832,
+        "two-cut": 992
+      },
+      "nineDialCounts": {
+        "00": 1,
+        "01": 2,
+        "10": 2,
+        "11": 4
+      },
+      "input": "L202-321-equal-stock-original.npz"
+    },
+    {
+      "level": 202,
+      "seed": 881,
+      "complete": true,
+      "firstTrials": {
+        "01": 1,
+        "00": 2,
+        "11": 4,
+        "10": 5
+      },
+      "forecasts": {
+        "two-joined": 928,
+        "two-cut": 1088
+      },
+      "returned": {
+        "two-joined": 928,
+        "two-cut": 1088
+      },
+      "nineDialCounts": {
+        "01": 2,
+        "00": 1,
+        "11": 4,
+        "10": 2
+      },
+      "input": "L202-881-equal-stock-original.npz"
+    },
+    {
+      "level": 4,
+      "seed": 321,
+      "complete": true,
+      "firstTrials": {
+        "11": 1,
+        "10": 2,
+        "01": 4,
+        "00": 5
+      },
+      "forecasts": {
+        "two-joined": 832,
+        "two-cut": 1024
+      },
+      "returned": {
+        "two-joined": 832,
+        "two-cut": 1024
+      },
+      "nineDialCounts": {
+        "11": 4,
+        "10": 2,
+        "01": 2,
+        "00": 1
+      },
+      "input": "L4-321-equal-stock-original.npz"
+    },
+    {
+      "level": 4,
+      "seed": 881,
+      "complete": true,
+      "firstTrials": {
+        "01": 1,
+        "00": 2,
+        "11": 4,
+        "10": 5
+      },
+      "forecasts": {
+        "two-joined": 800,
+        "two-cut": 960
+      },
+      "returned": {
+        "two-joined": 800,
+        "two-cut": 960
+      },
+      "nineDialCounts": {
+        "01": 2,
+        "00": 1,
+        "11": 4,
+        "10": 2
+      },
+      "input": "L4-881-equal-stock-original.npz"
+    }
+  ]
+}
