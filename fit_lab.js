@@ -125,6 +125,9 @@
       refs.append(linked("Object source",o.source), linked("Planck sky fit", data.earth.source),
         linked("Clock and metre readings","data/si_ruler.js"), linked("Game numbers","data/size_play.js"));
       detailText.replaceChildren(first,second,evidence,refs);
+      if (o.id === "proton") {
+        evidence.append(" This game borrows a proton’s charge length from Earth experiments. Identifying a proton in the model would take its own detector.");
+      }
     }
 
     function reset() {
