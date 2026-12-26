@@ -1,0 +1,498 @@
+{
+  "byteIdentical25And625": {
+    "L4": [
+      "settings-321.bin",
+      "settings-881.bin",
+      "pages-321.bin",
+      "pages-881.bin",
+      "journal-5118.u32",
+      "journal-5119.u32",
+      "last_version.u32",
+      "collections.u64"
+    ],
+    "L202-R64": [
+      "settings-321.bin",
+      "settings-881.bin",
+      "pages-321.bin",
+      "pages-881.bin",
+      "journal-262142.u32",
+      "journal-262143.u32"
+    ]
+  },
+  "receivers": [
+    "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+    "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014"
+  ],
+  "equalEditionsPerReceiver": 33,
+  "shellCounts": {
+    "0": {
+      "perReceiver": [
+        1,
+        1
+      ],
+      "common": 0
+    },
+    "1": {
+      "perReceiver": [
+        4,
+        4
+      ],
+      "common": 2
+    },
+    "2": {
+      "perReceiver": [
+        10,
+        10
+      ],
+      "common": 6
+    },
+    "3": {
+      "perReceiver": [
+        19,
+        19
+      ],
+      "common": 14
+    },
+    "4": {
+      "perReceiver": [
+        31,
+        31
+      ],
+      "common": 24
+    },
+    "5": {
+      "perReceiver": [
+        46,
+        46
+      ],
+      "common": 38
+    },
+    "6": {
+      "perReceiver": [
+        64,
+        64
+      ],
+      "common": 54
+    },
+    "7": {
+      "perReceiver": [
+        85,
+        85
+      ],
+      "common": 74
+    },
+    "8": {
+      "perReceiver": [
+        109,
+        109
+      ],
+      "common": 96
+    },
+    "9": {
+      "perReceiver": [
+        136,
+        136
+      ],
+      "common": 122
+    },
+    "10": {
+      "perReceiver": [
+        166,
+        166
+      ],
+      "common": 150
+    },
+    "11": {
+      "perReceiver": [
+        199,
+        199
+      ],
+      "common": 182
+    },
+    "12": {
+      "perReceiver": [
+        235,
+        235
+      ],
+      "common": 216
+    },
+    "13": {
+      "perReceiver": [
+        274,
+        274
+      ],
+      "common": 254
+    },
+    "14": {
+      "perReceiver": [
+        316,
+        316
+      ],
+      "common": 294
+    },
+    "15": {
+      "perReceiver": [
+        361,
+        361
+      ],
+      "common": 338
+    },
+    "16": {
+      "perReceiver": [
+        409,
+        409
+      ],
+      "common": 384
+    },
+    "17": {
+      "perReceiver": [
+        460,
+        460
+      ],
+      "common": 434
+    },
+    "18": {
+      "perReceiver": [
+        514,
+        514
+      ],
+      "common": 486
+    },
+    "19": {
+      "perReceiver": [
+        571,
+        571
+      ],
+      "common": 542
+    },
+    "20": {
+      "perReceiver": [
+        631,
+        631
+      ],
+      "common": 600
+    },
+    "21": {
+      "perReceiver": [
+        694,
+        694
+      ],
+      "common": 662
+    },
+    "22": {
+      "perReceiver": [
+        760,
+        760
+      ],
+      "common": 726
+    },
+    "23": {
+      "perReceiver": [
+        829,
+        829
+      ],
+      "common": 794
+    },
+    "24": {
+      "perReceiver": [
+        901,
+        901
+      ],
+      "common": 864
+    },
+    "25": {
+      "perReceiver": [
+        976,
+        976
+      ],
+      "common": 938
+    },
+    "26": {
+      "perReceiver": [
+        1054,
+        1054
+      ],
+      "common": 1014
+    },
+    "27": {
+      "perReceiver": [
+        1135,
+        1135
+      ],
+      "common": 1094
+    },
+    "28": {
+      "perReceiver": [
+        1219,
+        1219
+      ],
+      "common": 1176
+    },
+    "29": {
+      "perReceiver": [
+        1306,
+        1306
+      ],
+      "common": 1262
+    },
+    "30": {
+      "perReceiver": [
+        1396,
+        1396
+      ],
+      "common": 1350
+    },
+    "31": {
+      "perReceiver": [
+        1489,
+        1489
+      ],
+      "common": 1442
+    },
+    "32": {
+      "perReceiver": [
+        1585,
+        1585
+      ],
+      "common": 1536
+    },
+    "33": {
+      "perReceiver": [
+        1684,
+        1684
+      ],
+      "common": 1634
+    },
+    "34": {
+      "perReceiver": [
+        1786,
+        1786
+      ],
+      "common": 1734
+    },
+    "35": {
+      "perReceiver": [
+        1891,
+        1891
+      ],
+      "common": 1838
+    },
+    "36": {
+      "perReceiver": [
+        1999,
+        1999
+      ],
+      "common": 1944
+    },
+    "37": {
+      "perReceiver": [
+        2110,
+        2110
+      ],
+      "common": 2054
+    },
+    "38": {
+      "perReceiver": [
+        2224,
+        2224
+      ],
+      "common": 2166
+    },
+    "39": {
+      "perReceiver": [
+        2341,
+        2341
+      ],
+      "common": 2282
+    },
+    "40": {
+      "perReceiver": [
+        2461,
+        2461
+      ],
+      "common": 2400
+    },
+    "41": {
+      "perReceiver": [
+        2584,
+        2584
+      ],
+      "common": 2522
+    },
+    "42": {
+      "perReceiver": [
+        2710,
+        2710
+      ],
+      "common": 2646
+    },
+    "43": {
+      "perReceiver": [
+        2839,
+        2839
+      ],
+      "common": 2774
+    },
+    "44": {
+      "perReceiver": [
+        2971,
+        2971
+      ],
+      "common": 2904
+    },
+    "45": {
+      "perReceiver": [
+        3106,
+        3106
+      ],
+      "common": 3038
+    },
+    "46": {
+      "perReceiver": [
+        3244,
+        3244
+      ],
+      "common": 3174
+    },
+    "47": {
+      "perReceiver": [
+        3385,
+        3385
+      ],
+      "common": 3314
+    },
+    "48": {
+      "perReceiver": [
+        3529,
+        3529
+      ],
+      "common": 3456
+    },
+    "49": {
+      "perReceiver": [
+        3676,
+        3676
+      ],
+      "common": 3602
+    },
+    "50": {
+      "perReceiver": [
+        3826,
+        3826
+      ],
+      "common": 3750
+    },
+    "51": {
+      "perReceiver": [
+        3979,
+        3979
+      ],
+      "common": 3902
+    },
+    "52": {
+      "perReceiver": [
+        4135,
+        4135
+      ],
+      "common": 4056
+    },
+    "53": {
+      "perReceiver": [
+        4294,
+        4294
+      ],
+      "common": 4214
+    },
+    "54": {
+      "perReceiver": [
+        4456,
+        4456
+      ],
+      "common": 4374
+    },
+    "55": {
+      "perReceiver": [
+        4621,
+        4621
+      ],
+      "common": 4538
+    },
+    "56": {
+      "perReceiver": [
+        4789,
+        4789
+      ],
+      "common": 4704
+    },
+    "57": {
+      "perReceiver": [
+        4960,
+        4960
+      ],
+      "common": 4874
+    },
+    "58": {
+      "perReceiver": [
+        5134,
+        5134
+      ],
+      "common": 5046
+    },
+    "59": {
+      "perReceiver": [
+        5311,
+        5311
+      ],
+      "common": 5222
+    },
+    "60": {
+      "perReceiver": [
+        5491,
+        5491
+      ],
+      "common": 5400
+    },
+    "61": {
+      "perReceiver": [
+        5674,
+        5674
+      ],
+      "common": 5582
+    },
+    "62": {
+      "perReceiver": [
+        5860,
+        5860
+      ],
+      "common": 5766
+    },
+    "63": {
+      "perReceiver": [
+        6049,
+        6049
+      ],
+      "common": 5954
+    },
+    "64": {
+      "perReceiver": [
+        6241,
+        6241
+      ],
+      "common": 6144
+    }
+  },
+  "inputs": [
+    {
+      "seed": 321,
+      "authors": 1734,
+      "matchedSignedPages": 5202,
+      "orderedIdAndPageDigest": "cc1d2edf780edb2f2cd6870466171ee630fb5f8724057fd234bef0a9b2ccbf61"
+    },
+    {
+      "seed": 881,
+      "authors": 1734,
+      "matchedSignedPages": 5202,
+      "orderedIdAndPageDigest": "556ec796025b0e348baec0edeac6837c5bcb2045faec2ddde278bf9731dc3d4e"
+    }
+  ]
+}

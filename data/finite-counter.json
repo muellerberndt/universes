@@ -1,0 +1,552 @@
+[
+  {
+    "installation": "L0",
+    "counterStates": 25,
+    "delivery": "full",
+    "receivers": [
+      "18",
+      "19"
+    ],
+    "finalEditions": [
+      9,
+      9
+    ],
+    "throughEdition": 9,
+    "earlySharedAuthors": 20,
+    "finalSharedAuthors": 20,
+    "allReceiversChecked": 20,
+    "contactRadius": -1,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 20,
+        "signedPages": 60,
+        "sealed": 20,
+        "earlyReturns": [
+          1,
+          2
+        ],
+        "finalReturns": [
+          1,
+          2
+        ],
+        "pagesSha256": "0eadc5db16f03cb00407cc6bd90cdd9189a7ccd41235124f13b25594d01dab12"
+      },
+      {
+        "seed": 881,
+        "authors": 20,
+        "signedPages": 60,
+        "sealed": 20,
+        "earlyReturns": [
+          2,
+          4
+        ],
+        "finalReturns": [
+          2,
+          4
+        ],
+        "pagesSha256": "ceb7d04c49dca1fadd7b77b4ad1b16ea3a7920b35ce2960bcc7164e099f45bfc"
+      }
+    ]
+  },
+  {
+    "installation": "L1",
+    "counterStates": 25,
+    "delivery": "full",
+    "receivers": [
+      "78",
+      "79"
+    ],
+    "finalEditions": [
+      15,
+      15
+    ],
+    "throughEdition": 15,
+    "earlySharedAuthors": 80,
+    "finalSharedAuthors": 80,
+    "allReceiversChecked": 80,
+    "contactRadius": -1,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 80,
+        "signedPages": 240,
+        "sealed": 80,
+        "earlyReturns": [
+          6,
+          11
+        ],
+        "finalReturns": [
+          6,
+          11
+        ],
+        "pagesSha256": "4e54c4833ef14957bd23b2f503d9a7340ec487373ca53ebc45301d95adf38731"
+      },
+      {
+        "seed": 881,
+        "authors": 80,
+        "signedPages": 240,
+        "sealed": 80,
+        "earlyReturns": [
+          4,
+          9
+        ],
+        "finalReturns": [
+          4,
+          9
+        ],
+        "pagesSha256": "cdb9c201972ab3d5646edaa512495cfdc6c62c1d5f403a2051b6bf4b7a96d38b"
+      }
+    ]
+  },
+  {
+    "installation": "L4",
+    "counterStates": 25,
+    "delivery": "full",
+    "receivers": [
+      "5118",
+      "5119"
+    ],
+    "finalEditions": [
+      89,
+      89
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 5120,
+    "allReceiversChecked": 5120,
+    "contactRadius": -1,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 5120,
+        "signedPages": 15360,
+        "sealed": 5120,
+        "earlyReturns": [
+          54,
+          89
+        ],
+        "finalReturns": [
+          440,
+          692
+        ],
+        "pagesSha256": "ec7cea718544ec49901065cb59a05542d7f298385805bce30e01709b211ab821"
+      },
+      {
+        "seed": 881,
+        "authors": 5120,
+        "signedPages": 15360,
+        "sealed": 5120,
+        "earlyReturns": [
+          62,
+          91
+        ],
+        "finalReturns": [
+          450,
+          749
+        ],
+        "pagesSha256": "ab502eecc4438393c72b13b2e598bfc3b7ce18d9061cbb9da297a633a57735eb"
+      }
+    ]
+  },
+  {
+    "installation": "L5",
+    "counterStates": 25,
+    "delivery": "full",
+    "receivers": [
+      "20479",
+      "20478"
+    ],
+    "finalEditions": [
+      175,
+      174
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 20480,
+    "allReceiversChecked": 20480,
+    "contactRadius": -1,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 20480,
+        "signedPages": 61440,
+        "sealed": 20480,
+        "earlyReturns": [
+          67,
+          106
+        ],
+        "finalReturns": [
+          1713,
+          2817
+        ],
+        "pagesSha256": "f9062c9ce566ae4a1c9bd0ee64202e1628606d19d20e7b0ff55638805d83f80b"
+      },
+      {
+        "seed": 881,
+        "authors": 20480,
+        "signedPages": 61440,
+        "sealed": 20480,
+        "earlyReturns": [
+          53,
+          97
+        ],
+        "finalReturns": [
+          1708,
+          2871
+        ],
+        "pagesSha256": "c829d3c1db105ed9fd71712f9e443cc5fe5e8cdd19fc0f1d931db11078f0a2b5"
+      }
+    ]
+  },
+  {
+    "installation": "L6-R32",
+    "counterStates": 25,
+    "delivery": "named observers",
+    "receivers": [
+      "81919",
+      "81918"
+    ],
+    "finalEditions": [
+      36,
+      36
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 1536,
+    "allReceiversChecked": null,
+    "contactRadius": 32,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 81920,
+        "signedPages": 245760,
+        "sealed": 81920,
+        "earlyReturns": [
+          49,
+          90
+        ],
+        "finalReturns": [
+          103,
+          196
+        ],
+        "pagesSha256": "80aa08f6a934f060bf6eb80f3ccc4e6db61c82973ffe99f0c45458ea4f89cab0"
+      },
+      {
+        "seed": 881,
+        "authors": 81920,
+        "signedPages": 245760,
+        "sealed": 81920,
+        "earlyReturns": [
+          46,
+          77
+        ],
+        "finalReturns": [
+          128,
+          216
+        ],
+        "pagesSha256": "8d1b1331021cc76b3f91da3346b63daf4a9412f24505cc768158f8a158bb8138"
+      }
+    ]
+  },
+  {
+    "installation": "L7-R32",
+    "counterStates": 25,
+    "delivery": "named observers",
+    "receivers": [
+      "327678",
+      "327679"
+    ],
+    "finalEditions": [
+      36,
+      36
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 1536,
+    "allReceiversChecked": null,
+    "contactRadius": 32,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 327680,
+        "signedPages": 983040,
+        "sealed": 327680,
+        "earlyReturns": [
+          49,
+          85
+        ],
+        "finalReturns": [
+          135,
+          220
+        ],
+        "pagesSha256": "982b2142b67d537de0b571ff7542b58a8a0ec02b9bcdbb46a857996b4bd48429"
+      },
+      {
+        "seed": 881,
+        "authors": 327680,
+        "signedPages": 983040,
+        "sealed": 327680,
+        "earlyReturns": [
+          44,
+          81
+        ],
+        "finalReturns": [
+          128,
+          219
+        ],
+        "pagesSha256": "958b95ffdc11cd1d05d8332c860f91185fb8d2b0c6267233589a87945d768f6e"
+      }
+    ]
+  },
+  {
+    "installation": "L8-R32",
+    "counterStates": 25,
+    "delivery": "named observers",
+    "receivers": [
+      "1310719",
+      "1310718"
+    ],
+    "finalEditions": [
+      36,
+      36
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 1536,
+    "allReceiversChecked": null,
+    "contactRadius": 32,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 1310720,
+        "signedPages": 3932160,
+        "sealed": 1310720,
+        "earlyReturns": [
+          41,
+          73
+        ],
+        "finalReturns": [
+          127,
+          207
+        ],
+        "pagesSha256": "3169676717f2f46772d71de4a3b53ddcef8c0e25bd628b6f8750b023b77613ff"
+      },
+      {
+        "seed": 881,
+        "authors": 1310720,
+        "signedPages": 3932160,
+        "sealed": 1310720,
+        "earlyReturns": [
+          57,
+          85
+        ],
+        "finalReturns": [
+          141,
+          217
+        ],
+        "pagesSha256": "4729cfd29d13a5cfc53bca977d609d3a900872068410dd0342878a40c13f4605"
+      }
+    ]
+  },
+  {
+    "installation": "L202-R32",
+    "counterStates": 25,
+    "delivery": "named observers",
+    "receivers": [
+      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014"
+    ],
+    "finalEditions": [
+      36,
+      36
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 1536,
+    "allReceiversChecked": null,
+    "contactRadius": 32,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 1734,
+        "signedPages": 5202,
+        "sealed": 1634,
+        "earlyReturns": [
+          42,
+          75
+        ],
+        "finalReturns": [
+          114,
+          194
+        ],
+        "pagesSha256": "575209de11e68c433099d61e1aed46acb3e1b94e47ef0d1716ebbd162a7f74f0"
+      },
+      {
+        "seed": 881,
+        "authors": 1734,
+        "signedPages": 5202,
+        "sealed": 1634,
+        "earlyReturns": [
+          46,
+          80
+        ],
+        "finalReturns": [
+          115,
+          200
+        ],
+        "pagesSha256": "385b36cdf80c3b75c7b49444d41bbc14d0dd4cb9dbb79c795c649f93c73608a8"
+      }
+    ]
+  },
+  {
+    "installation": "L202-R64",
+    "counterStates": 25,
+    "delivery": "named observers",
+    "receivers": [
+      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014"
+    ],
+    "finalEditions": [
+      68,
+      68
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 6144,
+    "allReceiversChecked": null,
+    "contactRadius": 64,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 6534,
+        "signedPages": 19602,
+        "sealed": 6338,
+        "earlyReturns": [
+          42,
+          75
+        ],
+        "finalReturns": [
+          445,
+          773
+        ],
+        "pagesSha256": "d2b584743870d8b41970445a842fd20cf80a7e371dcb561c6a3d60b851225bf7"
+      },
+      {
+        "seed": 881,
+        "authors": 6534,
+        "signedPages": 19602,
+        "sealed": 6338,
+        "earlyReturns": [
+          46,
+          80
+        ],
+        "finalReturns": [
+          476,
+          826
+        ],
+        "pagesSha256": "bab3863ff74c2f065de69749cb9bbe8e8631e6695504eb8f9763bc218b1de977"
+      }
+    ]
+  },
+  {
+    "installation": "L4-625",
+    "counterStates": 625,
+    "delivery": "full",
+    "receivers": [
+      "5118",
+      "5119"
+    ],
+    "finalEditions": [
+      89,
+      89
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 5120,
+    "allReceiversChecked": 5120,
+    "contactRadius": -1,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 5120,
+        "signedPages": 15360,
+        "sealed": 5120,
+        "earlyReturns": [
+          54,
+          89
+        ],
+        "finalReturns": [
+          440,
+          692
+        ],
+        "pagesSha256": "ec7cea718544ec49901065cb59a05542d7f298385805bce30e01709b211ab821"
+      },
+      {
+        "seed": 881,
+        "authors": 5120,
+        "signedPages": 15360,
+        "sealed": 5120,
+        "earlyReturns": [
+          62,
+          91
+        ],
+        "finalReturns": [
+          450,
+          749
+        ],
+        "pagesSha256": "ab502eecc4438393c72b13b2e598bfc3b7ce18d9061cbb9da297a633a57735eb"
+      }
+    ]
+  },
+  {
+    "installation": "L202-R64-625",
+    "counterStates": 625,
+    "delivery": "named observers",
+    "receivers": [
+      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014"
+    ],
+    "finalEditions": [
+      68,
+      68
+    ],
+    "throughEdition": 24,
+    "earlySharedAuthors": 600,
+    "finalSharedAuthors": 6144,
+    "allReceiversChecked": null,
+    "contactRadius": 64,
+    "samples": [
+      {
+        "seed": 321,
+        "authors": 6534,
+        "signedPages": 19602,
+        "sealed": 6338,
+        "earlyReturns": [
+          42,
+          75
+        ],
+        "finalReturns": [
+          445,
+          773
+        ],
+        "pagesSha256": "d2b584743870d8b41970445a842fd20cf80a7e371dcb561c6a3d60b851225bf7"
+      },
+      {
+        "seed": 881,
+        "authors": 6534,
+        "signedPages": 19602,
+        "sealed": 6338,
+        "earlyReturns": [
+          46,
+          80
+        ],
+        "finalReturns": [
+          476,
+          826
+        ],
+        "pagesSha256": "bab3863ff74c2f065de69749cb9bbe8e8631e6695504eb8f9763bc218b1de977"
+      }
+    ]
+  }
+]

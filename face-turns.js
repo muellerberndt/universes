@@ -85,3 +85,25 @@
   for (const button of buttons) button.addEventListener("click", () => place(button));
   place(buttons[0]);
 })();
+
+(() => {
+  const moves = document.getElementById("walk-steps");
+  if (!moves) return;
+  const reading = document.getElementById("walk-reading");
+  let tally = 0;
+  let stopped = false;
+  moves.addEventListener("click", event => {
+    const action = event.target.closest("button")?.dataset.walk;
+    if (!action) return;
+    if (action === "reset") {
+      stopped = false;
+      tally = 0;
+    } else if (action === "stop") {
+      stopped = true;
+    } else {
+      tally += action === "left" ? -1 : 1;
+    }
+    for (const button of moves.querySelectorAll("button")) button.disabled = stopped && button.dataset.walk !== "reset";
+    reading.textContent = "Counter at " + tally + "." + (stopped ? (tally >= 0 ? " The two signs agree." : " The two signs disagree.") : "");
+  });
+})();

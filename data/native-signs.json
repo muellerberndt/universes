@@ -1,0 +1,602 @@
+{
+  "fullPageCells": 576,
+  "localCounter": {
+    "wholeScreenBound": {
+      "level": 202,
+      "positions": 625,
+      "maxNativePages": "2478959882963432246069682405122891399356517561116054572317432982279021717136167546844459539148932318178467045093837593640960",
+      "finiteAgreement": "29976283975127038464780157546372987501602448734818643049351758757847434345900558941022481278879912368297886950485649658502032884193/41426205597206759619277357446339665409241444631440862438195414952717638786238921273966406265203029690673182412697744528122767017761",
+      "totalVariationLessThan": "1e-138"
+    },
+    "drivenThirteenRight": {
+      "25": "unfavorable",
+      "625": "favorable"
+    },
+    "withoutReplacementAgreement": "5/6",
+    "withoutReplacementReturn": "13/18",
+    "prefixBounds": {
+      "4": [
+        "11/27",
+        "49/81"
+      ],
+      "12": [
+        "8783/19683",
+        "241237/531441"
+      ],
+      "32": [
+        "30692424759805/68630377364883",
+        "828699763482031/1853020188851841"
+      ],
+      "64": [
+        "511863362360653085014036790939/1144561273430837494885949696427",
+        "1535590087100405999115819924433/3433683820292512484657849089281"
+      ]
+    },
+    "finiteRingAgreements": {
+      "3": "3/4",
+      "5": "8/11",
+      "8": "76/105",
+      "16": "3571/4935",
+      "25": "121393/167761"
+    },
+    "meanCounterChoices": 3,
+    "publicOrientations": 2
+  },
+  "fiveTurns": {
+    "obliquePairs": 120,
+    "rotatedReturn": "3/5",
+    "fixedAxisReturn": "1",
+    "uniformPoleReturn": "5/9",
+    "fiveBinReturn": "73/121"
+  },
+  "manifest": "1fbbb43b4047ebe05820a0b051f195b08a27d1792c22b53c7c4394d038757a1b",
+  "inputs": "4bb6ace1dc14c7b1bd0b27ffc68f78503fee80cfe479f2abb608cc971151a06e",
+  "nativeBooks": [
+    {
+      "run": "sphere-L4",
+      "receivers": [
+        5119,
+        5118
+      ],
+      "levelHomes": [
+        "5119",
+        "5118"
+      ],
+      "throughLocalEdition": 24,
+      "commonBeforePageCoverage": 600,
+      "seeds": [
+        {
+          "seed": 321,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            80,
+            84,
+            78,
+            70,
+            67,
+            88,
+            67,
+            66
+          ],
+          "matchedHits": [
+            467,
+            1401
+          ],
+          "matchedTrials": 1401,
+          "obliqueTrials": 81,
+          "obliqueReturns": 48,
+          "parallelTrials": 16,
+          "parallelReturns": 16
+        },
+        {
+          "seed": 881,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            75,
+            72,
+            68,
+            71,
+            91,
+            81,
+            75,
+            67
+          ],
+          "matchedHits": [
+            458,
+            1374
+          ],
+          "matchedTrials": 1374,
+          "parallelTrials": 20,
+          "parallelReturns": 20,
+          "obliqueTrials": 94,
+          "obliqueReturns": 64
+        },
+        {
+          "seed": 20261224,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            77,
+            84,
+            81,
+            59,
+            80,
+            67,
+            85,
+            67
+          ],
+          "matchedHits": [
+            448,
+            1344
+          ],
+          "matchedTrials": 1344,
+          "obliqueTrials": 79,
+          "obliqueReturns": 46,
+          "parallelTrials": 18,
+          "parallelReturns": 18
+        }
+      ]
+    },
+    {
+      "run": "sphere-L5",
+      "receivers": [
+        20479,
+        20478
+      ],
+      "levelHomes": [
+        "20479",
+        "20478"
+      ],
+      "throughLocalEdition": 24,
+      "commonBeforePageCoverage": 600,
+      "seeds": [
+        {
+          "seed": 321,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            74,
+            75,
+            82,
+            64,
+            62,
+            100,
+            73,
+            70
+          ],
+          "matchedHits": [
+            457,
+            1371
+          ],
+          "matchedTrials": 1371,
+          "obliqueTrials": 76,
+          "obliqueReturns": 44,
+          "parallelTrials": 14,
+          "parallelReturns": 14
+        },
+        {
+          "seed": 881,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            76,
+            82,
+            83,
+            77,
+            74,
+            73,
+            70,
+            65
+          ],
+          "matchedHits": [
+            465,
+            1395
+          ],
+          "matchedTrials": 1395,
+          "obliqueTrials": 78,
+          "obliqueReturns": 44,
+          "parallelTrials": 17,
+          "parallelReturns": 17
+        },
+        {
+          "seed": 20261224,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            59,
+            71,
+            79,
+            78,
+            91,
+            76,
+            64,
+            82
+          ],
+          "matchedHits": [
+            454,
+            1362
+          ],
+          "matchedTrials": 1362,
+          "parallelTrials": 24,
+          "parallelReturns": 24,
+          "obliqueTrials": 77,
+          "obliqueReturns": 51
+        }
+      ]
+    },
+    {
+      "run": "sphere-L6",
+      "receivers": [
+        81919,
+        81918
+      ],
+      "levelHomes": [
+        "81919",
+        "81918"
+      ],
+      "throughLocalEdition": 24,
+      "commonBeforePageCoverage": 600,
+      "seeds": [
+        {
+          "seed": 321,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            81,
+            78,
+            80,
+            80,
+            82,
+            64,
+            63,
+            72
+          ],
+          "matchedHits": [
+            465,
+            1395
+          ],
+          "matchedTrials": 1395,
+          "obliqueTrials": 83,
+          "obliqueReturns": 39,
+          "parallelTrials": 27,
+          "parallelReturns": 27
+        },
+        {
+          "seed": 881,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            85,
+            72,
+            67,
+            76,
+            74,
+            78,
+            72,
+            76
+          ],
+          "matchedHits": [
+            452,
+            1356
+          ],
+          "matchedTrials": 1356,
+          "parallelTrials": 22,
+          "parallelReturns": 22,
+          "obliqueTrials": 82,
+          "obliqueReturns": 48
+        },
+        {
+          "seed": 20261224,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            79,
+            62,
+            72,
+            72,
+            87,
+            90,
+            62,
+            76
+          ],
+          "matchedHits": [
+            462,
+            1386
+          ],
+          "matchedTrials": 1386,
+          "obliqueTrials": 85,
+          "obliqueReturns": 54,
+          "parallelTrials": 15,
+          "parallelReturns": 15
+        }
+      ]
+    },
+    {
+      "run": "sphere-L7",
+      "receivers": [
+        327679,
+        327678
+      ],
+      "levelHomes": [
+        "327679",
+        "327678"
+      ],
+      "throughLocalEdition": 24,
+      "commonBeforePageCoverage": 600,
+      "seeds": [
+        {
+          "seed": 321,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            76,
+            91,
+            70,
+            74,
+            80,
+            67,
+            74,
+            68
+          ],
+          "matchedHits": [
+            458,
+            1374
+          ],
+          "matchedTrials": 1374,
+          "obliqueTrials": 76,
+          "obliqueReturns": 53,
+          "parallelTrials": 16,
+          "parallelReturns": 16
+        },
+        {
+          "seed": 881,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            76,
+            70,
+            80,
+            86,
+            61,
+            73,
+            73,
+            81
+          ],
+          "matchedHits": [
+            446,
+            1338
+          ],
+          "matchedTrials": 1338,
+          "parallelTrials": 20,
+          "parallelReturns": 20,
+          "obliqueTrials": 92,
+          "obliqueReturns": 60
+        },
+        {
+          "seed": 20261224,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            70,
+            68,
+            64,
+            70,
+            76,
+            88,
+            89,
+            75
+          ],
+          "matchedHits": [
+            436,
+            1308
+          ],
+          "matchedTrials": 1308,
+          "obliqueTrials": 98,
+          "obliqueReturns": 67,
+          "parallelTrials": 11,
+          "parallelReturns": 11
+        }
+      ]
+    },
+    {
+      "run": "sphere-L8",
+      "receivers": [
+        1310719,
+        1310718
+      ],
+      "levelHomes": [
+        "1310719",
+        "1310718"
+      ],
+      "throughLocalEdition": 24,
+      "commonBeforePageCoverage": 600,
+      "seeds": [
+        {
+          "seed": 321,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            65,
+            81,
+            80,
+            90,
+            74,
+            68,
+            67,
+            75
+          ],
+          "matchedHits": [
+            458,
+            1374
+          ],
+          "matchedTrials": 1374,
+          "obliqueTrials": 84,
+          "obliqueReturns": 56,
+          "parallelTrials": 15,
+          "parallelReturns": 15
+        },
+        {
+          "seed": 881,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            74,
+            88,
+            76,
+            74,
+            75,
+            71,
+            69,
+            73
+          ],
+          "matchedHits": [
+            458,
+            1374
+          ],
+          "matchedTrials": 1374,
+          "parallelTrials": 9,
+          "parallelReturns": 9,
+          "obliqueTrials": 89,
+          "obliqueReturns": 58
+        },
+        {
+          "seed": 20261224,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            73,
+            70,
+            70,
+            74,
+            69,
+            84,
+            75,
+            85
+          ],
+          "matchedHits": [
+            440,
+            1320
+          ],
+          "matchedTrials": 1320,
+          "obliqueTrials": 88,
+          "obliqueReturns": 53,
+          "parallelTrials": 14,
+          "parallelReturns": 14
+        }
+      ]
+    },
+    {
+      "run": "slice-L202-R1024",
+      "receivers": [
+        16777215,
+        16777214
+      ],
+      "levelHomes": [
+        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894014"
+      ],
+      "throughLocalEdition": 24,
+      "commonBeforePageCoverage": 600,
+      "seeds": [
+        {
+          "seed": 321,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            83,
+            72,
+            67,
+            76,
+            78,
+            74,
+            81,
+            69
+          ],
+          "matchedHits": [
+            450,
+            1350
+          ],
+          "matchedTrials": 1350,
+          "obliqueTrials": 88,
+          "obliqueReturns": 54,
+          "parallelTrials": 23,
+          "parallelReturns": 23
+        },
+        {
+          "seed": 881,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            68,
+            85,
+            69,
+            86,
+            72,
+            62,
+            72,
+            86
+          ],
+          "matchedHits": [
+            442,
+            1326
+          ],
+          "matchedTrials": 1326,
+          "parallelTrials": 18,
+          "parallelReturns": 18,
+          "obliqueTrials": 74,
+          "obliqueReturns": 44
+        },
+        {
+          "seed": 20261224,
+          "commonAuthorsRead": 600,
+          "ranks": [
+            71,
+            72,
+            70,
+            78,
+            75,
+            82,
+            73,
+            79
+          ],
+          "matchedHits": [
+            448,
+            1344
+          ],
+          "matchedTrials": 1344,
+          "obliqueTrials": 94,
+          "obliqueReturns": 48,
+          "parallelTrials": 16,
+          "parallelReturns": 16
+        }
+      ]
+    }
+  ],
+  "completeSphereReplays": [
+    {
+      "level": 0,
+      "seed": 321,
+      "originalAndCoupled": "6fde84f873b0b25bf50ecc1ae8a7bcf9959184d9c0ab3a388e2cd3353bad8221",
+      "independentSigns": "94f268df461acc56cdeab1f2f524916998399477829b46742c58313c4ff9c979",
+      "finite25": "94f268df461acc56cdeab1f2f524916998399477829b46742c58313c4ff9c979",
+      "freshSettings": "c12a1e4e661464f82cdbea3a368e91b824f315d55c197b520b2757c968581cc8",
+      "orders": 3,
+      "pageCount": 60
+    },
+    {
+      "level": 0,
+      "seed": 881,
+      "originalAndCoupled": "d2c79209197d7bf3d1238435feff2be61a61cabf166e86ea34e7683cb3b1aa68",
+      "independentSigns": "5fbd9a27857a6cf8c67b160ae4d52c6afac98a150cf21149ea85c2e692fa6225",
+      "finite25": "5fbd9a27857a6cf8c67b160ae4d52c6afac98a150cf21149ea85c2e692fa6225",
+      "freshSettings": "5a6b8146cc924044e7b7bd48ae68194b8d3d625012ab367ce3df7964dd4ee893",
+      "orders": 3,
+      "pageCount": 60
+    },
+    {
+      "level": 1,
+      "seed": 321,
+      "originalAndCoupled": "5d2d55680eea5cd2e89df9ddb0de3414c6b7d491cf891aee86818a0b56f71446",
+      "independentSigns": "9c6b4e601720210f709e7e5f6edb0f7a25ddb3b7ffad45120d73b192c653eb4c",
+      "finite25": "9c6b4e601720210f709e7e5f6edb0f7a25ddb3b7ffad45120d73b192c653eb4c",
+      "freshSettings": "effeb631acc0e4fe4244fd7a1e09aa993bb267651479f35fa9a629119c642506",
+      "orders": 3,
+      "pageCount": 240
+    },
+    {
+      "level": 1,
+      "seed": 881,
+      "originalAndCoupled": "b289a17d749892652d3ba6fee26ca095f45761e3e359384c2f263739f306bde9",
+      "independentSigns": "94d83285a0d942504455f4202ef22cbbf3c51349b8fb1d7f3bc9b24da84efb00",
+      "finite25": "94d83285a0d942504455f4202ef22cbbf3c51349b8fb1d7f3bc9b24da84efb00",
+      "freshSettings": "f625b13eaeabd2dc98d434c3d708731bba624058e6bfae6ef5465145eca57bb3",
+      "orders": 3,
+      "pageCount": 240
+    }
+  ]
+}

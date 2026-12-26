@@ -26,3 +26,14 @@
 #gravity-inner-test { margin: 1rem 0; }
 #gravity-inner-test summary { cursor: pointer; font-weight: 650; }
 #gravity-inner-test h4 { margin: 0; }
+#face-clock .face-compare h4 { margin: 0; }
+#face-clock meter { display: block; width: 100%; max-width: 16rem; height: 1rem; accent-color: #08796e; }
+#walk-steps { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+#walk-steps button { min-height: 2.7rem; }
+#walk-reading { font-variant-numeric: tabular-nums; }
+.clock-books { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.clock-books caption { text-align: left; margin: .7rem 0; font-weight: 650; }
+.clock-books td, .clock-books th { border-bottom: 1px solid #d5e0e4; padding: .5rem; text-align: left; overflow-wrap: anywhere; }
+.clock-books tr.clock-target { background: #f3effb; }
+.clock-books tr.clock-target meter { accent-color: #7254b4; }
+.clock-earth { padding: .7rem; background: #fbf5ed; }
