@@ -12,7 +12,7 @@
       const lamp = document.createElement('i');
       const missing = i >= bits.length;
       lamp.className = missing ? 'waiting' : (bits[i] ? 'found' : '');
-      labels.push(missing ? 'no recorded return' : (bits[i] ? 'new home seen' : 'no new home yet'));
+      labels.push(missing ? 'no return recorded' : (bits[i] ? 'news of a new home' : 'no news'));
       return lamp;
     });
     element.replaceChildren(...lamps);
@@ -22,14 +22,14 @@
     const r = data.screens[world.value], idx = Number(group.value)-1;
     lights(el('lamps'),r.pages[idx]);
     el('label').textContent = (idx+1) + ' of ' + r.pages.length;
-    el('small-title').textContent = world.value === 'torus' ? 'Equal-size doughnut' : 'Level ' + world.value + ' · complete screen';
+    el('small-title').textContent = world.value === 'torus' ? 'A doughnut of the same size' : 'Level ' + world.value + ' · full sphere';
     const done = idx+1 === r.pages.length;
     el('status').textContent = done ? 'Every home reached' : 'Keep exploring';
-    el('detail').textContent = done ? 'All three returns stayed dark. The later count gives ' + number.format(r.homes) + ' triangular homes.' :
-      'At least one new home lit the lamp in this group. Ada releases the same counter again.';
-    el('ruler').textContent = !done ? 'The sky count is still open on this page of Ada’s journal.' :
-      (r.span ? 'Ada and Bea counted ' + number.format(r.corners) + ' corner directions. From the twelve five-way corners, every straight walk to the next one took ' + r.span + ' edges.' :
-      'Ada and Bea counted ' + number.format(r.corners) + ' corner directions. Every junction was six-way. Their five-way ruler has nowhere to start.');
+    el('detail').textContent = done ? 'No news on all three returns, so the survey is complete. The count that follows gives ' + number.format(r.homes) + ' homes.' :
+      'At least one home raised its flag in this group. Ada lets the counter go again.';
+    el('ruler').textContent = !done ? 'The count has to wait until the survey is complete.' :
+      (r.span ? 'Counted: ' + number.format(r.corners) + ' corners, and ' + r.span + ' links on every straight walk from one five-way corner to the next. Both numbers are fixed by the way the sphere was built, so they check the method.' :
+      'Counted: ' + number.format(r.corners) + ' corners, every one of them six-way. A doughnut has no five-way corner, so the corner-to-corner ruler has nowhere to start.');
   }
   function change() {
     const r = data.screens[world.value]; group.max=r.pages.length; group.value=r.pages.length; draw();
@@ -37,7 +37,7 @@
   world.addEventListener('change',change); group.addEventListener('input',draw);
   const patch=data.patch;
   lights(el('patch-lamps'),patch.lastPage);
-  el('patch-note').textContent='Ada has ' + patch.returns + ' completed returns here. Her next launch left the area we could simulate. Her own journal gives her no finishing signal. Before then, Ada and Bea really did compare their three nearest junctions: Ada saw ' + patch.periods['0'].join(', ') + ' triangles and Bea saw ' + patch.periods['3'].join(', ') + '.';
-  el('projection').textContent='Under the full closed-screen construction, the same reader would count roughly 8.26 × 10¹²² triangular homes and 4.13 × 10¹²² corners. The all-clear time depends on the starting hands. Levels 4–8 predicted 770 groups for Level 9. Ada’s held survey took ' + data.heldLevel9.observed + ' groups.';
+  el('patch-note').textContent='The counter came home ' + patch.returns + ' times and then walked off the patch, so Ada never got her all-clear. Before that, Ada and Bea compared the three corners of their own homes. Ada found ' + patch.periods['0'].join(', ') + ' homes round hers and Bea ' + patch.periods['3'].join(', ') + '. That fits: Ada lives at a five-way corner.';
+  el('projection').textContent='A complete Level 202 sphere has about 8.26 × 10¹²² homes and 4.13 × 10¹²² corners. With all hands starting at door 0, the all-clear came after 26, 50, 98, 194 and 386 groups on Levels 4 to 8: double, and take away 2. That pattern forecast 770 groups for Level 9, and Level 9 took ' + data.heldLevel9.observed + '. It is the one number in this box that could have come out differently. Other starting hands give other waits.';
   change();
 })();

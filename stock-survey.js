@@ -15,25 +15,26 @@
       card.querySelector(".stock-track i").style.width =
         (100 * row.echoBooks.Ada.ownCount / record["5"].echoBooks.Ada.ownCount) + "%";
       card.querySelector("[data-stock-ack]").textContent =
-        "Ada got Bea’s confirmation on her own incoming payment " + fmt(row.echoAgreementCredit) + ".";
+        "Bea’s confirmation reached Ada on her receipt " + fmt(row.echoAgreementCredit) + ".";
       card.querySelector("[data-stock-corners]").textContent =
-        "Starting with exactly " + fmt(row.exactStock) + " counters, the separate traveller survey counted " +
-        fmt(row.corners) + " sky junctions.";
+        "With exactly " + fmt(row.exactStock) + " counters, the traveller’s survey counted " +
+        fmt(row.corners) + " corners, the number that the building rule fixes.";
     }
     const patch = record["202"];
-    const where = patch.releaseEnd === "vacancy" ? "filled an empty home" : "left the chart";
+    const where = patch.releaseEnd === "vacancy" ? "filled an empty home" : "walked off the patch";
     panel.querySelector("[data-stock-boundary]").textContent =
-      "In the larger-heap experiment, " + fmt(patch.echoLeftChart) + " counters crossed the edge. With exactly " +
-      fmt(patch.exactStock) + " counters, the traveller returned " + (patch.releaseReturns === 1 ? "once" : fmt(patch.releaseReturns) + " times") +
-      " and then " + where + ". Ada never got the all-clear.";
+      "The patch has an edge, and counters walk off it. Of the big heap, " + fmt(patch.echoLeftChart) + " did, which leaves the " +
+      fmt(patch.exactStock) + " that the patch can hold. A home at the edge waits for a report from outside that never comes, so no count can finish here. With exactly " +
+      fmt(patch.exactStock) + " counters, " + fmt(patch.exactLeftChart) + " had already walked off when the traveller set out. It came home " + (patch.releaseReturns === 1 ? "once" : fmt(patch.releaseReturns) + " times") +
+      " and then " + where + ".";
     panel.querySelector("#stock-restart").textContent =
-      "On Level 4 the observers also counted their starting supply. When Ada’s own pile reached " +
-      fmt(record["4"].restart.requiredLocalStock) + " on her incoming payment " + fmt(record["4"].restart.AdaCredit) + ", she knew every other home held one. She released one traveller and both observers counted the same " +
-      fmt(record["4"].resurveyCorners) + " junctions again.";
+      "On Level 4 Ada then stopped paying and let her pile grow. A heap of 32,768 on a sphere of 5,120 homes leaves her " +
+      fmt(record["4"].restart.requiredLocalStock) + " when every other home holds exactly one. Her pile reached that number on her receipt " + fmt(record["4"].restart.AdaCredit) + ". She let one traveller go, and the survey counted the same " +
+      fmt(record["4"].resurveyCorners) + " corners again.";
     panel.querySelector("#stock-piles").textContent = selector.value === "one" ?
-      "Both experiments started with one pile. Changing the size of the screen changed the answer even with the same large pile." :
-      "The larger-heap experiment started with " + record["4"].echoPiles + " piles. The traveller survey started with " +
-      record["4"].exactPiles + ". The larger-heap experiment also changed the initial hands and who paid next. Both observers still found the same totals.";
+      "Both experiments started from one heap at Ada’s home. The same heap of 32,768 gave 5,120 on one sphere and 20,480 on the other, so the answer comes from the sphere and not from the heap." :
+      "The big heap started as " + record["4"].echoPiles + " piles and the exact supply as " +
+      record["4"].exactPiles + ". The big-heap run also changed the starting hands and who pays next. The totals did not change, and they could not: the count is the same for every order of payments.";
   }
   selector.addEventListener("change", compare);
   compare();

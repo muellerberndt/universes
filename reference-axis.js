@@ -45,9 +45,9 @@
     if (step === "paths") {
       verdict.textContent = "The two columns match at every exit. Ada can’t tell which source she has from these readings.";
     } else if (step === "mixer") {
-      verdict.textContent = `The original mix lights all three exits equally. The turned mix lights exit ${best(turned)} most strongly. The homes can now tell the sources apart.`;
+      verdict.textContent = `Mixed, the original source lights all three exits equally and the turned one lights exit ${best(turned)} most. Now the two can be told apart. With a different mixer it is the turned source that looks even.`;
     } else {
-      verdict.textContent = `Ada saved her forecast, let each clock advance one mark and tested both with the same light in paths A and B. Exit ${best(first)} was brightest for the original mix. Exit ${best(turned)} was brightest for the turned mix. Both forecasts matched the counters.`;
+      verdict.textContent = `The program saved its forecast. Each clock then moved on one mark, and the same light went into paths A and B. Exit ${best(first)} was brightest for the original source and exit ${best(turned)} for the turned one, as forecast. The match was certain, because forecast and bench do the same sum.`;
     }
   }
 

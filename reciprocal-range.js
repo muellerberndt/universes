@@ -21,7 +21,7 @@
         const active = reading !== undefined;
         track.hidden = !active;
         forecast.hidden = !active;
-        value.textContent = active ? format.format(reading) : "passes counters on";
+        value.textContent = active ? format.format(reading) : "not catching in this run";
         if (active) {
           const [lo, hi] = book.forecast[key];
           track.style.setProperty("--start", rail(lo));

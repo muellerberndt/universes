@@ -29,19 +29,19 @@
       bars.replaceChildren();
       if (kind==='small') card.querySelector('[data-reach-title]').textContent='Level '+level+' · full sphere';
       if (!item) {
-        bars.textContent='Page '+j+' never closed in the available patch.';
-        proof.textContent='The signal left the chart after '+book.levels['202/'+opening].length+' complete pages. The exterior is untested.';
+        bars.textContent='Page '+j+' never closed on the patch.';
+        proof.textContent='The counter walked off the patch after '+book.levels['202/'+opening].length+' full pages. What lies beyond was not run.';
       } else {
-        bar(bars,'homes',item.minimumHomes,item.exact,max,'homes on the page');
-        bar(bars,'stack',item.minimumStack,item.stackExact,max,'entries in the stack');
+        bar(bars,'homes',item.minimumHomes,item.exact,max,'homes on this page');
+        bar(bars,'stack',item.minimumStack,item.stackExact,max,'entries in the pile so far');
         if(item.exact) {
           proof.textContent=kind==='small'
-            ? 'At least '+num.format(item.ball)+' of the homes lie in the guaranteed disk of '+j+' contacts or fewer.'
-            : 'Ada finished decoding this page before the signal left the chart.';
+            ? 'The '+num.format(item.ball)+' homes within '+j+(j===1?' link':' links')+' of Ada are certain to be on this page, however the hands start.'
+            : 'Counted in full before the counter walked off the patch.';
         } else {
           proof.textContent=item.modulus===1
-            ? 'The page closed. The signal left before another three returns could bring its count.'
-            : 'The signal left partway through counting. The returned digits give the lower bounds shown.';
+            ? 'The page closed, and then the counter walked off the patch before its count came home.'
+            : 'The counter walked off the patch partway through the count. The digits that came home give the “at least” numbers shown.';
         }
       }
     }

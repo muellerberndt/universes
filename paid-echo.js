@@ -23,16 +23,16 @@
       }
       const tick = entry.home0CompletionStamp;
       card.querySelector('[data-echo-result]').textContent = port === null
-        ? 'No message in the settled book'
-        : 'Bit ' + (port === 2 ? '0' : '1') + ' arrived at mark ' + tick;
+        ? 'No message arrived'
+        : 'A ' + (port === 2 ? 'zero' : 'one') + ' arrived at mark ' + tick;
       card.querySelector('[data-echo-route]').textContent = port === null
-        ? (entry.receiverPort === null ? 'Home 2 received nothing.' : 'Home 2 received the payment at door ' + entry.receiverPort + ' and kept it.') + ' Home 14 heard no reply.'
-        : 'Home 2 heard door ' + entry.receiverPort + '. Home 14 heard its reply at door ' + entry.replyPort + '. Ada heard door ' + port + '.';
+        ? (entry.receiverPort === null ? 'Home 2 received nothing.' : 'Home 2 was empty. It kept the counter that came through its door ' + entry.receiverPort + ' and paid nobody.') + ' Nothing came back to home 14 and nothing reached Ada.'
+        : 'The chain reached home 2 through its door ' + entry.receiverPort + ', came back to home 14 through its door ' + entry.replyPort + ' and ended at Ada’s door ' + port + '.';
     }
     const caption = exhibit.querySelector('[data-echo-caption]');
     caption.textContent = regular
-      ? 'Try the other bit with the same payment order. Ada’s mark stays the same. The door that rings changes.'
-      : 'The clock made all three marks. Ada’s book has no message entry to stamp. An observer waiting for a reply would need a separate rule for when to stop waiting.';
+      ? 'Now send the other message and leave “Who pays first?” alone. Ada’s mark stays the same. Only the door changes.'
+      : 'The clock pile made all three marks and no message came. Ada cannot tell “nothing was sent” from “it is still on its way” unless she has a rule for when to stop waiting.';
   }
 
   choice.addEventListener('change', render);

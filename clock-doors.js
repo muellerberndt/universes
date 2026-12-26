@@ -7,9 +7,9 @@
 
   function draw(id, histories, mark) {
     const table = document.createElement("table");
-    table.setAttribute("aria-label", "Exit hits for the two arrival orders");
+    table.setAttribute("aria-label", "Clicks at each exit for the two orders of arrival");
     const headings = table.createTHead().insertRow();
-    for (const name of ["Exit", "1 then 2", "2 then 1"]) {
+    for (const name of ["Exit", "Door 1, then 2", "Door 2, then 1"]) {
       const h = document.createElement("th");
       h.scope = "col";
       h.textContent = name;
@@ -42,10 +42,10 @@
     draw("clock-doors-202", reports.levels["202"].arrivals, mark);
     const winners = values.map(row => exits[row.indexOf(Math.max(...row))]);
     document.getElementById("clock-doors-reading").textContent =
-      mark === 0 ? "All three exits start equally bright for both arrival orders." :
-      mark === 3 ? "The three exits are equally bright again. Ada’s notebook still tells her which door paid second." :
-      "Doors 1 then 2 made exit " + winners[0] + " brightest. Doors 2 then 1 made exit " + winners[1] +
-      " brightest. Ada and Bea each counted the same hits.";
+      mark === 0 ? "Before the clock moves, all three exits are equally bright for both orders." :
+      mark === 3 ? "After three marks the exits are equally bright again. The notebook still says which door paid second." :
+      "Door 1 first and then door 2: exit " + winners[0] + " is brightest. Door 2 first and then door 1: exit " + winners[1] +
+      ". Ada and Bea counted the same clicks.";
   }
   select.addEventListener("change", render);
   render();
@@ -62,7 +62,7 @@
   function render(mark) {
     const readings = ["4", "202"].map(level => data.levels[level].returns[mark]);
     body.replaceChildren();
-    const labels = ["Came in through", "Went out through", ...exits.map(id => "Hits at exit " + id)];
+    const labels = ["Came in through", "Went out through", ...exits.map(id => "Clicks at exit " + id)];
     labels.forEach((label, i) => {
       const row = body.insertRow();
       const head = document.createElement("th");
@@ -85,8 +85,8 @@
     });
     buttons.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.returnStep) === mark)));
     panel.querySelector("[aria-live]").textContent = mark === 0
-      ? "Ada’s first return looks the same in both notebooks. Both record the most hits at exit B."
-      : "On the second return Ada sends through the same door in both runs. The incoming doors differ. Exit A is brightest on Level 4 and exit B on the Level 202 patch.";
+      ? "The first return is the same in both notebooks: in through door 2, and exit B is brightest."
+      : "On the second return the counter came home through door 1 on Level 4 and through door 0 on the patch, so the brightest exit differs: A on Level 4 and B on the patch. The cause is the starting hands, which were shuffled differently in the two runs. The size of the sphere has nothing to do with it.";
   }
   buttons.forEach(button => button.addEventListener("click", () => render(Number(button.dataset.returnStep))));
   render(1);
