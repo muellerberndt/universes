@@ -415,7 +415,7 @@
         {label:"1/α, the strength of electric forces",short:"1/α",hint:"compare two electrical resistances",cell:charge},
         {label:"G, the strength of gravity",short:"G",hint:"watch two masses pull on each other",cell:pull}],
       gap:"The light and gravity experiments need a lab about a metre wide. No baby universe has the room.",
-      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the distance the Level 8 astronomer can see. The electric measurement compares two resistances. That needs no ruler, so it runs in every universe. We gave the larger universes a dial with more digits, so their answer is narrower. The three values are part of the kit. The astronomers read them back within the precision of their instruments. <a href="${alpha.earth.source}">SI constants</a>`});
+      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the distance the Level 8 astronomer can see. The electric measurement compares two resistances. That needs no ruler, so it runs in every universe. We gave the larger universes a dial with more digits, so their answer is narrower. The three values are part of the kit. The astronomers read them back within the precision of their instruments. The light and gravity benches come from an earlier experiment with the first triangle size (1.631 Planck areas instead of 1.604). Whether a bench fits is the only thing that depends on it. <a href="${alpha.earth.source}">SI constants</a>`});
   }
 
   const delivery=get("delivery-compare");

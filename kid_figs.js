@@ -256,7 +256,30 @@
       <ol class="kf-chain">${K.SMALL.map(n => `<li data-kid-level="${n}" tabindex="0" role="button" aria-label="Level ${n}. Select to explore this universe in the exhibits."${n === picked() ? ' class="is-picked"' : ""}><b>Level ${n}</b><span>${K.sci(M.byLevel[n].temperatureK, 3)} K</span></li>`).join("")}
       <li class="gap">194 more steps of ÷ 1.41</li><li class="big"><b>Level 202 OPH Universe</b><span>${fix(M.byLevel[202].temperatureK, 3)} K</span></li><li class="earth"><b>Our universe</b><span>${fix(E.temperatureK, 5)} ± ${E.temperatureErrorK} K</span></li></ol>
       <p class="kf-p">The match at Level 202 is built in: we chose the recipe so that it ends at 2.725 K there. Level 201 would sit at 3.85 K and Level 203 at 1.93 K.</p></div></div>
+      <h4 class="kf-h4">How far has the old light been stretched?</h4>
+      <p class="kf-p">The light of the sky set out when the hot gas turned clear. Space has stretched since then, and the waves of the light with it. Astronomers call the amount of stretching the redshift.</p>
+      <div data-kf="stretch"></div>
       <p class="kid-note">The baby skies are a scaled copy of ours, far outside anything a laboratory can reach. When their light set out, the gas was ${K.num(Math.round(stretch), 5)} times hotter still, between ${K.sci(coolest * stretch, 2)} and ${K.sci(hottest * stretch, 2)} K. That is above the Planck temperature of ${K.sci(planckT, 3)} K, where known physics stops giving answers. The sketch applies the recipe there anyway.</p>`;
+    const S = window.OPH_ACOUSTIC_SOURCE;
+    if (S) {
+      const z = n => n === "earth" ? S.earth.redshift[0] : n === 202 ? S.massiveFollowup202.redshift : S.byLevel[n].redshift;
+      K.board(host.querySelector('[data-kf="stretch"]'), {
+        columns: [
+          {label: "Sky temperature today", short: "Today", cell: n => n === "earth"
+            ? {html: fix(E.temperatureK, 5) + " ± " + E.temperatureErrorK + " K", sub: "measured by satellite"}
+            : n === 202 ? {html: fix(M.byLevel[n].temperatureK, 5) + " K"} : {html: K.sci(M.byLevel[n].temperatureK, 4) + " K"}},
+          {label: "Stretch of the old light", short: "Stretch", hint: "how many times longer its waves arrive", cell: n => n === "earth"
+            ? {html: "× " + K.num(1 + z(n), 7) + " ± " + S.earth.redshift[1], sub: "redshift " + z(n) + ", from the Planck satellite’s fit"}
+            : {html: "× " + K.num(1 + z(n), 7), sub: "redshift " + fix(z(n), 4)}},
+          {label: "Temperature when the light set out", short: "Back then", hint: "today’s temperature times the stretch", cell: n => {
+            const t = K.temperature(n) * (1 + z(n));
+            return K.kind(n) === "small" ? {html: K.sci(t, 3) + " K", sub: "above the Planck temperature. No atoms exist there"}
+              : {html: K.num(t, 4) + " K", sub: "about half as hot as the Sun’s surface. Atoms can hold on to their electrons"};
+          }}
+        ],
+        note: "The stretch is computed from a kit recipe for how atoms form in the cooling gas. Levels 4 to 8 use the recipe with massless neutrinos. The Level 202 OPH Universe was also run with one neutrino that has a tiny mass, as the Planck team assumes, and that moves the redshift by 0.05."
+      });
+    }
     const marks = [
       {v: E.temperatureK, label: "Our sky today · 2.725 K", colour: TONE.earth, bold: true, side: "u"},
       {v: 273.15, label: "Ice melts · 273 K"},

@@ -84,10 +84,10 @@
 
   document.querySelectorAll("#history>.dive,#growth>.dive,#gravity>.dive,#sky>.dive").forEach(d=>{
     const body=d.querySelector(".dive-body");
-    if (!body || d.querySelector("#consensus-observatory")) return;
+    if (!body || d.dataset.current !== undefined || d.querySelector("#consensus-observatory")) return;
     const note=document.createElement("p");
     note.className="branch-note";
-    note.textContent="Earlier experiment · This view keeps its original calibration so you can compare the assumptions.";
+    note.textContent="Earlier experiment · Run with the first triangle size, 1.631 Planck areas instead of 1.604. Its ages and distances come out about 0.9% above the numbers on the boards.";
     body.prepend(note);
   });
 })();

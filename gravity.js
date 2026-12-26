@@ -118,7 +118,7 @@
         test.value==="integer" ? "A clock that counts whole ticks blurs the gap in the smallest universes." :
         "Same gap at every size: about a fifth longer than ordinary matter allows."});
     id("gravity-gap-note").innerHTML = orbit ?
-      "The bars show speeds. The missing share of the pull uses speed squared. We compare one ring, 5.92 kiloparsecs from the centre of the dwarf galaxy DDO 154. The model galaxy is supplied in a separate experiment."+(test.value==="macro"?" In this version the baby universes get a larger radius than the size rule gives them, so the galaxy fits.":"") :
+      "The bars show speeds. The missing share of the pull uses speed squared. We compare one ring, 5.92 kiloparsecs from the centre of the dwarf galaxy DDO 154. The model galaxy is supplied in a separate, earlier experiment that used the first triangle size (1.631 Planck areas instead of 1.604)."+(test.value==="macro"?" In this version the baby universes get a larger radius than the size rule gives them, so the galaxy fits.":"") :
       (test.value==="integer" ? "A clock that counts whole ticks cannot separate the two forecasts at Levels 4 and 5. Their waits are 4 and 9 ticks long. " : "This clock reads to 1/64 of a tick. ")+
       "A tick is one Planck time. The gap is a difference in timing. The share of matter that is dark is a second result, from the light meter and the clock together. Both forecasts use Einstein’s equations.";
     const run = matched.byLevel[small].ordinaryComparison;
