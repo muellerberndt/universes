@@ -1,0 +1,12 @@
+#reciprocal-range .range-list{margin:.7rem 0 0}
+#reciprocal-range .range-list div+div{margin-top:.85rem}
+#reciprocal-range .range-list dt{font-size:.91em}
+#reciprocal-range .range-list dd{margin:0}
+#reciprocal-range .range-list output{display:block;font-variant-numeric:tabular-nums;font-weight:650}
+#reciprocal-range .range-list small{color:#455b68}
+#reciprocal-range .range-rail{display:block;position:relative;background:#e4e9eb;height:.5rem;border-radius:.25rem;margin:.3rem 0}
+#reciprocal-range .range-rail[hidden],#reciprocal-range small[hidden]{display:none}
+#reciprocal-range .range-rail::before{content:"";position:absolute;left:var(--start);width:var(--width);height:100%;background:var(--tint,#96c5be)}
+#reciprocal-range .range-rail::after{content:"";position:absolute;left:var(--reading);top:-.14rem;height:.78rem;border-left:3px solid var(--ink,#075750)}
+#reciprocal-range [data-range-level="202"]{--tint:#c5b7e3;--ink:#694c95}
+#reciprocal-range .earth-probes{width:100%;max-width:16rem;height:auto;display:block;margin:.65rem auto}

@@ -1,0 +1,20 @@
+#free-reach .reach-controls{display:flex;align-items:end;gap:.5rem 1.2rem;flex-wrap:wrap}
+#free-reach .reach-controls label{font-weight:650;display:block;font-size:.93rem}
+#free-reach .reach-controls select{display:block;margin:.25rem 0 0;max-width:100%;font:inherit;font-size:.9rem;padding:.25rem}
+#free-reach .reach-controls input{width:min(12rem,100%);accent-color:#116e64}
+#free-reach .reach-controls output{color:#086256}
+#free-reach #reach-clock{font-size:.88rem;margin:.45rem 0}
+#free-reach .reach-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.62rem}
+#free-reach .reach-cards section{min-width:0;padding:.68rem;background:#eff6f4;border-top:3px solid #116e64}
+#free-reach .reach-cards [data-reach-card="patch"]{background:#f4f1f8;border-color:#74539b}
+#free-reach .reach-cards .reach-earth{background:#f9f4eb;border-color:#ac723c}
+#free-reach .reach-cards h4{font-size:.92rem;line-height:1.25;margin:0 0 .5rem}
+#free-reach .reach-cards p{font-size:.86rem;line-height:1.4;margin:.5rem 0 0}
+#free-reach .reach-value{display:block;font-size:.85rem;line-height:1.3}
+#free-reach .reach-value strong{font-variant-numeric:tabular-nums}
+#free-reach .reach-track{height:.45rem;background:#d8e5e3;margin:.18rem 0 .5rem;border-radius:.16rem;overflow:hidden}
+#free-reach .reach-track i{display:block;height:100%;background:#187568}
+#free-reach [data-reach-card="patch"] .reach-track{background:#e2ddea}
+#free-reach [data-reach-card="patch"] .reach-track i{background:#7751a3}
+@media(max-width:780px){#free-reach .reach-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#free-reach .reach-earth{grid-column:1/-1}}
+@media(max-width:430px){#free-reach .reach-cards{gap:.35rem}#free-reach .reach-cards section{padding:.45rem}#free-reach .reach-cards h4{font-size:.82rem;min-height:2.4em}#free-reach .reach-earth h4{min-height:0}}

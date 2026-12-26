@@ -21,3 +21,7 @@
 #reference-axis .axis-steps button:focus-visible{outline:2px solid #214844;outline-offset:2px}
 #reference-axis tbody td:nth-child(3) .gap-count::after{background:#7055a2}
 #reference-axis #axis-verdict{font-weight:650}
+
+#clock-on-return .return-ledger{width:100%;table-layout:fixed;border-collapse:collapse;font:550 .86rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
+#clock-on-return .return-ledger td,#clock-on-return .return-ledger th{padding:.28rem .2rem;text-align:left;vertical-align:top;background:transparent;overflow-wrap:anywhere}
+#clock-on-return .return-ledger thead th{border-bottom:1px solid #aab6b5}
