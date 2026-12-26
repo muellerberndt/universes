@@ -1,0 +1,5 @@
+#paid-echo .echo-doors{display:flex;gap:.4rem;margin:.65rem 0;align-items:center}
+#paid-echo [data-echo-door]{display:grid;place-items:center;width:2rem;height:2.2rem;border:1px solid #819296;border-radius:.45rem .45rem 0 0;font-weight:650;color:#38545b}
+#paid-echo [data-echo-door].received{background:#12655d;color:#fff;border:2px solid #12655d}
+#paid-echo [data-echo-level="202"] [data-echo-door].received{background:#7053a4;border-color:#7053a4}
+#paid-echo [data-echo-route]{margin:.4rem 0}
