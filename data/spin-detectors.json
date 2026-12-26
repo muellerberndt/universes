@@ -18947,5 +18947,1646 @@
         "remainingAfterAll": 0
       }
     ]
-  }
+  },
+  "oneChoiceSource": {
+    "levels": [
+      4,
+      4,
+      202,
+      202
+    ],
+    "circuits": [
+      5,
+      6,
+      5,
+      6
+    ],
+    "distinctOpeningWords": 81,
+    "rankOfOneChoiceReadings": 17,
+    "sourceDimensionsInvisibleAtFixedPublicLaw": 64,
+    "representativeHandsAndSlots": [
+      [
+        0,
+        0,
+        0,
+        0,
+        27
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        18
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        18
+      ],
+      [
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    ],
+    "shortestExactEqualSlotCalendar": 81,
+    "rareOneChoiceHistory": "ready herald 3 followed by exit 0, first mixer on five contacts",
+    "rareHistoryProbability": "1/81",
+    "twoLaunchControl": {
+      "singleLaunchBothModels": "1/81",
+      "twoIndependentRare": "1/6561",
+      "sameOpeningTwiceRare": "1/81",
+      "repeatRareAfterFirstRareIndependent": "1/81",
+      "repeatRareAfterFirstRareSameOpening": "1"
+    }
+  },
+  "hiddenMixerSettings": {
+    "inputBenchSha256": "b3cf5b57e43b66d6048c39afeb603c0d4718281ec0f5318627c4f6d809eac371",
+    "cases": [
+      {
+        "level": 4,
+        "observers": [
+          "0",
+          "3"
+        ],
+        "calibration": {
+          "inphase": {
+            "100": [
+              2,
+              2,
+              2
+            ],
+            "010": [
+              2,
+              2,
+              2
+            ],
+            "001": [
+              2,
+              2,
+              2
+            ],
+            "110": [
+              8,
+              2,
+              2
+            ],
+            "101": [
+              8,
+              2,
+              2
+            ],
+            "011": [
+              8,
+              2,
+              2
+            ]
+          },
+          "shiftedAC": {
+            "exit1": 8,
+            "exit2": 2
+          }
+        },
+        "relativePhasesIn120DegreeSteps": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "CShiftInSameSteps": 1,
+        "maskedOnlyTwentyCountsReproducesPhases": true,
+        "conjugateSolutionCount": 2,
+        "heldOutIndividualExits": 76,
+        "heldWithinRadiusTwo": 75,
+        "heldBeyondRadiusTwo": [
+          {
+            "preparations": [
+              "three equal",
+              "shutters-inphase-111"
+            ],
+            "exit": 0,
+            "coordinates": [
+              3,
+              0
+            ],
+            "radius": 3,
+            "measured": 18
+          }
+        ],
+        "uniquePreparations": 32,
+        "forecastSha256": "f994806ac64e976140394bc37914377e50256f279e92418ef2e276692bc75580",
+        "controls": {
+          "unmarked ordinary counter": {
+            "calibration": "fits calibration",
+            "disagreeingExitCounts": 0,
+            "maximumCountError": 0
+          },
+          "unmarked ordinary plus distinct-pair counter": {
+            "calibration": "A pair exceeds the allowed cosine interval",
+            "disagreeingExitCounts": 49,
+            "maximumCountError": 12
+          },
+          "path-tagged ordinary counter": {
+            "calibration": "Three inferred real plane vectors have a nonzero Gram determinant",
+            "disagreeingExitCounts": 33,
+            "maximumCountError": 12
+          },
+          "path-tagged ordinary plus distinct-pair counter": {
+            "calibration": "Three inferred real plane vectors have a nonzero Gram determinant",
+            "disagreeingExitCounts": 60,
+            "maximumCountError": 12
+          }
+        },
+        "scoredRecords": [
+          {
+            "preparations": [
+              "basis-01"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-02"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-03"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-04"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-05"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-06"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-07"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-08"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-09"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-10"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-11"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-12"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-13"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-14"
+            ],
+            "predicted": [
+              6,
+              6,
+              0
+            ],
+            "delivered": [
+              6,
+              6,
+              0
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-15"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-triple-1"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-triple-2"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "one",
+              "shutters-inphase-100",
+              "shutters-phaseC-100"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "two equal",
+              "shutters-inphase-110",
+              "shutters-phaseC-110"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "three equal",
+              "shutters-inphase-111"
+            ],
+            "predicted": [
+              18,
+              0,
+              0
+            ],
+            "delivered": [
+              18,
+              0,
+              0
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "one one omega",
+              "shutters-phaseC-111"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "one omega"
+            ],
+            "predicted": [
+              2,
+              2,
+              8
+            ],
+            "delivered": [
+              2,
+              2,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "one zero minus one"
+            ],
+            "predicted": [
+              0,
+              6,
+              6
+            ],
+            "delivered": [
+              0,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "held two"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "shutters-inphase-000",
+              "shutters-phaseC-000"
+            ],
+            "predicted": [
+              0,
+              0,
+              0
+            ],
+            "delivered": [
+              0,
+              0,
+              0
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "shutters-inphase-001"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "shutters-inphase-010",
+              "shutters-phaseC-010"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "shutters-inphase-011"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "shutters-inphase-101"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "shutters-phaseC-001"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "shutters-phaseC-011"
+            ],
+            "predicted": [
+              2,
+              2,
+              8
+            ],
+            "delivered": [
+              2,
+              2,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "shutters-phaseC-101"
+            ],
+            "predicted": [
+              2,
+              8,
+              2
+            ],
+            "delivered": [
+              2,
+              8,
+              2
+            ],
+            "calibrationExits": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "level": 202,
+        "observers": [
+          "0",
+          "3"
+        ],
+        "calibration": {
+          "inphase": {
+            "100": [
+              2,
+              2,
+              2
+            ],
+            "010": [
+              2,
+              2,
+              2
+            ],
+            "001": [
+              2,
+              2,
+              2
+            ],
+            "110": [
+              8,
+              2,
+              2
+            ],
+            "101": [
+              8,
+              2,
+              2
+            ],
+            "011": [
+              8,
+              2,
+              2
+            ]
+          },
+          "shiftedAC": {
+            "exit1": 8,
+            "exit2": 2
+          }
+        },
+        "relativePhasesIn120DegreeSteps": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "CShiftInSameSteps": 1,
+        "maskedOnlyTwentyCountsReproducesPhases": true,
+        "conjugateSolutionCount": 2,
+        "heldOutIndividualExits": 76,
+        "heldWithinRadiusTwo": 75,
+        "heldBeyondRadiusTwo": [
+          {
+            "preparations": [
+              "three equal",
+              "shutters-inphase-111"
+            ],
+            "exit": 0,
+            "coordinates": [
+              3,
+              0
+            ],
+            "radius": 3,
+            "measured": 18
+          }
+        ],
+        "uniquePreparations": 32,
+        "forecastSha256": "f994806ac64e976140394bc37914377e50256f279e92418ef2e276692bc75580",
+        "controls": {
+          "unmarked ordinary counter": {
+            "calibration": "fits calibration",
+            "disagreeingExitCounts": 0,
+            "maximumCountError": 0
+          },
+          "unmarked ordinary plus distinct-pair counter": {
+            "calibration": "A pair exceeds the allowed cosine interval",
+            "disagreeingExitCounts": 49,
+            "maximumCountError": 12
+          },
+          "path-tagged ordinary counter": {
+            "calibration": "Three inferred real plane vectors have a nonzero Gram determinant",
+            "disagreeingExitCounts": 33,
+            "maximumCountError": 12
+          },
+          "path-tagged ordinary plus distinct-pair counter": {
+            "calibration": "Three inferred real plane vectors have a nonzero Gram determinant",
+            "disagreeingExitCounts": 60,
+            "maximumCountError": 12
+          }
+        },
+        "scoredRecords": [
+          {
+            "preparations": [
+              "basis-01"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-02"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-03"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-04"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-05"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-06"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-07"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-08"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-09"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-10"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-11"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-12"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-13"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-14"
+            ],
+            "predicted": [
+              6,
+              6,
+              0
+            ],
+            "delivered": [
+              6,
+              6,
+              0
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-15"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-triple-1"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "basis-triple-2"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "one",
+              "shutters-inphase-100",
+              "shutters-phaseC-100"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "two equal",
+              "shutters-inphase-110",
+              "shutters-phaseC-110"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "three equal",
+              "shutters-inphase-111"
+            ],
+            "predicted": [
+              18,
+              0,
+              0
+            ],
+            "delivered": [
+              18,
+              0,
+              0
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "one one omega",
+              "shutters-phaseC-111"
+            ],
+            "predicted": [
+              6,
+              6,
+              6
+            ],
+            "delivered": [
+              6,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "one omega"
+            ],
+            "predicted": [
+              2,
+              2,
+              8
+            ],
+            "delivered": [
+              2,
+              2,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "one zero minus one"
+            ],
+            "predicted": [
+              0,
+              6,
+              6
+            ],
+            "delivered": [
+              0,
+              6,
+              6
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "held two"
+            ],
+            "predicted": [
+              8,
+              8,
+              8
+            ],
+            "delivered": [
+              8,
+              8,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "shutters-inphase-000",
+              "shutters-phaseC-000"
+            ],
+            "predicted": [
+              0,
+              0,
+              0
+            ],
+            "delivered": [
+              0,
+              0,
+              0
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "shutters-inphase-001"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "shutters-inphase-010",
+              "shutters-phaseC-010"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "shutters-inphase-011"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "shutters-inphase-101"
+            ],
+            "predicted": [
+              8,
+              2,
+              2
+            ],
+            "delivered": [
+              8,
+              2,
+              2
+            ],
+            "calibrationExits": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "preparations": [
+              "shutters-phaseC-001"
+            ],
+            "predicted": [
+              2,
+              2,
+              2
+            ],
+            "delivered": [
+              2,
+              2,
+              2
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "shutters-phaseC-011"
+            ],
+            "predicted": [
+              2,
+              2,
+              8
+            ],
+            "delivered": [
+              2,
+              2,
+              8
+            ],
+            "calibrationExits": []
+          },
+          {
+            "preparations": [
+              "shutters-phaseC-101"
+            ],
+            "predicted": [
+              2,
+              8,
+              2
+            ],
+            "delivered": [
+              2,
+              8,
+              2
+            ],
+            "calibrationExits": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "courier": [
+    {
+      "level": 4,
+      "calibration": {
+        "training": [
+          [
+            [
+              "basis-01"
+            ],
+            168,
+            198912,
+            1
+          ],
+          [
+            [
+              "basis-02"
+            ],
+            203,
+            233856,
+            0
+          ]
+        ],
+        "calibratedFreeFlight": 64,
+        "oddHold": 32,
+        "heldPanels": 126,
+        "largestAbsoluteHeldResidual": 0,
+        "testedOddCounts": [
+          0,
+          1
+        ]
+      },
+      "workerPilots": {
+        "closedOriginalFirstTrits": 128,
+        "verifiedRemainingTrits": 38876,
+        "actualRemainingMarks": 44983936,
+        "totalDeliveredTritsIncludingPilots": 39004,
+        "totalMountedMarksIncludingPilots": 45132032,
+        "additionalTraffic": 0,
+        "largestAbsoluteHeldResidual": 0
+      },
+      "geometries": {
+        "hexagon": [
+          "6",
+          "12",
+          "1",
+          "258",
+          "270",
+          "265"
+        ],
+        "firstChain": [
+          "7",
+          "4"
+        ],
+        "oppositeChain": [
+          "259",
+          "256",
+          "0",
+          "3"
+        ],
+        "distinctUndirectedEdges": 12,
+        "deSitterH": "1/10000000000",
+        "commonStaticLapse": "sqrt(3)/2",
+        "HtimesArealRadius": "1/2",
+        "oneEdgeProperFlight": 64,
+        "sameEquiangularEdgeEverywhere": true,
+        "staticSupportProperAcceleration": "H/sqrt(3)",
+        "currentPairRedshiftBoth": 0,
+        "extraRadiallyInwardProperDistance": 64,
+        "frequencyEmitter": "old stationary worker at Hr=1/2",
+        "frequencyReceiver": "new matched stationary clock one proper edge radially inward",
+        "redshiftDefinition": "emitted frequency divided by received frequency minus one",
+        "newClockRedshiftIfFlat": 0,
+        "newClockRedshiftIfDeSitter": "3.6950417023336048676e-9",
+        "heldFreeDiagonalInFlat": 128,
+        "deSitterDiagonalEarlierBy": "8.7381333333333331246e-16"
+      },
+      "timingOnlyControl": {
+        "settings": [
+          "three equal",
+          "shutters-inphase-111"
+        ],
+        "trits": 302,
+        "before": 347904,
+        "after": 357568,
+        "delayOnlyAfterPilot": 357536,
+        "workerUnderforecastOnChangedRoute": 9632,
+        "sameReturnedSeal": "efbad2c1ad696b14084c58032781d40e6babb46a73229716966e4440105920a9"
+      }
+    },
+    {
+      "level": 202,
+      "calibration": {
+        "training": [
+          [
+            [
+              "basis-01"
+            ],
+            168,
+            198912,
+            1
+          ],
+          [
+            [
+              "basis-02"
+            ],
+            203,
+            233856,
+            0
+          ]
+        ],
+        "calibratedFreeFlight": 64,
+        "oddHold": 32,
+        "heldPanels": 126,
+        "largestAbsoluteHeldResidual": 0,
+        "testedOddCounts": [
+          0,
+          1
+        ]
+      },
+      "workerPilots": {
+        "closedOriginalFirstTrits": 128,
+        "verifiedRemainingTrits": 38876,
+        "actualRemainingMarks": 44983936,
+        "totalDeliveredTritsIncludingPilots": 39004,
+        "totalMountedMarksIncludingPilots": 45132032,
+        "additionalTraffic": 0,
+        "largestAbsoluteHeldResidual": 0
+      },
+      "geometries": {
+        "hexagon": [
+          "6",
+          "12",
+          "1",
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894018",
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894030",
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894025"
+        ],
+        "firstChain": [
+          "7",
+          "4"
+        ],
+        "oppositeChain": [
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894019",
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+          "0",
+          "3"
+        ],
+        "distinctUndirectedEdges": 12,
+        "deSitterH": "1/10000000000",
+        "commonStaticLapse": "sqrt(3)/2",
+        "HtimesArealRadius": "1/2",
+        "oneEdgeProperFlight": 64,
+        "sameEquiangularEdgeEverywhere": true,
+        "staticSupportProperAcceleration": "H/sqrt(3)",
+        "currentPairRedshiftBoth": 0,
+        "extraRadiallyInwardProperDistance": 64,
+        "frequencyEmitter": "old stationary worker at Hr=1/2",
+        "frequencyReceiver": "new matched stationary clock one proper edge radially inward",
+        "redshiftDefinition": "emitted frequency divided by received frequency minus one",
+        "newClockRedshiftIfFlat": 0,
+        "newClockRedshiftIfDeSitter": "3.6950417023336048676e-9",
+        "heldFreeDiagonalInFlat": 128,
+        "deSitterDiagonalEarlierBy": "8.7381333333333331246e-16"
+      },
+      "timingOnlyControl": {
+        "settings": [
+          "three equal",
+          "shutters-inphase-111"
+        ],
+        "trits": 302,
+        "before": 347904,
+        "after": 357568,
+        "delayOnlyAfterPilot": 357536,
+        "workerUnderforecastOnChangedRoute": 9632,
+        "sameReturnedSeal": "efbad2c1ad696b14084c58032781d40e6babb46a73229716966e4440105920a9"
+      }
+    }
+  ]
 }

@@ -68,7 +68,7 @@
         node("p","First detector with "+(mask==="000"?"all shutters closed":mask==="111"?"all shutters open":mask.split("").map((v,i)=>v==="1"?"ABC"[i]:"").join(" and ")+" open")+"." ));
       if (level==="4") {
         const diff = first("111") - forecast;
-        get("slit-result").textContent = "All three open together: the pairs predict "+forecast+
+        get("slit-result").textContent = "With all three open, the pairs predict "+forecast+
           " marks. Ada counts "+first("111")+". "+(diff===0?"Exactly the count she forecast.":Math.abs(diff)+" "+(diff<0?"fewer":"more")+" than she forecast.");
       }
     }
