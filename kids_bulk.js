@@ -94,3 +94,59 @@
   }
   draw();
 })();
+
+(() => {
+  const workshop = document.querySelector("#fifth-echo .dive-body");
+  if (!workshop) return;
+  const section = document.createElement("section");
+  section.setAttribute("aria-labelledby", "late-echo-title");
+  section.innerHTML = `
+    <h3 id="late-echo-title">Could an echo come back too soon for a universe?</h3>
+    <p>Ada keeps two maps that explained her early echoes. Both put her and a neighbour at fixed places on a growing grid. One grid speeds up as it stretches. The other slows down under the gravity of matter. Ada keeps each map’s settings, waits, and times another flash.</p>
+    <div class="ring-toolbar" role="group" aria-label="Choose Ada’s appointment">
+      <button type="button" aria-pressed="true">First appointment</button>
+      <button type="button" aria-pressed="false">Later appointment</button>
+    </div>
+    <div class="ring-grid">
+      <section><h4>Small screens · Levels 4 and 5</h4><p>Both maps fit the early clock books on these complete screens. The long follow-up ran on a Level 202 patch.</p></section>
+      <section aria-live="polite" aria-atomic="true" data-late-reading></section>
+      <section class="clock-earth"><h4>Our universe · Moon echo</h4><p><strong>2.52 seconds</strong> for one laser round trip from Apache Point to the Moon and back. Repeating that measurement as Earth and Moon move tests their predicted positions. <a href="https://newapo.apo.nmsu.edu/mainpage/apollo/firstrange/">Open the observatory’s first returns ↗</a></p></section>
+    </div>
+    <p>Ada uses her own clock. The appointment is a follow-up on an already settled patch. The number on her dial tells us when she sent the flash, without dating the universe. <a href="data/late-flight.json">Read the two clocks’ entries.</a></p>
+    <details><summary>What growing universes still fit both appointments?</summary>
+      <p>Picture a stack of round sheets. Ada’s light travels across one sheet. Make the gap between sheets grow and the stack gains volume, even while each trip along the sheet takes the same time. Three smooth solutions to Einstein’s equations do exactly that.</p>
+      <div class="ring-grid" data-volume-fits></div>
+      <p>Each bar shows the predicted gain since that model’s own starting volume, at Ada’s later launch. The three maps use the same cosmological constant and starting rate of growth. Each reproduces the early books and all <strong>1,026</strong> later light trips. We supplied their geometry and sources. Ada has yet to measure a magnetic field here.</p>
+      <p>How could she choose? Three neighbours could sight one another and add up the triangle’s angles. All three predict a sum just over 180°, by a different amount in each case. Her clocks can time a trip. Measuring those angles needs a separate instrument. <a href="data/bearings.json">See the three forecasts.</a> <a href="data/product-bulk.json">Check the Einstein solutions.</a></p>
+    </details>`;
+
+  // Keep the old forecast, its timed test, and the surviving models together.
+  const earlierFits = [...workshop.querySelectorAll(":scope > details")]
+    .find(element => element.querySelector("summary")?.textContent.includes("Einstein"));
+  if (earlierFits) earlierFits.after(section);
+  else workshop.append(section);
+
+  const reports = [
+    ["274,000,000", "65,536", "512 round trips in a row",
+      "Even the fastest light on the speeding-up grid needed more than 65,551.8 marks. That map misses. The slowing-down grid still fits."],
+    ["550,000,000", "128", "one round trip",
+      "Both grids now need more than 131 marks, even with zero waiting. Both miss. Ada can keep Einstein gravity and try a different shape."]
+  ];
+  const buttons = [...section.querySelectorAll("button")];
+  const display = section.querySelector("[data-late-reading]");
+  function read(index) {
+    const [appointment, duration, journey, inference] = reports[index];
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    display.innerHTML = `<h4>Level 202 patch · Ada’s clock</h4><p>At mark ${appointment}, Ada times ${journey}.</p><p><strong>${duration} clock marks</strong> from send to final return.</p><p>${inference}</p>`;
+  }
+  buttons.forEach((button, i) => button.addEventListener("click", () => read(i)));
+  read(0);
+
+  const predictions = [
+    ["Empty space", 5.96239480, "Gaps open faster."],
+    ["A magnetic field", 5.65404252, "Gaps open faster, by less."],
+    ["A stronger field", 5.34599871, "Gaps keep opening, but slow down."]
+  ];
+  section.querySelector("[data-volume-fits]").innerHTML = predictions.map(([label, growth, motion]) =>
+    `<section><h4>${label}</h4><p><strong>+${growth.toFixed(2)}% volume</strong><br><meter min="0" max="6" value="${growth}" aria-label="${label}, volume gain on a zero to six percent scale">${growth.toFixed(2)}%</meter><br>${motion}</p></section>`).join("");
+})();

@@ -21,3 +21,16 @@
 #radar-small .door-bar:nth-child(2) i, #radar-big .door-bar:nth-child(2) i, #orbit-bars .door-bar:nth-child(2) i { background:#8a622a; }
 .orbit-radius { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
 .orbit-radius select { min-height:2.5rem; font:inherit; }
+.shell-cards .shell-age { display:block; margin-top:.6rem; font-size:clamp(1.6rem,3.1vw,2.3rem); font-variant-numeric:tabular-nums; }
+.shell-age-axis { position:relative; height:.45rem; margin:.6rem 0 1rem; background:#d8dfe2; }
+.shell-age-axis i { display:block; height:100%; background:#197868; }
+.shell-cards section:nth-child(2) .shell-age-axis i { background:#7659ba; }
+.shell-age-axis .shell-star-band { position:absolute; left:73.3333%; width:6.2667%; background:#a75b25; }
+.shell-volume { height:3.25rem; display:flex; gap:4px; align-items:end; border-bottom:1px solid #849899; }
+.shell-volume i { flex:1; margin:0; background:#accac5; }
+.shell-volume .chosen { background:#197868; }
+.shell-cards section:nth-child(2) .shell-volume i { background:#cdc3df; }
+.shell-cards section:nth-child(2) .shell-volume .chosen { background:#7659ba; }
+.shell-scrub { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .9rem; }
+.shell-scrub input { width:min(13rem,100%); }
+.shell-controls select { max-width:100%; }

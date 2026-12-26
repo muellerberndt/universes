@@ -1,0 +1,251 @@
+{
+  "fixedScale": {
+    "protocolSha256": "00e731f485cf4331bf6c8565e3a76e4a0973c19158b2f4d1ccc27e876bdfa43b",
+    "releaseRevision": "82af1443540fa9e046c317545c9b93cbbad573f8",
+    "inputSha256": {
+      "Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "Pantheon+SH0ES_STAT+SYS.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+    },
+    "calibratorLightCurves": 77,
+    "calibratorDistinctCid": 43,
+    "flowLightCurves": 309,
+    "flowDistinctCid": 253,
+    "sharedCid": [],
+    "calibratorOnlyM": -19.248884540083562,
+    "calibratorMError": 0.03010569167702003,
+    "calibratorChi2": 57.13472857747834,
+    "calibratorDof": 76,
+    "predictionDof": 309,
+    "jointCheckDof": 385,
+    "uncertaintyOfMeanDisplacementMag": 0.03097521492588655,
+    "fixedBackgroundH0KmSPerMpc": 67.36,
+    "fixedReferenceRulerMpc": 32.687440387187486,
+    "maxFlatIntegralErrorMag": 4.263256414560601e-14,
+    "maximumCovarianceAsymmetryMagSquared": 3.0000000000038676e-08,
+    "firstFlowRow": {
+      "releasedTableDataRowOneBased": 337,
+      "CID": "2007ci",
+      "zHD": 0.02331,
+      "zHEL": 0.02184,
+      "observedCorrectedMagnitude": 15.3948,
+      "predictionErrorSD": 0.23827328253358507
+    },
+    "models": [
+      {
+        "q": 0.0,
+        "conditionalChi2": 334.92751153785144,
+        "fixedModelTailProbability": 0.14875801440722333,
+        "deltaChi2FromSham": 0.0,
+        "observedMinusPredictedMag": -0.18996256705141662,
+        "sigmaOfDisplacement": -6.132727973185473,
+        "jointCheckProfileM": -19.420899606822978,
+        "jointCheckChi2": 392.0622401153225,
+        "unmodifiedCovarianceCheckChi2": 392.06224011520953,
+        "maximumGridDifferenceMag": 3.268496584496461e-13,
+        "firstFlowRowCalibratedApparentMag": 15.87486675771586
+      },
+      {
+        "q": 1.0,
+        "conditionalChi2": 340.47465427835385,
+        "fixedModelTailProbability": 0.10526755529855969,
+        "deltaChi2FromSham": 5.547142740502409,
+        "observedMinusPredictedMag": -0.2003093247628984,
+        "sigmaOfDisplacement": -6.466761416899685,
+        "jointCheckProfileM": -19.43010558678613,
+        "jointCheckChi2": 397.6093828558249,
+        "unmodifiedCovarianceCheckChi2": 397.6093828556974,
+        "maximumGridDifferenceMag": 1.55964130499342e-11,
+        "firstFlowRowCalibratedApparentMag": 15.891755490242037
+      },
+      {
+        "q": 0.05037409659946875,
+        "conditionalChi2": 335.1941172511732,
+        "fixedModelTailProbability": 0.14641448883286462,
+        "deltaChi2FromSham": 0.2666057133217805,
+        "observedMinusPredictedMag": -0.1904799947783283,
+        "sigmaOfDisplacement": -6.149432545797793,
+        "jointCheckProfileM": -19.42135986831768,
+        "jointCheckChi2": 392.32884582865273,
+        "unmodifiedCovarianceCheckChi2": 392.3288458285306,
+        "maximumGridDifferenceMag": 1.2008172234345693e-12,
+        "firstFlowRowCalibratedApparentMag": 15.875717090690369
+      }
+    ]
+  },
+  "fittedScale": {
+    "protocolSha256": "f83356c3eb38a0b3660e8f0e81d0a51c4f65d9bd290ac6dbff0e8af53bb83428",
+    "releaseRevision": "82af1443540fa9e046c317545c9b93cbbad573f8",
+    "inputSha256": {
+      "Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "Pantheon+SH0ES_STAT+SYS.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+    },
+    "trainingCalibratorCurves": 77,
+    "trainingFlowCurves": 309,
+    "trainingDof": 384,
+    "heldOutCurves": 33,
+    "heldOutDistinctCid": 30,
+    "trainTestSharedCid": [],
+    "heldOutDof": 33,
+    "trainingDisplacementErrorMag": 0.030975214925886525,
+    "heldOutCommonResidualErrorMag": 0.024421894559949725,
+    "trainingMErrorMag": 0.029852842023755124,
+    "referenceH_km_s_Mpc": 67.36,
+    "referenceRulerMpc": 32.68744038718749,
+    "starAgeGyr": 11.47,
+    "starError95Gyr": 0.47,
+    "firstHeldOutRow": {
+      "CID": "1998dx",
+      "tableDataRowOneBased": 646,
+      "zHD": 0.05018,
+      "observedCorrectedMagnitude": 17.3163,
+      "predictiveErrorSD": 0.11051351064891339
+    },
+    "maxErrorFlatIntegralMag": 4.263256414560601e-14,
+    "models": [
+      {
+        "q": 0.0,
+        "trainingM": -19.247513070228617,
+        "trainingDisplacementMag": -0.1899625670514542,
+        "trainingChi2": 354.451887722238,
+        "H_km_s_Mpc": {
+          "estimate": 73.51815370884691,
+          "68Percent": [
+            72.47688992058309,
+            74.57437716601947
+          ],
+          "95Percent": [
+            71.4911907627068,
+            75.60258637595813
+          ]
+        },
+        "R4_Mpc": {
+          "estimate": 29.94941893128622,
+          "68Percent": [
+            29.525234647004634,
+            30.379697402766748
+          ],
+          "95Percent": [
+            29.123685974599642,
+            30.798563585116938
+          ]
+        },
+        "centralAgeGyrIfPrimordial": {
+          "estimate": 12.644724718515144,
+          "68Percent": [
+            12.465632979975338,
+            12.826389439178259
+          ],
+          "95Percent": [
+            12.296098057267965,
+            13.003235860868955
+          ]
+        },
+        "heldOutChi2": 29.90719007412674,
+        "heldOutTailProbability": 0.6218924067613603,
+        "heldOutObservedMinusPredictedMag": 0.00808071248224871,
+        "heldOutOffsetStandardErrors": 0.33087983663235276,
+        "conditionalMeanDistanceFromCalibratedSham": 0.0,
+        "gaussianTotalVariationFromCalibratedSham": 0.0,
+        "jointProfileChi2Check": 384.3590777963621,
+        "maximumGridDifferenceMag": 3.268496584496461e-13,
+        "firstHeldOutRowPredictedMagnitude": 17.375588289580634
+      },
+      {
+        "q": 1.0,
+        "trainingM": -19.24727514494022,
+        "trainingDisplacementMag": -0.20030932476294083,
+        "trainingChi2": 355.79037963272975,
+        "H_km_s_Mpc": {
+          "estimate": 73.8692931731745,
+          "68Percent": [
+            72.82305607164874,
+            74.93056139439855
+          ],
+          "95Percent": [
+            71.832648989854,
+            75.96368156595662
+          ]
+        },
+        "R4_Mpc": {
+          "estimate": 29.807053647029328,
+          "68Percent": [
+            29.384885732960054,
+            30.23528677943191
+          ],
+          "95Percent": [
+            28.985245831841112,
+            30.652161871295412
+          ]
+        },
+        "centralAgeGyrIfPrimordial": {
+          "estimate": 6.113160376265588,
+          "68Percent": [
+            6.02657750917043,
+            6.200987165448035
+          ],
+          "95Percent": [
+            5.944614936243049,
+            6.286484522000284
+          ]
+        },
+        "heldOutChi2": 30.088490017232974,
+        "heldOutTailProbability": 0.6128314929430075,
+        "heldOutObservedMinusPredictedMag": 0.012961481022904469,
+        "heldOutOffsetStandardErrors": 0.5307320032476281,
+        "conditionalMeanDistanceFromCalibratedSham": 0.20072449941038373,
+        "gaussianTotalVariationFromCalibratedSham": 0.07994326122542474,
+        "jointProfileChi2Check": 385.87886964995835,
+        "maximumGridDifferenceMag": 1.55964130499342e-11,
+        "firstHeldOutRowPredictedMagnitude": 17.371168533142463
+      },
+      {
+        "q": 0.05037409659946875,
+        "trainingM": -19.24750105445892,
+        "trainingDisplacementMag": -0.19047999477837152,
+        "trainingChi2": 354.5133251933351,
+        "H_km_s_Mpc": {
+          "estimate": 73.53567401606348,
+          "68Percent": [
+            72.4941620814502,
+            74.59214918466414
+          ],
+          "95Percent": [
+            71.50822801897962,
+            75.6206034298809
+          ]
+        },
+        "R4_Mpc": {
+          "estimate": 29.942283305922675,
+          "68Percent": [
+            29.518200086043862,
+            30.37245926102445
+          ],
+          "95Percent": [
+            29.116747084973866,
+            30.791225646040953
+          ]
+        },
+        "centralAgeGyrIfPrimordial": {
+          "estimate": 11.018177502026578,
+          "68Percent": [
+            10.862123130871408,
+            11.176473881163357
+          ],
+          "95Percent": [
+            10.714396239795084,
+            11.330571760568604
+          ]
+        },
+        "heldOutChi2": 29.91438714611988,
+        "heldOutTailProbability": 0.6215332530673815,
+        "heldOutObservedMinusPredictedMag": 0.008326352267704892,
+        "heldOutOffsetStandardErrors": 0.3409380155690113,
+        "conditionalMeanDistanceFromCalibratedSham": 0.010101949434673463,
+        "gaussianTotalVariationFromCalibratedSham": 0.00403007760783919,
+        "jointProfileChi2Check": 384.42771233945587,
+        "maximumGridDifferenceMag": 1.2008172234345693e-12,
+        "firstHeldOutRowPredictedMagnitude": 17.375365725767562
+      }
+    ]
+  }
+}

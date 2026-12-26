@@ -813,7 +813,7 @@
   // under one heading. Without this script they simply stay where they are.
   function workshop() {
     const SHOPS = [
-      ["gravity", ["counter-rings", "gravity-arrow-memory", "observer-doors"],
+      ["gravity", ["weigh-a-counter", "counter-rings", "gravity-arrow-memory", "observer-doors"],
         "Einstein’s gravity, the clocks and the distance scales",
         "Can counters that homes pass to their neighbours stand in for light times, areas and, one day, gravity?"],
       ["bulk", ["fifth-echo"], "the distance and volume calibrations",

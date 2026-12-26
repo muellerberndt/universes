@@ -1,0 +1,220 @@
+{
+  "initialTest": {
+    "releaseRevision": "82af1443540fa9e046c317545c9b93cbbad573f8",
+    "inputSha256": {
+      "Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "Pantheon+SH0ES_STAT+SYS.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+    },
+    "samples": [
+      {
+        "minimumZExcluded": 0.01,
+        "maximumZIncluded": 0.05,
+        "rows": 524,
+        "distinctSupernovaNames": 416,
+        "dof": 523,
+        "sham": {
+          "magnitudeOffset": 13.138558421676198,
+          "chi2": 463.83579375370493
+        },
+        "oneCentralReceipt": {
+          "magnitudeOffset": 13.123929838351584,
+          "chi2": 460.4256076685077
+        },
+        "deltaChi2SourceMinusSham": -3.4101860851972106,
+        "separationOfShapesInSurveyErrors": 1.8981436986729479,
+        "largestOffsetFreeShapeDifferenceMag": 0.09208641281833747
+      },
+      {
+        "minimumZExcluded": 0.0233,
+        "maximumZIncluded": 0.05,
+        "rows": 309,
+        "distinctSupernovaNames": 253,
+        "dof": 308,
+        "sham": {
+          "magnitudeOffset": 13.132573846440582,
+          "chi2": 290.48905371703796
+        },
+        "oneCentralReceipt": {
+          "magnitudeOffset": 13.122447541535784,
+          "chi2": 291.7191752227926
+        },
+        "deltaChi2SourceMinusSham": 1.2301215057546528,
+        "separationOfShapesInSurveyErrors": 0.373107902231451,
+        "largestOffsetFreeShapeDifferenceMag": 0.006762427621376825
+      }
+    ],
+    "earthH0KmSPerMpc": 67.36,
+    "illustrativeRulerMpc": 32.68744038718749,
+    "illustrativeMassInNominalSolarMassParameters": 4.169090205507749e+16
+  },
+  "followUp": {
+    "cluster": {
+      "ageGyr": 11.47,
+      "error95Gyr": 0.47,
+      "distanceModulus": 12.02,
+      "source": "https://doi.org/10.1086/522567"
+    },
+    "originalCentralAgeGyr": 6.703901960347334,
+    "originalCoreMaxAgeGyr": 9.513076657860863,
+    "shamAgeGyr": 13.800724695098756,
+    "oldestLocalClockBoundOnQ": 0.10102054909790235,
+    "minimumBirthRadiusInCoreUnitsIfQ1": 1.3128166395085594,
+    "cases": [
+      {
+        "level": 4,
+        "seed": 321,
+        "donorDepth": 13,
+        "annuli": [
+          {
+            "innerDepth": 4,
+            "outerDepth": 8,
+            "retainedUnits": 68,
+            "unitStrength": 0.02220693367737926
+          },
+          {
+            "innerDepth": 8,
+            "outerDepth": 16,
+            "retainedUnits": 256,
+            "unitStrength": 0.050900438443625254
+          },
+          {
+            "innerDepth": 16,
+            "outerDepth": 32,
+            "retainedUnits": 992,
+            "unitStrength": 0.10178350275687094
+          }
+        ],
+        "strength": 0.050900438443625254,
+        "insideStrength": 0.050900438443625254,
+        "predictedCentralAgeGyr": 12.015072429890179,
+        "counterfactualCentralAgeGyr": 12.015072429890179
+      },
+      {
+        "level": 4,
+        "seed": 881,
+        "donorDepth": 13,
+        "annuli": [
+          {
+            "innerDepth": 4,
+            "outerDepth": 8,
+            "retainedUnits": 68,
+            "unitStrength": 0.02220693367737926
+          },
+          {
+            "innerDepth": 8,
+            "outerDepth": 16,
+            "retainedUnits": 256,
+            "unitStrength": 0.048768422270360684
+          },
+          {
+            "innerDepth": 16,
+            "outerDepth": 32,
+            "retainedUnits": 992,
+            "unitStrength": 0.09798730967644151
+          }
+        ],
+        "strength": 0.048768422270360684,
+        "insideStrength": 0.048768422270360684,
+        "predictedCentralAgeGyr": 12.069267684862124,
+        "counterfactualCentralAgeGyr": 12.069267684862124
+      },
+      {
+        "level": 202,
+        "seed": 321,
+        "donorDepth": 13,
+        "annuli": [
+          {
+            "innerDepth": 4,
+            "outerDepth": 8,
+            "retainedUnits": 68,
+            "unitStrength": 0.02220693367737926
+          },
+          {
+            "innerDepth": 8,
+            "outerDepth": 16,
+            "retainedUnits": 256,
+            "unitStrength": 0.046689703690373244
+          },
+          {
+            "innerDepth": 16,
+            "outerDepth": 32,
+            "retainedUnits": 992,
+            "unitStrength": 0.1006831943646156
+          }
+        ],
+        "strength": 0.046689703690373244,
+        "insideStrength": 0.0,
+        "predictedCentralAgeGyr": 13.800724695098756,
+        "counterfactualCentralAgeGyr": 12.123275319764327
+      },
+      {
+        "level": 202,
+        "seed": 881,
+        "donorDepth": 13,
+        "annuli": [
+          {
+            "innerDepth": 4,
+            "outerDepth": 8,
+            "retainedUnits": 68,
+            "unitStrength": 0.02370545722327941
+          },
+          {
+            "innerDepth": 8,
+            "outerDepth": 16,
+            "retainedUnits": 256,
+            "unitStrength": 0.05037409659946875
+          },
+          {
+            "innerDepth": 16,
+            "outerDepth": 32,
+            "retainedUnits": 992,
+            "unitStrength": 0.10399813491503226
+          }
+        ],
+        "strength": 0.05037409659946875,
+        "insideStrength": 0.05037409659946875,
+        "predictedCentralAgeGyr": 12.02834188004975,
+        "counterfactualCentralAgeGyr": 12.02834188004975
+      }
+    ],
+    "supernovaFollowup": [
+      {
+        "minimumZExcluded": 0.01,
+        "maximumZIncluded": 0.05,
+        "rows": 524,
+        "distinctSupernovaNames": 416,
+        "dof": 523,
+        "sham": {
+          "magnitudeOffset": 13.138558421676219,
+          "chi2": 463.83579375382067
+        },
+        "oneCentralReceipt": {
+          "magnitudeOffset": 13.137815526665984,
+          "chi2": 463.4627137181959
+        },
+        "deltaChi2SourceMinusSham": -0.3730800356247528,
+        "separationOfShapesInSurveyErrors": 0.10247307271656349,
+        "largestOffsetFreeShapeDifferenceMag": 0.005210291051341571
+      },
+      {
+        "minimumZExcluded": 0.0233,
+        "maximumZIncluded": 0.05,
+        "rows": 309,
+        "distinctSupernovaNames": 253,
+        "dof": 308,
+        "sham": {
+          "magnitudeOffset": 13.132573846440593,
+          "chi2": 290.4890537170576
+        },
+        "oneCentralReceipt": {
+          "magnitudeOffset": 13.132067546577636,
+          "chi2": 290.545040488856
+        },
+        "deltaChi2SourceMinusSham": 0.05598677179841616,
+        "separationOfShapesInSurveyErrors": 0.01889191323053263,
+        "largestOffsetFreeShapeDifferenceMag": 0.0003440331103454588
+      }
+    ],
+    "chosenMassSolar": 2100141527441463.5
+  }
+}

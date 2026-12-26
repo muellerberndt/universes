@@ -112,4 +112,50 @@
   }
   reveal.addEventListener("click", () => { shown = !shown; paintRadar(); });
   paintRadar();
+
+  // Rows are the four detector bases in modular_transfer/native-control.json
+  // and receipts.json, in the order in which the apparatus labels them.
+  const questions = [
+    {name:"First mixer", mounted:[3,3,3], coherent:[3,1,1], starred:1},
+    {name:"Second mixer", mounted:[3,3,3], coherent:[1,3,1], starred:2},
+    {name:"Third mixer", mounted:[3,3,3], coherent:[1,1,3], starred:0},
+    {name:"Straight paths", mounted:[6,3,0], coherent:[4,1,0], starred:2}
+  ];
+  const bright = document.createElement("details");
+  bright.id = "bright-switch";
+  bright.innerHTML = `
+    <summary>One bright lamp, then four possible questions</summary>
+    <p>Two switches pass the same simple test. Send a signal down one path at a time and both send it to the right exit. Can Bea tell whether a switch also lets the paths interfere? She sends three possible control paths into it together and watches a lamp where they meet.</p>
+    <button id="bright-page" type="button" aria-expanded="false" aria-controls="bright-questions">Open Bea’s bright-lamp record</button>
+    <div id="bright-questions" hidden>
+      <p><b>The lamp lit.</b> Bea seals that entry. Only now does she choose how the second detector will combine its paths. It lights one of three exits, and Ada gets a copy of the answer. Choose a question to see the spread across fresh preparations with the same bright entry.</p>
+      <label class="orbit-radius">Bea’s detector <select id="bright-choice"></select></label>
+      <div class="ring-grid">
+        <section><h4>Level 4 and Level 202 patch</h4><p>We mounted a switch that routes signals using two ordinary dials. On both screens the lamp lit for all nine dial settings. The bars count which exit lit for each setting.</p><div id="bright-mounted"></div></section>
+        <section><h4>With a coherent switch installed</h4><p>This is the extra part that would let Ada build more quantum clocks. Here the lamp should light with odds of 5 in 9. The bars give the predicted chances among those bright entries.</p><div id="bright-coherent"></div></section>
+        <section class="clock-earth"><h4>Our universe</h4><p>In a laboratory, researchers used one photon to control a swap between two others. They checked where each input went, then tested whether a combination of paths kept its quantum pattern. Their photon test used two choices per photon. Bea has three.</p><p><a href="https://www.nature.com/articles/srep45353">Read the photon experiment by Ono and colleagues</a></p></section>
+      </div>
+      <p><b>Why the stars?</b> We picked one exit per question before opening the books. Imagine 100 bright entries for each of the four questions. The two-dial switch predicts 100 starred exits across those 400 entries. Changing the odds on its dials can only keep that prediction or raise it. The coherent switch predicts just 60. That gives Ada a way to test whether a future repair can supply the missing switch.</p>
+      <p id="bright-reading" aria-live="polite"></p>
+    </div>`;
+  get("modular-dials").append(bright);
+  const choice = get("bright-choice");
+  for (const question of questions) choice.add(new Option(question.name));
+  function paintBright() {
+    const q = questions[choice.selectedIndex];
+    const draw = (id, weights, total) => get(id).replaceChildren(...weights.map((weight, exit) =>
+      bar("Exit " + exit + (exit === q.starred ? " ★" : ""), weight + " in " + total, 0, 100*weight/total)));
+    draw("bright-mounted", q.mounted, 9);
+    draw("bright-coherent", q.coherent, 5);
+    get("bright-reading").textContent = q.name + " · Starred exit " + q.starred + ". The mounted switch gives " +
+      q.mounted[q.starred] + " in 9. The coherent switch predicts " + q.coherent[q.starred] + " in 5.";
+  }
+  choice.addEventListener("change", paintBright);
+  const page = get("bright-page"), readings = get("bright-questions");
+  page.addEventListener("click", () => {
+    readings.hidden = !readings.hidden;
+    page.setAttribute("aria-expanded", String(!readings.hidden));
+    page.textContent = readings.hidden ? "Open Bea’s bright-lamp record" : "Close Bea’s bright-lamp record";
+  });
+  paintBright();
 })();

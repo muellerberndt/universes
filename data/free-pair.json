@@ -1,0 +1,762 @@
+{
+  "registrationSha256": "0bb4d7b592ce697955912c1a4a61ad0328e06c7176d42d5dd63112b5f1cb0025",
+  "results": {
+    "4": {
+      "sham": {
+        "paths": [
+          [
+            "1027",
+            "1024",
+            "768",
+            "256",
+            "259"
+          ],
+          [
+            "7",
+            "4",
+            "264",
+            "4",
+            "48"
+          ]
+        ],
+        "readings": [
+          512,
+          512,
+          448,
+          448,
+          448
+        ],
+        "closedTours": [
+          [
+            1024,
+            1024,
+            384,
+            640
+          ],
+          [
+            1024,
+            1024,
+            256,
+            768
+          ],
+          [
+            1024,
+            1024,
+            256,
+            896
+          ],
+          [
+            896,
+            896,
+            128,
+            768
+          ],
+          [
+            1024,
+            1024,
+            256,
+            896
+          ]
+        ],
+        "episodeDatesOnReceiver0": [
+          [
+            {
+              "lastBeaconOn0": 9808,
+              "nextBeaconOn0": 9816,
+              "arrivalOn0": 10195,
+              "radarDateInterval": [
+                10001.5,
+                10005.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9680,
+              "nextBeaconOn0": 9688,
+              "arrivalOn0": 10323,
+              "radarDateInterval": [
+                10001.5,
+                10005.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10000,
+              "nextBeaconOn0": 10008,
+              "arrivalOn0": 10259,
+              "radarDateInterval": [
+                10129.5,
+                10133.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9744,
+              "nextBeaconOn0": 9752,
+              "arrivalOn0": 10515,
+              "radarDateInterval": [
+                10129.5,
+                10133.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10128,
+              "nextBeaconOn0": 10136,
+              "arrivalOn0": 10387,
+              "radarDateInterval": [
+                10257.5,
+                10261.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9808,
+              "nextBeaconOn0": 9816,
+              "arrivalOn0": 10707,
+              "radarDateInterval": [
+                10257.5,
+                10261.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10320,
+              "nextBeaconOn0": 10328,
+              "arrivalOn0": 10451,
+              "radarDateInterval": [
+                10385.5,
+                10389.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 10000,
+              "nextBeaconOn0": 10008,
+              "arrivalOn0": 10771,
+              "radarDateInterval": [
+                10385.5,
+                10389.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10384,
+              "nextBeaconOn0": 10392,
+              "arrivalOn0": 10643,
+              "radarDateInterval": [
+                10513.5,
+                10517.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 10064,
+              "nextBeaconOn0": 10072,
+              "arrivalOn0": 10963,
+              "radarDateInterval": [
+                10513.5,
+                10517.5
+              ]
+            }
+          ]
+        ],
+        "stoppedAtOrBeforeFifth": [
+          false,
+          false
+        ],
+        "test": {
+          "isotropicNominalFifthSquared": "262144",
+          "isotropicNominalFifthCompatible": false,
+          "witnessInEnlargedRangeBox": null,
+          "collinearForecastFourth": "328",
+          "collinearRangeBoundsFourth": [
+            "81090/257",
+            "5790/17"
+          ],
+          "collinearFourthCompatible": false,
+          "fourthMeasured": 448,
+          "isotropicQSquaredBounds": [
+            "32/17",
+            "32/15"
+          ],
+          "gramAlreadyExcluded": false,
+          "isotropicSquaredFifthBounds": [
+            "3840572/15",
+            "4023868/15"
+          ],
+          "fifthMeasured": 448,
+          "isotropicFifthCompatibleIgnoringGram": false
+        }
+      },
+      "source": {
+        "paths": [
+          [
+            "1027",
+            "1024",
+            "768",
+            "1024",
+            "512"
+          ],
+          [
+            "7",
+            "4",
+            "48",
+            "24",
+            "292"
+          ]
+        ],
+        "readings": [
+          512,
+          512,
+          576,
+          640,
+          640
+        ],
+        "closedTours": [
+          [
+            1024,
+            1024,
+            384,
+            640
+          ],
+          [
+            1024,
+            1024,
+            256,
+            768
+          ],
+          [
+            1152,
+            1152,
+            256,
+            896
+          ],
+          [
+            1280,
+            1280,
+            256,
+            1024
+          ],
+          [
+            1280,
+            1280,
+            128,
+            1152
+          ]
+        ],
+        "episodeDatesOnReceiver0": [
+          [
+            {
+              "lastBeaconOn0": 9808,
+              "nextBeaconOn0": 9816,
+              "arrivalOn0": 10195,
+              "radarDateInterval": [
+                10001.5,
+                10005.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9680,
+              "nextBeaconOn0": 9688,
+              "arrivalOn0": 10323,
+              "radarDateInterval": [
+                10001.5,
+                10005.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10000,
+              "nextBeaconOn0": 10008,
+              "arrivalOn0": 10259,
+              "radarDateInterval": [
+                10129.5,
+                10133.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9744,
+              "nextBeaconOn0": 9752,
+              "arrivalOn0": 10515,
+              "radarDateInterval": [
+                10129.5,
+                10133.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10128,
+              "nextBeaconOn0": 10136,
+              "arrivalOn0": 10387,
+              "radarDateInterval": [
+                10257.5,
+                10261.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9808,
+              "nextBeaconOn0": 9816,
+              "arrivalOn0": 10707,
+              "radarDateInterval": [
+                10257.5,
+                10261.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10256,
+              "nextBeaconOn0": 10264,
+              "arrivalOn0": 10515,
+              "radarDateInterval": [
+                10385.5,
+                10389.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9872,
+              "nextBeaconOn0": 9880,
+              "arrivalOn0": 10899,
+              "radarDateInterval": [
+                10385.5,
+                10389.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10448,
+              "nextBeaconOn0": 10456,
+              "arrivalOn0": 10579,
+              "radarDateInterval": [
+                10513.5,
+                10517.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9936,
+              "nextBeaconOn0": 9944,
+              "arrivalOn0": 11091,
+              "radarDateInterval": [
+                10513.5,
+                10517.5
+              ]
+            }
+          ]
+        ],
+        "stoppedAtOrBeforeFifth": [
+          false,
+          false
+        ],
+        "test": {
+          "isotropicNominalFifthSquared": "7258112/17",
+          "isotropicNominalFifthCompatible": false,
+          "witnessInEnlargedRangeBox": {
+            "firstFourRanges": [
+              "1023/2",
+              "510",
+              "1155/2",
+              "639"
+            ],
+            "qSquared": "19564/6525",
+            "fifthRangeSquared": "1187849789/2900"
+          },
+          "collinearForecastFourth": "712",
+          "collinearRangeBoundsFourth": [
+            "179010/257",
+            "3638/5"
+          ],
+          "collinearFourthCompatible": false,
+          "fourthMeasured": 640,
+          "isotropicQSquaredBounds": [
+            "847/289",
+            "283/85"
+          ],
+          "gramAlreadyExcluded": false,
+          "isotropicSquaredFifthBounds": [
+            "115880580/289",
+            "2284052/5"
+          ],
+          "fifthMeasured": 640,
+          "isotropicFifthCompatibleIgnoringGram": true
+        }
+      }
+    },
+    "202": {
+      "sham": {
+        "paths": [
+          [
+            "12",
+            "6",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894025",
+            "6",
+            "7"
+          ],
+          [
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576073",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576078",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576066",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576067",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576066"
+          ]
+        ],
+        "readings": [
+          576,
+          576,
+          512,
+          448,
+          576
+        ],
+        "closedTours": [
+          [
+            1152,
+            1152,
+            384,
+            768
+          ],
+          [
+            1152,
+            1152,
+            512,
+            640
+          ],
+          [
+            1088,
+            1088,
+            640,
+            512
+          ],
+          [
+            896,
+            896,
+            512,
+            384
+          ],
+          [
+            1152,
+            1152,
+            640,
+            512
+          ]
+        ],
+        "episodeDatesOnReceiver0": [
+          [
+            {
+              "lastBeaconOn0": 9808,
+              "nextBeaconOn0": 9816,
+              "arrivalOn0": 10195,
+              "radarDateInterval": [
+                10001.5,
+                10005.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9616,
+              "nextBeaconOn0": 9624,
+              "arrivalOn0": 10387,
+              "radarDateInterval": [
+                10001.5,
+                10005.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 9872,
+              "nextBeaconOn0": 9880,
+              "arrivalOn0": 10387,
+              "radarDateInterval": [
+                10129.5,
+                10133.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9808,
+              "nextBeaconOn0": 9816,
+              "arrivalOn0": 10451,
+              "radarDateInterval": [
+                10129.5,
+                10133.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 9936,
+              "nextBeaconOn0": 9944,
+              "arrivalOn0": 10579,
+              "radarDateInterval": [
+                10257.5,
+                10261.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 10000,
+              "nextBeaconOn0": 10008,
+              "arrivalOn0": 10515,
+              "radarDateInterval": [
+                10257.5,
+                10261.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10128,
+              "nextBeaconOn0": 10136,
+              "arrivalOn0": 10643,
+              "radarDateInterval": [
+                10385.5,
+                10389.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 10192,
+              "nextBeaconOn0": 10200,
+              "arrivalOn0": 10579,
+              "radarDateInterval": [
+                10385.5,
+                10389.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10192,
+              "nextBeaconOn0": 10200,
+              "arrivalOn0": 10835,
+              "radarDateInterval": [
+                10513.5,
+                10517.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 10256,
+              "nextBeaconOn0": 10264,
+              "arrivalOn0": 10771,
+              "radarDateInterval": [
+                10513.5,
+                10517.5
+              ]
+            }
+          ]
+        ],
+        "stoppedAtOrBeforeFifth": [
+          false,
+          false
+        ],
+        "test": {
+          "isotropicNominalFifthSquared": "3674112/17",
+          "isotropicNominalFifthCompatible": false,
+          "witnessInEnlargedRangeBox": null,
+          "collinearForecastFourth": "3520/9",
+          "collinearRangeBoundsFourth": [
+            "6434/17",
+            "16558/41"
+          ],
+          "collinearFourthCompatible": false,
+          "fourthMeasured": 448,
+          "isotropicQSquaredBounds": [
+            "785/289",
+            "261/85"
+          ],
+          "gramAlreadyExcluded": false,
+          "isotropicSquaredFifthBounds": [
+            "194308",
+            "67980676/289"
+          ],
+          "fifthMeasured": 576,
+          "isotropicFifthCompatibleIgnoringGram": false
+        }
+      },
+      "source": {
+        "paths": [
+          [
+            "12",
+            "6",
+            "7",
+            "4",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894024"
+          ],
+          [
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576073",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576078",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576079",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576078",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576073"
+          ]
+        ],
+        "readings": [
+          576,
+          576,
+          704,
+          704,
+          768
+        ],
+        "closedTours": [
+          [
+            1152,
+            1152,
+            384,
+            768
+          ],
+          [
+            1152,
+            1152,
+            512,
+            640
+          ],
+          [
+            1408,
+            1408,
+            640,
+            768
+          ],
+          [
+            1408,
+            1408,
+            768,
+            640
+          ],
+          [
+            1600,
+            1600,
+            896,
+            768
+          ]
+        ],
+        "episodeDatesOnReceiver0": [
+          [
+            {
+              "lastBeaconOn0": 9808,
+              "nextBeaconOn0": 9816,
+              "arrivalOn0": 10195,
+              "radarDateInterval": [
+                10001.5,
+                10005.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9616,
+              "nextBeaconOn0": 9624,
+              "arrivalOn0": 10387,
+              "radarDateInterval": [
+                10001.5,
+                10005.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 9872,
+              "nextBeaconOn0": 9880,
+              "arrivalOn0": 10387,
+              "radarDateInterval": [
+                10129.5,
+                10133.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9808,
+              "nextBeaconOn0": 9816,
+              "arrivalOn0": 10451,
+              "radarDateInterval": [
+                10129.5,
+                10133.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 9936,
+              "nextBeaconOn0": 9944,
+              "arrivalOn0": 10579,
+              "radarDateInterval": [
+                10257.5,
+                10261.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 9872,
+              "nextBeaconOn0": 9880,
+              "arrivalOn0": 10643,
+              "radarDateInterval": [
+                10257.5,
+                10261.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10000,
+              "nextBeaconOn0": 10008,
+              "arrivalOn0": 10771,
+              "radarDateInterval": [
+                10385.5,
+                10389.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 10064,
+              "nextBeaconOn0": 10072,
+              "arrivalOn0": 10707,
+              "radarDateInterval": [
+                10385.5,
+                10389.5
+              ]
+            }
+          ],
+          [
+            {
+              "lastBeaconOn0": 10064,
+              "nextBeaconOn0": 10072,
+              "arrivalOn0": 10963,
+              "radarDateInterval": [
+                10513.5,
+                10517.5
+              ]
+            },
+            {
+              "lastBeaconOn0": 10128,
+              "nextBeaconOn0": 10136,
+              "arrivalOn0": 10899,
+              "radarDateInterval": [
+                10513.5,
+                10517.5
+              ]
+            }
+          ]
+        ],
+        "stoppedAtOrBeforeFifth": [
+          false,
+          false
+        ],
+        "test": {
+          "isotropicNominalFifthSquared": "331776",
+          "isotropicNominalFifthCompatible": false,
+          "witnessInEnlargedRangeBox": null,
+          "collinearForecastFourth": "8896/9",
+          "collinearRangeBoundsFourth": [
+            "280834/289",
+            "288514/287"
+          ],
+          "collinearFourthCompatible": false,
+          "fourthMeasured": 704,
+          "isotropicQSquaredBounds": [
+            "64/33",
+            "64/31"
+          ],
+          "gramAlreadyExcluded": false,
+          "isotropicSquaredFifthBounds": [
+            "10027900/31",
+            "10542460/31"
+          ],
+          "fifthMeasured": 768,
+          "isotropicFifthCompatibleIgnoringGram": false
+        }
+      }
+    }
+  }
+}
