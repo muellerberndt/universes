@@ -1,0 +1,137 @@
+{
+  "level": 6,
+  "seed": 321,
+  "homeCount": 81920,
+  "openingStockHistogram0to3": [
+    20499,
+    20543,
+    20301,
+    20577
+  ],
+  "openingTotal": 122876,
+  "collector": 0,
+  "collectorOpening": 1,
+  "collectorFinal": 40957,
+  "collectorPaid": 0,
+  "collectorCredits": 40956,
+  "creditEndpoints": [
+    {
+      "collectorSide": 0,
+      "sender": 4096,
+      "senderSide": 2,
+      "count": 13297
+    },
+    {
+      "collectorSide": 1,
+      "sender": 3,
+      "senderSide": 2,
+      "count": 14362
+    },
+    {
+      "collectorSide": 2,
+      "sender": 8192,
+      "senderSide": 0,
+      "count": 13297
+    }
+  ],
+  "firedNoncollectorsWithFinalOne": 81919,
+  "nativePayments": 18371920321,
+  "odometerRangeOverPayers": [
+    39891,
+    241398
+  ],
+  "allLastExitsLeadToCollector": true,
+  "initialProposedTurns": 18372857187,
+  "integerCorrections": {
+    "forward": 558651,
+    "reverse": 729981,
+    "cycleDebitsRemoved": 765536,
+    "cyclesRemoved": 289875
+  },
+  "balancedFalseBook": {
+    "closedLastExitCycle": [
+      2,
+      8193,
+      2
+    ],
+    "extraDebits": 2,
+    "sameFinalStock": true,
+    "passedForestCheck": false
+  },
+  "quietClock": {
+    "two-joined": {
+      "clock": 704,
+      "localHolds": 0,
+      "correctedFlight": 704,
+      "hops": 11,
+      "home": "0",
+      "emitted": [
+        "10",
+        0,
+        0
+      ],
+      "returned": [
+        "10",
+        11,
+        0
+      ]
+    },
+    "two-cut": {
+      "clock": 832,
+      "localHolds": 0,
+      "correctedFlight": 832,
+      "hops": 13,
+      "home": "0",
+      "emitted": [
+        "10",
+        0,
+        0
+      ],
+      "returned": [
+        "11",
+        1,
+        0
+      ]
+    }
+  },
+  "denseClock": {
+    "two-joined": {
+      "clock": 864,
+      "localHolds": 160,
+      "correctedFlight": 704,
+      "hops": 11,
+      "home": "0",
+      "emitted": [
+        "10",
+        0,
+        0
+      ],
+      "returned": [
+        "11",
+        1,
+        32
+      ]
+    },
+    "two-cut": {
+      "clock": 1024,
+      "localHolds": 192,
+      "correctedFlight": 832,
+      "hops": 13,
+      "home": "0",
+      "emitted": [
+        "10",
+        0,
+        0
+      ],
+      "returned": [
+        "11",
+        4,
+        0
+      ]
+    }
+  },
+  "graph": "L6-graph.npz",
+  "graphSha256": "56d457f756500cf5fe69203e5b45070de86f4729d786c84099b99dbf6fe6ca76",
+  "archive": "L6-321-dense.npz",
+  "sha256": "5ca6ae517766b7b874366dfb110899c5dae7a6266641084ebb7f5f476667e439"
+}
