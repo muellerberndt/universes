@@ -1,0 +1,37 @@
+Title: SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry 
+       and Accurate Rotation Curves 
+Authors: Lelli F., McGaugh S.S., Schombert J.M.
+Table: Mass Models
+================================================================================
+Byte-by-byte Description of file: datafile2.txt
+--------------------------------------------------------------------------------
+   Bytes Format Units        Label   Explanations
+--------------------------------------------------------------------------------
+   1- 11 A11    ---          ID      Galaxy identifier
+  13- 18 F6.2   Mpc          D       Assumed distance
+  20- 25 F6.2   kpc          R       Galactocentric radius
+  27- 32 F6.2   km/s         Vobs    Observed circular velocity
+  34- 38 F5.2   km/s       e_Vobs    Uncertainty in Vobs (1)
+  40- 45 F6.2   km/s         Vgas    Gas velocity contribution (2)
+  47- 52 F6.2   km/s         Vdisk   Disk velocity contribution (3)
+  54- 59 F6.2   km/s         Vbul    Bulge velocity contribution (3)
+  61- 67 F7.2   solLum/pc2   SBdisk  Disk surface brightness
+  69- 76 F8.2   solLum/pc2   SBbul   Bulge surface brightness
+--------------------------------------------------------------------------------
+Note (1): Random error due to non-circular motions and/or kinematic asymmetries.
+It does not include systematic uncertainties due to inclination corrections.
+Note (2): Vgas includes a factor 1.33 to account for cosmological helium.
+Note (3): Vdisk and Vbul are given for M/L = 1 solMass/solLum at [3.6].
+--------------------------------------------------------------------------------
+DDO154        4.04   0.49  13.80  1.60   3.74  12.31   0.00   15.93     0.00 
+DDO154        4.04   0.99  21.60  0.80   7.46  14.55   0.00    5.52     0.00 
+DDO154        4.04   1.48  28.90  0.70  10.87  12.95   0.00    1.26     0.00 
+DDO154        4.04   1.97  34.30  0.50  13.32  11.54   0.00    0.29     0.00 
+DDO154        4.04   2.47  38.20  0.40  14.77  10.18   0.00    0.08     0.00 
+DDO154        4.04   2.96  42.00  0.20  16.20   9.16   0.00    0.02     0.00 
+DDO154        4.04   3.46  44.60  0.20  17.60   8.37   0.00    0.01     0.00 
+DDO154        4.04   3.95  46.30  0.20  17.91   7.77   0.00    0.00     0.00 
+DDO154        4.04   4.44  47.40  0.30  17.48   7.29   0.00    0.00     0.00 
+DDO154        4.04   4.94  48.20  0.60  16.93   6.89   0.00    0.00     0.00 
+DDO154        4.04   5.43  47.40  0.70  16.28   6.55   0.00    0.00     0.00 
+DDO154        4.04   5.92  45.50  1.30  15.64   6.26   0.00    0.00     0.00 

@@ -1,0 +1,95 @@
+"use strict";
+
+(() => {
+  const earth = window.OPH_OUR_UNIVERSE;
+  const clocks = window.OPH_MODULAR_CLOCKS;
+  const el = id => document.getElementById(id);
+  function fmt(x, digits=4) {
+    if (x === 0) return "0";
+    return Math.abs(x) < 0.001 || Math.abs(x) >= 100000 ?
+      x.toExponential(digits-1) : Number(x.toPrecision(digits)).toString();
+  }
+
+  const hand = el("modular-tick");
+  function displayHand() {
+    const probe = clocks.reference.probeRecords[Number(hand.value)];
+    el("hand-needle").style.transform = "rotate(" + (30 * probe.sector) + "deg)";
+    el("hand-tick").textContent = String(probe.tick);
+    el("hand-reading").textContent = "The local counter retains " + probe.windings +
+      (probe.windings === 1 ? " full turn." : " full turns.") + " The modular law predicts positive-outcome probabilities of " +
+      fmt(probe.xPlus) + " and " + fmt(probe.yPlus) + " on the two prepared probes. The elapsed time from this hand’s zero is " +
+      fmt(probe.tick*clocks.reference.planckSeconds) + " s.";
+  }
+  hand.addEventListener("input", displayHand);
+  displayHand();
+
+  const beam = el("ripple-beam");
+  function comparePointings() {
+    const ripple = earth.hiddenSkyRipple;
+    el("ripple-result").textContent = beam.value === "new"
+      ? "Aiming along (1, −2, 4)/√21 separates the skies. The added ripple makes this beam " +
+        ripple.eighthChangePPM + " parts per million hotter than the quadrupole forecast. The first band would give code " + ripple.eighthBrightnessCodes[0][0].toLocaleString("en-US") + " for the smooth sky and " + ripple.eighthBrightnessCodes[1][0].toLocaleString("en-US") + " for the rival. This is a proposed eighth measurement."
+      : "The smooth sky and the sky with the added ripple agree at all " + ripple.directions +
+        " registered directions. Repeating these directions would leave the observer with the same thermal records.";
+  }
+  beam.addEventListener("change", comparePointings);
+  comparePointings();
+
+  const firas = earth.nearestFiras;
+  el("sky202-earth").textContent = "COBE/FIRAS reports " + firas.intensityMJySr.toFixed(3) +
+    " ± " + firas.uncertaintyMJySr.toFixed(3) + " MJy/sr at " + firas.frequencyGHz.toFixed(2) +
+    " GHz, the nearest published band to 160 GHz. Interpolating a blackbody at the measured " +
+    "2.72548 ± 0.00057 K gives a 160 GHz occupation of " + fmt(earth.occupation160, 7) +
+    " (temperature-only range " + fmt(earth.occupation160Interval[0],5) + "–" +
+    fmt(earth.occupation160Interval[1],5) + "). At 2.5 × 10⁴⁰ Hz the blackbody extrapolation is unresolved. "+
+    "The Earth data give a fitted last-scattering redshift of 1089.92 ± 0.25. The sketch measures a prepared line ratio.";
+  const footer = el("earth-age-row").insertRow();
+  const title = document.createElement("th");
+  title.scope = "row";
+  title.textContent = "OUR UNIVERSE";
+  footer.append(title);
+  for (const content of [fmt(earth.ageSeconds,5) + " ± 7.26e14", fmt(earth.vacuumRadiusM,4),
+    fmt(earth.particleRadiusM,4), "Survey-dependent. The four named OPH beacons have no observed human counterparts."]) {
+    footer.insertCell().textContent = content;
+  }
+
+  const calibration = clocks.age202;
+  el("clock202-branches").textContent = "The original fixed-area slice infers " + fmt(calibration.prior.ageGyr,7) +
+    " Gyr. A new source and modular-clock preparation uses the Planck fit’s H₀ = 67.36 km/s/Mpc and matter fraction 0.3153. " +
+    "It infers " + fmt(calibration.benchmarkBranch.ageGyr,7) + " Gyr without using the quoted age to set its scale. " +
+    "To impose the stipulated age of precisely 13.797 Gyr, the third preparation sets H₀ = " +
+    fmt(calibration.exactTargetFit.H0KmPerSecondPerMpc,7) + " km/s/Mpc and the area per home to " +
+    fmt(calibration.exactTargetFit.cellAreaPlanckSquared,7) + " Planck areas. A second modular-clock interval checks each new preparation.";
+  el("clock202-earth").textContent = "The human CMB fit gives 13.797 ± 0.023 Gyr and H₀ = 67.36 ± 0.54 km/s/Mpc. "+
+    "Those two estimates use the same Planck observations. The independent local distance ladder gives 73.04 ± 1.04 km/s/Mpc. "+
+    "The age-matched branch still predicts a lower rate than that ladder. A human observer infers a Hubble radius of about "+
+    fmt(earth.hubbleRadiusM) + " m from the Planck rate. The age table uses a flat matter, radiation and vacuum continuation for the horizon scales.";
+  el("earth-survey").textContent = "Planck’s late fit gives a matter-to-vacuum ratio of about " +
+    fmt(earth.omegaM/earth.omegaLambda) + ". For a conserved comoving region from a = ½ to a = 1, a human using FLRW likewise infers 8-fold proper-volume growth.";
+  el("earth-vacuum").textContent = "A flat ΛCDM interpretation of the Planck data gives a late vacuum horizon scale of " +
+    fmt(earth.vacuumRadiusM) + " m and ΛℓP² ≈ " + fmt(earth.curvaturePlanckSquared) +
+    ". A human laboratory has no measured count of OPH homes. Physical age and growth on a specified comoving interval are the comparable quantities.";
+
+  const resolution = el("hand-resolution");
+  let level = window.ophTestedLevel;
+  function showAge() {
+    const record = clocks.byLevel[level];
+    if (!record) return;
+    const fit = record[resolution.value];
+    const interval = fit.ageIntervalWithOnePlanckUnitSigma;
+    const whole = resolution.value === "integer";
+    const range = whole ? record.range.integerResolvesPositive : record.range.fractionalResolvesPositive;
+    el("cosmologist-answer").textContent = "A late Level " + level + " observer fitting the sketch’s flat ΛCDM history would place its Big Bang about " +
+      fmt(fit.ageSeconds,4) + " seconds before its late gate, equivalent to about " +
+      fmt(fit.ageSeconds/clocks.reference.planckSeconds,4) + " local Planck-time ticks.";
+    el("cosmologist-provenance").textContent = "The companion actually records two gaps of " + fit.clockGapTicks.join(" and ") +
+      " ticks. The first fixes a scale and the second checks it. The resulting age interval is [" +
+      fmt(interval[0],5) + ", " + fmt(interval[1],5) + "] s with the stated clock resolution and Planck-unit allowance. "+
+      (range ? "This clock resolves a positive length on the registered return." :
+        "At this resolution the registered return is also compatible with zero length.") +
+      " A different history before the earliest light can preserve the observer’s later readings.";
+  }
+  resolution.addEventListener("change", showAge);
+  window.addEventListener("oph:level", event => { level = event.detail.level; showAge(); });
+  showAge();
+})();

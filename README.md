@@ -1,6 +1,10 @@
-# Universes · Janus observer spectra
+# Universes
 
-[2+1D surface](https://universes.floatingpragma.ai/) · [Curved 3+1D](https://universes.floatingpragma.ai/3d.html) · [Standard Model Candidates](https://universes.floatingpragma.ai/standard-model.html) · [Published simulations](https://floatingpragma.ai/experiments/) · [Reference law](https://github.com/FloatingPragma/observer-patch-holography/tree/80ca094d3c003cfe24343ce0c02244e93c341a54/model/candidate_laws/janus)
+The observatory lets you ask a late cosmologist about the age, sky and gravity seen by observers on six sphere levels, and compare a two-slit experiment with physical measurements. Each comparison identifies the calibrated apparatus, the records delivered and the assumptions behind the inference. [Ask the cosmologist](https://universes.floatingpragma.ai/#cosmologist-interview) · [Try the double slit](https://universes.floatingpragma.ai/#quantum)
+
+## Janus observer spectra
+
+[2+1D surface](https://universes.floatingpragma.ai/atlas.html) · [Curved 3+1D](https://universes.floatingpragma.ai/3d.html) · [Standard Model Candidates](https://universes.floatingpragma.ai/standard-model.html) · [Published simulations](https://floatingpragma.ai/experiments/) · [Reference law](https://github.com/FloatingPragma/observer-patch-holography/tree/80ca094d3c003cfe24343ce0c02244e93c341a54/model/candidate_laws/janus)
 
 **The released records show localized signals. No stable particle species or mass has been established.** The spectra measure consecutive observer readings. No duration in seconds, binding energy, physical speed or common clock has been calibrated here. The survey uses naturally occurring signals. The charge reversal, port rotation and middle-question controls also use prepared inputs.
 
@@ -14,15 +18,15 @@ The [latest measurements](CANDIDATES.md#measurements-on-the-current-leads) inclu
 
 ## Compare seeds and reconstructions
 
-- [L2 loop 86](https://universes.floatingpragma.ai/?level=2&seed=881&v=16&mode=wind&loop=86) has one negative core at v16 and v17 in two seeds under the stated interpolation. The address control gives little evidence of a preferred location.
-- [L8 and L9](https://universes.floatingpragma.ai/#tests) keep their signs under both spatial interpolations. On Level 202 the sign at v93 depends on that choice.
-- [Early readings](https://universes.floatingpragma.ai/3d.html#early) give 49 distinct rank-three links from v5 to v6 after removing duplicate inputs. All reuse earlier reports. [Three Level 202 regions](https://universes.floatingpragma.ai/#regions) have a connected zero under bilinear boundary interpolation. Which sampled hits connect remains open.
+- [L2 loop 86](https://universes.floatingpragma.ai/atlas.html?level=2&seed=881&v=16&mode=wind&loop=86) has one negative core at v16 and v17 in two seeds under the stated interpolation. The address control gives little evidence of a preferred location.
+- [L8 and L9](https://universes.floatingpragma.ai/atlas.html#tests) keep their signs under both spatial interpolations. On Level 202 the sign at v93 depends on that choice.
+- [Early readings](https://universes.floatingpragma.ai/3d.html#early) give 49 distinct rank-three links from v5 to v6 after removing duplicate inputs. All reuse earlier reports. [Three Level 202 regions](https://universes.floatingpragma.ai/atlas.html#regions) have a connected zero under bilinear boundary interpolation. Which sampled hits connect remains open.
 
 [Method, proof and reproduction](EARLY.md) · [Check the displayed results](tools/check_survey.py)
 
 ## Large spheres and the Standard Model search
 
-[Full named histories](https://universes.floatingpragma.ai/#large) · [Lepton and quark tests](CHARGE.md) · [Methods and reproduction](LARGE.md)
+[Full named histories](https://universes.floatingpragma.ai/atlas.html#large) · [Lepton and quark tests](CHARGE.md) · [Methods and reproduction](LARGE.md)
 
 Across the 13 larger archives the full released journals give **422,901 receiver readings**, including repeated prefixes. On L4–L9 the [one-version offset](OFFSET.md) accounts for all 12 fixed scalar peaks lasting six or more readings at the named centres. The [three loops around each chosen observer](FULL_RINGS.md) give four connected samples on L8, three on L9 and two on Level 202 under the stated reconstruction. The [contact-by-time comparison](RECTANGLES.md) is also available directly on the named records.
 
@@ -46,13 +50,13 @@ Use the published contact chart. Match the observers' local version numbers star
 
 For the [Janus detector](https://github.com/FloatingPragma/observer-patch-holography/blob/ce9af6416fa61418ca6238bc0e4b4abfb52d02f6/model/candidate_laws/janus/PAIR.md), interpolate commands linearly along each contact and count signed crossings of a ray by Z on elementary five- and six-home loops. Integer operations retain the irrational coefficients exactly. An unresolved boundary or missing comparison breaks the track. The detector resolved 95,218 of 95,580 loop comparisons. The 4,211 winding tracks and 2,612 pair tracks with both flanks observed have known breaks on each side.
 
-**[Inspect L3, seed 321, v7–10](https://universes.floatingpragma.ai/?level=3&seed=321&v=7&mode=wind).** Homes 101, 103, 102, 108, 111 and 109 enclose net winding −1. To check the interval, take the four commands at each contact's two ends and two versions. A common strict sign of one component of the polarized quadratic form excludes a zero on their convex hull. The [interval reader](tools/hulls.py) subdivides where necessary. For any continuous interpolation within each tested hull connecting the endpoint fields, the boundary stays clear and the winding is constant by homotopy invariance. This protects the net index only. Individual cores may form or cancel in the interior.
+**[Inspect L3, seed 321, v7–10](https://universes.floatingpragma.ai/atlas.html?level=3&seed=321&v=7&mode=wind).** Homes 101, 103, 102, 108, 111 and 109 enclose net winding −1. To check the interval, take the four commands at each contact's two ends and two versions. A common strict sign of one component of the polarized quadratic form excludes a zero on their convex hull. The [interval reader](tools/hulls.py) subdivides where necessary. For any continuous interpolation within each tested hull connecting the endpoint fields, the boundary stays clear and the winding is constant by homotopy invariance. This protects the net index only. Individual cores may form or cancel in the interior.
 
 **[One connected set of zeros through four readings](CORE.md).** All fourteen triangulations give one simple negative core at each of v7–10. With continuous fields and the stated boundary restriction, the continuation theorem connects these four samples. [Exact endpoint counts and all 18 interval checks](data/core420.json).
 
 The [certificate counts](data/hulls.json) cover 389 of 1,429 repeating single intervals, with just one run of three certified intervals. Of 265 repeating pair intervals, 25 pass, all isolated. An inconclusive certificate says nothing about an actual crossing. At full collection all observers have the same seals and the same commands. A constant nonzero Z has zero winding. A constant zero Z makes winding undefined. This detector cannot give a permanent surface winding after full collection.
 
-**[Follow the eight readings](https://universes.floatingpragma.ai/?level=3&seed=321&v=4&mode=move).** The match uses a stay or one contact per matched version. Without uniqueness, an apparent path spans 41 readings. Its 21 forks and 19 merges leave several assignments consistent with the observations. A distinguishing test would predict another response carried with that same excitation, controlling for repeated reports.
+**[Follow the eight readings](https://universes.floatingpragma.ai/atlas.html?level=3&seed=321&v=4&mode=move).** The match uses a stay or one contact per matched version. Without uniqueness, an apparent path spans 41 readings. Its 21 forks and 19 merges leave several assignments consistent with the observations. A distinguishing test would predict another response carried with that same excitation, controlling for repeated reports.
 
 ### Curved 3+1D
 
