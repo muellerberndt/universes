@@ -33,7 +33,8 @@ window.OPH_RELATED_LINKS = {
   sandpiles: {
     start: [
       ["Sandpiles", "https://www.youtube.com/watch?v=1MtEUErz7Gg", "Numberphile, 24 min"],
-      ["The Amazing, Autotuning Sandpile", "https://nautil.us/the-amazing-autotuning-sandpile-235361", "Nautilus"]],
+      ["The Amazing, Autotuning Sandpile", "https://nautil.us/the-amazing-autotuning-sandpile-235361", "Nautilus"],
+      ["Wilson’s algorithm: a fair random maze from popped loops", "https://en.wikipedia.org/wiki/Maze_generation_algorithm#Wilson's_algorithm", "Wikipedia"]],
     deeper: [["Bond and Levine, Abelian networks I", "https://arxiv.org/abs/1309.3445", "paper"]]},
   settling: {
     start: [

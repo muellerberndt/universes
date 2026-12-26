@@ -701,7 +701,7 @@
       title: "Sandpiles", tag: "when the order does not matter",
       icon: icon('<path d="M3 22h20"/><circle cx="8" cy="19" r="2"/><circle cx="13" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="10.500" cy="15" r="2"/><circle cx="15.500" cy="15" r="2"/><circle cx="13" cy="11" r="2"/>'),
       what: `Drop sand on a board. A square with four grains topples and hands one to each neighbour, which can set off an avalanche. Per Bak, Chao Tang and Kurt Wiesenfeld studied this in 1987. Deepak Dhar proved in 1990 that the final pile is the same whatever order the topples happen in. Mathematicians call such systems ${tip("abelian", "abelian")} networks.`,
-      meets: "A computer has to work through the homes of a screen in some order, and no observer may ever find out which. Abelian networks say when that is guaranteed and when the work is sure to stop.",
+      meets: "A computer has to work through the homes of a screen in some order, and no observer may ever find out which. Abelian networks say when that is guaranteed and when the work is sure to stop. Our newest detector is a cousin: a ring of arrows that pops its loops until none is left. The order of the pops does not matter either.",
       differs: "Sand keeps no notebook. For a screen the same final pile is too little: every note taken on the way has to come out the same as well."},
     settling: {
       title: "Networks that settle", tag: "Hopfield networks and the free energy principle",
@@ -803,6 +803,7 @@
     const firstDive = $("particles") && $("particles").querySelector(":scope > details.dive");
     if (firstDive) firstDive.insertAdjacentHTML("beforebegin", note("Who else studies this?", "How do you compute a proton from its quarks? On a grid, with a supercomputer.", "lattice", "Lattice QCD"));
     foot("gravity", note("Where could gravity come from?", "In this sketch Einstein’s gravity is handed over. Ted Jacobson showed in 1995 how it could follow from heat and horizons. A horizon is an edge that no signal from beyond can cross to reach you.", "heat-gravity", "Gravity from heat"));
+    place("detector-memory", "afterend", note("Who else studies this?", "Mathematicians draw a perfectly fair random maze the same way: let arrows point at random and pop every loop. David Wilson found the method in 1996.", "sandpiles", "Sandpiles and their cousins"));
     foot("laboratory", note("Who else studies this?", "A computer works through the homes in some order, and no notebook may show which. Sandpiles are the classic case.", "sandpiles", "Try the sandpile"));
   }
 
