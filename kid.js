@@ -65,7 +65,7 @@
 
   const rowNote = {
     small: n => trianglesShort(n) + " triangles",
-    big: () => 'the screen OPH picks for our universe · <a class="kid-what" href="#level-202">why 202?</a>',
+    big: () => 'the sphere of triangles OPH picks for our universe · <a class="kid-what" href="#level-202">why 202?</a>',
     earth: () => "what humans measure and infer"
   };
 
@@ -86,6 +86,7 @@
 
   // spec.columns: [{label, hint, cell(n)}], n runs over 4..8, 202, "earth".
   // spec.gap: text between the baby universes and the two highlighted rows.
+  // spec.who: [typed in by us, done by the sharing rule, worked out by the astronomer], three lines under the board.
   function board(host, spec) {
     if (!host) return;
     const picked = Number(window.ophTestedLevel) || 7;
@@ -104,12 +105,14 @@
         : ` class="kb-${k}"`;
       return `<tr${attrs}><th scope="row">${name(n)}<small>${rowNote[k](n)}</small></th>${cells}</tr>`;
     };
+    const who = spec.who ? '<dl class="kb-who">' + ["Typed in by us", "Done by the sharing rule", "Worked out by the astronomer"]
+      .map((t, i) => `<div><dt>${t}</dt><dd>${spec.who[i]}</dd></div>`).join("") + "</dl>" : "";
     host.innerHTML = tabs + `<div class="kid-board-wrap"><table class="kid-board" data-show="${show}">
       <thead><tr><th scope="col">Universe</th>${head}</tr></thead>
-      <tbody class="kb-small"><tr class="kb-group"><th colspan="${span}" scope="colgroup">Baby universes · every triangle runs on our computers</th></tr>
+      <tbody class="kb-small"><tr class="kb-group"><th colspan="${span}" scope="colgroup">Baby universes · the sharing rule runs on every triangle</th></tr>
         ${SMALL.map(row).join("")}</tbody>
       <tbody><tr class="kb-gap"><td colspan="${span}">${spec.gap || "194 doublings separate Level 8 from Level 202"}</td></tr></tbody>
-      <tbody class="kb-stars">${row(202)}${row("earth")}</tbody></table></div>` +
+      <tbody class="kb-stars">${row(202)}${row("earth")}</tbody></table></div>` + who +
       (spec.note ? `<p class="kid-note">${spec.note}</p>` : "");
   }
 

@@ -90,7 +90,7 @@
     const measure = selected.coincidentWith ? row.bench[selected.coincidentWith] : selected;
     const endpointNote = selected.coincidentWith ? "The two radius prescriptions coincide at Level 202, so this is the single frozen endpoint run. " : "";
     const unit = " m³ kg⁻¹ s⁻²";
-    const cosmic = "The frozen fixed-area homogeneous reduction gives " + num(homogeneous.value,7) + unit + ", with interval " + bounds(homogeneous.interval,7) + unit + ". The vacuum-density and time calibration already involve G. Reading G back from this relation is conditional on those inputs.";
+    const cosmic = "A second route, at the level chosen above: the growth of space, timed on a clock, gives " + num(homogeneous.value,7) + unit + ", with interval " + bounds(homogeneous.interval,7) + unit + ". This route is circular. The density of empty space and the clock’s conversion to seconds already contain G, so it returns the value that was put in. The board at the top of the page shows the other route, the lab bench of the Level 202 OPH Universe.";
     if(original || !measure.measured) {
       answer("g", original ? "The cosmological book fixes a product." : "No metre-scale G measurement here.",
         original ? "The expansion clock and density comparisons constrain gravitational coupling times a source. An SI source mass realized without gravitational assumptions is needed to identify G itself." : "The 0.20 m source-distance test exceeds this assigned horizon, and the named late interval ends within one caesium period. The frozen homogeneous reference returns its assumed SI gravitational scale.",

@@ -327,3 +327,14 @@
 .kid-workshop{margin-top:2.4rem;padding-top:.4rem;border-top:2px dashed #c9d6dc}
 .kid-workshop>.kid-h{margin-top:1.3rem}
 .kid-workshop>.kid-note{margin-bottom:1rem}
+/* ---------- Who did what: three lines under a board ---------- */
+.kb-who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 24px;margin:6px 0 12px;padding:11px 16px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfd;max-width:98ch}
+.kb-who div{min-width:0;font:.86rem/1.45 var(--sans);color:#3e586a}
+.kb-who dt{margin:0 0 2px;font:700 .68rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.kb-who dd{margin:0}
+@media(max-width:900px){.kb-who{grid-template-columns:1fr;gap:9px 0}}
+/* Two cards side by side where a row of three lost one. */
+.kf-cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.kf-cards.two{grid-template-columns:1fr}}
+/* A short answer inside one of the three narrow cards of the Constants page. */
+#constant-primer .dive-body .kid-box{margin:.2rem 0 .5rem;padding:9px 12px;font-size:.84rem;line-height:1.46}

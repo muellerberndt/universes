@@ -236,12 +236,13 @@ function rangeView(container){
   const rate=home().gravity.h,half=(p.receive-p.send-(p.reply-p.arrive))/2;
   const details=node("details","more");
   details.append(node("summary","","More about this echo"));
-  details.append(line("Wait at the far home before the reply",f6(p.turnaround)),line("Distance if the wait is ignored",f6(p.naive)),line("Size of the difference",err===0?"0":digits+" × 10"+raised(Number(power))),line("Name of this echo",p.id),line("Notebook pages of the four readings",[p.sendPage,p.arrivePage,p.replyPage,p.receivePage].join(", ")),line("This home holds the whole echo by","page "+(p.source===state.home?p.receivePage:p.mirrorCopyPage)),line("This home has placed itself by","page "+home().range.readyPage));
+  details.append(node("p","note","Fine print for this echo: how long the far home waited before it replied, and on which pages of the notebooks the four readings were written."),line("Wait at the far home before the reply",f6(p.turnaround)),line("Distance if the wait is ignored",f6(p.naive)),line("Name of this echo",p.id),line("Notebook pages of the four readings",[p.sendPage,p.arrivePage,p.replyPage,p.receivePage].join(", ")));
   container.append(form,metric(f6(distanceFromClocks(p,rate)),"length units","Distance between the two homes when the pulse left, worked out from the four clock readings below"),
-    line(held?"Predicted without this echo":"Distance in the placement",f6(p.predicted)),line("Difference",err===0?"exactly 0":"0 to "+(-Number(power)-1)+" decimal places"),
+    line(held?"Predicted without this echo":"Distance in the placement",f6(p.predicted)),line("Difference",err===0?"exactly 0":digits+" × 10"+raised(Number(power))+", zero for the first "+(-Number(power)-1)+" decimal places"),
     node("p","note",held?"Prediction and echo agree. The match is this exact because the clocks, the mirrors and the growth of space are ideal ones from the kit. What the test shows is that four echoes are enough to place a home.":"This echo was used for the placement, so the agreement is expected. Choose the test echo to see the check."),
     header,
-    timeline([["Pulse leaves",p.source,p.sendPage,p.send,false],["Pulse arrives",p.mirror,p.arrivePage,p.arrive,true],["Reply leaves",p.mirror,p.replyPage,p.reply,true],["Echo is back",p.source,p.receivePage,p.receive,false]],p.clockText));
+    timeline([["Pulse leaves",p.source,p.sendPage,p.send,false],["Pulse arrives",p.mirror,p.arrivePage,p.arrive,true],["Reply leaves",p.mirror,p.replyPage,p.reply,true],["Echo is back",p.source,p.receivePage,p.receive,false]],p.clockText),
+    node("p","note","Two of these four readings were taken at the other home. The sharing rule carried them here, one home per page. This home holds the whole echo by page "+(p.source===state.home?p.receivePage:p.mirrorCopyPage)+" and has placed itself in space by page "+home().range.readyPage+"."));
   if(rate)container.append(line("Half the round trip, wait removed",f6(half)),node("p","note","Light covers one length unit per clock unit. In a space that stood still, half the round trip would be the distance. This space grows while the pulse travels, so the distance at the start was shorter."));
   container.append(details);
 }

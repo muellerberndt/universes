@@ -37,7 +37,7 @@
       line("M242 37L47 96M66 101L47 96L58 81","#7157bf")+
       dot(42,91,7)+dot(243,32,6,"#7157bf")+dot(246,95)+dot(158,103)+label(45,119,"You")+label(230,17,"Beacon")+label(98,47,"Out")+label(170,78,"Back")),
     `<p>A light echo gives a distance. Flash a light at a beacon and time its return on your clock. Half the trip time, multiplied by the speed of light, is the distance. Six distances between four beacons fix one pyramid, and a pyramid has a volume.</p>
-    <p>At each of the three surveys the pyramid is bigger. That is growth: the same four beacons have moved apart. Seeing farther would not count. Light from more distant places keeps arriving in a universe that stands still, too. We typed in how light travels and how echo times turn into distances. The <a href="data/match_history.js">recorded distances</a> are the astronomer’s own. <a href="#gravity-origin">How echoes turn a flat screen into a room →</a></p>`);
+    <p>At each of the three surveys the pyramid is bigger. That is growth: the same four beacons have moved apart. Seeing farther would not count. Light from more distant places keeps arriving in a universe that stands still, too. We typed in how light travels and how echo times turn into distances. The <a href="data/match_history.js">recorded distances</a> come from the beacons’ own echo timings. <a href="#gravity-origin">How echoes turn a flat screen into a room →</a></p>`);
   lesson("history","Whose clock reaches the Big Bang?",
     svg("A rotating hand with 12 sectors. A separate counter tells full turns apart.",
       '<circle cx="88" cy="64" r="51" fill="white" stroke="#c7d6de" stroke-width="2"/>'+
@@ -45,8 +45,8 @@
       '<g id="lesson-hand">'+line("M88 64V26","#7157bf",4)+'</g>'+dot(88,64,4,"#7157bf")+
       label(210,49,"One home’s clock")+'<text id="lesson-turns" x="210" y="73"></text><text id="lesson-ticks" x="210" y="97"></text>')+
       '<div class="anim-controls"><label for="clock-demo">Tick</label><input type="range" id="clock-demo" value="14" min="0" max="24"><output for="clock-demo" id="clock-demo-value"></output></div>',
-    `<p>Nobody’s. Every clock on this page starts late. The two waits in the curve were timed by a companion at home 1, who sent the readings to the astronomer at home 0. The echo in the board was timed by the astronomer on its own clock. Everything before the first reading is worked out from Einstein’s growth curve.</p>
-    <p>A clock here is a hand that turns in steps. One step is one tick, and twelve ticks make a lap. A counter keeps the number of laps, so the same position of the hand is never mistaken for an earlier one. Move the slider to try it. In OPH the turning of the hand has a name, <b>modular flow</b>. In this sketch the clock and its conversion to seconds are part of the kit.</p>
+    `<p>Nobody’s. Every clock on this page starts late. The two waits in the curve were timed by a companion at home 1, who sent the readings to Ada, the astronomer at home 0. The echo in the board was timed by Ada on her own clock. Everything before the first reading is worked out from Einstein’s growth curve.</p>
+    <p>A clock here is a hand that turns in steps. One step is one tick, and twelve ticks make a lap. A counter keeps the number of laps, so the same position of the hand is never mistaken for an earlier one. Move the slider to try it. The clock also reads fractions of a tick, in two ways. Its plain display shows sixty-fourths of a tick. Its two fine hands, which this picture leaves out, read a tick to better than a ten-millionth, the way a stopwatch splits a second. In OPH the turning of the hand has a name, <b>modular flow</b>. In this study the clock and its conversion to seconds are part of the kit.</p>
     <p><a href="#modular-clock">See how two readings find the hand between ticks</a></p>`);
   const clock=id("clock-demo");
   clock.oninput=()=>{
@@ -64,7 +64,7 @@
     svg("A signal with shorter waves at the source and longer waves on arrival",
       label(150,17,"At the source")+wave(40,9,"#7157bf")+wave(87,3,"#b15722")+label(150,123,"On arrival · illustrative")),
     `<p>The source writes down how fast its light wiggles when it sets out. That is the light’s frequency. The astronomer measures the frequency on arrival. Divide the first number by the second. The answer says how many times longer the waves became. Subtract one to get the <b>redshift</b>.</p>
-    <p>In the sketch we chose when the light set out and let it fly through growing space. The stretch lowers the temperature of the glow by the same factor. The astronomer forecasts a detector reading before the note with the answer arrives, and the reading matches. On tiny screens the source is far too hot for atoms, so this is a simplified light experiment.</p>`);
+    <p>In our simulation we chose when the light set out and let it fly through growing space. The stretch lowers the temperature of the glow by the same factor. The astronomer forecasts a detector reading before the note with the answer arrives, and the reading matches. On tiny screens the source is far too hot for atoms, so this is a simplified light experiment.</p>`);
   lesson("bulk","One event, two routes, one fact",
     svg("One note reaches a reader along two paths and is counted just once",
       line("M43 67L142 25L256 67L142 106Z")+
@@ -78,7 +78,9 @@
     if (!body || d.dataset.current !== undefined || d.querySelector("#consensus-observatory")) return;
     const note=document.createElement("p");
     note.className="branch-note";
-    note.textContent="An earlier run · Made with a slightly larger triangle: 1.631 Planck areas, where the rest of the site uses 1.604. The ages and distances in this box come out about 0.9% above the numbers on the boards.";
-    body.prepend(note);
+    note.textContent="An earlier run · Made with a slightly larger triangle: 1.631 Planck areas, where the rest of the site uses 1.604. Its ages and distances come out about 0.9% above the numbers on the boards. Where a baby clock is read in whole ticks the gap is a little larger, about 1.4% at Level 7.";
+    // A short answer stays the first line of its box.
+    const first=body.firstElementChild;
+    if (first && first.matches("p.kid-box")) first.after(note); else body.prepend(note);
   });
 })();
