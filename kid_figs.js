@@ -616,6 +616,59 @@
       <p class="kid-note">The swaps are alternatives for one instrument at a time, so they do not add up to a kit with eight pieces missing. Every one of them leans on pieces that remain: flat expanding space, light that travels in straight lines, calibrated meters and clocks. The redshift at which the old light set out is computed from a recipe for how atoms form, and that recipe is in the kit too.</p>`;
   }
 
-  const start = () => { for (const f of [ageHow, weigh, brake, thermometer, skyTests, slitRule, alpha, swaps]) { try { f(); } catch (error) { console.error(error); } } };
+  // ---- 9 · Start: Level 202 against our universe ------------------------------
+  function scoreCard() {
+    const host = $("kid-score");
+    if (!host) return;
+    const P = window.OPH_PARALLAX_HISTORY, S = window.OPH_ACOUSTIC_SOURCE, Q = window.OPH_POLARIMETER, G = window.OPH_LENS_SURVEY,
+      A = window.OPH_ALPHA_CALIBRATION, B = window.OPH_BORN_SLITS, R = window.OPH_SI_RULER, N = window.OPH_SI_GRAVITY, U = window.OPH_ACOUSTIC_RULER;
+    const big = M.byLevel[202], GLY = 3.2615638;
+    // A dot on a track of error bars. The shaded band is one error bar each way.
+    const gauge = pull => {
+      const x = 66 + 22 * Math.max(-2.9, Math.min(2.9, pull));
+      return `<svg class="kf-gauge" viewBox="0 0 132 22" width="132" height="22" role="img" aria-label="${Math.abs(pull).toFixed(2)} error bars ${pull < 0 ? "below" : "above"} the human value">
+        <rect x="44" y="4" width="44" height="14" rx="3" fill="#fbead6"/><line x1="2" y1="11" x2="130" y2="11" stroke="#c9d5dd"/>
+        <line x1="66" y1="2" x2="66" y2="20" stroke="${TONE.earth}" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="11" r="5" fill="${TONE.big}" stroke="#fff" stroke-width="1.5"/></svg>
+        <small>${Math.abs(pull) < .005 ? "the same" : Math.abs(pull).toFixed(2) + " error bars apart"}</small>`;
+    };
+    const chip = (text, ok) => `<span class="kb-chip${ok ? "" : " no"}">${text}</span>`;
+    const rows = {typed: [], kit: [], check: []};
+    const add = (group, q, sub, mine, ours, how, link) => rows[group].push({q, sub, mine, ours, how, link});
+    add("typed", "Sky temperature today", "", fix(big.temperatureK, 5) + " K", fix(E.temperatureK, 5) + " ± " + E.temperatureErrorK + " K", gauge((big.temperatureK - E.temperatureK) / E.temperatureErrorK), "#sky");
+    if (P) add("typed", "Matter’s share of everything", "the astronomers read it back from four flashes", fix(50 * (P.byLevel[202].cosmologyFromFourSources[0] + P.byLevel[202].cosmologyFromFourSources[1]), 2) + "%",
+      fix(100 * P.earth.matterFraction, 1) + " ± " + fix(100 * P.earth.matterSigma, 1) + "%", gauge(((P.byLevel[202].cosmologyFromFourSources[0] + P.byLevel[202].cosmologyFromFourSources[1]) / 2 - P.earth.matterFraction) / P.earth.matterSigma), "#kid-weigh");
+    if (P) add("typed", "How fast space grows today", "we chose the size of a triangle to hit this", C.h0KmPerSecondPerMpc + " km/s per megaparsec", P.earth.h0KmSecMpc + " ± " + P.earth.h0SigmaKmSecMpc + " km/s per megaparsec", gauge((C.h0KmPerSecondPerMpc - P.earth.h0KmSecMpc) / P.earth.h0SigmaKmSecMpc), "#level-202");
+    if (A) add("typed", "1/α, the strength of electric forces", "read back on a 24-digit dial", fix(A.byLevel[202].inverseAlphaBounds[0], 4) + " to " + fix(A.byLevel[202].inverseAlphaBounds[1], 4), String(A.earth.inverseAlpha), chip("human value inside the range", true), "#kid-alpha");
+    if (R) add("typed", "Speed of light", "read back with a ruler and a timer", K.num(R.byLevel[202].fixedCell.fittedCInterval[0] / 1e3, 6) + " to " + K.num(R.byLevel[202].fixedCell.fittedCInterval[1] / 1e3, 6) + " km/s", K.num(R.cSI / 1e3, 9) + " km/s", chip("human value inside the range", true), "#constants");
+    if (N) add("typed", "Strength of gravity, G", "read back on a laboratory bench", K.sci(N.byLevel[202].bench.fixedCell.interval[0], 4) + " to " + K.sci(N.byLevel[202].bench.fixedCell.interval[1], 4), K.sci(N.earth.value, 5), chip("human value inside the range", true), "#constants");
+    if (B) add("typed", "The rule for quantum clicks", "hits in the brightest strip, out of 384", B.byLevel[202].policies.equal.tests.quartic.observed + " hits, where the square rule expects 128 ± 9", "the square rule holds to 1 part in 100", chip("square rule in both", true), "#kid-slit-rule");
+    if (S) {
+      const f = S.massiveFollowup202, e = S.earth;
+      add("kit", "Age", "", fix(f.ageGyr, 4) + " billion years", fix(e.ageGyr[0], 3) + " ± " + e.ageGyr[1] + " billion years", gauge(f.residualSigma.ageGyr), "#history");
+      add("kit", "Stretch of the old light", "the redshift at which the sky turned clear", fix(f.redshift, 2), e.redshift[0] + " ± " + e.redshift[1], gauge(f.residualSigma.redshift), "#kid-sky-thermo");
+      add("kit", "Distance to where the old light set out", "", fix(f.distanceGpc * GLY, 2) + " billion light-years", fix(e.distanceGpc[0] * GLY, 2) + " ± " + fix(e.distanceGpc[1] * GLY, 2) + " billion light-years", gauge(f.residualSigma.distanceGpc), "#history");
+      add("kit", "Size of the sound ripples on the sky", "the angle astronomers call θ", fix(f.theta100 / 100 * 180 / Math.PI, 4) + "°", fix(e.theta100[0] / 100 * 180 / Math.PI, 4) + " ± " + fix(e.theta100[1] / 100 * 180 / Math.PI, 4) + "°", gauge(f.residualSigma.theta100), "#kid-sky-tests");
+    }
+    if (U) add("kit", "Length of the sound ruler", "the favourite spacing between galaxies", fix(U.earlyDragMpc * GLY, 1) + " million light-years", fix(U.earth.dragMpc * GLY, 1) + " ± " + fix(U.earth.dragSigmaMpc * GLY, 1) + " million light-years", gauge((U.earlyDragMpc - U.earth.dragMpc) / U.earth.dragSigmaMpc), "#kid-weigh");
+    add("kit", "Dark share of all matter", "from the light meter and the clock", fix(big.ordinaryComparison.darkOfMatterPercent, 1) + "%", "84.4% in the Planck fit", chip("the same", true), "#gravity");
+    if (Q) { const worst = Math.max(...Q.windows.map(r => Math.abs(r.measured - r.earth) / r.earthSigma));
+      add("kit", "Which way the old light wiggles", "six readings of the sky’s polarization", "largest gap " + fix(worst, 1) + " error bars", "Planck satellite", chip("pass", true), "#kid-sky-tests"); }
+    if (G) add("kit", "How gravity bent the old light", "nine readings of the lens", "score " + fix(G.jointLensChi2, 1) + ", where " + G.lensBands.length + " is typical", "Planck satellite", chip("pass", true), "#kid-sky-tests");
+    if (P) {
+      add("check", "Shape of the galaxy pattern", "six ratios that need no ruler", "score " + fix(P.desi202.shapeChiSquare, 1) + ", where " + P.desi202.shapeDof + " is typical", "DESI galaxy maps", chip("pass", true), "#kid-weigh");
+      add("check", "Galaxy distances measured with the sound ruler", "thirteen distances", "score " + fix(P.desi202.absoluteRuler.fixedRulerChiSquare, 1) + ", where " + P.desi202.absoluteRuler.fixedRulerDof + " is typical", "DESI galaxy maps", chip("differs by 1 to 4%", false), "#kid-weigh");
+    }
+    const group = (key, title, text) => rows[key].length ? `<section class="kf-score-group ${key}"><header><h4>${title}</h4><p>${text}</p></header>
+      <div class="kf-score-head" aria-hidden="true"><span>Measurement</span><span>Level 202 OPH Universe</span><span>Our universe</span><span>How far apart</span></div>
+      ${rows[key].map(r => `<a class="kf-score-row" href="${r.link}"><span class="q"><b>${r.q}</b>${r.sub ? `<small>${r.sub}</small>` : ""}</span><span class="v big"><i>Level 202</i>${r.mine}</span><span class="v earth"><i>Ours</i>${r.ours}</span><span class="g">${r.how}</span></a>`).join("")}</section>` : "";
+    host.innerHTML = `<h2 class="kid-h">Level 202 against our universe: the score card</h2>
+      <p class="kid-lead">If our universe runs on a Level 202 screen, an astronomer there should measure what we measure. Here is the list so far. It is sorted by where the Level 202 number comes from, because a match that we typed in proves little.</p>
+      ${group("typed", "We typed these in", "These numbers are in the kit. A match shows only that the astronomers can read them back with their own instruments.")}
+      ${group("kit", "These follow from the kit", "Nobody typed these in. They come out when the astronomers measure and calculate with the kit. The kit copies the Planck satellite’s best fit, so a match with Planck shows that the pieces fit together.")}
+      ${group("check", "Checked against data the kit never saw", "The DESI galaxy maps came out years after the Planck fit that the kit copies. These are the fair tests.")}
+      <p class="kid-note">The shaded band of a gauge is one error bar of the human measurement on each side. A purple dot inside the band is closer than humans can measure. Each time a kit piece is replaced by a measurement, a row moves towards the last group. <a href="#kit-swaps">See what has come out of the kit.</a></p>`;
+  }
+
+  const start = () => { for (const f of [ageHow, weigh, brake, thermometer, skyTests, slitRule, alpha, scoreCard, swaps]) { try { f(); } catch (error) { console.error(error); } } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
