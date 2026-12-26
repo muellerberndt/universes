@@ -1,0 +1,10 @@
+#first-bell .bell-clock { display:flex; align-items:center; gap:1rem; margin:1rem 0; }
+#first-bell .bell-clock p { margin:0 0 .45rem; font-weight:650; }
+#bell-dial { width:5rem; height:5rem; border-radius:50%; flex:none; position:relative; box-shadow:inset 0 0 0 1px #38525d; }
+#bell-hand { position:absolute; left:calc(50% - 2px); top:9%; width:4px; height:41%; background:white; border:1px solid #263744; box-sizing:border-box; border-radius:2px; transform-origin:50% 100%; }
+#bell-dial::after { content:""; position:absolute; inset:calc(50% - 4px); border-radius:50%; background:#263744; }
+#first-bell .bell-comparison p { margin:.2rem 0 .65rem; font-size:.88em; }
+#first-bell .bell-row { display:grid; grid-template-columns:1em minmax(1rem,1fr) 4.8em; gap:.35em; align-items:center; margin:.35em 0; font-variant-numeric:tabular-nums; }
+#first-bell .bell-track { height:.55rem; border-radius:1rem; overflow:hidden; background:#dae2e3; }
+#first-bell .bell-track i { display:block; height:100%; }
+#first-bell .bell-row>span:last-child { text-align:right; white-space:nowrap; }

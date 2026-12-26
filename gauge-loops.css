@@ -1,0 +1,17 @@
+.gauge-lab{--g-blue:#235a88;--g-orange:#a84a17;--g-paper:#f3f7f6}
+.gauge-work{display:grid;grid-template-columns:minmax(11rem,16rem) 1fr;gap:1.35rem;align-items:center;margin:1rem 0}
+.gauge-work figure{margin:0}.gauge-work svg{width:100%;max-height:12rem;display:block}
+.gauge-work figcaption,.gauge-worlds h4+p{font-size:.85rem;color:#43596b}
+.gauge-controls{display:grid;gap:.65rem;justify-items:start}.gauge-controls label{font-weight:650;display:grid;gap:.15rem}
+.gauge-controls select,.gauge-controls button{font:inherit;color:inherit;background:white;border:1px solid #97aab3;border-radius:.45rem;padding:.42rem .62rem;max-width:100%}
+.gauge-controls button{cursor:pointer}.gauge-controls output{font-variant-numeric:tabular-nums;font-size:.85rem}
+.gauge-worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.gauge-worlds>section{padding:.8rem;background:var(--g-paper);border-top:3px solid #087a70;min-width:0}
+.gauge-worlds>section:nth-child(2){border-color:#7358af}.gauge-worlds>section.gauge-earth{background:#fcf7ef;border-color:#a66323}
+.gauge-worlds h4,.gauge-worlds h4+p{margin:0}.gauge-worlds h5{font-size:.9rem;margin:.6rem 0 .25rem}
+.gauge-meters{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.gauge-meters li{display:grid;grid-template-columns:2rem 1fr 1.4rem;gap:.35rem;align-items:center;font-size:.85rem}
+.gauge-meters meter{width:100%;accent-color:#235a88}
+.gauge-meters meter::-webkit-meter-optimum-value{background:#235a88}.gauge-meters b{text-align:right}
+@media(max-width:760px){.gauge-worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.gauge-earth{grid-column:1/-1}}
+@media(max-width:480px){.gauge-work{grid-template-columns:1fr}.gauge-work svg{max-height:9rem}.gauge-worlds{gap:.35rem}.gauge-worlds>section{padding:.45rem}.gauge-meters li{grid-template-columns:1.8rem 1fr 1rem;gap:.1rem}}
