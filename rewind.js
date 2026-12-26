@@ -31,8 +31,15 @@
       ctx.fillText("End of this fit", 0, 4);
       return;
     }
-    const span = Math.min(w * .4, h * .46) * scale;
-    const points = [[-.91,.53],[.88,.48],[-.12,-.9],[.26,-.12]].map(([x,y]) => [x*span,y*span]);
+    const span = Math.min(w * .34, h * .40) * scale;
+    const [originX, originY] = get("chair").value === "bea" ? [.39, .19] : [-.21, -.14];
+    const points = [[-.91,.53],[.88,.48],[-.12,-.9],[.26,-.12]].map(([x,y]) => [(x-originX)*span,(y-originY)*span]);
+    ctx.strokeStyle = "#6b7679";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-4, 0); ctx.lineTo(4, 0);
+    ctx.moveTo(0, -4); ctx.lineTo(0, 4);
+    ctx.stroke();
     ctx.strokeStyle = colour;
     ctx.lineWidth = 1.4;
     for (let i = 0; i < points.length; i++) {
@@ -55,7 +62,8 @@
     get("hot-size").textContent = f.hot === null ? "No earlier frame" : (100*f.hot).toFixed(1) + "% of today’s width";
     get("long-size").textContent = (100*f.extended).toFixed(1) + "% of today’s width";
     const age = Math.round(100*f.lookback) + "% of the hot fit’s inferred age";
-    get("position").textContent = age + (f.lookback <= data.movie.joinAtLookback ? " ago. Both films agree here." : " ago. The earlier histories diverge here.");
+    const mapmaker = get("chair").value === "bea" ? "Bea" : "Ada";
+    get("position").textContent = age + (f.lookback <= data.movie.joinAtLookback ? " ago. Both films agree here." : " ago. The earlier histories diverge here.") + " From " + mapmaker + "’s chair, all six separations are the same as from the other chair.";
     slider.setAttribute("aria-valuetext",get("position").textContent);
   }
   function advance(now) {
@@ -74,6 +82,7 @@
     animation=requestAnimationFrame(advance);
   };
   slider.oninput = () => { stop(); render(); };
+  get("chair").onchange = render;
   function changeLevel() {
     const n = get("level").value;
     const row=data.byLevel[n];

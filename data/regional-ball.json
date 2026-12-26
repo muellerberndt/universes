@@ -1,0 +1,227 @@
+{
+  "sectors": [
+    "closed/closed",
+    "closed/open",
+    "open/closed",
+    "open/open"
+  ],
+  "completionCounts": [
+    1,
+    2,
+    2,
+    4
+  ],
+  "area": [
+    "1",
+    "161/160",
+    "161/160",
+    "81/80"
+  ],
+  "volumes": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "oneOpenAreaChangePercent": 0.625,
+  "levels": {
+    "4": {
+      "outer": {
+        "whole": {
+          "gate": "26",
+          "northAreaChange": [
+            -0.08727680052530942,
+            0.13002400847368134
+          ],
+          "northVolume": [
+            0.9153830423423569,
+            1.0769953733465356
+          ]
+        },
+        "fine": {
+          "gate": "1664",
+          "northAreaChange": [
+            0.004737227158060363,
+            0.008117225959811986
+          ],
+          "northVolume": [
+            0.9987017932169346,
+            1.0012307071815916
+          ]
+        }
+      },
+      "centerAllowsFlat": true,
+      "centerAllowsDouble": true,
+      "firstJointEdition": 7
+    },
+    "5": {
+      "outer": {
+        "whole": {
+          "gate": "52",
+          "northAreaChange": [
+            -0.05431981271569433,
+            0.05431981271569433
+          ],
+          "northVolume": [
+            0.9610228288576219,
+            1.0418954922317882
+          ]
+        },
+        "fine": {
+          "gate": "3328",
+          "northAreaChange": [
+            0.005353659395669626,
+            0.00704398396906003
+          ],
+          "northVolume": [
+            0.9994417316834393,
+            1.0007065465456415
+          ]
+        }
+      },
+      "centerAllowsFlat": true,
+      "centerAllowsDouble": true,
+      "firstJointEdition": 7
+    },
+    "6": {
+      "outer": {
+        "whole": {
+          "gate": "103",
+          "northAreaChange": [
+            -0.021909162146431124,
+            0.03268605479357669
+          ],
+          "northVolume": [
+            0.9798479284770749,
+            1.020654624279149
+          ]
+        },
+        "fine": {
+          "gate": "6592",
+          "northAreaChange": [
+            0.00587310721594442,
+            0.006726409260691355
+          ],
+          "northVolume": [
+            0.9996701265502853,
+            1.0003085708761017
+          ]
+        }
+      },
+      "centerAllowsFlat": true,
+      "centerAllowsDouble": true,
+      "firstJointEdition": 7
+    },
+    "7": {
+      "outer": {
+        "whole": {
+          "gate": "206",
+          "northAreaChange": [
+            -0.005726960590824032,
+            0.02160129935239006
+          ],
+          "northVolume": [
+            0.9884749635379347,
+            1.0088510087396263
+          ]
+        },
+        "fine": {
+          "gate": "13184",
+          "northAreaChange": [
+            0.006004824300817307,
+            0.006431488488372399
+          ],
+          "northVolume": [
+            0.9998317522527568,
+            1.0001509791650698
+          ]
+        }
+      },
+      "centerAllowsFlat": true,
+      "centerAllowsDouble": true,
+      "firstJointEdition": 7
+    },
+    "8": {
+      "outer": {
+        "whole": {
+          "gate": "412",
+          "northAreaChange": [
+            -0.0022081398672995564,
+            0.011451822631378622
+          ],
+          "northVolume": [
+            0.9948212891000231,
+            1.005040498121795
+          ]
+        },
+        "fine": {
+          "gate": "26368",
+          "northAreaChange": [
+            0.006142159334124394,
+            0.006355491305366555
+          ],
+          "northVolume": [
+            0.999922297958646,
+            1.0000819121847315
+          ]
+        }
+      },
+      "centerAllowsFlat": true,
+      "centerAllowsDouble": true,
+      "firstJointEdition": 7
+    },
+    "202": {
+      "outer": {
+        "whole": {
+          "gate": "10355996408785516000000000000000000000000000000000000000000000",
+          "northAreaChange": [
+            0.0062499999999999995,
+            0.006250000000000001
+          ],
+          "northVolume": [
+            1.0,
+            1.0
+          ]
+        },
+        "fine": {
+          "gate": "662783770162273024000000000000000000000000000000000000000000000",
+          "northAreaChange": [
+            0.0062499999999999995,
+            0.006250000000000001
+          ],
+          "northVolume": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "centerAllowsFlat": false,
+      "centerAllowsDouble": false,
+      "firstJointEdition": 7
+    }
+  },
+  "curvatureUnderOneOpening": {
+    "quiet": {
+      "centralEinstein00": "0",
+      "rimAreaPredicted": "0",
+      "rimAreaSurveyed": "1/160"
+    },
+    "matched": {
+      "centralEinstein00": "-3/32",
+      "rimAreaPredicted": "1/160",
+      "rimAreaSurveyed": "1/160"
+    },
+    "double": {
+      "centralEinstein00": "-3/16",
+      "rimAreaPredicted": "1/80",
+      "rimAreaSurveyed": "1/160"
+    }
+  },
+  "biasControl": [
+    "2/9",
+    "1/9",
+    "1/9",
+    "5/9"
+  ],
+  "controlSlope": -2.3025850929940455
+}
