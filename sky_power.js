@@ -167,7 +167,7 @@
     controls.setAttribute("role","group");
     controls.setAttribute("aria-label","Choose the sky calibration");
     const supply = node("button","","Supply all 11 bands");
-    const predict = node("button","","Predict 3 bands");
+    const predict = node("button","","Leave out 3 bands");
     supply.type = predict.type = "button";
     controls.append(supply,predict);section.append(controls);
     const graph = node("figure","sp-chart");
@@ -176,7 +176,7 @@
     const modelKey = node("span"), realKey = node("span"), predictKey = node("span");
     modelKey.append(node("i"),"All six simulated skies");
     realKey.append(node("b"),"Planck");
-    predictKey.append(node("em"),"Predicted bands");
+    predictKey.append(node("em"),"Filled in from the neighbours");
     keys.append(modelKey,realKey,predictKey);graph.append(keys,svg);
     const outcome = node("p","sp-outcome");outcome.setAttribute("aria-live","polite");
     const details = node("details","dive");
@@ -221,7 +221,7 @@
       renderStrip();
       outcome.textContent = full
         ? "All 11 bands match within the measurement errors because their observed strengths were supplied."
-        : "With eight bands supplied, the predicted peak is slightly lower than Planck’s. All three predictions fall within two error bars. One falls within one.";
+        : "Here three bands were left out and a smooth curve through the other eight fills them in. The filled-in peak is slightly lower than Planck’s. All three values fall within two error bars. This tests how smooth the curve is. It involves no physics of the early universe.";
       draw();
     }
     supply.addEventListener("click",()=>version(true));

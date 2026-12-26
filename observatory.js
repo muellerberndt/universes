@@ -183,12 +183,12 @@
       const s=Kid.age(n);
       return {html:star(n)?Kid.time(s):Kid.sci(s)+" s", bar:share(n,s,Kid.age(8)),
         sub:n==="earth"?"Planck satellite fit, ± 0.023":
-          n===202?Kid.sci(s/Kid.TICK,3)+" ticks of its clock":Math.round(s/Kid.TICK)+" ticks of its clock"};
+          n===202?Kid.sci(s/Kid.TICK,3)+" clock ticks":Math.round(s/Kid.TICK)+" clock ticks"};
     };
     const sizeCell=n=>{
       const r=Kid.radius(n);
       return {html:Kid.length(r), bar:share(n,r,Kid.radius(8)),
-        sub:star(n)?(r/Kid.LIGHT_YEAR/1e9).toFixed(1)+" billion light-years":""};
+        sub:star(n)?(r/Kid.LIGHT_YEAR/1e9).toFixed(1)+" billion light-years"+(n==="earth"?", from the Planck fit":""):""};
     };
     const skyCell=n=>{
       const t=Kid.temperature(n);
@@ -200,7 +200,7 @@
         {label:"Age",hint:"what its astronomer infers",cell:ageCell},
         {label:"Size",hint:"how far its astronomer can see",cell:sizeCell},
         {label:"Sky temperature",short:"Sky",hint:"of the glow that fills its sky",cell:skyCell}],
-      gap:"Each level up doubles the age and the size, and cools the sky. Levels 9 to 201 have too many triangles to run in full.",
+      gap:"Each level up doubles the age and the size, and cools the sky. 194 doublings separate Level 8 from Level 202.",
       note:`Select a baby universe to explore it in the exhibits. The Level 202 values match ours because we set the size of a triangle and the early sky from our own measurements. <a href="#kit">See what we handed the observers.</a>`});
     Kid.board(get("age-comparison"),{
       columns:[
@@ -415,7 +415,7 @@
         {label:"1/α, the strength of electric forces",short:"1/α",hint:"compare two electrical resistances",cell:charge},
         {label:"G, the strength of gravity",short:"G",hint:"watch two masses pull on each other",cell:pull}],
       gap:"The light and gravity experiments need a lab about a metre wide. No baby universe has the room.",
-      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the distance the Level 8 astronomer can see. The electric measurement compares two resistances. That needs no ruler, so it runs in every universe. Larger universes get a dial with more digits and a narrower answer. The three values are part of the kit. The astronomers read them back within the precision of their instruments. <a href="${alpha.earth.source}">SI constants</a>`});
+      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the distance the Level 8 astronomer can see. The electric measurement compares two resistances. That needs no ruler, so it runs in every universe. We gave the larger universes a dial with more digits, so their answer is narrower. The three values are part of the kit. The astronomers read them back within the precision of their instruments. <a href="${alpha.earth.source}">SI constants</a>`});
   }
 
   const delivery=get("delivery-compare");

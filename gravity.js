@@ -47,7 +47,7 @@
       return {prediction:galaxy.human.baryonKmS,actual:experiment.primary.measuredKmS,
         unit:"km/s", resolved:true, note:"Model galaxy"};
     }
-    if (isEarth(n)) return {...ourClock, resolved:true};
+    if (isEarth(n)) return {...ourClock, model:true};
     const row = matched.byLevel[n].ordinaryComparison[test.value];
     const scale = n === 202 ? clocks.secondsPerLocalTick/(1e9*year) : 1;
     return {prediction:row.baryonsOnly.forecastTicks*scale, actual:row.observedGapTicks*scale,
@@ -90,12 +90,13 @@
       const r = reading(n);
       if (!r) return {html:"No galaxy", sub:"A galaxy is larger than everything this astronomer can see."};
       return {pair:[{value:r.prediction,label:fixed(r.prediction)+" "+r.unit},{value:r.actual,label:fixed(r.actual)+" "+r.unit}],
-        sub:r.note||""};
+        sub:r.model ? "Both bars come from the model that fits our sky. Nobody has timed this wait with a clock." : r.note||""};
     };
     const gapCell = n => {
       const r = reading(n);
       if (!r) return null;
       const difference = orbit ? 1-(r.prediction/r.actual)**2 : r.actual/r.prediction-1;
+      if (r.model) return {html:(100*difference).toFixed(1)+"% longer", sub:"in the model. Humans infer dark matter from galaxies, lensing and the microwave sky."};
       return {html:(100*difference).toFixed(1)+"% "+(orbit?"of the pull is missing":"longer"),
         chip:r.resolved ? "Ordinary matter alone ruled out" : "Clock too coarse to tell", ok:r.resolved};
     };
@@ -113,7 +114,8 @@
         {label:"The gap",hint:"how much longer the clock ran than the forecast",cell:gapCell},
         {label:"Share of matter that is dark",short:"Dark share",hint:"what the astronomer concludes",cell:darkCell}
       ],
-      gap:orbit ? "A galaxy needs room. The first level whose astronomer can see a whole one is Level "+galaxy.minimumFixedAreaLevel+"." :
+      gap:orbit ? "A galaxy needs room and time. The ring fits from Level "+galaxy.minimumFixedAreaLevel.ringRadius+" up, and one full orbit fits into the age from Level "+galaxy.minimumFixedAreaLevel.oneOrbitAge+" up." :
+        test.value==="integer" ? "A clock that counts whole ticks blurs the gap in the smallest universes." :
         "Same gap at every size: about a fifth longer than ordinary matter allows."});
     id("gravity-gap-note").innerHTML = orbit ?
       "The bars show speeds. The missing share of the pull uses speed squared. We compare one ring, 5.92 kiloparsecs from the centre of the dwarf galaxy DDO 154. The model galaxy is supplied in a separate experiment."+(test.value==="macro"?" In this version the baby universes get a larger radius than the size rule gives them, so the galaxy fits.":"") :
@@ -127,7 +129,7 @@
         "With a clock this coarse I cannot tell the difference. Somebody lend me a better clock."}”</p>
       <p class="kb-sub">The astronomer of Level ${small}. Select another baby universe in the table to hear from its astronomer.</p>`);
     id("dark-step-meter").textContent = `At Level ${small} the test beam lost ${(100*run.opacityTraining.lost/run.opacityTraining.launched).toFixed(1)} of every 100 photons.`;
-    id("dark-step-clock").textContent = `A forecast with ${(1/run.fixtureBaryonMatterFraction).toFixed(1)} times as much matter fits the clock.`;
+    id("dark-step-clock").textContent = `A forecast with ${(100/(100-run.darkOfMatterPercent)).toFixed(1)} times as much matter fits the clock.`;
     id("budget-title").textContent = budget==="whole" ?
       "Add up everything that shapes the expansion. Dark energy drives the late speed-up." :
       "Set dark energy and radiation aside. How much of the matter is dark?";

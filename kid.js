@@ -66,7 +66,7 @@
   const rowNote = {
     small: n => trianglesShort(n) + " triangles",
     big: () => 'the screen our universe runs on · <a class="kid-what" href="#level-202">why 202?</a>',
-    earth: () => "what humans measure"
+    earth: () => "what humans measure and infer"
   };
 
   function cellHtml(cell) {
@@ -106,9 +106,9 @@
     };
     host.innerHTML = tabs + `<div class="kid-board-wrap"><table class="kid-board" data-show="${show}">
       <thead><tr><th scope="col">Universe</th>${head}</tr></thead>
-      <tbody class="kb-small"><tr class="kb-group"><th colspan="${span}" scope="colgroup">Baby universes · we run every triangle</th></tr>
+      <tbody class="kb-small"><tr class="kb-group"><th colspan="${span}" scope="colgroup">Baby universes · every triangle runs on our computers</th></tr>
         ${SMALL.map(row).join("")}</tbody>
-      <tbody><tr class="kb-gap"><td colspan="${span}">${spec.gap || "Levels 9 to 201 have too many triangles to run in full"}</td></tr></tbody>
+      <tbody><tr class="kb-gap"><td colspan="${span}">${spec.gap || "194 doublings separate Level 8 from Level 202"}</td></tr></tbody>
       <tbody class="kb-stars">${row(202)}${row("earth")}</tbody></table></div>` +
       (spec.note ? `<p class="kid-note">${spec.note}</p>` : "");
   }
