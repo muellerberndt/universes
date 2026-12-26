@@ -1,0 +1,456 @@
+{
+  "redshifts": [
+    0.51,
+    0.706,
+    0.934,
+    1.321,
+    1.484,
+    2.33
+  ],
+  "speedReciprocal": [
+    33.013049758600005,
+    33.190825701079994,
+    34.118650633760005,
+    32.902546017549994,
+    31.83742710576,
+    28.743047097238158
+  ],
+  "marginalSigma": [
+    0.6475911704184979,
+    0.5695822739081053,
+    0.38881764275564556,
+    0.5211836854853356,
+    1.2867412346215568,
+    0.33653796838493577
+  ],
+  "allPairs": [
+    {
+      "redshifts": [
+        0.51,
+        0.706
+      ],
+      "earlyOverLaterSpeed": 0.9946438228418583,
+      "simultaneous95": [
+        0.9209441969449748,
+        1.0734034768325216
+      ],
+      "contrast": -0.17777594247998962,
+      "sigma": 0.8624374126592189,
+      "standardized": -0.20613199273422,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        0.51,
+        0.934
+      ],
+      "earlyOverLaterSpeed": 0.9675954102925155,
+      "simultaneous95": [
+        0.9042031776783915,
+        1.0331553143853276
+      ],
+      "contrast": -1.1056008751600004,
+      "sigma": 0.7553499078718795,
+      "standardized": -1.4636936651980497,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        0.51,
+        1.321
+      ],
+      "earlyOverLaterSpeed": 1.003358516419704,
+      "simultaneous95": [
+        0.9311655155092193,
+        1.079898859540209
+      ],
+      "contrast": 0.11050374105001026,
+      "sigma": 0.831268162520421,
+      "standardized": 0.1329339267787675,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        0.51,
+        1.484
+      ],
+      "earlyOverLaterSpeed": 1.0369258058741597,
+      "simultaneous95": [
+        0.9132283060613193,
+        1.190224865621577
+      ],
+      "contrast": 1.175622652840005,
+      "sigma": 1.4405128700846126,
+      "standardized": 0.8161139530610034,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        0.51,
+        2.33
+      ],
+      "earlyOverLaterSpeed": 1.1485577589222313,
+      "simultaneous95": [
+        1.0728429592131692,
+        1.2269888342667057
+      ],
+      "contrast": 4.270002661361847,
+      "sigma": 0.7298165030805073,
+      "standardized": 5.850789401635134,
+      "familyPBound": 7.338680716240582e-08
+    },
+    {
+      "redshifts": [
+        0.706,
+        0.934
+      ],
+      "earlyOverLaterSpeed": 0.9728059312005165,
+      "simultaneous95": [
+        0.9150314836890879,
+        1.0327597231455077
+      ],
+      "contrast": -0.9278249326800108,
+      "sigma": 0.6896398524363168,
+      "standardized": -1.3453760385253963,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        0.706,
+        1.321
+      ],
+      "earlyOverLaterSpeed": 1.0087616223795033,
+      "simultaneous95": [
+        0.9416885553366307,
+        1.080205442158364
+      ],
+      "contrast": 0.2882796835299999,
+      "sigma": 0.7720468902640597,
+      "standardized": 0.3733965995658643,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        0.706,
+        1.484
+      ],
+      "earlyOverLaterSpeed": 1.0425096723684415,
+      "simultaneous95": [
+        0.9212603847241153,
+        1.1935199249479345
+      ],
+      "contrast": 1.3533985953199945,
+      "sigma": 1.4071698446263463,
+      "standardized": 0.961787662298413,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        0.706,
+        2.33
+      ],
+      "earlyOverLaterSpeed": 1.1547427657476583,
+      "simultaneous95": [
+        1.0856399955792475,
+        1.2265764387508664
+      ],
+      "contrast": 4.4477786038418365,
+      "sigma": 0.6615752193930695,
+      "standardized": 6.7230127028068525,
+      "familyPBound": 2.670075877498012e-10
+    },
+    {
+      "redshifts": [
+        0.934,
+        1.321
+      ],
+      "earlyOverLaterSpeed": 1.036960805876887,
+      "simultaneous95": [
+        0.979707112939491,
+        1.0987074327035686
+      ],
+      "contrast": 1.2161046162100106,
+      "sigma": 0.6502396430041266,
+      "standardized": 1.8702406555705693,
+      "familyPBound": 0.9217560952714258
+    },
+    {
+      "redshifts": [
+        0.934,
+        1.484
+      ],
+      "earlyOverLaterSpeed": 1.0716522575904788,
+      "simultaneous95": [
+        0.9530466275314817,
+        1.2208507983016952
+      ],
+      "contrast": 2.2812235280000053,
+      "sigma": 1.3442031707273514,
+      "standardized": 1.6970823887921869,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        0.934,
+        2.33
+      ],
+      "earlyOverLaterSpeed": 1.1870227439121572,
+      "simultaneous95": [
+        1.131448364266874,
+        1.2454043667569414
+      ],
+      "contrast": 5.375603536521847,
+      "sigma": 0.5142343468524023,
+      "standardized": 10.453606550059511,
+      "familyPBound": 2.1158541294729207e-24
+    },
+    {
+      "redshifts": [
+        1.321,
+        1.484
+      ],
+      "earlyOverLaterSpeed": 1.0334549305209808,
+      "simultaneous95": [
+        0.9147742960858612,
+        1.1816380403426698
+      ],
+      "contrast": 1.0651189117899946,
+      "sigma": 1.3882850711908867,
+      "standardized": 0.7672191640556384,
+      "familyPBound": 1.0
+    },
+    {
+      "redshifts": [
+        1.321,
+        2.33
+      ],
+      "earlyOverLaterSpeed": 1.1447132207744082,
+      "simultaneous95": [
+        1.0798301515808746,
+        1.212303473483067
+      ],
+      "contrast": 4.159498920311837,
+      "sigma": 0.6203952274000318,
+      "standardized": 6.704595291204239,
+      "familyPBound": 3.029479863809067e-10
+    },
+    {
+      "redshifts": [
+        1.484,
+        2.33
+      ],
+      "earlyOverLaterSpeed": 1.1076566446853566,
+      "simultaneous95": [
+        0.972076227380435,
+        1.245856608750543
+      ],
+      "contrast": 3.094380008521842,
+      "sigma": 1.3300228603449145,
+      "standardized": 2.326561520693996,
+      "familyPBound": 0.2998292182160567
+    }
+  ],
+  "strongestSlowing": {
+    "redshifts": [
+      0.934,
+      2.33
+    ],
+    "earlyOverLaterSpeed": 1.1870227439121572,
+    "simultaneous95": [
+      1.131448364266874,
+      1.2454043667569414
+    ],
+    "contrast": 5.375603536521847,
+    "sigma": 0.5142343468524023,
+    "standardized": 10.453606550059511,
+    "familyPBound": 2.1158541294729207e-24
+  },
+  "strongestSpeedup": {
+    "redshifts": [
+      0.51,
+      0.934
+    ],
+    "earlyOverLaterSpeed": 0.9675954102925155,
+    "simultaneous95": [
+      0.9042031776783915,
+      1.0331553143853276
+    ],
+    "contrast": -1.1056008751600004,
+    "sigma": 0.7553499078718795,
+    "standardized": -1.4636936651980497,
+    "familyPBound": 1.0
+  },
+  "flatLCDM": {
+    "omegaMatter": 0.315,
+    "predictedEarlyOverLater": 1.1839819753378062,
+    "rangeForOmegaMatter": [
+      1.1805558509775445,
+      1.1872992108949083
+    ],
+    "observedMinusPrediction": 0.08740095434437478,
+    "sigma": 0.5567274535668217,
+    "standardized": 0.15699055935613995
+  },
+  "relativeRulersIfCoasting": [
+    1.0,
+    0.9946438228418583,
+    0.9675954102925155,
+    1.003358516419704,
+    1.0369258058741597,
+    1.1485577589222313
+  ],
+  "beaconSurvey": {
+    "4": {
+      "lateOverEarlierGrowth": {
+        "whole": [
+          0.7999299076616575,
+          1.77793355551397
+        ],
+        "fractional": [
+          1.0670353624164792,
+          1.0793494249670423
+        ]
+      },
+      "clockTags": [
+        "L4/thermal/epoch/survey-0/pilot/modular-hand",
+        "L4/thermal/epoch/survey-1/pilot/modular-hand",
+        "L4/thermal/epoch/survey-2/companion-pilot/modular-hand"
+      ],
+      "beacons": [
+        1,
+        6,
+        7,
+        12
+      ]
+    },
+    "5": {
+      "lateOverEarlierGrowth": {
+        "whole": [
+          0.866590733872928,
+          1.2501095263869224
+        ],
+        "fractional": [
+          1.0707536413898944,
+          1.0770178271584891
+        ]
+      },
+      "clockTags": [
+        "L5/thermal/epoch/survey-0/pilot/modular-hand",
+        "L5/thermal/epoch/survey-1/pilot/modular-hand",
+        "L5/thermal/epoch/survey-2/companion-pilot/modular-hand"
+      ],
+      "beacons": [
+        1,
+        6,
+        7,
+        12
+      ]
+    },
+    "6": {
+      "lateOverEarlierGrowth": {
+        "whole": [
+          0.9823700627133934,
+          1.176573671001516
+        ],
+        "fractional": [
+          1.0707538351026966,
+          1.0739744507027706
+        ]
+      },
+      "clockTags": [
+        "L6/thermal/epoch/survey-0/pilot/modular-hand",
+        "L6/thermal/epoch/survey-1/pilot/modular-hand",
+        "L6/thermal/epoch/survey-2/companion-pilot/modular-hand"
+      ],
+      "beacons": [
+        1,
+        6,
+        7,
+        12
+      ]
+    },
+    "7": {
+      "lateOverEarlierGrowth": {
+        "whole": [
+          1.0269370441544197,
+          1.1239079921361859
+        ],
+        "fractional": [
+          1.0720918746747325,
+          1.073796748033728
+        ]
+      },
+      "clockTags": [
+        "L7/thermal/epoch/survey-0/pilot/modular-hand",
+        "L7/thermal/epoch/survey-1/pilot/modular-hand",
+        "L7/thermal/epoch/survey-2/companion-pilot/modular-hand"
+      ],
+      "beacons": [
+        1,
+        6,
+        7,
+        12
+      ]
+    },
+    "8": {
+      "lateOverEarlierGrowth": {
+        "whole": [
+          1.0647215209061782,
+          1.1143833482016157
+        ],
+        "fractional": [
+          1.0720919231613575,
+          1.0730379715395766
+        ]
+      },
+      "clockTags": [
+        "L8/thermal/epoch/survey-0/pilot/modular-hand",
+        "L8/thermal/epoch/survey-1/pilot/modular-hand",
+        "L8/thermal/epoch/survey-2/companion-pilot/modular-hand"
+      ],
+      "beacons": [
+        1,
+        6,
+        7,
+        12
+      ]
+    },
+    "202": {
+      "lateOverEarlierGrowth": {
+        "whole": [
+          1.0725742983711302,
+          1.0727622675882411
+        ],
+        "fractional": [
+          1.0725742983711302,
+          1.0727622675882411
+        ]
+      },
+      "clockTags": [
+        "L202/thermal/epoch/survey-0/pilot/modular-hand",
+        "L202/thermal/epoch/survey-1/pilot/modular-hand",
+        "L202/thermal/epoch/survey-2/companion-pilot/modular-hand"
+      ],
+      "beacons": [
+        1,
+        6,
+        7,
+        12
+      ]
+    }
+  },
+  "homeReceipts": {
+    "0": {
+      "book": "157b97937107a75706463d1e30e60f447316b4eb595a9f0424053b2dc9e63981",
+      "lastSeen": 3
+    },
+    "3": {
+      "book": "157b97937107a75706463d1e30e60f447316b4eb595a9f0424053b2dc9e63981",
+      "lastSeen": 2
+    }
+  },
+  "inputSHA256": {
+    "desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+  }
+}
