@@ -1,0 +1,16 @@
+#counter-rings { margin: 1.2rem 0; }
+.ring-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.2rem; }
+.ring-toolbar label { display: grid; gap: .3rem; }
+.ring-toolbar :is(button,select) { font: inherit; padding: .35rem .6rem; min-height: 2.6rem; }
+.ring-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); margin: 1.1rem 0; gap: 1rem; }
+.ring-grid section { min-width: 0; border-top: 3px solid #197868; padding: .55rem .85rem; background: #f1f7f5; }
+.ring-grid section:nth-child(2) { background: #f5f2fb; border-color: #7659ba; }
+.ring-grid .clock-earth { background: #fcf6ed; border-color: #ad642b; }
+.ring-grid h3 { margin: .3rem 0 .8rem; }
+.ring-bar { display: grid; grid-template-columns: 1fr auto; gap: .3rem; font-variant-numeric: tabular-nums; }
+.ring-track { grid-column: 1/-1; display: block; height: .55rem; background: #dce4e8; }
+.ring-track i { display: block; height: 100%; background: #197868; }
+.ring-grid section:nth-child(2) .ring-track i { background: #7659ba; }
+
+.ring-control-bars { max-width: 26rem; }
+.ring-control-bars .ring-track i { background: #377399; }
