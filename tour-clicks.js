@@ -10,7 +10,7 @@
   function table(container, cells, follow) {
     const t = document.createElement("table");
     const caption = document.createElement("caption");
-    caption.textContent = follow ? "First click ↓ / next click →" : "Detector 1 ↓ / detector 2 →";
+    caption.textContent = follow ? "This click ↓ / the next click →" : "Detector 1 ↓ / detector 2 →";
     t.append(caption);
     const heading = t.createTHead().insertRow();
     ["", ...letters].forEach(label => {
@@ -45,25 +45,25 @@
       const counts = follow ? row.successivePaidTable : row.pairTable;
       const total = follow ? counts[1].reduce((a,b)=>a+b,0) : row.twoClicks;
       table(card.querySelector(".tour-table"),counts,follow);
-      card.querySelector(".tour-number").textContent = total ? counts[1][1]+" of "+total : "No B with a next click";
+      card.querySelector(".tour-number").textContent = total ? counts[1][1]+" of "+total : "No click at B";
       card.querySelector(".tour-caption").textContent = follow
-        ? (total ? "middle clicks followed by another middle click" : "to test for a repeat")
-        : "two-click pairs with B on both detectors";
+        ? (total ? "clicks at B that were followed by another click at B" : "so there is nothing to follow")
+        : "double clicks with B on both detectors";
       card.querySelector(".tour-stop").textContent = level === "4"
-        ? row.pairs.toLocaleString("en-US")+" paired appointments. Both bookmarks came home together."
-        : row.pairs+" paired appointments and one report still waiting for its partner when the courier left the chart.";
+        ? row.pairs.toLocaleString("en-US")+" pairs of readings. Both lists came back to the start together."
+        : row.pairs+" pairs of readings, and one reading still waiting for its partner when the courier walked off the patch.";
     }
     root.querySelector("#tour-explanation").textContent = follow
-      ? "Keep the extra stop and change the starting doors. The same totals can come in a different order. A count in this table includes the last click followed by the first click of the next completed cycle on Level 4."
+      ? "Keep the extra stop and look at one detector alone. Which click comes after a click at B? That depends on the courier’s round, so try both starts. On Level 4 the last click of a lap counts as followed by the first click of the next."
       : locked
-        ? "Cover the extra stop. The two bookmarks now visit the same address together. The middle exit still accounts for 2 of every 24 clicks on either detector. Now those middle clicks line up."
-        : "One bookmark visits 270 stops. The other visits the same stops and one extra quiet stop. As the courier circles, every first stop meets every second stop exactly once before both bookmarks come home together.";
+        ? "The extra stop is covered. Both lists are 270 long and stay in step, so the same switch is read for both detectors. B still makes 2 of the 24 clicks on each detector. Now those clicks at B fall together."
+        : "The second list has one extra quiet stop: 271 against 270. As the courier walks its rounds, every switch of the first list meets every switch of the second exactly once before both lists are back at the start together.";
     root.querySelector("#tour-earth-prediction").textContent = follow
       ? "1 in 12"
       : "1 in 144";
     root.querySelector("#tour-earth-caption").textContent = follow
-      ? "predicted for the next click on a freshly prepared independent detector with B probability 1/12."
-      : "predicted for B at both detectors if two fresh, independent readings each have B probability 1/12.";
+      ? "is what quantum theory gives for B as the next click of a fresh detector, whatever came before."
+      : "is what quantum theory gives for B at both of two fresh, independent detectors that each show B once in 12 clicks.";
   }
   menu.addEventListener("change",render);
   opening.addEventListener("change",render);

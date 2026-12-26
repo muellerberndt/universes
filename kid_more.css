@@ -374,3 +374,9 @@
 
 /* The loop bench: room for the label "Exit 1" on one line */
 #gauge-loops .gauge-meters li{grid-template-columns:3.1rem 1fr 1.4rem}
+
+/* The five-flash box: its inner boxes get the paragraph rhythm of every other box */
+#five-source-dimension .five-more>p{margin-bottom:.8rem;max-width:78ch}
+#five-source-dimension .five-more>table{margin-bottom:.9rem}
+#flash-or-letter .flash-grid{margin-bottom:.9rem}
+#flash-or-letter #flash-controls{margin-bottom:.6rem}
