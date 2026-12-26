@@ -1,0 +1,16 @@
+#tour-clicks .tour-select{display:flex;gap:.75rem 1.15rem;flex-wrap:wrap;margin:.75rem 0}
+#tour-clicks .tour-select label{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem;font-weight:650;max-width:100%;min-width:0}
+#tour-clicks select{max-width:100%;width:100%;min-width:0;box-sizing:border-box;font:inherit}
+:is(#tour-clicks,#shared-curvature) .tour-worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+:is(#tour-clicks,#shared-curvature) .tour-worlds section{min-width:0;padding:.7rem;background:#f3f8f7;border-top:3px solid #167e72}
+:is(#tour-clicks,#shared-curvature) .tour-worlds section:nth-child(2){background:#f6f3fa;border-color:#7560a5}
+:is(#tour-clicks,#shared-curvature) .tour-worlds section:last-child{background:#faf5ed;border-color:#ad6328}
+:is(#tour-clicks,#shared-curvature) .tour-worlds h4{margin:0 0 .6rem}
+:is(#tour-clicks,#shared-curvature) .tour-worlds p{font-size:.9rem;margin:.5rem 0}
+#tour-clicks .tour-number,#tour-earth-prediction{display:block;font-size:1.45rem;line-height:1.1;font-variant-numeric:tabular-nums}
+#tour-clicks .tour-table table{background:transparent;width:100%;table-layout:fixed;max-width:15em;margin:.65rem 0;font-size:.84rem;border-collapse:collapse}
+#tour-clicks .tour-table caption{text-align:left;color:#425665;font-size:.8rem}
+#tour-clicks .tour-table td,#tour-clicks .tour-table th{text-align:center;padding:.22rem .1rem;color:#293e4b;border-bottom:1px solid #d4dddd;background:transparent}
+#tour-clicks .tour-table .tour-hit{background:#20495b;color:white;font-weight:750;border-radius:.2rem}
+@media(max-width:800px){:is(#tour-clicks,#shared-curvature) .tour-worlds{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#tour-clicks,#shared-curvature) .tour-worlds section:last-child{grid-column:1/-1}}
+@media(max-width:540px){:is(#tour-clicks,#shared-curvature) .tour-worlds{grid-template-columns:minmax(0,1fr)}}

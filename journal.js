@@ -18,7 +18,7 @@
         <div><dt>Home</dt><dd>One triangle of the screen, with a notebook and a clock. Its number is its address: Ada lives at home 0, Bea at home 3.</dd></div>
         <div><dt>Page</dt><dd>A notebook after one more swap with the neighbours. Page 3 means three swaps.</dd></div>
         <div><dt>The sharing rule</dt><dd>Each home swaps pages with its three neighbours and keeps every original note once. A note travels one home per page.</dd></div>
-        <div><dt>The kit</dt><dd>The physics we typed into every universe. The quantum rules for detectors are part of it.</dd></div>
+        <div><dt>The kit</dt><dd>The equipment and assumptions we give an experiment. Ada’s H/V kit includes the preparation, the ideal filter and their calibrated odds.</dd></div>
         <div><dt>Archive</dt><dd>The saved notebooks of the universes we ran. Links marked ↗ open them.</dd></div>
         <div><dt>Baby universe</dt><dd>A small universe, Level 4 to 8, that a computer can run in full. The Level 202 OPH Universe is the size of ours.</dd></div>
       </dl>
@@ -58,23 +58,23 @@
     <p class="kf-p">Squares suit the job. By Pythagoras, the squared shadows of an arrow of length one always add up to one, as chances must: 9/25 + 16/25 = 1. The plain shadows add up to 7/5.</p>
     <div class="kid-measure"><b>Check it at home.</b> Hold two polarized sunglasses lenses behind each other and turn one of them by 53°, the lean of Ada’s arrow. About 36% of the light that passed the first lens gets through the second. Étienne-Louis Malus published that law for bright beams in 1809. One particle of light cannot send 36% of itself through. It clicks H or it clicks V, and 36% becomes its odds. <a href="https://en.wikipedia.org/wiki/Polarizer#Malus's_law_and_other_properties">Malus’s law ↗</a></div>
     <p class="kf-p">Is the square a brute fact of nature? OPH says no. Take any table of odds for detector questions and make three demands. The same question gets the same odds however the detector is built. The odds of answers that exclude each other add up. All the answers together get 100%. A <a href="https://arxiv.org/abs/quant-ph/9909073">theorem by Paul Busch</a> shows that only the square rule passes, provided the demands hold for every detector question. That includes fuzzy questions, asked through a filter so leaky that it sometimes stops the very light it was built to pass. A computer has <a href="readings.html#source-operationalbornbridge-208-239-f0c6de97">checked the proof</a>.</p>
-    <p class="kf-p">Our universes take a shortcut. We typed the square rule into every detector, so the astronomers find it because we put it there. Showing that detectors built from the sharing rule alone meet the three demands is open work.</p>
+    <p class="kf-p">Ada’s H/V kit starts with those exact odds. In the <a href="#nine-lamps">nine-lamp lab</a>, two notebooks let her work out a detector’s square rule from its readings. In the <a href="#tour-clicks">two-bookmark experiment</a>, opening one quiet stop changes how often two clicks occur together. Each tests a particular set of questions. To recover the rule for every possible detector, the repair law still has to explain why its questions meet the theorem’s demands.</p>
 
     <h3 class="kid-h" id="q-collapse">What collapses? A forecast</h3>
-    <p class="kid-lead">Physicists call Ada’s arrow a wave function. When her detector clicks, the arrow jumps to the answer. That jump is the famous collapse of the wave function. Follow two notebooks through one click and watch what jumps and what stays put.</p>
+    <p class="kid-lead">Physicists call Ada’s arrow a wave function. In this ideal filter a click changes Ada’s next forecast. If she sees H, another H/V reading immediately gives H with certainty. Physicists call this change of forecast collapse. Bea can use the same fact once Ada’s note reaches her. Follow the click through both notebooks.</p>
     <div id="kid-collapse"></div>
 
     <h3 class="kid-h" id="q-order">Was the answer there all along?</h3>
     <p class="kf-p">Suppose the light carried its answer the whole time and the H/V filter only uncovered it. Then slanted light would come out of the question as slanted as it went in. Ada tests that. She asks “slanted?” straight away. Then she asks it again with an H/V question in between.</p>
     <div id="jq-order"></div>
-    <p class="kf-p">With nothing in between, slanted light says “slanted” every time. After an H/V question only ${first.returnMCount} of ${first.total} do. The question was an event. It wrote an answer and left a new forecast behind. No envelope does that.</p>
+    <p class="kf-p">With nothing in between, slanted light says “slanted” every time. After an H/V question only ${first.returnMCount} of ${first.total} do. The question was an event. It wrote an answer and left a new forecast behind. An answer card that the detector only reads would give the same return rate in both tests.</p>
     <p class="kf-p"><b>Why ${first.returnMCount}?</b> After the click, Ada’s arrow lies on the H line or on the V line. The shadow of the H arrow on the slanted line is 3/5 long, so light that clicked H says “slanted” with a chance of 3/5 × 3/5 = 36%. That gives ${returned("H")} of the ${first.firstCounts.H} H clicks. For light that clicked V the shadow is 4/5 and the chance 64%. That gives ${returned("V")} of the ${first.firstCounts.V} V clicks. Together: ${returned("H") + returned("V")}.</p>
     <p class="hint">Reading a note is different. Notes can be read in any order and as often as you like, and they never change. Physicists say that such readings <b>commute</b>: the order makes no difference. For the H/V question and the “slanted?” question the order matters. Ask “slanted?” first and the answer is always yes.</p>
 
     <div id="kid-pair"></div>
 
     <h3 class="kid-h" id="q-sizes">Do the quantum rules depend on the size of the universe?</h3>
-    <p class="kid-lead">No. The rules for clicks never mention the size of the screen, so every astronomer gets the same odds. What a small universe runs short of is time.</p>
+    <p class="kid-lead">Ada’s ideal polarization experiment gives the same 36% and 64% odds at every level. The rule applies wherever an observer can prepare the same light and ask the same question. A small screen may run out of time to collect the clicks.</p>
     <div id="jq-comparison"></div>
 
     <div id="kid-quantum-sum"></div>
@@ -83,13 +83,13 @@
     <details class="dive" id="q-proofs"><summary>What OPH proves about notebooks, and what this sketch types in</summary><div class="dive-body">
     <p>OPH proves five rules for records. Each is a theorem with stated demands, and a computer has checked the proofs.</p>
     <ol class="kq-rules">
-      <li><b>The square rule.</b> Demands: equal detector questions get equal odds, the odds of answers that exclude each other add up, and any two questions can be split into a common finer one. Then the odds are the squared shadows. <a href="readings.html#source-operationalbornbridge-208-239-f0c6de97">Proof passage</a></li>
+      <li><b>The square rule.</b> Give each possible detector outcome a mathematical representative called an effect. Across the full set of quantum effects, equivalent outcomes must get the same odds. Two effects whose sum is allowed must be available as separate answers in one experiment. With complete, normalized record counts, the theorem gives a single probability table in Born form. For Ada’s pure light and sharp filter, that gives the squared shadow. <a href="readings.html#source-operationalbornbridge-208-239-f0c6de97">Proof passage</a></li>
       <li><b>The update.</b> Demand: an ideal detector leaves alone every preparation that was sure of its answer. Then the forecast after a click is the one in the textbooks, called Lüders’ rule. <a href="readings.html#source-instrumentselectionbycertainstates-831-856-f0c6de97">Proof passage</a></li>
       <li><b>Notes keep.</b> Lines in a notebook can be read in any order and read again with the same result.</li>
       <li><b>No message.</b> Describe two laboratories as separate parts. Whatever one of them does, the odds in the other stay the same. <a href="readings.html#source-slotlocalitysurface-143-201-f0c6de97">Proof passage</a></li>
       <li><b>The pair limit.</b> Two lists written beforehand fit the pair pattern in at most 75% of the rounds. Questions that disturb each other can reach 85.4% and no more. <a href="readings.html#source-tsirelsonsaturation-618-669-f0c6de97">Proof passage</a></li>
     </ol>
-    <p>The sketch types in the square rule for every detector, ideal filters, the two laboratories as separate parts and the prepared pair. Nothing on this page shows that the sharing rule produces such a pair or meets the demands by itself. That is open work. <a href="readings.html#source-from-observer-consensus-to-standard-physics-1076-1140-f0c6de97">The theorem and its proof</a></p></div></details>
+    <p>This H/V demonstration supplies the ideal filter and calibrated odds. The distant-pair demonstration also supplies how the pair is prepared and what each lab can do locally. Cleo can change her setting, but Dan’s local click counts have the same odds. The correlation shows up when they bring their records together. Deriving that preparation and the full detector algebra from the same repair is still open. <a href="readings.html#source-from-observer-consensus-to-standard-physics-1076-1140-f0c6de97">The theorem and its proof</a></p></div></details>
     <details class="dive"><summary>Build the arrows from the recorded counts</summary><div class="dive-body" id="jq-build"></div></details>
     <details class="dive"><summary>What is the observer’s algebra? What does the clock do?</summary><div class="dive-body">
     <p>An algebra describes questions you can combine, including doing one operation after another. Ada’s model has a two-level system for the light, a clock and a journal. Each saved history labels its own block of possible next questions. A yes or no check on the history selects whole blocks. Those checks commute.</p>

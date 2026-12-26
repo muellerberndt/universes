@@ -1,0 +1,1884 @@
+{
+  "sourceSha256": "d8a7566cf73615ff351783a3c9c3d07ab12f8066d4994cbfe008a69575a2d1d8",
+  "sphereUses": "Level-indexed regional apparatus with calibrated clocks and prepared core. No new whole Level 202 settlement.",
+  "levels": {
+    "4": {
+      "bothCopies": "e18c26ab3748361caef1a68a6a382c580ca56b4eb49115f4bfb5889b08159116",
+      "geometryControls": {
+        "quiet": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-3337919251/411214282752",
+              "-55518440839/11719607058432"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-31832766366295/1233642848256",
+              "300151543387415/11719607058432"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-23496713496173/9530108704456704",
+              "420036319070167/162011847975763968"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-3337919251/411214282752",
+              "-55518440839/11719607058432"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-31832766366295/1233642848256",
+              "300151543387415/11719607058432"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-23496713496173/9530108704456704",
+              "420036319070167/162011847975763968"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-42625387435/2929901764608",
+              "-1437326695/128786890752"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-75885460811525/2929901764608",
+              "3285960099575/128786890752"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-194560917575285/81005923987881984",
+              "215153107210511/81005923987881984"
+            ]
+          }
+        },
+        "matched": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-3337919251/411214282752",
+              "-55518440839/11719607058432"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-31832766366295/1233642848256",
+              "300151543387415/11719607058432"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-23496713496173/9530108704456704",
+              "420036319070167/162011847975763968"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-3337919251/411214282752",
+              "-55518440839/11719607058432"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-31832766366295/1233642848256",
+              "300151543387415/11719607058432"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-23496713496173/9530108704456704",
+              "420036319070167/162011847975763968"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-42625387435/2929901764608",
+              "-1437326695/128786890752"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-75885460811525/2929901764608",
+              "3285960099575/128786890752"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-194560917575285/81005923987881984",
+              "215153107210511/81005923987881984"
+            ]
+          }
+        },
+        "double": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-3337919251/411214282752",
+              "-55518440839/11719607058432"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-31832766366295/1233642848256",
+              "300151543387415/11719607058432"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-23496713496173/9530108704456704",
+              "420036319070167/162011847975763968"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-3337919251/411214282752",
+              "-55518440839/11719607058432"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-31832766366295/1233642848256",
+              "300151543387415/11719607058432"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-23496713496173/9530108704456704",
+              "420036319070167/162011847975763968"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-42625387435/2929901764608",
+              "-1437326695/128786890752"
+            ],
+            "normalizedRestEinstein": [
+              "-78125/3042",
+              "78125/3042"
+            ],
+            "areaCalibrationResidual": [
+              "-75885460811525/2929901764608",
+              "3285960099575/128786890752"
+            ],
+            "displayedRestBounds": [
+              -25.682117028270874,
+              25.682117028270874
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-194560917575285/81005923987881984",
+              "215153107210511/81005923987881984"
+            ]
+          }
+        }
+      },
+      "preparationComparisons": {
+        "(0, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "7/36",
+            "2/9",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "1/4",
+            "2/9",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "-1",
+            "0",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 0)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "7/36",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "1/4",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "-1",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "2/9",
+            "5/12"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "2/9",
+            "17/36"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "observedEntropySlopeInLogTwo": "2",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        }
+      }
+    },
+    "5": {
+      "bothCopies": "63e03e55a45af3444df6ec8729d2d33a08441e2669b6c584e0d6e53f057eb25c",
+      "geometryControls": {
+        "quiet": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-1485949036379/210952927051776",
+              "-4517480479819/843811708207104"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-274664659460417185/24118951326253056",
+              "1080717548429219215/96475805305012224"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-44908988015191/36002632883503104",
+              "14579749134781/11369252489527296"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-1485949036379/210952927051776",
+              "-4517480479819/843811708207104"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-274664659460417185/24118951326253056",
+              "1080717548429219215/96475805305012224"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-44908988015191/36002632883503104",
+              "14579749134781/11369252489527296"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-2794010652155/210952927051776",
+              "-53552256275/4636328067072"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-276907985131473025/24118951326253056",
+              "41221144680807425/3710607896346624"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-6991018037555/5684626244763648",
+              "23398441363873/18001316441751552"
+            ]
+          }
+        },
+        "matched": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-1485949036379/210952927051776",
+              "-4517480479819/843811708207104"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-274664659460417185/24118951326253056",
+              "1080717548429219215/96475805305012224"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-44908988015191/36002632883503104",
+              "14579749134781/11369252489527296"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-1485949036379/210952927051776",
+              "-4517480479819/843811708207104"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-274664659460417185/24118951326253056",
+              "1080717548429219215/96475805305012224"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-44908988015191/36002632883503104",
+              "14579749134781/11369252489527296"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-2794010652155/210952927051776",
+              "-53552256275/4636328067072"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-276907985131473025/24118951326253056",
+              "41221144680807425/3710607896346624"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-6991018037555/5684626244763648",
+              "23398441363873/18001316441751552"
+            ]
+          }
+        },
+        "double": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-1485949036379/210952927051776",
+              "-4517480479819/843811708207104"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-274664659460417185/24118951326253056",
+              "1080717548429219215/96475805305012224"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-44908988015191/36002632883503104",
+              "14579749134781/11369252489527296"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-1485949036379/210952927051776",
+              "-4517480479819/843811708207104"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-274664659460417185/24118951326253056",
+              "1080717548429219215/96475805305012224"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-44908988015191/36002632883503104",
+              "14579749134781/11369252489527296"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-2794010652155/210952927051776",
+              "-53552256275/4636328067072"
+            ],
+            "normalizedRestEinstein": [
+              "-164807675/14607684",
+              "164807675/14607684"
+            ],
+            "areaCalibrationResidual": [
+              "-276907985131473025/24118951326253056",
+              "41221144680807425/3710607896346624"
+            ],
+            "displayedRestBounds": [
+              -11.282259049415362,
+              11.282259049415362
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-6991018037555/5684626244763648",
+              "23398441363873/18001316441751552"
+            ]
+          }
+        }
+      },
+      "preparationComparisons": {
+        "(0, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "7/36",
+            "2/9",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "1/4",
+            "2/9",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "-1",
+            "0",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 0)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "7/36",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "1/4",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "-1",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "2/9",
+            "5/12"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "2/9",
+            "17/36"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "observedEntropySlopeInLogTwo": "2",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        }
+      }
+    },
+    "6": {
+      "bothCopies": "107134bf333acaec9d6faa89cea75167c9b5a62e0b6a6f348e17e60997d96709",
+      "geometryControls": {
+        "quiet": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-90157039837/13403442511872",
+              "-9721902084469/1655325150216192"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-1849277594962055/1532460260524032",
+              "192617234472873265/189258842174717952"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-77092438222325/121075210987241472",
+              "77516068891693/121075210987241472"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-90157039837/13403442511872",
+              "-9721902084469/1655325150216192"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-1849277594962055/1532460260524032",
+              "192617234472873265/189258842174717952"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-77092438222325/121075210987241472",
+              "77516068891693/121075210987241472"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-21564169132517/1655325150216192",
+              "-18518771945/1521438557184"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-246272846610004255/189258842174717952",
+              "160602711029525/173951141704704"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-33633315967319/52970404806918144",
+              "1416833033459/2207100200288256"
+            ]
+          }
+        },
+        "matched": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-90157039837/13403442511872",
+              "-9721902084469/1655325150216192"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-1849277594962055/1532460260524032",
+              "192617234472873265/189258842174717952"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-77092438222325/121075210987241472",
+              "77516068891693/121075210987241472"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-90157039837/13403442511872",
+              "-9721902084469/1655325150216192"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-1849277594962055/1532460260524032",
+              "192617234472873265/189258842174717952"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-77092438222325/121075210987241472",
+              "77516068891693/121075210987241472"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-21564169132517/1655325150216192",
+              "-18518771945/1521438557184"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-246272846610004255/189258842174717952",
+              "160602711029525/173951141704704"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-33633315967319/52970404806918144",
+              "1416833033459/2207100200288256"
+            ]
+          }
+        },
+        "double": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-90157039837/13403442511872",
+              "-9721902084469/1655325150216192"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-1849277594962055/1532460260524032",
+              "192617234472873265/189258842174717952"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-77092438222325/121075210987241472",
+              "77516068891693/121075210987241472"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-90157039837/13403442511872",
+              "-9721902084469/1655325150216192"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-1849277594962055/1532460260524032",
+              "192617234472873265/189258842174717952"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-77092438222325/121075210987241472",
+              "77516068891693/121075210987241472"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-21564169132517/1655325150216192",
+              "-18518771945/1521438557184"
+            ],
+            "normalizedRestEinstein": [
+              "-253514050/229249881",
+              "253514050/229249881"
+            ],
+            "areaCalibrationResidual": [
+              "-246272846610004255/189258842174717952",
+              "160602711029525/173951141704704"
+            ],
+            "displayedRestBounds": [
+              -1.1058415772961732,
+              1.1058415772961732
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-33633315967319/52970404806918144",
+              "1416833033459/2207100200288256"
+            ]
+          }
+        }
+      },
+      "preparationComparisons": {
+        "(0, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "7/36",
+            "2/9",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "1/4",
+            "2/9",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "-1",
+            "0",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 0)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "7/36",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "1/4",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "-1",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "2/9",
+            "5/12"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "2/9",
+            "17/36"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "observedEntropySlopeInLogTwo": "2",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        }
+      }
+    },
+    "7": {
+      "bothCopies": "148a44a5912fcceadf0544667206a962b5874191cc49b9785f8c06b43a53792c",
+      "geometryControls": {
+        "quiet": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-42584818592515/6621300600864768",
+              "-2338808632417/389488270639104"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7357087912482575/2207100200288256",
+              "408550887397915/129829423546368"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-163175279347109/484300843948965888",
+              "1022310375280823/3390105907642761216"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-42584818592515/6621300600864768",
+              "-2338808632417/389488270639104"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7357087912482575/2207100200288256",
+              "408550887397915/129829423546368"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-163175279347109/484300843948965888",
+              "1022310375280823/3390105907642761216"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-83760307749961/6621300600864768",
+              "-80928822937247/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7562965358269805/2207100200288256",
+              "6739519704833765/2207100200288256"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-100177468455019/282508825636896768",
+              "6168567058733/21731448125915136"
+            ]
+          }
+        },
+        "matched": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-42584818592515/6621300600864768",
+              "-2338808632417/389488270639104"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7357087912482575/2207100200288256",
+              "408550887397915/129829423546368"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-163175279347109/484300843948965888",
+              "1022310375280823/3390105907642761216"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-42584818592515/6621300600864768",
+              "-2338808632417/389488270639104"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7357087912482575/2207100200288256",
+              "408550887397915/129829423546368"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-163175279347109/484300843948965888",
+              "1022310375280823/3390105907642761216"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-83760307749961/6621300600864768",
+              "-80928822937247/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7562965358269805/2207100200288256",
+              "6739519704833765/2207100200288256"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-100177468455019/282508825636896768",
+              "6168567058733/21731448125915136"
+            ]
+          }
+        },
+        "double": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-42584818592515/6621300600864768",
+              "-2338808632417/389488270639104"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7357087912482575/2207100200288256",
+              "408550887397915/129829423546368"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-163175279347109/484300843948965888",
+              "1022310375280823/3390105907642761216"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-42584818592515/6621300600864768",
+              "-2338808632417/389488270639104"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7357087912482575/2207100200288256",
+              "408550887397915/129829423546368"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-163175279347109/484300843948965888",
+              "1022310375280823/3390105907642761216"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-83760307749961/6621300600864768",
+              "-80928822937247/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-618125/190962",
+              "618125/190962"
+            ],
+            "areaCalibrationResidual": [
+              "-7562965358269805/2207100200288256",
+              "6739519704833765/2207100200288256"
+            ],
+            "displayedRestBounds": [
+              -3.2369005351850104,
+              3.2369005351850104
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-100177468455019/282508825636896768",
+              "6168567058733/21731448125915136"
+            ]
+          }
+        }
+      },
+      "preparationComparisons": {
+        "(0, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "7/36",
+            "2/9",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "1/4",
+            "2/9",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "-1",
+            "0",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 0)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "7/36",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "1/4",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "-1",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "2/9",
+            "5/12"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "2/9",
+            "17/36"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "observedEntropySlopeInLogTwo": "2",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        }
+      }
+    },
+    "8": {
+      "bothCopies": "66676dc5e3e0946a54fdf45aae934a0331a255342d9061143de6d4cfd6e03d1a",
+      "geometryControls": {
+        "quiet": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-336652947192115/52970404806918144",
+              "-40669083289645/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-9195221612811514025/6056282949590974464",
+              "1007485248205388425/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3168043334555737/20340635445856567296",
+              "6651264565252913/40681270891713134592"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-336652947192115/52970404806918144",
+              "-40669083289645/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-9195221612811514025/6056282949590974464",
+              "1007485248205388425/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3168043334555737/20340635445856567296",
+              "6651264565252913/40681270891713134592"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-333834318069935/26485202403459072",
+              "-82042823859835/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-4881456759678456925/3028141474795487232",
+              "936529283127512575/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3089065836705673/20340635445856567296",
+              "425530466605889/2542579430732070912"
+            ]
+          }
+        },
+        "matched": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-336652947192115/52970404806918144",
+              "-40669083289645/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-9195221612811514025/6056282949590974464",
+              "1007485248205388425/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3168043334555737/20340635445856567296",
+              "6651264565252913/40681270891713134592"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-336652947192115/52970404806918144",
+              "-40669083289645/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-9195221612811514025/6056282949590974464",
+              "1007485248205388425/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3168043334555737/20340635445856567296",
+              "6651264565252913/40681270891713134592"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-333834318069935/26485202403459072",
+              "-82042823859835/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-4881456759678456925/3028141474795487232",
+              "936529283127512575/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3089065836705673/20340635445856567296",
+              "425530466605889/2542579430732070912"
+            ]
+          }
+        },
+        "double": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-336652947192115/52970404806918144",
+              "-40669083289645/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-9195221612811514025/6056282949590974464",
+              "1007485248205388425/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3168043334555737/20340635445856567296",
+              "6651264565252913/40681270891713134592"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-336652947192115/52970404806918144",
+              "-40669083289645/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-9195221612811514025/6056282949590974464",
+              "1007485248205388425/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3168043334555737/20340635445856567296",
+              "6651264565252913/40681270891713134592"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-333834318069935/26485202403459072",
+              "-82042823859835/6621300600864768"
+            ],
+            "normalizedRestEinstein": [
+              "-1304855675/916999524",
+              "1304855675/916999524"
+            ],
+            "areaCalibrationResidual": [
+              "-4881456759678456925/3028141474795487232",
+              "936529283127512575/757035368698871808"
+            ],
+            "displayedRestBounds": [
+              -1.4229622162813684,
+              1.4229622162813684
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-3089065836705673/20340635445856567296",
+              "425530466605889/2542579430732070912"
+            ]
+          }
+        }
+      },
+      "preparationComparisons": {
+        "(0, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "7/36",
+            "2/9",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "1/4",
+            "2/9",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "-1",
+            "0",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 0)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "7/36",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "1/4",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "-1",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "2/9",
+            "5/12"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "2/9",
+            "17/36"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "observedEntropySlopeInLogTwo": "2",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        }
+      }
+    },
+    "202": {
+      "bothCopies": "56c480796febfd5e7aac192ea764c16a5a6bb019cb68eda64842f46e40f99b62",
+      "geometryControls": {
+        "quiet": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-104585785803497997321039314159785587199180800000000000000000061168150798817039702013158034126317251392776431483260235040798389521341/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-209171571606995994642078628319571174398361599999999999999999838296661639156218298950182516647056382864639054026811711821741288401337/33467451457119359142732580531131387903737856000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "-101952713445211647916799999999999999999999999999999999999999999791/1853994488736147758039100163812484723200000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "101952713445211647916799999999999999999999999999999999999999999791/1853994488736147758039100163812484723200000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "-35872924530599813081116484756806456409319014400000000000021062924535240715459006909079605705326817227722315998758260618950712252987963/382644528326398006198575837405935535032736153600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-71745849061199626162232969513612912818638028799999999999957860648035908788154098302779803209940339322571195531196417154943532627322591/765289056652796012397151674811871070065472307200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              -5.49908395438176e-59,
+              5.49908395438176e-59
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": false,
+            "residualContainsZero": false,
+            "volumeDifference": [
+              "-85050737770947765299563577770897089271739977093631511988121594911301567431/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "156347257823588902041231945959891597200825111005490778654187545946805364011/25703002719067667821618621847908905910070673408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-104585785803497997321039314159785587199180800000000000000000061168150798817039702013158034126317251392776431483260235040798389521341/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-209171571606995994642078628319571174398361599999999999999999838296661639156218298950182516647056382864639054026811711821741288401337/33467451457119359142732580531131387903737856000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "-101952713445211647916799999999999999999999999999999999999999999791/1853994488736147758039100163812484723200000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "101952713445211647916799999999999999999999999999999999999999999791/1853994488736147758039100163812484723200000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "-35872924530599813081116484756806456409319014400000000000021062924535240715459006909079605705326817227722315998758260618950712252987963/382644528326398006198575837405935535032736153600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-71745849061199626162232969513612912818638028799999999999957860648035908788154098302779803209940339322571195531196417154943532627322591/765289056652796012397151674811871070065472307200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              -5.49908395438176e-59,
+              5.49908395438176e-59
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": false,
+            "residualContainsZero": false,
+            "volumeDifference": [
+              "-85050737770947765299563577770897089271739977093631511988121594911301567431/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "156347257823588902041231945959891597200825111005490778654187545946805364011/25703002719067667821618621847908905910070673408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-8366862864279839785683145132782846975934464000000000000000002059536415570288121397924440411825132366027967178887212509479485989199/669349029142387182854651610622627758074757120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-52292892901748998660519657079892793599590399999999999999999977286138211883273667007096893651015644124873184380287967291587729428511/4183431432139919892841572566391423487967232000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "-101952713445211647916799999999999999999999999999999999999999999791/1853994488736147758039100163812484723200000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "101952713445211647916799999999999999999999999999999999999999999791/1853994488736147758039100163812484723200000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "-2869833962447985046489318780544516512745521152000000000000842384175371209457401204230739061256020401547592742358313890749738280181977/15305781133055920247943033496237421401309446144000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-17936462265299906540558242378403228204659507199999999999994731723180527495659270503792634522298365934831502242438772781025375032187273/95661132081599501549643959351483883758184038400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              -5.49908395438176e-59,
+              5.49908395438176e-59
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": true,
+            "curvatureContainsPrediction": false,
+            "residualContainsZero": false,
+            "volumeDifference": [
+              "-44242352434922684510974531657513853704206301371938772057491099769336020257/6425750679766916955404655461977226477517668352000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "74730487151538740464053853733125126065757759562105298792926555662874269663/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          }
+        },
+        "matched": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-104585785803497997321039314159785587199180800000000000000000061168150798817039702013158034126317251392776431483260235040798389521341/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-209171571606995994642078628319571174398361599999999999999999838296661639156218298950182516647056382864639054026811711821741288401337/33467451457119359142732580531131387903737856000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "19312442591001539146240626706380049199999999999999999999983312476573367536266803559696675354883147504859889438767252374951/205999387637349750893233351534720524800000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "321739984856335512640410274158768000000000000000000000000131647529402327638425032458019438945934266244942910284564539/3431893171800912134831042924360192000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "-31018109374769510505152964067526293976623755112335659085423236762689264187963/382644528326398006198575837405935535032736153600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "85749202310734359625799862984087609258467618696431801360922995040228398663/2231163430474623942848838702075425860249190400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              0.09375,
+              0.09375
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": false,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-85050737770947765299563577770897089271739977093631511988121594911301567431/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "156347257823588902041231945959891597200825111005490778654187545946805364011/25703002719067667821618621847908905910070673408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-104585785803497997321039314159785587199180800000000000000000061168150798817039702013158034126317251392776431483260235040798389521341/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-209171571606995994642078628319571174398361599999999999999999838296661639156218298950182516647056382864639054026811711821741288401337/33467451457119359142732580531131387903737856000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "19312442591001539146240626706380049199999999999999999999983312476573367536266803559696675354883147504859889438767252374951/205999387637349750893233351534720524800000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "321739984856335512640410274158768000000000000000000000000131647529402327638425032458019438945934266244942910284564539/3431893171800912134831042924360192000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "-31018109374769510505152964067526293976623755112335659085423236762689264187963/382644528326398006198575837405935535032736153600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "85749202310734359625799862984087609258467618696431801360922995040228398663/2231163430474623942848838702075425860249190400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              0.09375,
+              0.09375
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": false,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-85050737770947765299563577770897089271739977093631511988121594911301567431/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "156347257823588902041231945959891597200825111005490778654187545946805364011/25703002719067667821618621847908905910070673408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-8366862864279839785683145132782846975934464000000000000000002059536415570288121397924440411825132366027967178887212509479485989199/669349029142387182854651610622627758074757120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-52292892901748998660519657079892793599590399999999999999999977286138211883273667007096893651015644124873184380287967291587729428511/4183431432139919892841572566391423487967232000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "24140553238751923932800783382975061499999999999999999999991536352199372938281866460636416818274036779879469841108439166045317/128749617273343594308270844709200328000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "72391496592675490344092311685722800000000000000000000000017886449192968093182764851404670470014100644455002966431983439/386087981827602615168492328990521600000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "-125858327777213246247977115014022522257110350945190392345618636696473899190773/1913222641631990030992879187029677675163680768000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "12943211655932237466279667750952235963414610045657631990864776345094123489/278895428809327992856104837759428232531148800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              0.1875,
+              0.1875
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": false,
+            "curvatureContainsPrediction": true,
+            "residualContainsZero": true,
+            "volumeDifference": [
+              "-44242352434922684510974531657513853704206301371938772057491099769336020257/6425750679766916955404655461977226477517668352000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "74730487151538740464053853733125126065757759562105298792926555662874269663/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          }
+        },
+        "double": {
+          "(0, 1)": {
+            "normalizedArea": [
+              "-104585785803497997321039314159785587199180800000000000000000061168150798817039702013158034126317251392776431483260235040798389521341/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-209171571606995994642078628319571174398361599999999999999999838296661639156218298950182516647056382864639054026811711821741288401337/33467451457119359142732580531131387903737856000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "24140553238751923932800783382975061499999999999999999999991536352199372938281866460636416818274036779879469841108439166045317/128749617273343594308270844709200328000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "72391496592675490344092311685722800000000000000000000000017886449192968093182764851404670470014100644455002966431983439/386087981827602615168492328990521600000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "179364622652999065405582423784032282046595071999999999999874125071467984358632138868430331608111353703892322408652314612267249858616537/1913222641631990030992879187029677675163680768000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "209171571606995994642078628319571174398361600000000000000103525685691513809701274448600250448776087014711682071418944721721300014663/2231163430474623942848838702075425860249190400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              0.1875,
+              0.1875
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": false,
+            "curvatureContainsPrediction": false,
+            "residualContainsZero": false,
+            "volumeDifference": [
+              "-85050737770947765299563577770897089271739977093631511988121594911301567431/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "156347257823588902041231945959891597200825111005490778654187545946805364011/25703002719067667821618621847908905910070673408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "(1, 0)": {
+            "normalizedArea": [
+              "-104585785803497997321039314159785587199180800000000000000000061168150798817039702013158034126317251392776431483260235040798389521341/16733725728559679571366290265565693951868928000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-209171571606995994642078628319571174398361599999999999999999838296661639156218298950182516647056382864639054026811711821741288401337/33467451457119359142732580531131387903737856000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "24140553238751923932800783382975061499999999999999999999991536352199372938281866460636416818274036779879469841108439166045317/128749617273343594308270844709200328000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "72391496592675490344092311685722800000000000000000000000017886449192968093182764851404670470014100644455002966431983439/386087981827602615168492328990521600000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "179364622652999065405582423784032282046595071999999999999874125071467984358632138868430331608111353703892322408652314612267249858616537/1913222641631990030992879187029677675163680768000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "209171571606995994642078628319571174398361600000000000000103525685691513809701274448600250448776087014711682071418944721721300014663/2231163430474623942848838702075425860249190400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              0.1875,
+              0.1875
+            ],
+            "expectedInRestUnits": "3/32",
+            "curvatureContainsZero": false,
+            "curvatureContainsPrediction": false,
+            "residualContainsZero": false,
+            "volumeDifference": [
+              "-85050737770947765299563577770897089271739977093631511988121594911301567431/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "156347257823588902041231945959891597200825111005490778654187545946805364011/25703002719067667821618621847908905910070673408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "(1, 1)": {
+            "normalizedArea": [
+              "-8366862864279839785683145132782846975934464000000000000000002059536415570288121397924440411825132366027967178887212509479485989199/669349029142387182854651610622627758074757120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "-52292892901748998660519657079892793599590399999999999999999977286138211883273667007096893651015644124873184380287967291587729428511/4183431432139919892841572566391423487967232000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "normalizedRestEinstein": [
+              "695247933276055409264662561429681771199999999999999999999954530346464548280632774118281434809168574113606260685274219139269/1853994488736147758039100163812484723200000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "289565986370701961376369246742891200000000000000000000000073239413961978461679894800957570857681206615598345450214826781/772175963655205230336984657981043200000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "areaCalibrationResidual": [
+              "2869833962447985046489318780544516512745521151999999999999623915675009362523154009088955674048992619113985766078714539726173752893223/15305781133055920247943033496237421401309446144000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "52292892901748998660519657079892793599590400000000000000026475412112041628498376026108406125125549575097258897861636899528759275489/278895428809327992856104837759428232531148800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ],
+            "displayedRestBounds": [
+              0.375,
+              0.375
+            ],
+            "expectedInRestUnits": "3/16",
+            "curvatureContainsZero": false,
+            "curvatureContainsPrediction": false,
+            "residualContainsZero": false,
+            "volumeDifference": [
+              "-44242352434922684510974531657513853704206301371938772057491099769336020257/6425750679766916955404655461977226477517668352000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "74730487151538740464053853733125126065757759562105298792926555662874269663/12851501359533833910809310923954452955035336704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          }
+        }
+      },
+      "preparationComparisons": {
+        "(0, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "7/36",
+            "2/9",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "1/4",
+            "2/9",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "-1",
+            "0",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 0)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "7/36",
+            "4/9"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "1/4",
+            "4/9"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "-1",
+            "0"
+          ],
+          "observedEntropySlopeInLogTwo": "1",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        },
+        "(1, 1)": {
+          "lowerHeraldWeights": [
+            "5/36",
+            "2/9",
+            "2/9",
+            "5/12"
+          ],
+          "upperHeraldWeights": [
+            "1/12",
+            "2/9",
+            "2/9",
+            "17/36"
+          ],
+          "closingDerivative": [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "observedEntropySlopeInLogTwo": "2",
+          "heldJointOnlyRivalSlopeInLogTwo": "1"
+        }
+      }
+    }
+  }
+}
