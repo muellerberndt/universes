@@ -69,3 +69,6 @@
 #flash-door-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;list-style:none;margin:.55rem 0;padding:0}
 #flash-door-counts li{border-left:3px solid #82afa2;padding:.2rem .55rem;background:#edf5f2}
 #flash-door-counts li>*{display:block}
+#flash-fork{display:flex;flex-wrap:wrap;gap:.25rem .65rem}
+#flash-fork span{display:block;padding:.2rem .45rem;border-left:3px solid #72a79b;background:#edf5f2;font-size:.83rem}
+#flash-relays .flash-follow{margin:.4rem 0}

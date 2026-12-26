@@ -1,4 +1,28 @@
 {
+  "relay": {
+    "commonRegister": 25579,
+    "commonIncomingCredits": [
+      1,
+      3
+    ],
+    "x": [
+      25594,
+      1
+    ],
+    "y": [
+      25582,
+      2
+    ],
+    "end": [
+      2081,
+      183
+    ],
+    "payments": 121,
+    "adaAck": 205,
+    "chartEvents": 35,
+    "ticksEach": 106,
+    "checkedDirections": 61009
+  },
   "earthForecast": {
     "twoEarlierPositions": {
       "quadrupole": {

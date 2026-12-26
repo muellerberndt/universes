@@ -69,13 +69,26 @@
       data.photon.atEarly+" on credit "+early+" and about "+chance+" on credit "+first+". These are probabilities for one detector check per launch.");
   put("flash-near","A detector beside B has a "+data.photon.nearby+" chance of catching the photon on its first transfer. B and the neighbour both catching it has probability "+data.photon.both+". Only the report of a click can be copied.");
   put("flash-pulse","Adding the new lamp reading gives the Level 5 book "+data.pulse.events+" events, "+data.pulse.ticks+
-      " ticks ("+(data.pulse.ticks/2)+" on each local clock) and "+number(data.pulse.dirs)+" directions to check. One fitted map puts credit "+early+
+      " ticks ("+(data.pulse.ticks/2)+" on each local clock) and "+number(data.pulse.dirs)+" directions to check. With just those events, one fitted map puts credit "+early+
       " outside B’s light cone and credit "+first+" exactly on its edge.");
   put("flash-motion","Flat empty space and two expanding models, one filled with dust and one with radiation, each fit every comparison. Along supplied accelerating paths, three credits take one unit of proper time. That accounts for both readers’ ticks and the intervals between each author’s recorded events. Even the earlier fitted event positions can stay fixed if we enlarge the map’s length scale. The test needs no faster signal.");
   put("flash-clock-note","Would a different local clock fix the mismatch? Ada also counted full turns of the rotor that sends her payments. "+
       "Across "+data.turns+" confirmed turns the same four pages still rule out a uniformly ticking, coasting observer who records every possible light contact in a flat universe.");
   put("flash-moving","We can draw paths that bring each clock back to its station for the next reading. With those supplied paths, flat empty space and expanding universes filled with dust or radiation each match all "+
       number(data.movingComparisons)+" comparisons between the original signed pages and the two incoming-credit clocks on four runs. The clocks can tick uniformly along these paths. Accelerometers would give the observers new evidence about whether they actually took them.");
+  const relay=data.relay;
+  put("flash-shared-relay","At register "+number(relay.commonRegister)+", B’s message arrives on credit "+relay.commonIncomingCredits[0]+
+      ". The register has already logged credits 2 and "+relay.commonIncomingCredits[1]+" before sending through either door.");
+  for(const [name,station] of [["X",relay.x],["Y",relay.y]]) {
+    const branch=document.createElement("span");
+    branch.textContent=name+" · register "+number(station[0])+" · credit "+station[1];
+    loc("flash-fork").append(branch);
+  }
+  put("flash-branches","X and Y each mark their own page. Neither can read the other’s mark yet. Both marks reach register "+
+      number(relay.end[0])+" on its credit "+relay.end[1]+". Ada gets Bea’s matching copies on her own credit "+relay.adaAck+".");
+  put("flash-ray-choice","Without the relay pages, the first receipt could sit on one direct light ray. Add X and Y: every point along a single ray is in order, but these two marks are independent. Even instantaneous copying would leave that fork. The "+relay.payments+" paid steps describe a routed message.");
+  put("flash-delayed-map","The larger book has "+relay.chartEvents+" events and "+relay.ticksEach+" ticks on each clock. Flat empty space and expanding dust or radiation each fit all "+
+      number(relay.checkedDirections)+" directions. The fitted relay points include the shared stop, X and Y. Locating every payment would need more checks. In these maps a free light pulse would reach the listener between her credits 182 and 183, before the paid message. The run timed the paid message.");
   const forecast=data.earthForecast;
   put("flash-packet-agreement","Grasse and Herstmonceux held back the durations for all "+forecast.total+" laser-return groups. Ada and Bea shared "+
       forecast.packetCount+" files of forecast inputs. Ada confirmed the full set on her credit "+forecast.received["4"]+" on Level 4 and "+
