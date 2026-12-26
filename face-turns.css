@@ -12,3 +12,8 @@
 #face-pairs th, #face-pairs td { text-align: center; padding: .2rem; font-variant-numeric: tabular-nums; }
 #face-earth p { margin: .3rem 0; }
 #face-earth meter { width: min(8rem, 36%); vertical-align: middle; margin: 0 .4rem; }
+#face-native h4, #face-triple h4 { margin: 0; }
+#face-triple { margin-top: 1rem; }
+#face-triple summary { cursor: pointer; font-weight: 650; }
+#face-triple .face-score { margin: .6rem 0 .2rem; font-size: 1.45rem; }
+#face-triple meter { width: 100%; height: 1rem; accent-color: #08796e; }
