@@ -133,5 +133,6 @@
   "graph": "L6-graph.npz",
   "graphSha256": "56d457f756500cf5fe69203e5b45070de86f4729d786c84099b99dbf6fe6ca76",
   "archive": "L6-321-dense.npz",
-  "sha256": "5ca6ae517766b7b874366dfb110899c5dae7a6266641084ebb7f5f476667e439"
+  "sha256": "5ca6ae517766b7b874366dfb110899c5dae7a6266641084ebb7f5f476667e439",
+  "independentOrdinaryCQueueMatches": true
 }
