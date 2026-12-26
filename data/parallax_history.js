@@ -340,27 +340,27 @@ window.OPH_PARALLAX_HISTORY = {
       ],
       "echo": {
         "quadratures": {
-          "gapTicks": 0.05270407146515499,
+          "gapTicks": 0.05270410188788866,
           "gapResolutionTicks": 5.402097896942638e-08,
           "hubbleTimeSeconds": [
-            4.561086906277156e-42,
-            4.5610984147962864e-42
+            4.561089539107421e-42,
+            4.561101047627797e-42
           ],
           "ageSeconds": [
-            4.334550882477426e-42,
-            4.334685407927521e-42
+            4.33455338454261e-42,
+            4.334687910065229e-42
           ],
           "ageGyr": [
-            1.3735362899832137e-58,
-            1.3735789185259719e-58
+            1.3735370828398263e-58,
+            1.373579711405566e-58
           ],
           "horizonMetres": [
-            4.336214869329559e-33,
-            4.346965411670084e-33
+            4.336217372355258e-33,
+            4.346967920896255e-33
           ],
           "horizonVolumeM3": [
-            3.415238143844655e-97,
-            3.440702816897441e-97
+            3.415244058058341e-97,
+            3.4407087751964304e-97
           ]
         },
         "oneSixtyFourth": {
@@ -393,8 +393,8 @@ window.OPH_PARALLAX_HISTORY = {
         -0.5268639950841085
       ],
       "tidalRatePerSecondSquared": [
-        2.532559365893279e+82,
-        2.5325864435689395e+82
+        2.5325564421254843e+82,
+        2.53258351976389e+82
       ],
       "alternativeMatterWithThreeFluxes": {
         "matter": 0.3154,
@@ -487,7 +487,7 @@ window.OPH_PARALLAX_HISTORY = {
           "signedResidualSigma": -0.32192086766157935
         }
       ],
-      "receivedSha256": "a8c143e96e25651d0c08573325285e8f5f01aff414a93b19de1b66d5f6ad36f9"
+      "receivedSha256": "1d2ea3c21066861cdb30d37509152335c210bb92c0777c7845d5576f0f53f2c1"
     },
     "7": {
       "label": "Level 7",
@@ -503,27 +503,27 @@ window.OPH_PARALLAX_HISTORY = {
       ],
       "echo": {
         "quadratures": {
-          "gapTicks": 0.10540815123608913,
+          "gapTicks": 0.10540823471165253,
           "gapResolutionTicks": 5.402097896942638e-08,
           "hubbleTimeSeconds": [
-            9.122179206408027e-42,
-            9.122192873326844e-42
+            9.122186430511953e-42,
+            9.122200097434185e-42
           ],
           "ageSeconds": [
-            8.66910689091142e-42,
-            8.669367055978416e-42
+            8.669113756214951e-42,
+            8.669373921480938e-42
           ],
           "ageGyr": [
-            2.7470742042840457e-58,
-            2.7471566456189368e-58
+            2.747076379767457e-58,
+            2.7471588211654048e-58
           ],
           "horizonMetres": [
-            8.672434866583484e-33,
-            8.69392705281195e-33
+            8.67244173452253e-33,
+            8.693933937764189e-33
           ],
           "horizonVolumeM3": [
-            2.732195361632578e-96,
-            2.7525586721888535e-96
+            2.7322018527390624e-96,
+            2.752565211667464e-96
           ]
         },
         "oneSixtyFourth": {
@@ -556,8 +556,8 @@ window.OPH_PARALLAX_HISTORY = {
         -0.5268639950841085
       ],
       "tidalRatePerSecondSquared": [
-        6.331403906548673e+81,
-        6.331458621458855e+81
+        6.331393878546033e+81,
+        6.331448593359271e+81
       ],
       "alternativeMatterWithThreeFluxes": {
         "matter": 0.3154,
@@ -650,7 +650,7 @@ window.OPH_PARALLAX_HISTORY = {
           "signedResidualSigma": -0.32192086766157935
         }
       ],
-      "receivedSha256": "636b04ca17a9766daf1efc929092b190cbae163a84bb8459679a0e5d69dbf879"
+      "receivedSha256": "ca065b5eeff16ffbda4c9e132fdd3d1c7ac83539298f5ace97b1741ac4553f2c"
     },
     "8": {
       "label": "Level 8",
@@ -666,27 +666,27 @@ window.OPH_PARALLAX_HISTORY = {
       ],
       "echo": {
         "quadratures": {
-          "gapTicks": 0.21081632903995118,
+          "gapTicks": 0.21081649086725562,
           "gapResolutionTicks": 5.402097896942638e-08,
           "hubbleTimeSeconds": [
-            1.824436538709086e-41,
-            1.8244383370809795e-41
+            1.8244379391875226e-41,
+            1.8244397375600787e-41
           ],
           "ageSeconds": [
-            1.7338220409705544e-41,
-            1.7338731854049871e-41
+            1.7338233718912686e-41,
+            1.7338745163642786e-41
           ],
           "ageGyr": [
-            5.494150508817383e-58,
-            5.494312575750333e-58
+            5.4941547262506296e-58,
+            5.494316793305824e-58
           ],
           "horizonMetres": [
-            1.7344876363594044e-32,
-            1.7387851841320373e-32
+            1.7344889677910445e-32,
+            1.7387865188618873e-32
           ],
           "horizonVolumeM3": [
-            2.185758795955598e-95,
-            2.2020460774778196e-95
+            2.185763829471995e-95,
+            2.202051148499094e-95
           ]
         },
         "oneSixtyFourth": {
@@ -719,8 +719,8 @@ window.OPH_PARALLAX_HISTORY = {
         -0.5268639950841085
       ],
       "tidalRatePerSecondSquared": [
-        1.582851388885365e+81,
-        1.5828634452013844e+81
+        1.5828489588249023e+81,
+        1.582861015121167e+81
       ],
       "alternativeMatterWithThreeFluxes": {
         "matter": 0.3154,
@@ -813,7 +813,7 @@ window.OPH_PARALLAX_HISTORY = {
           "signedResidualSigma": -0.32192086766157935
         }
       ],
-      "receivedSha256": "a2b8c8f2bac6760dd5bd556f4c51537c8e492ee79e308a690a9c88c98b7d6155"
+      "receivedSha256": "465d2d0b9115df026a5902d8d963a1201e9ee6eb4e4f1d0eb44a5676616f60fb"
     },
     "202": {
       "label": "Level 202 OPH Universe",
@@ -829,51 +829,51 @@ window.OPH_PARALLAX_HISTORY = {
       ],
       "echo": {
         "quadratures": {
-          "gapTicks": 5.2946789224070145e+57,
+          "gapTicks": 5.294683058391116e+57,
           "gapResolutionTicks": 5.402097896942638e-08,
           "hubbleTimeSeconds": [
-            4.580870723912279e+17,
-            4.580872980352489e+17
+            4.580874302298951e+17,
+            4.5808765587409235e+17
           ],
           "ageSeconds": [
-            4.353516286832502e+17,
-            4.3536974336584614e+17
+            4.353519687619294e+17,
+            4.3537008345867584e+17
           ],
           "ageGyr": [
-            13.795460639695357,
-            13.79603465934818
+            13.795471416138408,
+            13.796045436239632
           ],
           "horizonMetres": [
-            4.341281388230502e+26,
-            4.369426190224415e+26
+            4.341284779459898e+26,
+            4.369429603439366e+26
           ],
           "horizonVolumeM3": [
-            3.4272234314284917e+80,
-            3.49431322425226e+80
+            3.427231463050187e+80,
+            3.494321413097388e+80
           ]
         },
         "oneSixtyFourth": {
-          "gapTicks": 5.2946789224070145e+57,
+          "gapTicks": 5.294683058391116e+57,
           "gapResolutionTicks": 0.015627,
           "hubbleTimeSeconds": [
-            4.580870723912279e+17,
-            4.580872980352489e+17
+            4.580874302298951e+17,
+            4.5808765587409235e+17
           ],
           "ageSeconds": [
-            4.353516286832502e+17,
-            4.3536974336584614e+17
+            4.353519687619294e+17,
+            4.3537008345867584e+17
           ],
           "ageGyr": [
-            13.795460639695357,
-            13.79603465934818
+            13.795471416138408,
+            13.796045436239632
           ],
           "horizonMetres": [
-            4.341281388230502e+26,
-            4.369426190224415e+26
+            4.341284779459898e+26,
+            4.369429603439366e+26
           ],
           "horizonVolumeM3": [
-            3.4272234314284917e+80,
-            3.49431322425226e+80
+            3.427231463050187e+80,
+            3.494321413097388e+80
           ]
         }
       },
@@ -882,8 +882,8 @@ window.OPH_PARALLAX_HISTORY = {
         -0.5268884746866944
       ],
       "tidalRatePerSecondSquared": [
-        2.510858272959404e-36,
-        2.5108812657718945e-36
+        2.5108543502068128e-36,
+        2.510877342983381e-36
       ],
       "alternativeMatterWithThreeFluxes": {
         "matter": 0.3154,
@@ -976,7 +976,7 @@ window.OPH_PARALLAX_HISTORY = {
           "signedResidualSigma": -0.32027912201433345
         }
       ],
-      "receivedSha256": "416f0eeb7c08b87df08c6c8b168c5612d34d079f57992be3d3c3bfbf3421dc06"
+      "receivedSha256": "df87780f54925564aadc43aa286854a454e84a5e77f4dec5beccc8327796c037"
     }
   },
   "earth": {
@@ -1084,19 +1084,19 @@ window.OPH_PARALLAX_HISTORY = {
       "rdragMpc": 147.07824051343806,
       "rulerOrigin": "Supplied acoustic transfer at the recovered matter entry",
       "prediction": [
-        8.057800962273532,
-        13.501727265290942,
-        22.74102255378565,
-        17.70210544021641,
-        20.169682525542942,
-        21.996224580704364,
-        17.56882376269901,
-        28.083014234834778,
-        14.064210289615717,
-        30.276843452792214,
-        12.879265551502042,
-        8.61511787889283,
-        39.18307239253944
+        8.057807256694247,
+        13.501737812281634,
+        22.74104031813154,
+        17.70211926836874,
+        20.16969828126439,
+        21.996241763244893,
+        17.568837486737213,
+        28.08303617212354,
+        14.064221275994878,
+        30.27686710380959,
+        12.879275612251401,
+        8.615124608666461,
+        39.183103000734356
       ],
       "observation": [
         7.94167639,
@@ -1144,127 +1144,127 @@ window.OPH_PARALLAX_HISTORY = {
         2.33
       ],
       "signedResidualSigma": [
-        1.5261082422651375,
-        -0.5099406919673809,
-        2.0474249158763063,
-        1.953049052603545,
-        2.1395551500131043,
-        2.5997088472892327,
-        -0.36146887703971936,
-        1.4855935509654477,
-        -0.4979318090324634,
-        -0.30784470405735004,
-        0.1202017313267819,
-        -0.1625509323288635,
-        0.36506487021167616
+        1.5261909634941115,
+        -0.5098780490256075,
+        2.047466337321681,
+        1.9531259050378937,
+        2.1396023411951757,
+        2.5998150555478037,
+        -0.36140061293088777,
+        1.4856611426821602,
+        -0.4978828831225721,
+        -0.30781372929397055,
+        0.12022115318156917,
+        -0.1624843420826035,
+        0.3651224388209231
       ],
       "predictedIntervals": [
         [
-          8.057791845114847,
-          8.057810079437772
+          8.057798139528439,
+          8.057816373865606
         ],
         [
-          13.501702872577557,
-          13.501751658014703
+          13.501713419549198,
+          13.501762205024452
         ],
         [
-          22.74099209374169,
-          22.741053013896217
+          22.74100985806378,
+          22.741070778265897
         ],
         [
-          17.702066122674246,
-          17.7021447577758
+          17.70207995079586,
+          17.702158585958845
         ],
         [
-          20.169648236499473,
-          20.16971681468611
+          20.169663992194135,
+          20.169732570434345
         ],
         [
-          21.99616696998014,
-          21.9962821914543
+          21.996184152475667,
+          21.99629937403983
         ],
         [
-          17.568787475470703,
-          17.568860050059346
+          17.568801199480554,
+          17.56887377412589
         ],
         [
-          28.082925747989215,
-          28.083102721720525
+          28.082947685208854,
+          28.08312465907841
         ],
         [
-          14.064174013995883,
-          14.06424656540481
+          14.064185000346706,
+          14.064257551812306
         ],
         [
-          30.276742428024093,
-          30.276944477606435
+          30.27676607896255,
+          30.27696812870272
         ],
         [
-          12.879229919157032,
-          12.879301184026671
+          12.879239979878555,
+          12.879311244803862
         ],
         [
-          8.615086912308271,
-          8.615148845684756
+          8.615093642057708,
+          8.615155575482575
         ],
         [
-          39.182912118782724,
-          39.18323266637035
+          39.18294272685244,
+          39.18326327469046
         ]
       ],
       "fixedRulerChiSquareEnvelope": [
-        30.125718530497373,
-        30.146639024032822
+        30.127978782074184,
+        30.148900076607898
       ],
-      "fixedRulerChiSquare": 30.136177869578972,
+      "fixedRulerChiSquare": 30.138438521653494,
       "fixedRulerDof": 13,
-      "fixedRulerGaussianTailProbability": 0.004501445997337374,
+      "fixedRulerGaussianTailProbability": 0.004498064099292743,
       "calibrationSplits": {
         "lowestRedshiftOnly": {
           "trainingReadings": 1,
           "heldReadings": 12,
-          "scale": 0.9855885529045424,
-          "scaleSigma": 0.009443266667682328,
-          "heldChiSquare": 14.419126321136842,
-          "heldMaxMarginalSigma": 1.3278498180159075,
-          "heldGaussianTailProbability": 0.27474790393246995
+          "scale": 0.9855877830041456,
+          "scaleSigma": 0.00944325929099889,
+          "heldChiSquare": 14.4191263211367,
+          "heldMaxMarginalSigma": 1.3278498180159328,
+          "heldGaussianTailProbability": 0.27474790393247833
         },
         "belowOne": {
           "trainingReadings": 7,
           "heldReadings": 6,
-          "scale": 0.9852950708690913,
-          "scaleSigma": 0.0033690997812846598,
-          "heldChiSquare": 5.7799486380929945,
-          "heldMaxMarginalSigma": 1.3883646540235923,
-          "heldGaussianTailProbability": 0.44828647002633537
+          "scale": 0.9852943011979507,
+          "scaleSigma": 0.0033690971494853656,
+          "heldChiSquare": 5.779948638092833,
+          "heldMaxMarginalSigma": 1.3883646540235768,
+          "heldGaussianTailProbability": 0.4482864700263538
         },
         "atLeastOne": {
           "trainingReadings": 6,
           "heldReadings": 7,
-          "scale": 0.996642670396078,
-          "scaleSigma": 0.004708417715803735,
-          "heldChiSquare": 12.480702056632381,
-          "heldMaxMarginalSigma": 1.8628388991681548,
-          "heldGaussianTailProbability": 0.08581821111327677
+          "scale": 0.996641891860669,
+          "scaleSigma": 0.004708414037785504,
+          "heldChiSquare": 12.480702056632282,
+          "heldMaxMarginalSigma": 1.8628388991681446,
+          "heldGaussianTailProbability": 0.08581821111327963
         }
       },
       "oneSigmaCommonScaleIntersection": [
-        0.9938871559161906,
-        0.9802481392584083
+        0.9938863795332737,
+        0.9802473735297188
       ],
       "limitingRows": [
         1,
         2
       ],
-      "bestOneScale": 0.9891376899902593,
-      "effectiveRulerMpc": 148.693394258272,
-      "oneScaleChiSquare": 14.419126321136796,
+      "bestOneScale": 0.9891369173174257,
+      "effectiveRulerMpc": 148.6935104113993,
+      "oneScaleChiSquare": 14.419126321136691,
       "oneScaleDof": 12
     }
   },
   "transverseDistanceBounds202": {
     "level": 202,
-    "echoBaselineLowerMpc": 1.3866569109610387,
+    "echoBaselineLowerMpc": 1.3866579941600434,
     "fixedDragRulerMpc": 147.07824051343806,
     "rows": [
       {
@@ -1276,14 +1276,14 @@ window.OPH_PARALLAX_HISTORY = {
           "L202/parallax/lamp-5/emission"
         ],
         "increasingDistance": {
-          "lowerDistanceMpc": 1952.28787834289,
-          "lowerSignedMarginalSigma": -1.863665574736576,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 141.92314734480735
+          "lowerDistanceMpc": 1952.289403389403,
+          "lowerSignedMarginalSigma": -1.86360398926866,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 141.92325820929787
         },
         "concaveDistance": {
-          "lowerDistanceMpc": 1983.3554962704172,
-          "lowerSignedMarginalSigma": -0.6090718486768856,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 144.18163297374193
+          "lowerDistanceMpc": 1983.357045585668,
+          "lowerSignedMarginalSigma": -0.6090092831722553,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 144.18174560246797
         }
       },
       {
@@ -1295,14 +1295,14 @@ window.OPH_PARALLAX_HISTORY = {
           "L202/parallax/lamp-6/emission"
         ],
         "increasingDistance": {
-          "lowerDistanceMpc": 2584.299868245406,
-          "lowerSignedMarginalSigma": 1.2239575667463967,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 147.41632353652207
+          "lowerDistanceMpc": 2584.301886993535,
+          "lowerSignedMarginalSigma": 1.2240338496446233,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 147.41643869205453
         },
         "concaveDistance": {
-          "lowerDistanceMpc": 2600.5188914595296,
-          "lowerSignedMarginalSigma": 1.8368295142065938,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 148.3415059439348
+          "lowerDistanceMpc": 2600.5209228772887,
+          "lowerSignedMarginalSigma": 1.8369062758550239,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 148.34162182218148
         }
       },
       {
@@ -1314,14 +1314,14 @@ window.OPH_PARALLAX_HISTORY = {
           "L202/parallax/lamp-6/emission"
         ],
         "increasingDistance": {
-          "lowerDistanceMpc": 2584.299868245406,
-          "lowerSignedMarginalSigma": -24.7538705577695,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 118.88714171181455
+          "lowerDistanceMpc": 2584.301886993535,
+          "lowerSignedMarginalSigma": -24.753785716995395,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 118.88723458153059
         },
         "concaveDistance": {
-          "lowerDistanceMpc": 3194.971529210684,
-          "lowerSignedMarginalSigma": 0.9104784009541252,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 146.98024700066023
+          "lowerDistanceMpc": 3194.9740249902475,
+          "lowerSignedMarginalSigma": 0.9105832896557597,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 146.98036181554772
         }
       },
       {
@@ -1333,14 +1333,14 @@ window.OPH_PARALLAX_HISTORY = {
           "L202/parallax/lamp-7/emission"
         ],
         "increasingDistance": {
-          "lowerDistanceMpc": 3757.6373570483306,
-          "lowerSignedMarginalSigma": -6.32339626823824,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 134.55978224136894
+          "lowerDistanceMpc": 3757.640292359158,
+          "lowerSignedMarginalSigma": -6.323334776581285,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 134.55988735390326
         },
         "concaveDistance": {
-          "lowerDistanceMpc": 4089.9308361451303,
-          "lowerSignedMarginalSigma": 0.6378006301090754,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 146.4591045917873
+          "lowerDistanceMpc": 4089.9340310298753,
+          "lowerSignedMarginalSigma": 0.6378675595650402,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 146.45921899957995
         }
       },
       {
@@ -1352,14 +1352,14 @@ window.OPH_PARALLAX_HISTORY = {
           "L202/parallax/lamp-7/emission"
         ],
         "increasingDistance": {
-          "lowerDistanceMpc": 3757.6373570483306,
-          "lowerSignedMarginalSigma": -6.5002818743982385,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 120.14651628848277
+          "lowerDistanceMpc": 3757.640292359158,
+          "lowerSignedMarginalSigma": -6.5002557369105665,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 120.14661014197013
         },
         "concaveDistance": {
-          "lowerDistanceMpc": 4406.323714604934,
-          "lowerSignedMarginalSigma": -0.7240514605895464,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 140.88758271366646
+          "lowerDistanceMpc": 4406.327156642705,
+          "lowerSignedMarginalSigma": -0.7240208109496656,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 140.88769276921673
         }
       },
       {
@@ -1371,14 +1371,14 @@ window.OPH_PARALLAX_HISTORY = {
           "L202/parallax/lamp-8/emission"
         ],
         "increasingDistance": {
-          "lowerDistanceMpc": 4920.081871205139,
-          "lowerSignedMarginalSigma": -10.413807153342743,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 124.49393229817062
+          "lowerDistanceMpc": 4920.0857145695245,
+          "lowerSignedMarginalSigma": -10.413758004742316,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 124.4940295476795
         },
         "concaveDistance": {
-          "lowerDistanceMpc": 5707.306130926479,
-          "lowerSignedMarginalSigma": -0.3468536471266539,
-          "minimumRulerAtEarthUpperOneSigmaMpc": 144.4132438581672
+          "lowerDistanceMpc": 5707.310589237884,
+          "lowerSignedMarginalSigma": -0.3467966346386879,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 144.41335666781808
         }
       }
     ],
@@ -1406,7 +1406,7 @@ window.OPH_PARALLAX_HISTORY = {
           2.231311342176835
         ]
       },
-      "bookHash": "8712c5163b5dc57eae5e29f8d7a9cc7269c9fc90c5f96db418f09a5a3a5e5103"
+      "bookHash": "17dcdd251ff663b1d7cde061a12f0a99f2ccab8421d6fab4cdd34904797463ed"
     },
     "202": {
       "preparedMatter": 0.28,
@@ -1429,7 +1429,7 @@ window.OPH_PARALLAX_HISTORY = {
           2.231461385947549
         ]
       },
-      "bookHash": "66d1dbe1d697b28aab9cfd799d29a4b8e766e53e991f610642c1f6d148d53ed1"
+      "bookHash": "44b6cf9d0c495af3abf25b754183f9b72a5e9c7af6893b0b9caf62597ba96612"
     }
   },
   "finiteDepthControl": [
