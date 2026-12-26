@@ -807,8 +807,34 @@
     foot("laboratory", note("Who else studies this?", "A computer works through the homes in some order, and no notebook may show which. Sandpiles are the classic case.", "sandpiles", "Try the sandpile"));
   }
 
+  // ---- The workshop: boxes that try to take a handed-over piece away -----------
+  // They are written into a tab wherever they were born, some above the lesson.
+  // A reader should meet the lesson first, so each tab gathers them at its end
+  // under one heading. Without this script they simply stay where they are.
+  function workshop() {
+    const SHOPS = [
+      ["gravity", ["counter-rings", "gravity-arrow-memory"],
+        "Einstein’s gravity, the clocks and the distance scales",
+        "Can counters that homes pass to their neighbours stand in for light times, areas and, one day, gravity?"],
+      ["hilbert", ["paid-choices", "detector-memory", "face-clock"],
+        "the square rule and the detector’s dice",
+        "Where could a detector’s dice come from, and how would Ada catch a detector that cheats?"]
+    ];
+    for (const [panelId, ids, handed, question] of SHOPS) {
+      const panel = $(panelId), boxes = ids.map($).filter(Boolean);
+      if (!panel || !boxes.length) continue;
+      const shop = document.createElement("section");
+      shop.className = "kid-workshop";
+      shop.id = panelId + "-workshop";
+      shop.innerHTML = `<h2 class="kid-h">The workshop: can the homes do it themselves?</h2><p class="kid-lead">Everything above uses the sketch as we built it, with ${handed} handed over. Down here we try to take such pieces away, one at a time, and let the homes do the job with a simple rule of their own. ${question}</p><p class="kid-note">This is the newest and hardest material on the page. Each box starts with a short answer and says what is still handed over.</p>`;
+      for (const box of boxes) shop.appendChild(box);
+      const next = panel.querySelector(":scope > .kid-next");
+      if (next) panel.insertBefore(shop, next); else panel.appendChild(shop);
+    }
+  }
+
   function start() {
-    for (const run of [tips, rules, related, kin]) {
+    for (const run of [tips, rules, related, workshop, kin]) {
       try { run(); } catch (error) { console.error("kid_links: " + run.name, error); }
     }
   }

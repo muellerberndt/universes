@@ -322,3 +322,8 @@
 .kq-auto .kq-auto-in{color:var(--muted);font-size:.88rem}
 /* A box inside a box keeps the paragraph rhythm of the box around it. */
 .dive-body details:not([class])>p{max-width:78ch;margin-bottom:.8rem;line-height:1.65}
+
+/* The workshop: boxes that try to take a handed-over piece away, gathered at the end of a tab */
+.kid-workshop{margin-top:2.4rem;padding-top:.4rem;border-top:2px dashed #c9d6dc}
+.kid-workshop>.kid-h{margin-top:1.3rem}
+.kid-workshop>.kid-note{margin-bottom:1rem}
