@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="twin_sky.css"><link rel="stylesheet" href="twin_slits.css"><link rel="stylesheet" href="observatory.css"><link rel="stylesheet" href="kid.css">
 <script defer src="data/level_forecast.js"></script><script defer src="data/full_publication.js"></script><script defer src="data/deep_receivers.js"></script>
 <script defer src="data/match_history.js"></script><script defer src="kid.js"></script><script defer src="particle_primer.js"></script><script defer src="constant_primer.js"></script>
-<script defer src="twin_sky.js"></script><script defer src="twin_slits.js"></script><script defer src="observatory.js"></script><script defer src="gravity.js"></script><script defer src="lessons.js"></script><script defer src="data/calibrated_sky.js"></script><script defer src="sky_power.js"></script><script defer src="data/journal_qubit.js"></script><script defer src="journal.js"></script><script defer src="kid_home.js"></script>
+<script defer src="twin_sky.js"></script><script defer src="twin_slits.js"></script><script defer src="observatory.js"></script><script defer src="gravity.js"></script><script defer src="lessons.js"></script><script defer src="data/calibrated_sky.js"></script><script defer src="sky_power.js"></script><script defer src="data/journal_qubit.js"></script><script defer src="journal.js"></script><script defer src="kid_home.js"></script><script defer src="data/parallax_history.js"></script><script defer src="data/acoustic_source.js"></script><script defer src="data/polarimeter.js"></script><script defer src="data/lens_survey.js"></script><script defer src="kid_figs.js"></script>
 </head><body><a class="skip-science" href="#sketch">Skip to the universes</a>
 <header class="masthead"><div class="shell mast-inner">
 <a class="brand" href="#top" aria-label="OPH observatory"><span class="brand-seal" aria-hidden="true">◎</span><b>Universes</b><span class="separator"></span><span>OPH Observatory</span></a>
@@ -58,6 +58,7 @@
 <section id="why-small"></section>
 <section id="level-202"></section>
 <section id="kit"></section>
+<section id="kit-swaps"></section>
 <h2 class="kid-h">More to explore</h2>
 <details class="dive"><summary>When do two observers share a fact?</summary><div class="dive-body"><p>Ada sees a flash. She marks it against the turning hand of her own clock. That reading belongs to her history. Bea can compare it with her own record when Ada’s note reaches her. When both identify the same flash and agree on the reading, it becomes a shared fact. A detail in the computer’s memory that nobody can record has no such status.</p><p>In OPH, observers come first. Spacetime is a map of their shared history. Their clocks provide intervals and their signals give ranges. A <a href="#hilbert">Hilbert space</a> is a different tool for the same observers. It describes how their past readings constrain what they might see next.</p></div></details>
 <details class="dive"><summary>Follow one sky reading through the repair</summary>
@@ -113,8 +114,10 @@
 </div>
 </div>
 <div class="topic-panel" id="history" role="tabpanel" aria-labelledby="tab-history" tabindex="-1" hidden>
-<header class="brief"><h2>How old is each universe?</h2><p>Nobody was around at the beginning with a stopwatch. Each astronomer times how the colour of a distant light signal changes as space stretches, fits Einstein’s expansion curve to those times and runs the curve backwards to its start. Humans date our universe the same way.</p></header>
+<header class="brief"><h2>How old is each universe?</h2><p>Nobody was around at the beginning with a stopwatch. Each astronomer times how the colour of a distant light signal changes as space stretches, fits Einstein’s expansion curve to those times and runs the curve backwards to its start. Humans do the last two steps as well: they fit the same curve to the microwave sky and run it backwards.</p></header>
 <section id="age-comparison"></section>
+<section id="kid-age-how"></section>
+<section id="kid-weigh"></section>
 <details class="dive" id="lamp-survey"><summary>Can the astronomer weigh a universe using lamps?</summary>
 <div class="dive-body">
 <p>Imagine a row of identical lamps. The distant ones look fainter, and their light looks redder. Our astronomer compares how much fainter and how much redder. The lamps could all be twice as bright and these comparisons would still work. In the sketch’s expansion model, the pattern tells the astronomer how much matter slows the expansion.</p>
@@ -207,6 +210,7 @@
 <div id="gravity-gaps"></div>
 <p class="kid-note" id="gravity-gap-note"></p>
 <div id="gravity-say"></div>
+<section id="kid-brake"></section>
 <div class="intro-row"><h3 id="dark-matter-question">What is each universe made of?</h3><div class="switcher" role="group" aria-label="Chart denominator"><button data-pie="whole" aria-pressed="true">All energy</button><button data-pie="matter" aria-pressed="false">Matter only</button></div></div>
 <p class="plain" id="budget-title"></p>
 <div id="gravity-pies"></div>
@@ -257,7 +261,10 @@
 </div></details>
 </div>
 <div class="topic-panel" id="sky" role="tabpanel" aria-labelledby="tab-sky" tabindex="-1" hidden>
-<section id="sky-power-test"></section><div id="sky-lesson"></div>
+<section id="sky-power-test"></section>
+<section id="kid-sky-thermo"></section>
+<section id="kid-sky-tests"></section>
+<div id="sky-lesson"></div>
 <details class="dive"><summary>What could the original seven-point camera see?</summary><div class="dive-body"><section id="sky-comparison"></section></div></details>
 <details class="dive"><summary>The Level 202 spectrum at 160 GHz</summary>
 <div class="dive-body">
@@ -333,7 +340,9 @@
 <header class="brief"><h2>What changes when a detector clicks?</h2><p>Ada and Bea compare a beam of light. Before the test they have predictions. After the test Ada has a record. Once Bea receives the same result, they can agree on a fact.</p></header>
 <section id="qubit-reader"></section></div>
 <div class="topic-panel" id="quantum" role="tabpanel" aria-labelledby="tab-quantum" tabindex="-1" hidden>
-<section id="slit-comparison"></section><div id="quantum-lesson"></div>
+<section id="slit-comparison"></section>
+<section id="kid-slit-rule"></section>
+<div id="quantum-lesson"></div>
 <details class="dive" id="slit-options"><summary>Try other slit settings or mark a path</summary>
 <div class="dive-body">
 <header class="topic-head"><h2>Can one click make a stripe?</h2><p>Let one particle through, then another. A single click lands in one bin. Play the whole notebook to see where the hits gather. Close a slit or mark a path and watch the pattern change.</p></header>
@@ -377,7 +386,9 @@
 </div></details>
 </div>
 <div class="topic-panel" id="constants" role="tabpanel" aria-labelledby="tab-constants" tabindex="-1" hidden>
-<header class="brief"><h2>Can they measure the constants?</h2><p>Give every astronomer the same laboratory tools and ask for three famous numbers. A metre stick turns out to be awkward luggage in a universe smaller than a proton.</p></header><section id="constant-view"></section><section id="constant-primer"></section>
+<header class="brief"><h2>Can they measure the constants?</h2><p>Give every astronomer the same laboratory tools and ask for three famous numbers. A metre stick turns out to be awkward luggage in a universe smaller than a proton.</p></header><section id="constant-view"></section>
+<section id="kid-alpha"></section>
+<section id="constant-primer"></section>
 <details class="dive"><summary>Change the ruler, the calibration or the measuring device</summary>
 <div class="dive-body">
 <header class="topic-head"><h2>What do the instruments say the constants are?</h2><p>Read the late observer’s original book, then supply the standards needed to measure a speed, an electromagnetic coupling and a gravitational strength. Each comparison identifies what another observer can check.</p></header>
