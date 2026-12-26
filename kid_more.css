@@ -338,3 +338,13 @@
 @media(max-width:900px){.kf-cards.two{grid-template-columns:1fr}}
 /* A short answer inside one of the three narrow cards of the Constants page. */
 #constant-primer .dive-body .kid-box{margin:.2rem 0 .5rem;padding:9px 12px;font-size:.84rem;line-height:1.46}
+/* ---------- Workshop boxes: small repairs ---------- */
+.ring-toolbar button{border:1px solid #197868;border-radius:8px;background:#e9f4f0;color:#0d4f45;font-weight:650;cursor:pointer;padding:.35rem .9rem}
+.ring-toolbar button:hover{background:#d8ece5}
+#ring-answer>p{margin:.7rem 0;max-width:78ch}
+#ring-answer>h4{margin:1.1rem 0 .3rem}
+#counter-rings details>p:not(.kid-box),#clock-race details>p:not(.kid-box),#clock-race>p:not(.kid-box),#phase-pointer>p:not(.kid-box),#pointer-flight>ol{margin:.6rem 0;max-width:78ch}
+#clock-race .reading-table{min-width:0}
+#pointer-flight>ol{padding-left:1.3rem}
+#pointer-flight>ol>li{margin:.35rem 0}
+.ring-grid section p+p{margin-top:.5rem}

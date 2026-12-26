@@ -17,6 +17,10 @@
     #phase-pointer-lab .pp-column h4 { font-size:clamp(.74rem,1.1vw,1rem); margin:0 0 .35rem; line-height:1.25; }
     #phase-pointer-lab .pp-column strong { display:inline; font-size:clamp(1rem,2.4vw,1.65rem); color:var(--pp-tone); font-weight:700; line-height:1.1; }
     #phase-pointer-lab .pp-column small { display:block; font-size:clamp(.72rem,1vw,.87rem); line-height:1.35; }
+    #phase-pointer-lab .pp-column small.pp-alone { margin-top:.35rem; color:#4a6170; }
+    #phase-pointer-lab .kid-box { margin:.2rem 0 .8rem; }
+    #phase-pointer-lab > p:not(.kid-box) { max-width:78ch; }
+    #phase-pointer-lab .pp-free { margin:.6rem 0 .8rem; }
     #phase-pointer-lab .pp-track { height:.4rem; margin:.42rem 0; background:#e4e8e7; border-radius:.23rem; overflow:hidden; }
     #phase-pointer-lab .pp-fill { height:100%; background:var(--pp-tone); }
     #phase-pointer-lab .pp-example { border-inline-start:2px solid #087c72; padding-inline-start:.7rem; margin:.6rem 0 .7rem; }
@@ -47,7 +51,7 @@
     return select;
   }
   const phase = choice("Phase setting", [["all","All three settings"],["0","Door 0"],["1","Door 1"],["2","Door 2"]]);
-  const wiring = choice("Pointer wiring", [["return","Copy and send a signal back"],["copy","Copy only"]]);
+  const wiring = choice("Kind of pointer", [["return","Marks the path and nudges the signal"],["copy","Only copies the path (a free look)"]]);
   const columns = el("div", "pp-columns");
   host.append(columns);
   function card(heading, tone) {
@@ -59,25 +63,29 @@
     const fill = el("div", "pp-fill");
     track.append(fill);
     const caption = el("small");
-    box.append(el("h4", "", heading), number, track, caption);
+    const alone = el("small", "pp-alone");
+    box.append(el("h4", "", heading), number, track, caption, alone);
     columns.append(box);
-    return (matches, total, label) => {
+    return (matches, total, label, extra) => {
       number.textContent = Math.round(100 * matches / total) + "%";
       caption.textContent = matches.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + " " + label;
+      alone.textContent = extra || "";
       fill.style.width = (100 * matches / total) + "%";
     };
   }
   const small = card("Level 4", "#087c72");
-  const large = card("Level 202 · patch", "#7157bf");
-  const real = card("Our universe", "#ab5818");
+  const large = card("Level 202 OPH Universe · one patch", "#7157bf");
+  const real = card("Our universe · no pointer", "#ab5818");
   const details = el("p", "pp-example");
   const status = el("p", "pp-sr");
   status.setAttribute("aria-live", "polite");
-  host.append(details, status);
+  const free = el("p", "pp-free");
+  free.append(el("b", "", "What a free look would be."), " Choose “Only copies the path” in the menu. This pointer learns the path and pushes nothing. The doors carry on as if nobody were watching: the door alone gives the phase every time. The dial then has nothing to say, and the sum is right only by luck. In our universe nobody has built such a pointer. An instrument that can tell which path a photon took always changes what happens at the doors.");
+  host.append(details, status, free);
   const note = el("p", "pp-note");
-  note.append("We added two linked three-position dials at each worker. Old payment receipts set them. The original 467 trials recorded door and pointer readings. On Earth, Smania and colleagues counted light pulses at three doors. Their experiment tested the selected door and had no extra pointer. ");
-  const paper = el("a", "", "Optical measurements, Table 1");
-  paper.href = "https://inspirehep.net/files/769b9d14e06ce6baf8d76ecd958fabc0#page=3";
+  note.append("What we added: at each helper home, two dials with three positions each, linked so that turning one turns the other. Old payment receipts set the dials. Ada and Bea, at homes 0 and 3, saw only the readings. The detector records list every pair counted here. On Earth, Smania and colleagues sent light along three paths and counted it at three doors. They had no pointer. Their bar shows the first step only, the phase picking the door, and it stays put when you change the pointer. ");
+  const paper = el("a", "", "The three-path experiment on Earth, Table 1");
+  paper.href = "https://doi.org/10.1038/npjqi.2016.10";
   const archive = el("a", "", "Detector records");
   archive.href = "data/phase-pointer.json";
   note.append(paper, " · ", archive);
@@ -85,9 +93,12 @@
   const clock = el("details", "dive");
   clock.append(el("summary", "", "Could a stopwatch give the answer away?"));
   const body = el("div", "dive-body");
-  body.append(el("p", "", "Yes. In a timed Level 202 replay, a signal at door 1 after 7,232 clock divisions revealed both hidden dial settings when the workers replied immediately."));
-  body.append(el("p", "", "In a separate experiment the workers asked all three neighbours privately and waited for fixed release times. Across all nine hidden dial pairs, reader 0 kept the same 188 earlier transfers and reader 3 the same 389. They received the signal at 9,770 and 9,642 divisions on their own clocks every time. Reader 0 could then choose a question. For the path question, the replies arrived at 10,858 and 10,730. These are calibrated model clock divisions."));
-  body.append(el("p", "", "On the complete Level 4 sphere the same test preserved 5,119 and 10,765 earlier transfers. The signal arrived at 14,218 and 14,090 divisions for all nine dial pairs."));
+  const short = el("p", "kid-box");
+  short.append(el("b", "", "Short answer."), " Yes, if the helper homes reply as soon as they can. Then the moment at which the signal arrives depends on the hidden dials, and a clock gives them away. With fixed appointments for every reply, the signal arrives at the same clock reading whatever the dials say. The appointments, and the two homes that hide the dials, are our choice.");
+  body.append(short);
+  body.append(el("p", "", "In a timed replay on the patch of the Level 202 OPH Universe the helper homes replied at once. A signal that reached door 1 after 7,232 clock divisions gave away both hidden dial settings."));
+  body.append(el("p", "", "In a second experiment the helpers asked all three neighbours in private and released their answers only at fixed times. We tried all nine pairs of hidden dial settings. Ada’s book of 188 earlier payments and Bea’s book of 389 were the same in all nine. The signal reached them at 9,770 and 9,642 divisions on their own clocks, every time. Only then did Ada choose her question. For the path question the replies came at 10,858 and 10,730. A division is a fine step of the kit’s clock."));
+  body.append(el("p", "", "On the complete Level 4 sphere the same test left 5,119 and 10,765 earlier payments unchanged. The signal arrived at 14,218 and 14,090 divisions for all nine pairs of settings."));
   const clockArchive = el("a", "", "Read the clock receipts");
   clockArchive.href = "data/phase-pointer-clocks.json";
   body.append(clockArchive);
@@ -102,8 +113,9 @@
     const a = cases["4"].filter(selected);
     const b = cases["202"].filter(selected);
     const count = rows => rows.filter(agrees).length;
-    small(count(a), a.length, "pairs recover the phase.");
-    large(count(b), b.length, "pairs recover the phase.");
+    const doorOnly = rows => "The door alone matches the phase in " + rows.filter(row => row[signalIndex] === row[2]).length + " of " + rows.length + ".";
+    small(count(a), a.length, "pairs recover the phase: door plus pointer.", doorOnly(a));
+    large(count(b), b.length, "pairs recover the phase: door plus pointer.", doorOnly(b));
     const hits = earth.filter(row => setting === null || row[1] === setting);
     const target = hits.reduce((n, row) => n + row[2 + row[1]], 0);
     const total = hits.reduce((n, row) => n + row[2] + row[3] + row[4], 0);
@@ -113,8 +125,8 @@
       : a.find(row => !agrees(row)) || a[0];
     const sum = exemplar[signalIndex] + exemplar[pointerIndex];
     const equation = el("b", "", exemplar[signalIndex] + " + " + exemplar[pointerIndex] + " = " + sum);
-    details.replaceChildren("One Level 4 pair read signal door " + exemplar[signalIndex] + " and pointer " + exemplar[pointerIndex] + ". ", equation,
-      (sum >= 3 ? ", which wraps to " + sum % 3 : "") + ". The phase was " + exemplar[2] + ".");
+    details.replaceChildren("One Level 4 pair: door " + exemplar[signalIndex] + " clicked and the pointer’s dial read " + exemplar[pointerIndex] + ". ", equation,
+      (sum >= 3 ? ", and counting round three doors that is " + sum % 3 : "") + ". The phase setting was " + exemplar[2] + (sum % 3 === exemplar[2] ? ", so this pair recovers it." : ", so this pair misses."));
     status.textContent = "Level 4 matches " + count(a) + " of " + a.length + ". Level 202 matches " + count(b) + " of " + b.length + ". Earth recorded " + target + " of " + total + " at the selected door.";
   }
   render();
