@@ -245,3 +245,45 @@
 .kid-kin span{font:700 .7rem/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sea)}
 .kid-kin p{margin:0;font-size:.93rem;line-height:1.5;color:#3e586a}
 .kid-kin a{color:var(--sea);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Start: patch notes for a universe in a box ---------- */
+#kid-patches{margin:34px 0 10px}
+.kp-stage{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:8px 28px;align-items:center;border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 20px;margin:14px 0 8px}
+.kp-box{margin:0}
+.kp-box svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.kp-plaster{transform-box:fill-box;transform-origin:center}
+.kp-plaster.fresh rect:first-child{animation:kp-stick .55s ease-out}
+@keyframes kp-stick{0%{opacity:0;transform:scale(1.5)}60%{opacity:1;transform:scale(.96)}100%{transform:scale(1)}}
+.kp-count{margin:0 0 8px;font:500 1rem/1.4 var(--sans);color:var(--ink)}
+.kp-count strong{font:800 2.2rem/1 var(--sans);color:var(--sea);margin-right:.35rem;font-variant-numeric:tabular-nums}
+.kp-bar{display:flex;height:54px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#f1f5f7}
+.kp-bar span{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 9px;min-width:0;overflow:hidden;white-space:nowrap;transition:flex-basis .6s ease;font:.78rem/1.25 var(--sans)}
+.kp-bar span.zero{padding:0;flex-grow:0;flex-shrink:1}
+.kp-bar span b{font-size:.92rem}
+.kp-bar span i{font-style:normal;opacity:.9}
+.kp-bar .atoms{background:var(--sea);color:#fff}
+.kp-bar .matter{background:repeating-linear-gradient(135deg,#e7e2f5 0 9px,#f4f1fb 9px 18px);color:#4b3a8a}
+.kp-bar .energy{background:repeating-linear-gradient(135deg,#f7e6d5 0 9px,#fcf3e9 9px 18px);color:#8a4a12}
+.kp-key{margin:6px 0 12px;font:.82rem/1.45 var(--sans);color:var(--muted)}
+.kp-steps{margin:0}
+.kp-steps .kp-next,.kp-steps .kp-next:hover,.kp-steps .kp-next:focus-visible{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:700}
+.kp-steps .kp-next:hover{background:#0a6a61}
+.kp-note{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.kp-note h3{margin:0 0 8px;font:700 1.12rem/1.3 var(--sans);color:var(--ink)}
+.kp-note h3 span{display:inline-block;margin-right:.6rem;padding:.12rem .5rem;border-radius:5px;background:#16293f;color:#fff;font:700 .72rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;vertical-align:.12em}
+.kp-note dl{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:7px 14px;margin:0;font:.95rem/1.5 var(--sans)}
+.kp-note dt{font:700 .72rem/2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#7b8c9a}
+.kp-note dd{margin:0;color:var(--ink);max-width:68ch}
+.kp-note a{color:var(--sea);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a9cdc8}
+.kp-more{margin:12px 0 0;font:600 .92rem/1.4 var(--sans)}
+@media(max-width:700px){
+  .kp-stage{grid-template-columns:1fr;padding:14px}
+  .kp-box{max-width:250px;margin-inline:auto}
+  .kp-note dl{grid-template-columns:1fr;gap:0 0}
+  .kp-note dt{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.kp-plaster.fresh rect:first-child{animation:none}.kp-bar span{transition:none}}
+
+/* ---------- Press office: room between the paragraphs ---------- */
+.rw-dispatch p{margin:.75rem 0}
+.rw-dispatch blockquote{margin:.8rem 0}
