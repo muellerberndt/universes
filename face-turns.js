@@ -63,3 +63,25 @@
   showPairs();
   showEarth();
 })();
+
+(() => {
+  const display = document.getElementById("face-four");
+  if (!display) return;
+  const buttons = Array.from(display.querySelectorAll(".face-bead button"));
+  const names = ["row", "column", "rising diagonal", "falling diagonal"];
+  function place(selected) {
+    const row = Number(selected.dataset.row);
+    const col = Number(selected.dataset.col);
+    const hits = [row === 1, col === 1, row + col === 2, row === col];
+    const found = names.filter((name, index) => hits[index]);
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button === selected));
+      button.textContent = button === selected ? "●" : "·";
+    }
+    display.querySelector("#face-lines").textContent = found.length === 4
+      ? "All four lines catch the bead at the centre. It will be found every time."
+      : "The " + found[0] + " catches the bead. Its chance of being found is 25%.";
+  }
+  for (const button of buttons) button.addEventListener("click", () => place(button));
+  place(buttons[0]);
+})();

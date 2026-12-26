@@ -17,3 +17,12 @@
 #face-triple summary { cursor: pointer; font-weight: 650; }
 #face-triple .face-score { margin: .6rem 0 .2rem; font-size: 1.45rem; }
 #face-triple meter { width: 100%; height: 1rem; accent-color: #08796e; }
+#face-four { margin: 1rem 0; }
+#face-four summary { cursor: pointer; font-weight: 650; }
+#face-four h4 { margin: 0; }
+.face-bead { display: grid; grid-template-columns: repeat(3, 2.8rem); gap: .2rem; }
+.face-bead button { min-height: 2.8rem; padding: 0; border-radius: .3rem; border: 1px solid #9ab2b6; background: #f1f7f6; color: #154b49; font-size: 1.3rem; }
+.face-bead button[aria-pressed="true"] { background: #07655e; color: #fff; }
+#gravity-inner-test { margin: 1rem 0; }
+#gravity-inner-test summary { cursor: pointer; font-weight: 650; }
+#gravity-inner-test h4 { margin: 0; }
