@@ -669,6 +669,41 @@
       <p class="kid-note">The shaded band of a gauge is one error bar of the human measurement on each side. A purple dot inside the band is closer than humans can measure. Each time a kit piece is replaced by a measurement, a row moves towards the last group. <a href="#kit-swaps">See what has come out of the kit.</a></p>`;
   }
 
-  const start = () => { for (const f of [ageHow, weigh, brake, thermometer, skyTests, slitRule, alpha, scoreCard, swaps]) { try { f(); } catch (error) { console.error(error); } } };
+  // ---- 10 · Start: a row of jumps for a long page ------------------------------
+  function jumps() {
+    const first = $("quick-view");
+    if (!first || document.querySelector(".kf-jump")) return;
+    const stops = [["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["why-small", "Why baby universes?"], ["level-202", "Why Level 202?"],
+      ["kid-score", "The score card"], ["kit", "What we handed over"], ["kit-swaps", "What has come out"], ["kid-words", "Words"]].filter(([id]) => $(id));
+    first.insertAdjacentHTML("beforebegin", `<nav class="kf-jump" aria-label="On this page"><span>On this page</span>${stops.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav>`);
+  }
+
+  // ---- 11 · Start: words you will meet -----------------------------------------
+  function words() {
+    const host = $("kid-words");
+    if (!host) return;
+    const blink = .1 / K.TICK;
+    const list = [
+      ["Holographic screen", "A sphere covered in triangles. Everything that happens in a universe is written on it, the way a flat hologram holds a picture with depth."],
+      ["Home", "One triangle of the screen. It keeps a notebook and swaps pages with its three neighbours."],
+      ["Level", "How finely the sphere is cut into triangles. One level up means four times as many triangles and a universe twice as wide."],
+      ["Observer", "Anyone who keeps records and compares them with others. On this site it is usually an astronomer at home 0."],
+      ["Late observer", "An observer who looks at a screen that has finished repairing. Humans are late observers of our universe."],
+      ["Tick", `One step of an observer’s clock. We set it to one Planck time, ${K.sci(K.TICK, 3)} seconds. A blink of your eye lasts about ${K.sci(blink, 1)} ticks.`],
+      ["The kit", "The physics we hand the astronomers so that they can do astronomy at all: Einstein’s expanding space, a hot early sky, quantum detectors and clocks."],
+      ["Error bar", "How unsure a measurement is. Two results that differ by an error bar or two agree."],
+      ["Redshift", "How much the waves of light were stretched on their way. Redshift 1 means twice as long, redshift 1,090 means 1,091 times as long."],
+      ["Dark matter", "Matter that light passes straight through. Astronomers infer it from its gravity."],
+      ["Dark energy", "Whatever makes the growth of space speed up. In the standard recipe it is written Λ."],
+      ["ΛCDM", "The standard recipe for our universe: ordinary matter, cold dark matter (CDM) and dark energy (Λ), in Einstein’s expanding space."],
+      ["Born rule", "The rule that turns a quantum wave into odds: take the height of the wave and square it."],
+      ["Megaparsec", "A distance of 3.26 million light-years. Astronomers use it for the gaps between galaxies."]
+    ];
+    host.innerHTML = `<details class="dive" data-current><summary>Words you will meet</summary><div class="dive-body"><dl class="kf-words">${list.map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join("")}</dl></div></details>`;    const open = () => { if (location.hash === "#kid-words") host.querySelector("details").open = true; };
+    window.addEventListener("hashchange", open);
+    open();
+  }
+
+  const start = () => { for (const f of [ageHow, weigh, brake, thermometer, skyTests, slitRule, alpha, scoreCard, swaps, words, jumps]) { try { f(); } catch (error) { console.error(error); } } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
