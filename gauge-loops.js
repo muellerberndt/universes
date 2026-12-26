@@ -25,21 +25,21 @@
     shapes.forEach((p,i) => svg.append(node("polyline",{points:edges(p),fill:"none",
       stroke:i?"#a84a17":"#235a88","stroke-width":i?3:6,"stroke-linejoin":"round"})));
     for (const [v, [cx,cy]] of coords) svg.append(node("circle",{cx,cy,r:v===home?6:3,fill:"#243944"}));
-    const label=node("text",{x:5,y:133,fill:"#243944","font-size":12}); label.textContent="Home 3";svg.append(label);
+    const label=node("text",{x:5,y:133,fill:"#243944","font-size":12}); label.textContent="Bea";svg.append(label);
     svg.append(node("circle",{cx:x,cy:y,r:7,fill:"#ffcf52",stroke:"#243944","stroke-width":2}));
-    el("gauge-place").textContent = hop === 0 ? "Ready at home" : `Hop ${hop} of ${path.length - 1}${path[hop] === home ? " · home" : ""}`;
-    el("gauge-step").textContent = hop === path.length-1 ? "Start again" : "Advance one hop";
+    el("gauge-place").textContent = hop === 0 ? "At Bea’s home, ready to go" : `Step ${hop} of ${path.length - 1}${path[hop] === home ? " · back at Bea’s home" : ""}`;
+    el("gauge-step").textContent = hop === path.length-1 ? "Start again" : "Take one step";
   }
   function world(id,level) {
     const host = el(id);host.replaceChildren();
-    for(const [k,name] of [["pq","Blue → orange"],["qp","Orange → blue"]]) {
+    for(const [k,name] of [["pq","Blue loop, then orange"],["qp","Orange loop, then blue"]]) {
       const title=document.createElement("h5");title.textContent=name;
       const list=document.createElement("ul");list.className="gauge-meters";
       data.levels[level].counters[rule.value][k][Number(read.value)].forEach((v,i) => {
         const row=document.createElement("li"),label=document.createElement("span"),
           meter=document.createElement("meter"),number=document.createElement("b");
         label.textContent=`Exit ${i+1}`;meter.min=0;meter.max=8;meter.value=v;
-        meter.setAttribute("aria-label",`${name}, exit ${i+1}: ${v} marks`);
+        meter.setAttribute("aria-label",`${name}, exit ${i+1}: ${v} clicks`);
         number.textContent=v;row.append(label,meter,number);list.append(row);
       });
       host.append(title,list);
@@ -48,10 +48,12 @@
   function compare() {
     world("gauge-four","4");world("gauge-big","202");
     el("gauge-caption").textContent = read.value === "0"
-      ? "Both trips return the same lane counts. Try mixing the waves to look for a difference in their beat."
+      ? "Counted lane by lane, both orders look alike: 2, 2 and 0 clicks. A change of beat shows only when the lanes are mixed."
       : rule.value === "flow"
-        ? "The bright spot moves from exit 1 to exit 2 when Ada swaps the loops. These counters distinguish the order."
-        : "With this control, both orders send eight marks to the first exit. Changing the order makes no difference for this pair.";
+        ? "Swap the order of the loops and the busiest exit moves from exit 1 to exit 2. The clicks tell the two orders apart."
+        : rule.value === "fan"
+          ? "With the lanes matched and no turning of the beat, both orders send eight clicks to exit 1. The order makes no difference."
+          : "With no rule at all, both orders send eight clicks to exit 1. The order makes no difference.";
   }
   order.addEventListener("change",()=>{hop=0;draw();});
   el("gauge-step").addEventListener("click",()=>{hop=(hop+1)%route().length;draw();});

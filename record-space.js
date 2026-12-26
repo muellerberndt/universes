@@ -58,7 +58,7 @@
       if (lit) on.push(i);
     });
     const reserved = on.length > 2;
-    const terrain = reserved ? "Held out. Ada has to make a prediction." :
+    const terrain = reserved ? "Held back. The forecast has to come from the solos and duets." :
       "Calibration. These readings teach Ada the solos and duets.";
     byId("nine-status").textContent = on.length + (on.length === 1 ? " lamp lit. " : " lamps lit. ") + terrain;
     const reveal = byId("nine-reveal");
@@ -96,7 +96,7 @@
         ["Red then blue", orders["0/1"][setting]],
         ["Blue then red", orders["1/0"][setting]]
       ].map(([name, n]) => '<p class="nine-loop-row"><span>' + name + '</span><b>' +
-        n + ' marks</b></p>').join("");
+        n + ' clicks</b></p>').join("");
     }
   }
 
@@ -109,7 +109,7 @@
       const total = exits.reduce((a, b) => a + b, 0);
       byId("nine-trine-" + suffix).innerHTML = exits.map((n, i) =>
         '<div class="nine-meter"><b>Exit ' + paths[i] + '</b><i aria-hidden="true"><em style="width:' +
-        (100 * n / total) + '%"></em></i><span>' + n + ' of ' + total + ' marks</span></div>').join("");
+        (100 * n / total) + '%"></em></i><span>' + n + ' of ' + total + ' clicks</span></div>').join("");
     }
   }
   envelopes.forEach(b => b.addEventListener("click", () => openEnvelope(Number(b.dataset.envelope))));

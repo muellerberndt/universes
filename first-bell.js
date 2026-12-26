@@ -66,7 +66,7 @@
     get("bell-hand").style.transform = "rotate(" + ((stop + .5) * width) + "deg)";
     const a = exits[Number(sequence[stop])], b = exits[Number(farSequence[stop])];
     get("bell-now").textContent = "Stop " + (stop + 1) + " of " + k +
-      (a === b ? " · Both screens heard " + a + " first." : " · Level 4 heard " + a + "; Level 202 heard " + b + ".");
+      (a === b ? " · Both spheres heard " + a + " first." : " · Level 4 heard " + a + "; Level 202 heard " + b + ".");
     if (source.value === "new") {
       get("bell-finding").textContent = k === 6 ?
         "The clock takes every fourth name. B sits at places 15 and 16 on the list of 24 ready gates, so six stops skip it. Try twelve stops." :
@@ -98,7 +98,7 @@
     const oldPhase = [...start].reduce((sum, port, i) => sum + line.localDials[i][Number(port)], 0) % period;
     const newPhase = (oldPhase + 1) % period;
     const outcome = near.firstByPhase[newPhase];
-    const names = { "0": "Door A rang first.", "1": "Door B rang first.", "2": "Door C rang first.",
+    const names = { "0": "Exit A rang first.", "1": "Exit B rang first.", "2": "Exit C rang first.",
       "-": "The chosen address was quiet.", "X": "The dial pointed past the last address." };
     get("bell-hands").setAttribute("aria-label", "Starting doors " + [...start].map(port => Number(port) + 1).join(", "));
     get("bell-hands").replaceChildren(...[...start].map(port => {
@@ -117,10 +117,10 @@
     showCounts(handRows[2], ready, ready.reduce((a, b) => a + b, 0), true);
     const data = near[profile];
     get("bell-hand-lesson").textContent = raw ?
-      "The six hands have 377 stops. They choose an address before asking whether it will ring. " +
-        data.quiet + " addresses stayed quiet and 107 stops pointed beyond the 270 addresses. The bars count the trials that rang." :
-      reset ? "Each hand has three doors. Trying every starting arrangement once makes 243 trials. Some positions on the dial occur more often this way. Compare the B counts with the five hands that keep turning." :
-      "The hands remember their last payment. During a full round, every ready gate goes first equally often. To use these counts as odds for her next bell, Ada must start without favoring a position on the dial.";
+      "Six hands have 377 steps. Here the kit takes the address at each step without first asking whether it will ring. " +
+        data.quiet + " addresses stayed quiet and 107 steps pointed beyond the 270 addresses. The bars count the trials that rang." :
+      reset ? "Each hand has three doors, so five hands have 243 starting arrangements. Try each one once and some steps of the dial turn up more often than others, which shifts the shares. Compare B here with the five hands that keep turning." :
+      "The five hands step through a round of 144 and then repeat. The kit reads the step and takes a ready gate from a list sorted A, B, C. Over a full round every ready gate goes first equally often, and the bells come in blocks, all the A first. As odds for Ada’s next bell these shares hold only if she starts at a step she could not have picked.";
   }
 
   mode.addEventListener("change", () => { launch = 0; renderHands(); });

@@ -371,3 +371,6 @@
 .menu-key li{margin:.25rem 0}
 .menu-key b{color:var(--ink)}
 .menu-key a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+
+/* The loop bench: room for the label "Exit 1" on one line */
+#gauge-loops .gauge-meters li{grid-template-columns:3.1rem 1fr 1.4rem}

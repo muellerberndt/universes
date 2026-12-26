@@ -20,14 +20,14 @@
     canvas.setAttribute("role", "img");
     const count = document.createElement("p");
     const echo = document.createElement("p");
-    echo.textContent = "Echo back in " + panel.pilot + " mounted marks.";
+    echo.textContent = "Echo from Bea after " + panel.pilot + " marks.";
     card.append(title, canvas, count, echo);
     mount.append(card);
     views.push({canvas, count});
   }
   const earth = document.createElement("article");
   earth.className = "light-card";
-  earth.innerHTML = '<h4>Our universe</h4><p><b>How twisted is the light from a black hole?</b></p><p>The Event Horizon Telescope used these same kinds of brightness differences on M87*. Its team put the average circular polarization across the image below 3.7%. That measures a property of the light. Finding the galaxy’s distance takes another observation.</p><p><a href="https://arxiv.org/abs/2311.10976">Read the telescope team’s measurement ↗</a></p>';
+  earth.innerHTML = '<h4>Our universe</h4><p><b>How twisted is the light from a black hole?</b></p><p>Light can twist like a corkscrew as it travels. Astronomers call that circular polarisation and measure it with brightness differences of the same kind as Ada’s. For the black hole M87* the Event Horizon Telescope team found the twisted share to be below 3.7% on average across the image. That is a property of the light. How far away the galaxy is takes a different observation.</p><p><a href="https://arxiv.org/abs/2311.10976">Read the telescope team’s measurement ↗</a></p>';
   mount.append(earth);
 
   function draw(canvas, shape, color) {
@@ -62,14 +62,14 @@
     }
   }
 
-  const volumes = {"0":"zero volume", "1/2":"the one-flash volume", "5/2":"5× the one-flash volume"};
+  const volumes = {"0":"a single dot", "1/2":"the size of the one-flash shape", "5/2":"5 times the size of the one-flash shape"};
   function showLayer() {
     const k = Number(layer.value);
     document.getElementById("light-number").textContent = k + " of 5";
-    layer.setAttribute("aria-valuetext", k + " flashes in each notebook");
+    layer.setAttribute("aria-valuetext", k + " flashes picked");
     panels.forEach((p,i) => {
       const shape = p.layers[k];
-      const text = shape.books + (shape.books === 1 ? " possible notebook" : " possible notebooks") +
+      const text = (shape.books === 1 ? "1 way to pick" : shape.books + " ways to pick") +
         " · " + volumes[shape.vol] + ".";
       const {canvas, count} = views[i];
       count.textContent = text;
@@ -82,13 +82,16 @@
     const p = panels[0];
     const wait = mail.value === "wait";
     const m = p.cases[mail.value];
-    const head = wait ? "Bea had to wait for Ada." : "Both homes could close their books independently.";
+    const head = wait ? "Bea sealed after Ada’s message came." : "Both sealed before any mail came.";
+    const knows = wait ? "Bea’s seal shows page " + m.seals[1][0] + " of Ada’s, which is later than the page Ada sealed. Bea could have known what Ada wrote." :
+      "Neither seal shows a page of the other’s. Neither could have known what the other wrote.";
     summary.replaceChildren();
     for (const line of [head, "Ada’s seal (" + m.seals[0].join(", ") + ") · Bea’s seal (" +
-      m.seals[1].join(", ") + "). The page comparison gets all " + m.events*m.events +
-      " ordered-pair checks right on both screens.", "The same filter still pays " +
-      p.simple[0] + " at Ada’s home and " + p.simple[1] + " at Bea’s. In a separate run, encoding the same labels on three channels lets Ada detect which notebook carries the first label. Her filter pays " +
-      p.three[0] + " here and " + p.three[1] + " there."]) {
+      m.seals[1].join(", ") + "). In each seal the first number is a page of Ada’s and the second a page of Bea’s. " + knows +
+      " Checked against the full list of who sent what to whom, the seals get all " + m.events*m.events +
+      " before-and-after questions right on both spheres. They always will: it is a standard bookkeeping rule from computer networks.", "The two-exit filter counts " +
+      p.simple[0] + " clicks for Ada’s light and " + p.simple[1] + " for Bea’s either way. Counts do not change when mail arrives. In a separate run a filter with three exits, built for these five labels, shows that Bea’s light lacks the first label. It counts " +
+      p.three[0] + " for Ada’s set and " + p.three[1] + " for Bea’s."]) {
       const node = document.createElement(summary.childElementCount ? "p" : "strong");
       node.textContent = line;
       summary.append(node);

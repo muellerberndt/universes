@@ -13,7 +13,7 @@
   function book(container, forecast, observed) {
     const table = document.createElement("table");
     const header = table.createTHead().insertRow();
-    for (const name of ["Counter", "Expected", "Recorded"]) {
+    for (const name of ["Exit", "Forecast", "Recorded"]) {
       const cell = document.createElement("th");
       cell.scope = "col";
       cell.textContent = name;
@@ -24,7 +24,7 @@
       const row = rows.insertRow();
       const label = document.createElement("th");
       label.scope = "row";
-      label.textContent = `Exit ${letters[i]}`;
+      label.textContent = letters[i];
       row.append(label);
       for (const value of [forecast[i], observed[i]]) {
         const cell = row.insertCell();
@@ -49,10 +49,10 @@
     const brightest = row => letters[row.indexOf(Math.max(...row))];
     const matched = brightest(expected) === brightest(observed);
     const missed = specimen[mix.value].missed;
-    const finding = matched ? `Both homes got the expected bright exit ${brightest(observed)}.` :
-      `Ada expected exit ${brightest(expected)}. Both homes found exit ${brightest(observed)} brightest.`;
-    const summary = missed === 0 ? `This mix passed all ${specimen.reserved} new comparisons on each screen.` :
-      `Changing the mix left the hand untouched. This mix missed ${missed} of ${specimen.reserved} new comparisons on each screen.`;
+    const finding = matched ? `Exit ${brightest(observed)} came out brightest at both homes, as forecast.` :
+      `The forecast said exit ${brightest(expected)}. Both homes found exit ${brightest(observed)} brightest.`;
+    const summary = missed === 0 ? `With this mix all ${specimen.reserved} readings match the forecast, on both spheres.` :
+      `The hand never sees the mix, so it reads as it did before. The forecast changed, and ${missed} of the ${specimen.reserved} readings now miss, on both spheres.`;
     caption.textContent = finding + " " + summary;
   }
 
