@@ -813,10 +813,12 @@
   // under one heading. Without this script they simply stay where they are.
   function workshop() {
     const SHOPS = [
-      ["gravity", ["counter-rings", "gravity-arrow-memory"],
+      ["gravity", ["counter-rings", "gravity-arrow-memory", "observer-doors"],
         "Einstein’s gravity, the clocks and the distance scales",
         "Can counters that homes pass to their neighbours stand in for light times, areas and, one day, gravity?"],
-      ["hilbert", ["paid-choices", "detector-memory", "face-clock"],
+      ["bulk", ["fifth-echo"], "the distance and volume calibrations",
+        "Can readers check a map with one light trip they saved for last?"],
+      ["hilbert", ["paid-choices", "detector-memory", "face-clock", "stopwatch-letters"],
         "the square rule and the detector’s dice",
         "Where could a detector’s dice come from, and how would Ada catch a detector that cheats?"]
     ];

@@ -14,3 +14,10 @@
 
 .ring-control-bars { max-width: 26rem; }
 .ring-control-bars .ring-track i { background: #377399; }
+.door-register { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:.2rem .75rem; margin:.75rem 0; }
+.door-register dd { margin:0; font:700 1.55rem/1.3 var(--sans); font-variant-numeric:tabular-nums; }
+.door-register dd:first-of-type { color:#17594f; }
+.door-bar { margin:.8rem 0; }
+#radar-small .door-bar:nth-child(2) i, #radar-big .door-bar:nth-child(2) i, #orbit-bars .door-bar:nth-child(2) i { background:#8a622a; }
+.orbit-radius { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+.orbit-radius select { min-height:2.5rem; font:inherit; }
