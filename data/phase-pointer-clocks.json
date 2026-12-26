@@ -1,0 +1,400 @@
+{
+  "description": "Separate private-batch preparation, public readers 0 and 3; prepared clock divisions. Reader 0 starts on READY receipt, reader 3 on READY release. Both retain all their old transfer records.",
+  "completeReceiptSha256": "47486607843332522570207bfbcf7a237c811050a9798d7d433d2995ee80e84e",
+  "cases": [
+    {
+      "level": 4,
+      "seed": 4801,
+      "phaseShown": 0,
+      "coveredMenus": 15,
+      "oldEventCounts03": [
+        5119,
+        10765
+      ],
+      "identicalOldBookSha256": [
+        "f0459940f3ece5c464421d3a0a78bb0b5c63d9ea7cb30316df6eee1d0439f9ea",
+        "2a1256d51b876c53952434933be443f04666ab006aa0c9c74a257aa03578319f"
+      ],
+      "oldClockDistinctBooks03": [
+        1,
+        1
+      ],
+      "firstSideOverheadControlDistinctBooks03": [
+        4,
+        4
+      ],
+      "localPaddingRestoredDistinctBooks03": [
+        1,
+        1
+      ],
+      "sample": [
+        {
+          "mode": "unmarked",
+          "signal4": 12686,
+          "signalArrivals03": [
+            14030,
+            13902
+          ],
+          "questionRelease0": null,
+          "pointer7": null,
+          "pointerArrivals03": [],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              null,
+              9
+            ]
+          ]
+        },
+        {
+          "mode": "path",
+          "signal4": 12874,
+          "signalArrivals03": [
+            14218,
+            14090
+          ],
+          "questionRelease0": 14218,
+          "pointer7": 1184,
+          "pointerArrivals03": [
+            15402,
+            15274
+          ],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "mode": "erase",
+          "signal4": 12874,
+          "signalArrivals03": [
+            14218,
+            14090
+          ],
+          "questionRelease0": 14218,
+          "pointer7": 1190,
+          "pointerArrivals03": [
+            15408,
+            15280
+          ],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "mode": "undo",
+          "signal4": 13062,
+          "signalArrivals03": [
+            14406,
+            14278
+          ],
+          "questionRelease0": null,
+          "pointer7": null,
+          "pointerArrivals03": [],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              null,
+              9
+            ]
+          ]
+        },
+        {
+          "mode": "feedback",
+          "signal4": 12874,
+          "signalArrivals03": [
+            14218,
+            14090
+          ],
+          "questionRelease0": 14218,
+          "pointer7": 1192,
+          "pointerArrivals03": [
+            15410,
+            15282
+          ],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "level": 202,
+      "seed": 4801,
+      "phaseShown": 0,
+      "coveredMenus": 15,
+      "oldEventCounts03": [
+        188,
+        389
+      ],
+      "identicalOldBookSha256": [
+        "bca606f5d829aec7764904b385d5e3c4b26862f295977c4fc486d1320d8a30fb",
+        "5ca3f1ce734b44a3ee211ed0cce5ad0ed118b74978bd04f978694782e4c2e5f4"
+      ],
+      "oldClockDistinctBooks03": [
+        1,
+        1
+      ],
+      "firstSideOverheadControlDistinctBooks03": [
+        4,
+        4
+      ],
+      "localPaddingRestoredDistinctBooks03": [
+        1,
+        1
+      ],
+      "sample": [
+        {
+          "mode": "unmarked",
+          "signal4": 8270,
+          "signalArrivals03": [
+            9550,
+            9422
+          ],
+          "questionRelease0": null,
+          "pointer7": null,
+          "pointerArrivals03": [],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              null,
+              9
+            ]
+          ]
+        },
+        {
+          "mode": "path",
+          "signal4": 8490,
+          "signalArrivals03": [
+            9770,
+            9642
+          ],
+          "questionRelease0": 9770,
+          "pointer7": 1088,
+          "pointerArrivals03": [
+            10858,
+            10730
+          ],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "mode": "erase",
+          "signal4": 8490,
+          "signalArrivals03": [
+            9770,
+            9642
+          ],
+          "questionRelease0": 9770,
+          "pointer7": 1094,
+          "pointerArrivals03": [
+            10864,
+            10736
+          ],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "mode": "undo",
+          "signal4": 8710,
+          "signalArrivals03": [
+            9990,
+            9862
+          ],
+          "questionRelease0": null,
+          "pointer7": null,
+          "pointerArrivals03": [],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              null,
+              9
+            ]
+          ]
+        },
+        {
+          "mode": "feedback",
+          "signal4": 8490,
+          "signalArrivals03": [
+            9770,
+            9642
+          ],
+          "questionRelease0": 9770,
+          "pointer7": 1096,
+          "pointerArrivals03": [
+            10866,
+            10738
+          ],
+          "nineEquiprobablePairs": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

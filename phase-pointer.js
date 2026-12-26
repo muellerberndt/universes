@@ -75,13 +75,24 @@
   status.setAttribute("aria-live", "polite");
   host.append(details, status);
   const note = el("p", "pp-note");
-  note.append("We added two three-position dials at each worker and wired them to turn one another. Old payment receipts set the dials. Homes 0 and 3 saw only the chosen readings. On Earth, Smania and colleagues counted light pulses at three doors. Their experiment tested which door the phase selected; it had no extra pointer. ");
+  note.append("We added two linked three-position dials at each worker. Old payment receipts set them. The original 467 trials recorded door and pointer readings. On Earth, Smania and colleagues counted light pulses at three doors. Their experiment tested the selected door and had no extra pointer. ");
   const paper = el("a", "", "Optical measurements, Table 1");
   paper.href = "https://inspirehep.net/files/769b9d14e06ce6baf8d76ecd958fabc0#page=3";
   const archive = el("a", "", "Detector records");
   archive.href = "data/phase-pointer.json";
   note.append(paper, " · ", archive);
   host.append(note);
+  const clock = el("details", "dive");
+  clock.append(el("summary", "", "Could a stopwatch give the answer away?"));
+  const body = el("div", "dive-body");
+  body.append(el("p", "", "Yes. In a timed Level 202 replay, a signal at door 1 after 7,232 clock divisions revealed both hidden dial settings when the workers replied immediately."));
+  body.append(el("p", "", "In a separate experiment the workers asked all three neighbours privately and waited for fixed release times. Across all nine hidden dial pairs, reader 0 kept the same 188 earlier transfers and reader 3 the same 389. They received the signal at 9,770 and 9,642 divisions on their own clocks every time. Reader 0 could then choose a question. For the path question, the replies arrived at 10,858 and 10,730. These are calibrated model clock divisions."));
+  body.append(el("p", "", "On the complete Level 4 sphere the same test preserved 5,119 and 10,765 earlier transfers. The signal arrived at 14,218 and 14,090 divisions for all nine dial pairs."));
+  const clockArchive = el("a", "", "Read the clock receipts");
+  clockArchive.href = "data/phase-pointer-clocks.json";
+  body.append(clockArchive);
+  clock.append(body);
+  host.append(clock);
   function render() {
     const setting = phase.value === "all" ? null : Number(phase.value);
     const signalIndex = wiring.value === "return" ? 3 : 5;
