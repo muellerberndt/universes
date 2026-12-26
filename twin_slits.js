@@ -20,6 +20,7 @@
   const bins = [2, 3, 4, 5, 0, 1]; // One complete angular period, with the predicted peak near the centre.
   const setting = "coherent";
   const phase = 60;
+  const shown = [4, 5, 6, 7, 8, 202]; // Every universe with a detector record.
   const firstLevel = Number(window.ophTestedLevel);
   let level = firstLevel >= 4 && firstLevel <= 8 ? firstLevel : 7;
   let position = 64;
@@ -37,15 +38,13 @@
   mount.innerHTML = `
     <header class="ts-heading"><h3 id="ts-title">Watch a pattern appear</h3>
       <p>Open both slits. Each launch gives one dot. Where do the dots pile up?</p></header>
-    <div class="ts-columns">
-      <article class="ts-series ts-small">
-        <h4><select class="ts-level" aria-label="Small sphere level">
-          ${[4,5,6,7,8].map(n=>`<option value="${n}">Level ${n}</option>`).join("")}
-        </select></h4><p class="ts-kind">Simulated detector</p>
+    <div class="ts-columns ts-all">
+      ${shown.slice(0,-1).map(n=>`<article class="ts-series ts-small${n===level?" is-picked":""}" data-kid-level="${n}" tabindex="0" role="button" aria-label="Level ${n}. Select to explore this universe in the exhibits.">
+        <h4>Level ${n}</h4>
         <canvas class="ts-dots" role="img"></canvas><p class="ts-count"></p>
-      </article>
+      </article>`).join("")}
       <article class="ts-series ts-large">
-        <h4>Level 202 slice</h4><p class="ts-kind">Simulated detector</p>
+        <h4>Level 202 OPH Universe</h4><p class="ts-kind">Simulated detector</p>
         <canvas class="ts-dots" role="img"></canvas><p class="ts-count"></p>
       </article>
       <article class="ts-series ts-earth">
@@ -60,15 +59,14 @@
       <button type="button" class="ts-next">One launch</button>
       <label class="ts-seek">Replay <input type="range" min="0" step="1" aria-label="Number of simulated launches displayed"></label>
     </div>
-    <p class="ts-explain">The simulations sort hits into six bins. Earth shows five actual photographs from the <a class="ts-figure" href="${earth.figure.replace(/#.*$/, "#page=7")}">electron experiment</a>.</p>
+    <p class="ts-explain">Every universe fires 384 particles, one at a time. The simulations sort hits into six bins. Earth shows five actual photographs from the <a class="ts-figure" href="${earth.figure.replace(/#.*$/, "#page=7")}">electron experiment</a>.</p>
     <details class="ts-notes"><summary>What can we compare?</summary><div>
-      <p>Each sphere has 384 separately recorded launches with both slits open and the same 60° phase setting. The moving dots are counters dropping into the recorded bin. Their motion illustrates how to read the results. Both charts use the same adjustable vertical scale. The archive records the bin alone.</p>
+      <p>Each sphere has 384 separately recorded launches with both slits open and the same 60° phase setting. The moving dots are counters dropping into the recorded bin. Their motion illustrates how to read the results. All six charts use the same adjustable vertical scale. The archive records the bin alone.</p>
       <p>The Earth panels show 2, 7, 209, 1,004 and 6,235 electron detections. The replay lines up progress through the two collections and shows the first two photos separately. Each instrument has its own exposure and clock. The images show real hit positions, with a different apparatus and angular scale. Read the comparison as pattern buildup.</p>
       <p>Simulated bin counts, in left-to-right order: <span class="ts-tallies"></span>.</p>
       <p>Earth images cropped and resized from figure 3(a–e), Roger Bach, Damian Pope, Sy-Hwang Liou and Herman Batelaan, “Controlled double-slit electron diffraction,” <i>New Journal of Physics</i> 15, 033018 (2013). The two 62 nm slits were 272 nm apart. <a href="${earth.doi}">Research paper</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
     </div></details>`;
   const find = selector => mount.querySelector(selector);
-  const select = find(".ts-level");
   const play = find(".ts-play");
   const slider = find(".ts-seek input");
   const next = find(".ts-next");
@@ -80,7 +78,7 @@
   const nice = n => n.toLocaleString("en-US");
 
   function chooseRows() {
-    rows = [level, 202].map(n => {
+    rows = shown.map(n => {
       const row = archive.byLevel[n].policies.equal.rows.find(
         item => item.setting === setting && item.phase === phase
       );
@@ -91,7 +89,6 @@
       });
       return {row, hits};
     });
-    select.value = String(level);
     slider.max = String(Math.min(...rows.map(book => book.hits.length)));
   }
 
@@ -126,7 +123,7 @@
       const y = drop === null ? rest : 4 + (rest - 4) * drop * drop;
       ctx.beginPath(); ctx.arc(x,y,drop === null ? radius : radius*1.85,0,2*Math.PI); ctx.fill();
     }
-    ctx.fillStyle = colors[index];
+    ctx.fillStyle = colors[index < shown.length - 1 ? 0 : 1];
     for (let k=0; k<n; k++) dot(book.hits[k],null);
     if (progress !== null && n < book.hits.length) dot(book.hits[n],progress);
   }
@@ -138,14 +135,14 @@
       return top;
     },0);
     const stackRows = Math.max(11, Math.ceil(topCount/3) + 1);
-    for (let i=0; i<2; i++) dotChart(canvases[i],rows[i],i,n,progress,stackRows);
+    for (let i=0; i<rows.length; i++) dotChart(canvases[i],rows[i],i,n,progress,stackRows);
     if (n === lastPosition) return;
     lastPosition = n;
     slider.value = String(n);
     const summaries = rows.map((book, i) => {
       const countsByBin = Array(6).fill(0);
       for (const hit of book.hits.slice(0,n)) if (hit) countsByBin[hit.slot]++;
-      const label = i ? "Level 202" : "Level " + level;
+      const label = "Level " + shown[i];
       const hits = countsByBin.reduce((x,y)=>x+y,0);
       counts[i].textContent = nice(hits) + (hits === 1 ? " hit" : " hits");
       canvases[i].setAttribute("aria-label", label + " recorded bin counts: " + countsByBin.join(", "));
@@ -166,7 +163,7 @@
         image.src = plates[plateIndex];
         image.alt = "Published electron detector image after " + nice(earth.counts[plateIndex]) + " detections";
       }
-      counts[2].textContent = visible ? nice(earth.counts[plateIndex]) + " electrons" : "No frame yet";
+      counts[counts.length-1].textContent = visible ? nice(earth.counts[plateIndex]) + " electrons" : "No frame yet";
     }
     next.disabled = n >= Number(slider.max);
   }
@@ -201,13 +198,9 @@
   find(".ts-restart").addEventListener("click", () => { position=0; stop(); });
   next.addEventListener("click", () => { position=Math.min(Number(slider.max),position+1); stop(); });
   slider.addEventListener("input", () => { position=Number(slider.value); stop(); });
-  select.addEventListener("change", () => {
-    window.dispatchEvent(new CustomEvent("oph:level",{detail:{level:Number(select.value)}}));
-  });
   window.addEventListener("oph:level", event => {
     const candidate = Number(event.detail?.level);
-    if (!(candidate >= 4 && candidate <= 8 && Number.isInteger(candidate)) || candidate === level) return;
-    level=candidate; lastPosition=-1; chooseRows(); stop();
+    if (candidate >= 4 && candidate <= 8 && Number.isInteger(candidate)) level=candidate;
   });
   window.addEventListener("oph:tab", event => {
     if (event.detail?.panel !== "quantum" && playing) stop();

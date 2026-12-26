@@ -54,7 +54,7 @@
   }
 
   const calibration = clocks.age202;
-  el("clock202-branches").textContent = "The original fixed-area slice infers " + fmt(calibration.prior.ageGyr,7) +
+  el("clock202-branches").textContent = "The original fixed-area patch infers " + fmt(calibration.prior.ageGyr,7) +
     " Gyr. A new source and modular-clock preparation uses the Planck fit’s H₀ = 67.36 km/s/Mpc and matter fraction 0.3153. " +
     "It infers " + fmt(calibration.benchmarkBranch.ageGyr,7) + " Gyr without using the quoted age to set its scale. " +
     "To impose the stipulated age of precisely 13.797 Gyr, the third preparation sets H₀ = " +

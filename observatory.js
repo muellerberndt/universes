@@ -13,7 +13,8 @@
   const billionYears = 31557600 * 1e9;
   const integer = value => value.toLocaleString("en-US");
   let level = window.ophTestedLevel;
-  const worldNames = () => ["Level " + level, "Level 202 slice", "Our universe"];
+  const worldNames = () => ["Level " + level, "Level 202 OPH Universe", "Our universe"];
+  const Kid = window.Kid;
 
   function number(value, digits=3) {
     const [m,e] = value.toExponential(digits-1).split("e");
@@ -22,7 +23,7 @@
   function time(seconds, precision=3) {
     if (seconds < 1) return number(seconds,precision) + " s";
     if (seconds < billionYears/10) return (seconds/31557600).toLocaleString("en-US",{maximumSignificantDigits:4}) + " years";
-    return (seconds/billionYears).toFixed(precision) + " Gyr";
+    return (seconds/billionYears).toFixed(precision) + " billion years";
   }
   function metric(key, value) {
     if (key === "ageSeconds") return time(value,4);
@@ -175,19 +176,40 @@
 
   function summary() {
     const row=smallBooks[level], ref=matched.comparison;
-    const books=[row,endpoint,earth];
-    get("quick-numbers").innerHTML=triple(worldNames(),books.map(r=>
-      `<p class="mini-caption">Inferred age</p><strong>${time(r.ageSeconds)}</strong>
-      <p class="mini-caption">Sky temperature</p><strong>${metric("temperatureK",r.temperatureK)}</strong>`));
-    const radii=[row.particleHorizonM,endpoint.particleHorizonM,earth.particleRadiusM];
-    const chart=triple(worldNames(),books.map(({ageSeconds:age},i)=>
-      `<p class="mini-caption">Inferred age</p><strong>${time(age)}</strong>
-      <div class="age-track"><span style="width:${100*Math.max(0,(Math.log10(age)+44)/62)}%"></span></div>
-      <p class="mini-caption">Observable radius</p><strong>${number(radii[i],4)} m</strong>
-      <div class="age-track"><span style="width:${100*(Math.log10(radii[i])+36)/64}%"></span></div>`));
-    get("age-comparison").innerHTML=chart+
-      `<p class="hint">Gyr means billion years. Each equal step on a bar multiplies the value by ten. Age runs from 10⁻⁴⁴ to 10¹⁸ seconds, radius from 10⁻³⁶ to 10²⁸ metres. The radius is the model’s particle horizon, the farthest a signal could have travelled since the inferred beginning, in today’s distance units.</p>
-      <p class="takeaway">“A proton from your lab has a charge radius <b>${number(8.4e-16/row.particleHorizonM)} times my whole observable radius</b>. Good thing nobody asked me to pack one.”</p>`;
+    const star=n=>n===202||n==="earth";
+    // Bars compare the baby universes with each other. Each is twice the one above.
+    const share=(n,value,full)=>star(n)?undefined:100*value/full;
+    const ageCell=n=>{
+      const s=Kid.age(n);
+      return {html:star(n)?Kid.time(s):Kid.sci(s)+" s", bar:share(n,s,Kid.age(8)),
+        sub:n==="earth"?"Planck satellite fit, ± 0.023":
+          n===202?Kid.sci(s/Kid.TICK,3)+" ticks of its clock":Math.round(s/Kid.TICK)+" ticks of its clock"};
+    };
+    const sizeCell=n=>{
+      const r=Kid.radius(n);
+      return {html:Kid.length(r), bar:share(n,r,Kid.radius(8)),
+        sub:star(n)?(r/Kid.LIGHT_YEAR/1e9).toFixed(1)+" billion light-years":""};
+    };
+    const skyCell=n=>{
+      const t=Kid.temperature(n);
+      return {html:Kid.kelvin(t), bar:share(n,t,Kid.temperature(4)),
+        sub:star(n)?(t-273.15).toFixed(2).replace("-","−")+" °C":""};
+    };
+    Kid.board(get("quick-numbers"),{
+      columns:[
+        {label:"Age",hint:"what its astronomer infers",cell:ageCell},
+        {label:"Size",hint:"how far its astronomer can see",cell:sizeCell},
+        {label:"Sky temperature",short:"Sky",hint:"of the glow that fills its sky",cell:skyCell}],
+      gap:"Each level up doubles the age and the size, and cools the sky. Levels 9 to 201 have too many triangles to run in full.",
+      note:`Select a baby universe to explore it in the exhibits. The Level 202 values match ours because we set the size of a triangle and the early sky from our own measurements. <a href="#kit">See what we handed the observers.</a>`});
+    Kid.board(get("age-comparison"),{
+      columns:[
+        {label:"Age",hint:"from the astronomer’s clock and Einstein’s expansion curve",cell:ageCell},
+        {label:"Observable radius",short:"Size",hint:"the farthest a light signal could have come",cell:sizeCell}],
+      gap:"One level up, twice the age and twice the size. 194 doublings separate Level 8 from Level 202.",
+      note:"The bars compare the baby universes with each other: each is twice as long as the one above. A tick is the shortest step of the observer’s clock, one Planck time. The radius is the particle horizon of the fitted model, in today’s distance units."});
+    get("age-comparison").insertAdjacentHTML("beforeend",Kid.say(level,
+      `<p>“A proton from your lab is <b>${number(8.4e-16/row.particleHorizonM)} times wider than everything I can see</b>. Good thing nobody asked me to pack one.”</p><p class="kb-sub">The astronomer of Level ${level}, whose universe is ${Math.round(row.ageSeconds/Kid.TICK)} clock ticks old.</p>`));
     const gauge=(name,x,centre,error,unit)=>{
       const z=(x-centre)/error;
       return `<section><h4>${name}</h4><strong>${x.toFixed(3)} ${unit}</strong>
@@ -217,10 +239,10 @@
       temperatureK:"Each new level cools the model sky to about 71% of its previous temperature.",
       volumeM3:"Each new level gives the same four-beacon shape about eight times the volume."
     }[key];
-    get("trend-cards").innerHTML=triple(["From Levels 4–8", "Level "+n+(n===202?" slice":" receiver"),"Our universe"],
+    get("trend-cards").innerHTML=triple(["From Levels 4–8", n===202?"Level 202 OPH Universe":"Level "+n+" receiver","Our universe"],
       [metric(key,row.prediction[key]),metric(key,row[key]),reference?metric(key,reference):"No matching survey"].map(label=>`<strong>${label}</strong>`));
     get("trend-difference").textContent= n===202 && key==="ageSeconds" ?
-      "With the original settings, the slice is 9.39 million years older than the trend predicts. Its reading falls inside the projected range of 13.42 to 14.75 billion years." :
+      "With the original settings, the Level 202 patch is 9.39 million years older than the trend predicts. Its reading falls inside the projected range of 13.42 to 14.75 billion years." :
       (n<=8?"This level helped set the trend.":"This receiver was kept out of the fit.")+
       (key==="volumeM3"?" The volume covers only the region between four beacons.":" The model supplies the physical scale and radiation source.");
     const surface=setup(graph);
@@ -281,16 +303,23 @@
   const growth = get("grow-step");
   const growthPanels=get("growth-maps");
   function growthColumns() {
-    growthPanels.innerHTML=worldNames().map((name,i)=>
-      `<article><h4>${name}</h4><canvas class="pyramid" role="img"></canvas><strong></strong><p class="model-time"></p><p class="model-space"></p></article>`).join("");
+    growthPanels.className="kid-strip rows";
+    growthPanels.innerHTML=Kid.ALL.map(n=>{
+      const k=Kid.kind(n);
+      const attrs=k==="small" ?
+        ` class="ks-small${n===level?" is-picked":""}" data-kid-level="${n}" tabindex="0" role="button" aria-label="Level ${n}. Select to explore this universe in the exhibits."` :
+        ` class="ks-${k}"`;
+      return `<article${attrs}><h4>${Kid.name(n)}</h4><canvas class="pyramid" role="img"></canvas><strong></strong><p class="model-time"></p><p class="model-space"></p></article>`;
+    }).join("");
   }
   function drawGrowth() {
     const a=Number(growth.value)/100;
-    const run=smallBooks[level];
     get("grow-read").textContent=Number(growth.value)+"% of late";
     for (const b of document.querySelectorAll("[data-snap]")) b.setAttribute("aria-pressed",String(b.dataset.snap===growth.value));
     Array.from(growthPanels.children).forEach((card,i)=>{
-      const source=[run,endpoint,null][i];
+      const n=Kid.ALL[i];
+      const source=n==="earth"?null:smallBooks[n];
+      const tone=tones[n==="earth"?2:n===202?1:0];
       const trajectory=source ? source.history : earth.frames;
       const j=trajectory.findIndex(row=>row.a>=a);
       const p=trajectory[j-1], q=trajectory[j];
@@ -316,7 +345,7 @@
       }
       function shape(f,ghost) {
         const points=corners.map(p=>project(p,f));
-        ctx.strokeStyle=ghost?"#c8d2db":tones[i];
+        ctx.strokeStyle=ghost?"#c8d2db":tone;
         ctx.lineWidth=ghost?1:1.6;
         ctx.setLineDash(ghost?[3,4]:[]);
         for (const indices of [[0,1,2],[0,2,3],[0,1,3],[1,2,3]]) {
@@ -324,16 +353,16 @@
           for (const k of indices) ctx.lineTo(...points[k]);
           ctx.closePath();
           if (!ghost) {
-            ctx.fillStyle=tones[i]+"18";
+            ctx.fillStyle=tone+"18";
             ctx.fill();
           }
           ctx.stroke();
         }
-        if (!ghost) for (const p of points) pen(ctx,...p,Math.min(5,width*.03),tones[i]);
+        if (!ghost) for (const p of points) pen(ctx,...p,Math.min(5,width*.03),tone);
       }
       shape(1,true);
       shape(a,false);
-      c.setAttribute("aria-label",reading+" relative to the first survey at half the final separation.");
+      c.setAttribute("aria-label",Kid.name(n)+": "+reading+" relative to the first survey at half the final separation.");
     });
   }
   wirePlayer(get("grow-play"),growth,drawGrowth,"growth",7600);
@@ -344,55 +373,108 @@
   new ResizeObserver(drawGrowth).observe(growthPanels);
 
   function displays() {
-    const sample = runs.full.find(s=>s.level===level);
-    const particles=[sample.tags,runs.endpointTags,["Polarization","Charge ±1 e","Hadrons observed"]];
-    const tests=["Photon filter","Lepton charge","Collision"];
-    get("particle-view").innerHTML=triple(worldNames(),particles.map(rows=>
-      rows.map((text,i)=>`<p class="mini-caption">${tests[i]}</p><strong>${text}</strong>`).join("")))+
-      `<p class="hint">Our universe lists what the instruments can detect. The two simulated observers each receive three original notes from home 3, including one trial with a 30° photon filter. Matching tags can happen by chance. The filter, charge standards and collision rates are supplied. <a href="https://doi.org/10.1103/PhysRevLett.128.062004">BESIII measurements</a></p>`;
+    const tags=n=>n==="earth"?null:n===202?runs.endpointTags:runs.full.find(r=>r.level===n).tags;
+    const meaning={
+      "Aligned":"the likelier exit, 3 chances in 4","Orthogonal":"the other exit, 1 chance in 4",
+      "Hadronic tag":"a spray of hadrons, 69% of the time","Muon-pair tag":"a pair of muons, 31% of the time"};
+    const particle=(i,earthText,earthSub)=>n=>{
+      if (n==="earth") return {html:earthText,sub:earthSub};
+      const text=tags(n)[i];
+      return {html:text.replace(/,.*$/,""),sub:i===1?text.replace(/^.*, /,"charge "):meaning[text]||""};
+    };
+    Kid.board(get("particle-view"),{
+      columns:[
+        {label:"One photon meets a filter",short:"Photon",hint:"a polarizer turned by 30° with two exits",cell:particle(0,"Aligned 3 times in 4","measured with single photons")},
+        {label:"One charged lepton",short:"Lepton",hint:"is it an electron or its antiparticle?",cell:particle(1,"Electrons and positrons","charges −1 e and +1 e")},
+        {label:"One collision",short:"Collision",hint:"an electron meets a positron",cell:particle(2,"Hadrons and muon pairs","both kinds are observed")}],
+      gap:"One saved outcome per universe. Run it again and the dice can land differently.",
+      note:`Each simulated astronomer receives three original notes from home 3. The answers differ from universe to universe because every detector rolls its own dice, with odds from the Standard Model. The filter, the charge standards and the collision rates are part of the kit. The row for our universe lists what laboratory instruments detect. <a href="https://doi.org/10.1103/PhysRevLett.128.062004">BESIII measurements</a>`});
     const alpha=window.OPH_ALPHA_CALIBRATION;
     const gravity=window.OPH_SI_GRAVITY;
     const ruler=window.OPH_SI_RULER;
-    const metrics=[level,202,null].map(n=>{
-      const speed=n?ruler.byLevel[n].fixedCell.calibratedC:ruler.cSI;
-      const force=n?gravity.byLevel[n].bench.fixedCell.value:gravity.earth.value;
-      const range=n?alpha.byLevel[n].inverseAlphaBounds:null;
-      const charge=range?range.map(x=>x.toFixed(n===202?4:2)).join(" – "):String(alpha.earth.inverseAlpha);
-      const tooBig='<span class="too-big">Lab too large</span>';
-      return `<p class="mini-caption">Light · m/s</p><strong>${speed?integer(Math.round(speed)):tooBig}</strong>
-        <p class="mini-caption">Inverse α</p><strong>${charge}</strong>
-        <p class="mini-caption">Gravity · G</p><strong>${force?number(force,5):tooBig}</strong>`;
-    });
-    get("constant-view").innerHTML=triple(worldNames(),metrics)+
-      `<p class="hint">In this separate experiment the ruler and mass apparatus exceed the small sphere’s assigned reach. The electric comparison measures a ratio, so it can still run in the sketch. These are extra calibrated experiments. G uses m³ kg⁻¹ s⁻². Our light speed defines the metre. <a href="${alpha.earth.source}">SI constants</a></p>`;
+    const noRoom={html:'<span class="too-big">No room for the lab</span>'};
+    const light=n=>{
+      if (n==="earth") return {html:integer(ruler.cSI)+" m/s",sub:"exact: this number defines the metre"};
+      const bench=ruler.byLevel[n].fixedCell;
+      return bench.calibratedC ? {html:integer(Math.round(bench.calibratedC))+" m/s",
+        sub:"between "+bench.fittedCInterval.map(v=>integer(Math.round(v))).join(" and ")} : noRoom;
+    };
+    const charge=n=>{
+      if (n==="earth") return {html:String(alpha.earth.inverseAlpha),sub:"known to about ten digits"};
+      const book=alpha.byLevel[n], range=book.inverseAlphaBounds;
+      return {html:range.map(x=>x.toFixed(n===202?4:2)).join(" to "),sub:"dial with "+book.bits+" binary digits"};
+    };
+    const pull=n=>{
+      if (n==="earth") return {html:number(gravity.earth.value,5),sub:"m³ kg⁻¹ s⁻²"};
+      const bench=gravity.byLevel[n].bench.fixedCell;
+      return bench.value ? {html:number(bench.value,5),sub:"between "+bench.interval.map(v=>(v*1e11).toFixed(4)).join(" and ")+" × 10⁻¹¹"} : noRoom;
+    };
+    Kid.board(get("constant-view"),{
+      columns:[
+        {label:"Speed of light",short:"Light",hint:"time a flash along a metre stick",cell:light},
+        {label:"1/α, the strength of electric forces",short:"1/α",hint:"compare two electrical resistances",cell:charge},
+        {label:"G, the strength of gravity",short:"G",hint:"watch two masses pull on each other",cell:pull}],
+      gap:"The light and gravity experiments need a lab about a metre wide. No baby universe has the room.",
+      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the distance the Level 8 astronomer can see. The electric measurement compares two resistances. That needs no ruler, so it runs in every universe. Larger universes get a dial with more digits and a narrower answer. The three values are part of the kit. The astronomers read them back within the precision of their instruments. <a href="${alpha.earth.source}">SI constants</a>`});
   }
 
   const delivery=get("delivery-compare");
-  delivery.innerHTML=`<div class="intro-row"><h3>Full spheres</h3><label>Compare with Level 10 <select id="whole-level"></select></label></div>
-    <div class="delivery-pair" id="whole-pair"></div>
-    <div class="anim-controls"><button id="whole-play" type="button">Play deliveries</button><input id="whole-progress" type="range" min="1" max="${runs.full.at(-1).complete}" value="768" aria-label="Shared publication edition"><output id="whole-edition"></output></div>
-    <p class="hint">Each line shows the fraction of homes that have the whole survey. Observer 0 has it by page 8 in every run. Page number measures progress in sharing notes, independent of clock time.</p>
-    <div class="intro-row"><h3>Four observers on Level 202</h3></div>
-    <p class="plain">Here we can follow ${integer(deep.exploredHomes)} homes around the instruments. See which observers have enough notes to reconstruct growth.</p>
+  const lastRun=runs.full.at(-1);
+  delivery.innerHTML=`<div class="intro-row"><h3>Seven screens, run in full</h3></div>
+    <p class="plain">Once per page, every home hands its notes to three neighbours. A bigger screen needs more pages before the last home holds the whole survey. Each level up doubles the count.</p>
+    <figure class="kid-fig"><svg id="whole-chart" viewBox="0 0 700 262" role="img"></svg>
+    <figcaption>Share of homes that hold the complete survey, page by page. The page axis is stretched so that every doubling takes the same width.</figcaption></figure>
+    <div class="kid-runs" id="whole-pair"></div>
+    <div class="anim-controls"><button id="whole-play" type="button">Play deliveries</button><input id="whole-progress" type="range" min="0" max="1000" value="700" aria-label="Shared publication edition"><output id="whole-edition"></output></div>
+    <p class="hint">Observer 0 holds the complete survey by page 8 on every screen. An astronomer needs the notes that reach its own home, and those arrive early. A page number counts rounds of sharing. It is no clock time.</p>
+    <div class="intro-row"><h3>Four observers in the Level 202 OPH Universe</h3></div>
+    <p class="plain">The whole Level 202 screen is out of reach, so we follow the ${integer(deep.exploredHomes)} homes around the instruments. See which observers have enough notes to reconstruct growth.</p>
     <div id="deep-bars"></div>
-    <div class="anim-controls"><button id="deep-play">Play the slice</button><input id="deep-progress" type="range" min="1" max="${deep.lastEdition}" value="${deep.cut}" aria-label="Level 202 edition"><output id="deep-edition"></output></div>
+    <div class="anim-controls"><button id="deep-play" type="button">Play the Level 202 patch</button><input id="deep-progress" type="range" min="1" max="${deep.lastEdition}" value="${deep.cut}" aria-label="Level 202 edition"><output id="deep-edition"></output></div>
     <p class="hint" id="delivered-notes"></p>
     <details class="dive"><summary>What counts as a full settlement?</summary><div class="dive-body"><p>For Levels 4–10 we started with eight authors and followed their records across every triangle until one more exchange added nothing anywhere. On Level 10, a home reuses the previous union if all of its inputs stayed the same. We checked every record’s first delivery at every home against the shortest route. With the new calibration, all 173 originals (83 survey, 85 clock and five scattering reports) use those same eight sender routes on Levels 4–8. We verified all 1,745,920 homes on these five spheres. The Level 202 local survey adds two microwave measurements. The instrument outcomes, light model and clock standards are supplied.</p>
     <p>At Level 202 these are exact local histories up to the stated page for the specified sources. Our universe has no measured publication count. The comparison we can make with our own sky is the temperature observers infer from the light they receive.</p>
     <p><a href="#sky">Compare sky temperatures</a> · <a href="data/full_publication.js">All seven settlements</a> · <a href="data/matched_delivery.js">Calibrated delivery checks</a> · <a href="data/deep_receivers.js">Four Level 202 histories</a></p></div></details>`;
-  const whole=get("whole-level"), page=get("whole-progress"), cut=get("deep-progress");
-  for (const item of runs.full.slice(0,-1)) whole.add(new Option("Level "+item.level,item.level));
-  whole.value="7";
+  const page=get("whole-progress"), cut=get("deep-progress");
+  const pageOf=()=>Math.max(1,Math.round(lastRun.complete**(Number(page.value)/1000)));
+  // One curve per full run, on a page axis where each doubling is equally wide.
+  const plot={w:700,h:262,l:46,r:16,t:26,b:40};
+  const px=k=>plot.l+(plot.w-plot.l-plot.r)*Math.log(k)/Math.log(lastRun.complete);
+  const py=f=>plot.h-plot.b-(plot.h-plot.b-plot.t)*f;
+  const shades=["#9ad3cb","#63bdb2","#2fa094","#087c72","#065a53","#8c9bb0","#5d6f88"];
+  get("whole-chart").innerHTML=
+    [0,.5,1].map(f=>`<path d="M${plot.l} ${py(f)}H${plot.w-plot.r}" stroke="#dfe6ed"/><text x="${plot.l-7}" y="${py(f)+4}" text-anchor="end">${100*f}%</text>`).join("")+
+    [1,10,100,1000].map(k=>`<text x="${px(k)}" y="${plot.h-plot.b+16}" text-anchor="middle">${integer(k)}</text>`).join("")+
+    `<text x="${(plot.l+plot.w-plot.r)/2}" y="${plot.h-5}" text-anchor="middle">Page (rounds of sharing)</text>
+    <path d="M${px(8)} ${py(0)}V${py(1)}" stroke="#7157bf" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <text x="${px(8)+6}" y="${py(.78)}" style="fill:#7157bf;font-weight:600">page 8: observer 0</text>
+    <text x="${px(8)+6}" y="${py(.78)+15}" style="fill:#7157bf">has its survey</text>`+
+    runs.full.map((r,i)=>{
+      const points=[];
+      let prior=0;
+      for (let k=0;k<=420;k++) {
+        const edition=Math.min(r.complete,Math.max(1,Math.round(lastRun.complete**(k/420))));
+        if (edition===prior) continue;
+        prior=edition;
+        points.push((points.length?"L":"M")+px(edition).toFixed(1)+" "+py(r.allCompleteByEdition[edition]/r.homes).toFixed(1));
+      }
+      return `<path d="${points.join("")}" fill="none" stroke="${shades[i]}" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="${px(r.complete)}" y="${plot.t-9}" text-anchor="middle" style="font-weight:650;fill:${shades[i]}">L${r.level}</text>`;
+    }).join("")+`<path id="whole-marker" d="" stroke="#142d43" stroke-width="1.5"/>`;
   function showCoverage() {
-    const edition=Number(page.value);
-    get("whole-edition").textContent="Page "+edition;
-    get("whole-pair").innerHTML=[runs.full.find(r=>r.level===Number(whole.value)),runs.full.at(-1)].map(r=>{
+    const edition=pageOf();
+    get("whole-edition").textContent="Page "+integer(edition);
+    get("whole-marker").setAttribute("d",`M${px(edition)} ${py(0)}V${py(1)}`);
+    get("whole-chart").setAttribute("aria-label","Share of homes holding the complete survey on page "+integer(edition)+": "+
+      runs.full.map(r=>"Level "+r.level+" "+Math.round(100*r.allCompleteByEdition[Math.min(edition,r.complete)]/r.homes)+"%").join(", ")+".");
+    get("whole-pair").innerHTML=runs.full.map((r,i)=>{
       const count=r.allCompleteByEdition[Math.min(edition,r.complete)];
       const percent=count*100/r.homes;
-      return `<article><h4>Level ${r.level}</h4><strong>${count===r.homes?"100":count===0?"0":percent<.1?"<0.1":percent>99.9?">99.9":percent.toFixed(1)}% complete</strong>
-        <div class="distribution"><i style="width:${percent}%"></i></div>
-        <p>${integer(count)} of ${integer(r.homes)} homes</p><p class="hint">Last delivery on page ${integer(r.complete)}</p></article>`;
-    }).join("");
+      const text=count===r.homes?"100":count===0?"0":percent<.1?"<0.1":percent>99.9?">99.9":percent.toFixed(1);
+      return `<div class="kr-row" style="--tone:${shades[i]}"><b>Level ${r.level}</b><span>${integer(r.homes)} homes</span>
+        <div class="distribution"><i style="width:${percent}%"></i></div><b>${text}%</b><span>last home on page ${integer(r.complete)}</span></div>`;
+    }).join("")+`<div class="kr-row kr-big"><b>Level 202 OPH Universe</b>
+      <div class="distribution"><i style="width:0%"></i></div><b>0%</b><span>${Kid.trianglesShort(202)} homes · about ${Kid.sci(96*2**198,2)} pages by the same doubling</span></div>`;
   }
   function showDeep() {
     const k=Number(cut.value);
@@ -410,7 +492,6 @@
   }
   wirePlayer(get("whole-play"),page,showCoverage,"bulk",9300);
   wirePlayer(get("deep-play"),cut,showDeep,"bulk",9200);
-  whole.onchange=showCoverage;
   showDeep();
   showCoverage();
   function refresh() {

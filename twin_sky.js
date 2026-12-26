@@ -19,7 +19,7 @@
     const intro=el("p","ts-intro","How warm is the background light, and what could each observer see?");
     const grid=el("div","ts-grid");
     const cards={};
-    for(const [key,label] of [["n","Level "+n],["slice","Level 202 slice"],["earth","Our universe"]]){
+    for(const [key,label] of [["n","Level "+n],["slice","Level 202 OPH Universe"],["earth","Our universe"]]){
       const card=el("article","ts-card ts-"+key);
       card.style.setProperty("--sky-series",palettes[key]);
       const title=el("h3","ts-col-title",label);

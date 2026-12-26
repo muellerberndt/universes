@@ -33,7 +33,7 @@
   for (const [label, values] of [["Experiment and reference levels", featured], ["Other levels", remaining]]) {
     const group = document.createElement("optgroup");
     group.label = label;
-    for (const n of values) group.append(new Option(n === 202 ? "Level 202 · receiver slice" : "Level " + n, String(n)));
+    for (const n of values) group.append(new Option(n === 202 ? "Level 202 OPH Universe" : "Level " + n, String(n)));
     level.append(group);
   }
   level.value = "7";

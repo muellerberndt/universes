@@ -24,8 +24,8 @@
     <p class="hint">These are saved outcomes. Replay a different trial to see another path. We schedule one new entry per tick. Bea keeps her own time. The replay follows which notes reached whom.</p>
     <div class="illustrated"><div>
       <svg viewBox="0 0 232 155" role="img" aria-label="The slanted M arrow has horizontal length three fifths and vertical length four fifths.">
-        <path d="M34 12V128H205" stroke="#a6bac6" stroke-width="2"/>
-        <path d="M34 128H106V32" stroke="#7157bf" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M34 12V128H205" stroke="#a6bac6" stroke-width="2" fill="none"/>
+        <path d="M34 128H106V32" stroke="#7157bf" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
         <path d="M34 128L106 32L103 48M106 32L91 40" stroke="#087c72" stroke-width="4" fill="none"/>
         <text x="124" y="29">M</text><text x="69" y="148">3/5</text><text x="130" y="84">4/5</text>
         <text x="209" y="148">H</text><text x="15" y="24">V</text>
@@ -43,9 +43,9 @@
     <div class="intro-row"><h3>Can you change the answer by asking first?</h3></div>
     <div id="jq-order"></div>
     <p class="hint">Two operations <b>commute</b> when swapping their order makes no difference. Asking H or V can change the next M result. Reading the two saved notes in either order leaves both answers intact. Some questions are compatible even before measurement.</p>
-    <div class="intro-row"><h3>How often do the results agree?</h3></div>
-    <div id="jq-comparison" class="compare-three"></div>
-    <p class="hint">Our column uses the average agreement between a meter and the output photon in a <a href="https://arxiv.org/pdf/quant-ph/0312048#page=3">laboratory study by Pryde and colleagues</a>. That apparatus used different inputs and selected successful runs. The sketch assumes a perfect filter.</p>
+    <div class="intro-row"><h3>Does every universe get the same quantum rules?</h3></div>
+    <p class="plain">Each astronomer runs Ada’s experiment 625 times and keeps count.</p>
+    <div id="jq-comparison"></div>
     <details class="dive"><summary>Build the arrows from the recorded counts</summary><div class="dive-body" id="jq-build"></div></details>
     <details class="dive"><summary>What is the observer’s algebra? What does the clock do?</summary><div class="dive-body">
     <p>An algebra describes questions you can combine, including doing one operation after another. Ada’s model has a two-level system for the light, a clock and a journal. Each saved history labels its own block of possible next questions. A yes or no check on the history selects whole blocks. Those checks commute.</p>
@@ -112,10 +112,22 @@
     move(0);
     const orderRow=(label,count)=>`<div><span>${label}</span><div class="distribution"><i style="width:${100*count/seq.total}%"></i></div><b>${count} / ${seq.total} M</b></div>`;
     get("jq-order").innerHTML=orderRow("Prepare M → ask M",book.controls.bypass.returnM)+orderRow("Prepare M → ask H/V twice → ask M",seq.returnMCount);
-    get("jq-comparison").innerHTML=[level,202,null].map(n=>{
-      const run=n&&books[n].sequence.tickSchedule;
-      return `<article><h4>${n?"Level "+n+(n===202?" slice":""):"Our universe"}</h4><strong>${n?run.matchedRepeats+" / "+run.trials:"88 ± 5%"}</strong><p>${n?"Identical repeats":"Average fidelity"}</p></article>`;
-    }).join("");
+    const Kid=window.Kid;
+    const plan=n=>books[n].sequence.tickSchedule;
+    Kid.board(get("jq-comparison"),{
+      columns:[
+        {label:"First test: H or V?",short:"First test",hint:"the Born rule says 36% and 64%",cell:n=>n==="earth" ?
+          {html:"36% H · 64% V",sub:"the Born rule, checked in many laboratories"} :
+          {pair:[{value:plan(n).firstCounts.H,label:plan(n).firstCounts.H+" H"},{value:plan(n).firstCounts.V,label:plan(n).firstCounts.V+" V"}]}},
+        {label:"Ask the same question again",short:"Repeat",hint:"does the answer repeat?",cell:n=>n==="earth" ?
+          {html:"88 ± 5%",sub:"a real filter is a little leaky"} :
+          {html:plan(n).matchedRepeats+" of "+plan(n).trials,sub:"same answer every time"}},
+        {label:"Length of the experiment",short:"Duration",hint:plan(4).entries.toLocaleString("en-US")+" notebook entries, one per tick",cell:n=>n==="earth" ?
+          {html:Kid.sci(plan(4).bookedDurationSeconds,2)+" s",sub:"if a human lab could count single ticks"} :
+          n===202 ? {html:Kid.sci(plan(n).bookedDurationToLateAge,2),sub:"of the age of its universe"} :
+          {html:plan(n).bookedDurationToLateAge.toFixed(1)+" times",sub:"the age of its universe"}}],
+      gap:"The same counts at every size. The odds are part of the kit.",
+      note:`The baby universes are so young that the experiment outlasts them. We let the clocks and the apparatus run on past the astronomer’s “today”. The row for our universe uses the average agreement between a meter and the output photon in a <a href="https://arxiv.org/pdf/quant-ph/0312048#page=3">laboratory study by Pryde and colleagues</a>. That apparatus used different inputs and selected successful runs. The sketch assumes a perfect filter and enumerates a complete set of weighted trials, so its counts are exact.`});
     const cmp=rec.phaseCounts,held=rec.heldOut;
     get("jq-build").innerHTML=`<p>Ada and Bea compare four preparations in pairs. They count bright flashes at two settings, giving 32 recorded counts. The calibrated comparator turns each bright fraction into a signed overlap by doubling it and subtracting one.</p>
     <p>For H against M the result is ${cmp[0][2].zero.bright}/50 bright, giving 0.6. For V against M it is ${cmp[1][2].zero.bright}/50, giving 0.8. That draws the slanted arrow. A second setting, a quarter turn later, detects a phase that the first misses. It distinguishes M = (0.6, 0.8) from Q = (0.6, 0.8i). The i marks a quarter-turn.</p>

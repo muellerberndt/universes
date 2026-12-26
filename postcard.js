@@ -25,7 +25,7 @@
   let scale = "own";
   let timer = null;
 
-  for (const n of Object.keys(data.levels)) level.add(new Option("Level " + n + (n === "202" ? " · slice" : ""), n));
+  for (const n of Object.keys(data.levels)) level.add(new Option(n === "202" ? "Level 202 OPH Universe" : "Level " + n, n));
   level.value = "7";
   earth.sources.forEach((url, i) => {
     const link = document.createElement("a");

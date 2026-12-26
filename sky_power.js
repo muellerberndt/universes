@@ -102,28 +102,6 @@
     document.head.append(style);
   }
 
-  function makeCard(real) {
-    const card = node("article");
-    const heading = node("h4");
-    const figure = node("figure", "sp-map");
-    const image = node("img");
-    image.width = 480;
-    image.height = 240;
-    const caption = node("figcaption");
-    if (real) {
-      image.src = "figures/our-sky-wmap.png";
-      image.alt = "The observed pattern of warmer and cooler microwave light across our sky.";
-      caption.append(source("NASA / WMAP", wmapUrl));
-    } else {
-      caption.textContent = "Simulated sky";
-    }
-    figure.append(image, caption);
-    const temperature = node("strong"), redshift = node("strong");
-    card.append(heading, figure, node("p", "sp-name", "Mean temperature"), temperature,
-      node("p", "sp-name", "Redshift z"), redshift);
-    return {card, heading, image, temperature, redshift};
-  }
-
   function drawPower(svg, width, rows, full) {
     const w = Math.max(230, Math.round(width) || 580), h = w < 460 ? 162 : 180;
     const left = 40, right = w - 14, top = 23, bottom = h - 40;
@@ -167,17 +145,24 @@
     host.dataset.ready = "true";
     attachStyles();
     const header = node("header", "brief");
-    header.append(node("h2","","What does the microwave sky look like?"),
-      node("p","","The maps show warmer and cooler patches relative to each sky’s own mean. Both model observers receive the same fractional pattern."));
-    const grid = node("div","compare-three");
-    const cards = [makeCard(false),makeCard(false),makeCard(true)];
-    grid.append(...cards.map(c => c.card));
-    cards[1].heading.textContent = "Level 202 slice";
-    cards[2].heading.textContent = "Our universe";
-    cards[2].temperature.textContent = localTemperature(earth.temperatureK);
-    cards[2].redshift.textContent = earth.lastScatteringZ.toLocaleString("en-US",{minimumFractionDigits:2});
+    header.append(node("h2","","What does the sky look like?"),
+      node("p","","Point a microwave telescope anywhere and you see a faint glow, the oldest light there is. The maps show where that glow is a little warmer or cooler than its average. Every simulated astronomer receives the same pattern of patches. The temperature of the glow depends on the size of the universe."));
+    const grid = node("div");
+    const Kid = window.Kid;
+    const redshiftOf = n => n === "earth" ? earth.lastScatteringZ : history[n].redshift;
+    function renderStrip() {
+      const map = maps.get(full);
+      const alt = "Simulated microwave sky with independently chosen patch positions. "+(full ? "All eleven band powers were supplied." : "Eight band powers were supplied and three were estimated.");
+      Kid.strip(grid, {rows:true,
+        picture:(n,big) => n === "earth"
+          ? `<figure class="sp-map"><img src="figures/our-sky-wmap.png" width="480" height="240" alt="The observed pattern of warmer and cooler microwave light across our sky."><figcaption><a href="${wmapUrl}">Photographed by NASA’s WMAP satellite</a></figcaption></figure>`
+          : `<figure class="sp-map"><img src="${map}" width="480" height="240" alt="${alt}">${big ? "<figcaption>Simulated sky</figcaption>" : ""}</figure>`,
+        value:n => localTemperature(Kid.temperature(n)),
+        caption:n => n === 202 || n === "earth" ? "its light waves arrived "+Math.round(redshiftOf(n)+1).toLocaleString("en-US")+" times longer than they set out" : "",
+        note:"The glow of a baby universe is hotter than anything in ours. A young, small universe has had little time and little room to cool. In every universe the light waves arrive "+Math.round(redshiftOf(202)+1).toLocaleString("en-US")+" times longer than they set out, because that stretch is part of the kit."});
+    }
     const section = node("div","sp-section");
-    section.append(node("h3","","How closely do the patch sizes match?"));
+    section.append(node("h3","","Do the patch sizes match our sky?"));
     const controls = node("div","switcher");
     controls.setAttribute("role","group");
     controls.setAttribute("aria-label","Choose the sky calibration");
@@ -186,10 +171,10 @@
     supply.type = predict.type = "button";
     controls.append(supply,predict);section.append(controls);
     const graph = node("figure","sp-chart");
-    const svg = vector("svg",{role:"img","aria-label":"Power by patch size in the two model skies and in Planck’s observations"});
+    const svg = vector("svg",{role:"img","aria-label":"Power by patch size in the simulated skies and in Planck’s observations"});
     const keys = node("div","sp-keys");
     const modelKey = node("span"), realKey = node("span"), predictKey = node("span");
-    modelKey.append(node("i"),"Both model levels");
+    modelKey.append(node("i"),"All six simulated skies");
     realKey.append(node("b"),"Planck");
     predictKey.append(node("em"),"Predicted bands");
     keys.append(modelKey,realKey,predictKey);graph.append(keys,svg);
@@ -223,11 +208,7 @@
     const maps = new Map();
     function setLevel(n) {
       if(!history[n] || n < 4 || n > 8)return;
-      level=n;cards[0].heading.textContent="Level "+n;
-      for(const [i,key] of [[0,n],[1,202]]){
-        cards[i].temperature.textContent=localTemperature(history[key].temperatureK);
-        cards[i].redshift.textContent=history[key].redshift.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-      }
+      level=n;
     }
     function draw() {
       drawPower(svg,graph.getBoundingClientRect().width,book.rows,full);
@@ -237,8 +218,7 @@
       supply.setAttribute("aria-pressed",String(full));predict.setAttribute("aria-pressed",String(!full));
       predictKey.hidden=full;
       if(!maps.has(full))maps.set(full,mapPicture(full ? book.referenceSky : book.sky));
-      const alt = "Synthetic microwave map with independently chosen patch positions. "+(full ? "All eleven band powers were supplied." : "Eight band powers were supplied and three were estimated.");
-      for(const card of cards.slice(0,2)) {card.image.src=maps.get(full);card.image.alt=alt;}
+      renderStrip();
       outcome.textContent = full
         ? "All 11 bands match within the measurement errors because their observed strengths were supplied."
         : "With eight bands supplied, the predicted peak is slightly lower than Planck’s. All three predictions fall within two error bars. One falls within one.";
