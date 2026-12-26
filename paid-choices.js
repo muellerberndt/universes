@@ -39,7 +39,7 @@
     document.getElementById('paid-reveal').setAttribute('aria-expanded', String(revealed));
     document.getElementById('paid-reveal').textContent = revealed ? 'Cover the scores' : 'Uncover the scores';
     document.getElementById('paid-case').textContent = 'Group ' + (group + 1) + ' of ' + record.examples.length +
-      ' · first opening · ' + (level.value === '202' ? 'locally loaded Level 202' : 'complete Level ' + level.value);
+      ' · first opening · ' + (level.value === '202' ? 'a loaded patch of the Level 202 OPH Universe' : 'complete Level ' + level.value);
     const rows = record.runs;
     document.getElementById('paid-total').textContent = rows.map(r =>
       count(r.trits) + ' choices from ' + count(r.groups) + ' triangles, giving ' + count(r.pages) + ' signed pages'
