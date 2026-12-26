@@ -728,8 +728,8 @@
   function jumps() {
     const first = $("quick-view");
     if (!first || document.querySelector("#sketch .kf-jump")) return;
-    const stops = [["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-rules", "Like the Game of Life?"], ["why-small", "Why baby universes?"], ["level-202", "Why Level 202?"],
-      ["kid-score", "The score card"], ["kit", "What we handed over"], ["kit-swaps", "What has come out"]].filter(([id]) => $(id));
+    const stops = [["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-patches", "Patch notes"], ["kid-rules", "Like the Game of Life?"], ["why-small", "Why baby universes?"], ["level-202", "Why Level 202?"],
+      ["kid-score", "The score card"], ["kit", "What we handed over"], ["kit-swaps", "What has come out"], ["tiny-press-office", "Ada’s press office"]].filter(([id]) => $(id));
     const words = first.previousElementSibling;
     (words && words.id === "kid-words" ? words : first).insertAdjacentHTML("beforebegin", `<nav class="kf-jump" aria-label="On this page"><span>On this page</span>${stops.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav>`);
   }

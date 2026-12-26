@@ -18,7 +18,7 @@
       side: "The film now has a first frame. Someone will ask what came before it.",
       bar: [100, 0, 0], seen: 100, sticker: null, office: ["rewind", "The Big Rewind"]},
     {tag: "v1.1", year: "1933 and 1970", title: "Hotfix: galaxies are too fast",
-      report: "Fritz Zwicky clocks the galaxies of the Coma cluster. Vera Rubin and Kent Ford clock stars at the edge of the Andromeda galaxy. Both are too fast for the gravity of everything that shines.",
+      report: "Fritz Zwicky clocks the galaxies of the Coma cluster. Vera Rubin and Kent Ford clock the outer parts of the Andromeda galaxy. Both are too fast for the gravity of everything that shines.",
       logic: "Gravity works. So the box must hold more matter than we can see.",
       patch: "Added <b>dark matter</b>, about five times as much as all atoms together.",
       side: "It has never shown up in a detector.",
