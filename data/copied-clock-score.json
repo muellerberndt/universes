@@ -1,0 +1,387 @@
+{
+  "forecastSha256": "c32a774ac7c208738faf4a51d7dee5e1353b8b85f4a38bf5738ca7f83a51f4d2",
+  "cases": [
+    {
+      "level": 4,
+      "tests": {
+        "productx1": {
+          "counts": [
+            1,
+            2,
+            4
+          ],
+          "oddBundleCounts": [
+            1,
+            1,
+            1
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            2
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "2",
+            "2"
+          ]
+        },
+        "productx3": {
+          "counts": [
+            3,
+            6,
+            12
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            3
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            2
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "222",
+            "222"
+          ]
+        },
+        "productx6": {
+          "counts": [
+            6,
+            12,
+            24
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            3
+          ],
+          "pointerPulsesPerMark": [
+            1,
+            2,
+            3
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "222",
+            "222"
+          ]
+        },
+        "unequalx1": {
+          "counts": [
+            1,
+            2,
+            8
+          ],
+          "oddBundleCounts": [
+            1,
+            1,
+            1
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            3
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "2",
+            "2"
+          ]
+        },
+        "unequalx3": {
+          "counts": [
+            3,
+            6,
+            24
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            3
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            3
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "222",
+            "222"
+          ]
+        },
+        "oddx1": {
+          "counts": [
+            1,
+            2,
+            3
+          ],
+          "oddBundleCounts": [
+            1,
+            1,
+            3
+          ],
+          "pointerPulsesPerMark": [],
+          "checkedFringes": 0,
+          "homeComparisonWords": [
+            "2",
+            "211"
+          ]
+        },
+        "oddx3": {
+          "counts": [
+            3,
+            6,
+            9
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            9
+          ],
+          "pointerPulsesPerMark": [],
+          "checkedFringes": 0,
+          "homeComparisonWords": [
+            "222",
+            "222111111"
+          ]
+        },
+        "oddxthreeFive": {
+          "counts": [
+            3,
+            6,
+            5
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            5
+          ],
+          "pointerPulsesPerMark": [],
+          "checkedFringes": 0,
+          "homeComparisonWords": [
+            "222",
+            "22211"
+          ]
+        },
+        "productxalias": {
+          "counts": [
+            1,
+            2,
+            32
+          ],
+          "oddBundleCounts": [
+            1,
+            1,
+            1
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            5
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "2",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "level": 202,
+      "tests": {
+        "productx1": {
+          "counts": [
+            1,
+            2,
+            4
+          ],
+          "oddBundleCounts": [
+            1,
+            1,
+            1
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            2
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "2",
+            "2"
+          ]
+        },
+        "productx3": {
+          "counts": [
+            3,
+            6,
+            12
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            3
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            2
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "222",
+            "222"
+          ]
+        },
+        "productx6": {
+          "counts": [
+            6,
+            12,
+            24
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            3
+          ],
+          "pointerPulsesPerMark": [
+            1,
+            2,
+            3
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "222",
+            "222"
+          ]
+        },
+        "unequalx1": {
+          "counts": [
+            1,
+            2,
+            8
+          ],
+          "oddBundleCounts": [
+            1,
+            1,
+            1
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            3
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "2",
+            "2"
+          ]
+        },
+        "unequalx3": {
+          "counts": [
+            3,
+            6,
+            24
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            3
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            3
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "222",
+            "222"
+          ]
+        },
+        "oddx1": {
+          "counts": [
+            1,
+            2,
+            3
+          ],
+          "oddBundleCounts": [
+            1,
+            1,
+            3
+          ],
+          "pointerPulsesPerMark": [],
+          "checkedFringes": 0,
+          "homeComparisonWords": [
+            "2",
+            "211"
+          ]
+        },
+        "oddx3": {
+          "counts": [
+            3,
+            6,
+            9
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            9
+          ],
+          "pointerPulsesPerMark": [],
+          "checkedFringes": 0,
+          "homeComparisonWords": [
+            "222",
+            "222111111"
+          ]
+        },
+        "oddxthreeFive": {
+          "counts": [
+            3,
+            6,
+            5
+          ],
+          "oddBundleCounts": [
+            3,
+            3,
+            5
+          ],
+          "pointerPulsesPerMark": [],
+          "checkedFringes": 0,
+          "homeComparisonWords": [
+            "222",
+            "22211"
+          ]
+        },
+        "productxalias": {
+          "counts": [
+            1,
+            2,
+            32
+          ],
+          "oddBundleCounts": [
+            1,
+            1,
+            1
+          ],
+          "pointerPulsesPerMark": [
+            0,
+            1,
+            5
+          ],
+          "checkedFringes": 24,
+          "homeComparisonWords": [
+            "2",
+            "2"
+          ]
+        }
+      }
+    }
+  ]
+}
