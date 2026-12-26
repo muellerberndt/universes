@@ -64,3 +64,30 @@
   time.addEventListener("input", paint);
   paint();
 })();
+
+(() => {
+  const rows = window.OPHSealedCandles;
+  const get = id => document.getElementById(id);
+  if (!rows || !get("candle-row")) return;
+  const menu = get("candle-row");
+  const open = get("candle-open");
+  let revealed = false;
+  for (const row of rows) {
+    menu.add(new Option(row.name + " · row " + row.row));
+  }
+  function paint() {
+    const row = rows[menu.selectedIndex];
+    get("candle-forecast").textContent = row.mean.toFixed(3) + " ± " + row.error.toFixed(3) + " magnitudes";
+    get("candle-context").textContent = "This record has a corrected redshift of " + row.z.toFixed(5) + ".";
+    const residual = row.observed - row.mean;
+    get("candle-actual").textContent = revealed ?
+      row.observed.toFixed(3) + " magnitudes. The supernova looked " + (residual < 0 ? "brighter" : "fainter") +
+      " than predicted by " + Math.abs(residual / row.error).toFixed(2) + " times the forecast uncertainty." :
+      "Earth’s brightness record is sealed.";
+    open.textContent = revealed ? "Cover the Earth record" : "Open the Earth record";
+    open.setAttribute("aria-expanded", String(revealed));
+  }
+  open.addEventListener("click", () => { revealed = !revealed; paint(); });
+  menu.addEventListener("change", () => { revealed = false; paint(); });
+  paint();
+})();
