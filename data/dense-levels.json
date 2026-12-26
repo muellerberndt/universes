@@ -1,0 +1,93 @@
+{
+  "levels": {
+    "6": {
+      "homeCount": 81920,
+      "collectorCredits": 40956,
+      "collectorFinal": 40957,
+      "nativePayments": 18371920321,
+      "creditEndpoints": [
+        {
+          "collectorSide": 0,
+          "sender": 4096,
+          "senderSide": 2,
+          "count": 13297
+        },
+        {
+          "collectorSide": 1,
+          "sender": 3,
+          "senderSide": 2,
+          "count": 14362
+        },
+        {
+          "collectorSide": 2,
+          "sender": 8192,
+          "senderSide": 0,
+          "count": 13297
+        }
+      ],
+      "allLastExitsLeadToCollector": true,
+      "sha256": "5ca6ae517766b7b874366dfb110899c5dae7a6266641084ebb7f5f476667e439"
+    },
+    "7": {
+      "homeCount": 327680,
+      "collectorCredits": 164625,
+      "collectorFinal": 164626,
+      "nativePayments": 332535337290,
+      "creditEndpoints": [
+        {
+          "collectorSide": 0,
+          "sender": 16384,
+          "senderSide": 2,
+          "count": 53449
+        },
+        {
+          "collectorSide": 1,
+          "sender": 3,
+          "senderSide": 2,
+          "count": 57728
+        },
+        {
+          "collectorSide": 2,
+          "sender": 32768,
+          "senderSide": 0,
+          "count": 53448
+        }
+      ],
+      "allLastExitsLeadToCollector": true,
+      "sha256": "7d9a5dd2cae53e8e9a4d109e8d85d7864fb376c98e5c987143a3d3c32113b94b"
+    },
+    "8": {
+      "homeCount": 1310720,
+      "collectorCredits": 656788,
+      "collectorFinal": 656789,
+      "nativePayments": 5899703971658,
+      "creditEndpoints": [
+        {
+          "collectorSide": 0,
+          "sender": 65536,
+          "senderSide": 2,
+          "count": 213237
+        },
+        {
+          "collectorSide": 1,
+          "sender": 3,
+          "senderSide": 2,
+          "count": 230314
+        },
+        {
+          "collectorSide": 2,
+          "sender": 131072,
+          "senderSide": 0,
+          "count": 213237
+        }
+      ],
+      "allLastExitsLeadToCollector": true,
+      "sha256": "0703872bab5e31b3ac2a987ffdc6f35c9645608e255ea86e52a6e8df1c585150"
+    }
+  },
+  "equalStock202": {
+    "homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+    "collectorIncoming": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880319",
+    "scope": "A theorem for exactly two units at every home on the complete sphere, one permanent collector, cyclic fair contacts. No full Level 202 settlement was simulated."
+  }
+}

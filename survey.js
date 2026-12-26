@@ -1,4 +1,4 @@
-import {repo,external} from "./text.js"
+import {localLink} from "./text.js"
 import {early,regions,tests} from "./tests.js"
 const $=id=>document.getElementById(id)
 const fmt=v=>v.toLocaleString("en-US")
@@ -37,7 +37,7 @@ export async function survey(read){
     <details><summary>Loop reconstruction</summary>
     <p id="loopHomes"></p><p>Each loop uses delivered seals and the contact chart. A dot means zero and a question mark marks an unresolved value. The underline marks an interval protected under the convex boundary assumption.</p>
     <p id="spokes"></p>
-    ${external(repo+"/blob/main/LARGE.md","Methods and controls")}</details>
+    ${localLink("readings.html#large","Methods and controls")}</details>
     <details><summary>Coverage by archive</summary><div class="tablebox"><table aria-label="Larger archive coverage"><thead><tr><th>Archive</th><th>Receivers</th><th>Last v</th><th>Readings</th><th>Longest peak</th><th>Exact hits</th></tr></thead><tbody>${archives.join("")}</tbody></table></div>
     <p>Totals include nested Level 202 patches and the shared L9 history. Removing those prefixes leaves 349,158 readings and 16,144 peak tracks. Last v is the latest version of any named receiver. The chart stops when the first of its four journals ends.</p><a href="data/survey.json" download>Readings and peak counts ↓</a></details>
     `
