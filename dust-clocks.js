@@ -19,9 +19,12 @@
     const trial = record.trials[weight.value];
     const ring = trial.rims[Number(rim.value)];
     const step = Number(time.value);
-    const source = weight.value === "sham" ? "No counter was added. Ada uses the undisturbed survey." :
-      record.distance === 0 ? "Ada received the counter after " + record.legs.toLocaleString("en") + " neighbour exchanges." :
-      "After " + record.legs + " exchanges the counter stayed 42 contacts away, outside all four survey rings.";
+    const plain = record.trials.sham.rims[Number(rim.value)];
+    const control = weight.value === "sham";
+    const source = control ? "No extra counter. Ada’s sums hand back the age that came with the Earth ruler." :
+      record.distance === 0 ? "The extra counter reached Ada after " + record.legs.toLocaleString("en") + " payments from home to home." :
+      "After " + record.legs + " payments the extra counter stopped " + record.distance +
+      " steps from Ada, outside all four rings. Her sums come out as if there were no extra counter.";
     const age = trial.age * (scale.value === "candles" ? records.ruler.ageFactor : 1);
     const ageRuler = el("div", undefined, "shell-age-axis");
     ageRuler.setAttribute("aria-hidden", "true");
@@ -40,10 +43,12 @@
       bars.append(bar);
     });
     get(id).replaceChildren(el("p",source), el("strong",age.toFixed(2),"shell-age"),
-      el("span","billion years inferred at the centre"), ageRuler,
-      el("p","Survey volume at this clock reading"), bars, el("b","+"+growth+"% room"),
-      el("p","At the final reading the model stretches the light’s wavelength by " +
-        (100*ring.z).toFixed(3)+"%."));
+      el("span","billion years: Ada’s age for her own neighbourhood"), ageRuler,
+      el("p","Extra room inside the ring, reading by reading"), bars,
+      el("b","+"+growth+"% room" + (control ? "" :
+        " (+" + ((plain.volume[step] - 1) * 100).toFixed(2) + "% with no extra counter)")),
+      el("p","By the last reading, Einstein’s equations have stretched the light from this ring by " +
+        (100*ring.z).toFixed(3)+"%" + (control ? "." : " (" + (100*plain.z).toFixed(3) + "% with no extra counter).")));
   }
   function paint() {
     const pair = records.cases.filter(c => String(c.opening) === opening.value);
@@ -53,14 +58,14 @@
   }
   for (const control of [opening, weight, rim, scale]) control.addEventListener("change", paint);
   const ladder = records.ruler;
-  get("shell-candle-verdict").textContent = "Ada tried shortening her ruler to " + ladder.rulerMpc.toFixed(2) +
-    " million parsecs using those nearby candles. Then she predicted " + ladder.heldCurves +
-    " farther light curves before looking. Their average brightness missed by only " +
+  get("shell-candle-verdict").textContent = "So Ada shortened her ruler to " + ladder.rulerMpc.toFixed(2) +
+    " megaparsecs, the length the nearby candles ask for. With it she forecast " + ladder.heldCurves +
+    " farther light curves before looking. Their average brightness came out " +
     Math.abs(ladder.magnitudeResidual).toFixed(3) + " ± " + ladder.residualError.toFixed(3) +
-    " magnitudes. A smooth universe without the added counter did just as well. The shorter ruler also gives Ada " +
-    ladder.calibratedAgeGyr.estimate.toFixed(2) + " billion years at the centre, with a 95% scale interval of " +
-    ladder.calibratedAgeGyr["95Percent"].map(x => x.toFixed(2)).join("–") +
-    ". That leaves very little room for a cluster whose own age estimate starts at 11 billion years.";
+    " magnitudes from her forecast. A smooth universe with no extra counter did just as well. The shorter ruler makes her neighbourhood " +
+    ladder.calibratedAgeGyr.estimate.toFixed(2) + " billion years old (" +
+    ladder.calibratedAgeGyr["95Percent"].map(x => x.toFixed(2)).join(" to ") +
+    " if only the ruler’s own error is counted). The star cluster needs at least 11.00. It fits with nothing to spare.";
   time.addEventListener("input", paint);
   paint();
 })();
@@ -73,17 +78,18 @@
   const open = get("candle-open");
   let revealed = false;
   for (const row of rows) {
-    menu.add(new Option(row.name + " · row " + row.row));
+    menu.add(new Option(row.name + " · survey row " + row.row));
   }
   function paint() {
     const row = rows[menu.selectedIndex];
     get("candle-forecast").textContent = row.mean.toFixed(3) + " ± " + row.error.toFixed(3) + " magnitudes";
-    get("candle-context").textContent = "This record has a corrected redshift of " + row.z.toFixed(5) + ".";
+    get("candle-context").textContent = "The light of this supernova arrived stretched by " + (100 * row.z).toFixed(2) +
+      "% (a redshift of " + row.z.toFixed(5) + ").";
     const residual = row.observed - row.mean;
     get("candle-actual").textContent = revealed ?
       row.observed.toFixed(3) + " magnitudes. The supernova looked " + (residual < 0 ? "brighter" : "fainter") +
-      " than predicted by " + Math.abs(residual / row.error).toFixed(2) + " times the forecast uncertainty." :
-      "Earth’s brightness record is sealed.";
+      " than forecast, by " + Math.abs(residual / row.error).toFixed(2) + " error bars." :
+      "Earth’s brightness record is covered.";
     open.textContent = revealed ? "Cover the Earth record" : "Open the Earth record";
     open.setAttribute("aria-expanded", String(revealed));
   }

@@ -102,22 +102,23 @@
   section.setAttribute("aria-labelledby", "late-echo-title");
   section.innerHTML = `
     <h3 id="late-echo-title">Could an echo come back too soon for a universe?</h3>
-    <p>Ada keeps two maps that explained her early echoes. Both put her and a neighbour at fixed places on a growing grid. One grid speeds up as it stretches. The other slows down under the gravity of matter. Ada keeps each map’s settings, waits, and times another flash.</p>
-    <div class="ring-toolbar" role="group" aria-label="Choose Ada’s appointment">
-      <button type="button" aria-pressed="true">First appointment</button>
-      <button type="button" aria-pressed="false">Later appointment</button>
+    <p class="kid-box"><b>Short answer.</b> Yes, for the two growing universes we had drawn. On a growing map two fixed places drift apart, so an echo between them should take longer and longer. Ada’s echo takes 128 marks there and back whenever she sends it. That steadiness is a setting of the stopwatch we mounted, so the outcome was never in doubt. A map that stands still fits every reading.</p>
+    <p>Ada keeps the two maps that explained her early echoes. Both put her and a neighbour at fixed places on a growing grid. One grid speeds up as it stretches. The other slows down under the pull of matter. She keeps every setting of both maps, waits a long time and times another flash.</p>
+    <div class="ring-toolbar" role="group" aria-label="Choose how long Ada waits">
+      <button type="button" aria-pressed="true">After 274 million marks</button>
+      <button type="button" aria-pressed="false">After 550 million marks</button>
     </div>
     <div class="ring-grid">
-      <section><h4>Small screens · Levels 4 and 5</h4><p>Both maps fit the early clock books on these complete screens. The long follow-up ran on a Level 202 patch.</p></section>
+      <section><h4>Level 4 · full sphere</h4><p>Both maps fitted the early echo books here in all six runs, and in six more on Level 202 patches. The long wait was run on one Level 202 patch only.</p></section>
       <section aria-live="polite" aria-atomic="true" data-late-reading></section>
       <section class="clock-earth"><h4>Our universe · Moon echo</h4><p><strong>2.52 seconds</strong> for one laser round trip from Apache Point to the Moon and back. Repeating that measurement as Earth and Moon move tests their predicted positions. <a href="https://newapo.apo.nmsu.edu/mainpage/apollo/firstrange/">Open the observatory’s first returns ↗</a></p></section>
     </div>
-    <p>Ada uses her own clock. The appointment is a follow-up on an already settled patch. The number on her dial tells us when she sent the flash, without dating the universe. <a href="data/late-flight.json">Read the two clocks’ entries.</a></p>
-    <details><summary>What growing universes still fit both appointments?</summary>
-      <p>Picture a stack of round sheets. Ada’s light travels across one sheet. Make the gap between sheets grow and the stack gains volume, even while each trip along the sheet takes the same time. Three smooth solutions to Einstein’s equations do exactly that.</p>
+    <p><b>Why the outcome was never in doubt.</b> The stopwatch charges 64 marks for a link, today and after any wait. A growing map needs more and more time for the same trip. So any growing map with fixed settings fails once Ada waits long enough. The first wait happens to end in the short stretch where one grid has already failed and the other has not. A map that does not grow fits every reading, and so do growing maps whose settings Ada is allowed to change. The stopwatch and the waits are handed over. The number on the dial says when Ada sent the flash. It does not date her universe. <a href="data/late-flight.json">Read the two clocks’ entries.</a></p>
+    <details><summary>What growing universes still fit both readings?</summary>
+      <p class="kid-box"><b>Short answer.</b> Ones that grow in a direction no echo travels. Picture a stack of round sheets. Ada’s light runs across one sheet while the gaps between the sheets grow. The volume grows and every echo stays the same. We built three such universes to fit. Nothing Ada has measured picks one.</p>
       <div class="ring-grid" data-volume-fits></div>
-      <p>Each bar shows the predicted gain since that model’s own starting volume, at Ada’s later launch. The three maps use the same cosmological constant and starting rate of growth. Each reproduces the early books and all <strong>1,026</strong> later light trips. We supplied their geometry and sources. Ada has yet to measure a magnetic field here.</p>
-      <p>How could she choose? Three neighbours could sight one another and add up the triangle’s angles. All three predict a sum just over 180°, by a different amount in each case. Her clocks can time a trip. Measuring those angles needs a separate instrument. <a href="data/bearings.json">See the three forecasts.</a> <a href="data/product-bulk.json">Check the Einstein solutions.</a></p>
+      <p>Each bar shows how much volume the model has gained by Ada’s later flash, counted from the model’s own start. All three are exact solutions of Einstein’s equations with the same cosmological constant and the same starting rate of growth. Each reproduces the early books and every later flight, 1,024 one-way flights after the first wait and 2 after the second. They fit because the homes sit on a sheet that does not grow, and because we chose how long each relay waits. Two of the three contain a magnetic field. Nobody has measured a magnetic field here.</p>
+      <p>How could Ada choose? Three observers could sight one another and add up the angles of their triangle. All three universes predict a sum above 180°, each by a different amount. The amounts are tiny, less than a millionth of a millionth of a degree. Her clocks can time a trip. Measuring such an angle needs an instrument she does not have. <a href="data/bearings.json">See the three forecasts.</a> <a href="data/product-bulk.json">Check the Einstein solutions.</a></p>
     </details>`;
 
   // Keep the old forecast, its timed test, and the surviving models together.
@@ -128,16 +129,16 @@
 
   const reports = [
     ["274,000,000", "65,536", "512 round trips in a row",
-      "Even the fastest light on the speeding-up grid needed more than 65,551.8 marks. That map misses. The slowing-down grid still fits."],
+      "That is 128 marks for each round trip, as always. On the speeding-up grid even the fastest light would now need more than 65,551.8 marks. That map misses. The slowing-down grid still fits."],
     ["550,000,000", "128", "one round trip",
-      "Both grids now need more than 131 marks, even with zero waiting. Both miss. Ada can keep Einstein gravity and try a different shape."]
+      "Both grids now need more than 131 marks, even with no waiting at any relay. Both miss, as long as Ada keeps their settings."]
   ];
   const buttons = [...section.querySelectorAll("button")];
   const display = section.querySelector("[data-late-reading]");
   function read(index) {
     const [appointment, duration, journey, inference] = reports[index];
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-    display.innerHTML = `<h4>Level 202 patch · Ada’s clock</h4><p>At mark ${appointment}, Ada times ${journey}.</p><p><strong>${duration} clock marks</strong> from send to final return.</p><p>${inference}</p>`;
+    display.innerHTML = `<h4>Level 202 OPH Universe · one patch</h4><p>At mark ${appointment} on her mounted stopwatch, Ada times ${journey}.</p><p><strong>${duration} marks</strong> from sending to the last return.</p><p>${inference}</p>`;
   }
   buttons.forEach((button, i) => button.addEventListener("click", () => read(i)));
   read(0);
@@ -158,23 +159,25 @@
   section.id = "fork-clocks";
   section.innerHTML = `
     <summary>Can a friend wait four ticks inside a zero-tick round trip?</summary>
-    <p>At home 4, Ada borrows a clock from next door. A neighbour pays out counters through three doors in turn. Each time one arrives through her clock door, Ada counts a tick. Her friends keep their own clocks. They send messages back and forth to compare them.</p>
+    <p class="kid-box"><b>Short answer.</b> Yes, and that shows this clock is no good as a clock. It counts payments from a bank that we filled with 2,700 spare counters. It ticks when the travelling counter comes by and stands still otherwise. One friend’s clock agreed with the forecast. The other counted four ticks while the sender’s clock counted none.</p>
+    <p>This box is set at home 4, the worker’s home. Next door we filled a bank with 2,700 spare counters. Each time the bank has paid through its three doors in turn, one counter has come through the worker’s clock door, and the worker counts a tick. Two friends, at homes 264 and 7, have clocks of the same kind. They send messages back and forth to compare them.</p>
     <div class="ring-grid">
-      <section><h4>Level 4 · two friends</h4>
-        <p><strong>Home 264 reads 11.</strong> After one earlier deposit at home 19, Ada predicts tick 11 from two earlier messages. Her friend reads exactly 11. Each echo leaves four of Ada’s ticks for travel.</p>
-        <p><strong>Home 7 waits four ticks.</strong> Its clock counts four between receiving and replying. Ada counts zero for the whole trip. The clocks looked equally fast at first, but that conversion fails on all three replies.</p></section>
-      <section><h4>Level 202 · two small patches</h4>
-        <p><strong>One round trip per friend</strong> in the first opening. In the second, one message goes out and the test counter settles before a reply arrives. Neither book has enough exchanges to predict a later tick.</p></section>
+      <section><h4>Level 4 · full sphere</h4>
+        <p><strong>Home 264 reads 11.</strong> From two earlier messages the worker forecasts 11 on the friend’s clock for the third. The friend reads exactly 11. Each echo takes four of the worker’s ticks. Of twelve ways to place the clocks, this is the one that works.</p>
+        <p><strong>Home 7 waits four ticks.</strong> Its clock counts four between getting a message and answering. The worker’s clock counts none for the whole round trip. A wait cannot be longer than the trip it sits in, so no steady rate turns the ticks of one clock into the ticks of the other.</p></section>
+      <section><h4>Level 202 OPH Universe · two patches</h4>
+        <p><strong>Too few messages.</strong> On one patch each friend got a single round trip. On the other, one message went out and the travelling counter came to rest before any answer. Neither book can forecast a later tick.</p></section>
       <section class="clock-earth"><h4>Our universe · two atomic clocks</h4>
         <p><strong>Raise one clock 33 cm.</strong> NIST physicists did just that. The raised clock ticked a little faster. If that difference lasted a year it would gain about 1.3 ± 0.5 billionths of a second.</p>
         <p><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905055">Read the atomic-clock measurement ↗</a></p></section>
     </div>
-    <details><summary>Change who gets the next turn</summary>
-      <p>Keep the Level 4 counters and starting hands. This time give each clock a list of local appointments for exchanging messages. Choose a schedule and compare the last message at home 7.</p>
-      <div class="ring-toolbar" role="group" aria-label="Choose the clock schedule">
-        <button type="button" aria-pressed="true">Equal rates</button>
+    <details><summary>Who decides how fast these clocks tick?</summary>
+      <p class="kid-box"><b>Short answer.</b> We do. A booking list tells each bank when it may pay, and the clocks tick at the booked pace, one for one or one for sixteen.</p>
+      <p>Keep the Level 4 counters and the starting arrangement of the hands. This time each bank gets a list that says when it may pay. Choose a list and look at the last message to home 7.</p>
+      <div class="ring-toolbar" role="group" aria-label="Choose the booking list">
+        <button type="button" aria-pressed="true">Equal turns</button>
         <button type="button" aria-pressed="false">Slow neighbour</button>
-        <button type="button" aria-pressed="false">Extra ticks at 7</button>
+        <button type="button" aria-pressed="false">Extra turns at 7</button>
       </div>
       <p aria-live="polite" aria-atomic="true" data-fork-reading></p>
     </details>
@@ -183,13 +186,13 @@
   const buttons = [...section.querySelectorAll("button")];
   const output = section.querySelector("[data-fork-reading]");
   const readings = [
-    [848, 848, "The early messages show one neighbour tick per Ada tick."],
-    [53, 53, "The neighbour now gets one tick for every sixteen of Ada’s. Both schedules leave 32 Ada ticks for the signal’s round trip after the wait is taken out."],
-    [848, 864, "The first twelve messages match the equal-rate schedule. Home 7’s clock then gets sixteen extra turns before the last message arrives."]
+    [848, 848, "The early messages show one tick of the friend for each tick of the worker."],
+    [53, 53, "The friend’s bank is booked for one tick while the worker’s gets sixteen. With this list and with the first one, the signal needs 32 of the worker’s ticks there and back, once the friend’s wait is taken out. Without a list it needed 4 or none."],
+    [848, 864, "The first twelve messages are the same as with equal turns. Then the bank at home 7 is booked for sixteen extra turns before the last message arrives, and the forecast is off by sixteen."]
   ];
   function show(index) {
     const [expected, actual, explanation] = readings[index];
-    output.textContent = `Ada sends at 832. She predicts ${expected} on her friend’s clock. The friend reads ${actual}. ${explanation}`;
+    output.textContent = `The worker sends at tick 832 and forecasts ${expected} on the friend’s clock. The friend reads ${actual}. ${explanation}`;
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   }
   buttons.forEach((button, i) => button.addEventListener("click", () => show(i)));

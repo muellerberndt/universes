@@ -124,18 +124,19 @@
   const bright = document.createElement("details");
   bright.id = "bright-switch";
   bright.innerHTML = `
-    <summary>One bright lamp, then four possible questions</summary>
-    <p>Two switches pass the same simple test. Send a signal down one path at a time and both send it to the right exit. Can Bea tell whether a switch also lets the paths interfere? She sends three possible control paths into it together and watches a lamp where they meet.</p>
+    <summary>Can one lamp show whether a switch lets paths interfere?</summary>
+    <p class="kid-box"><b>Short answer.</b> It could. The switch we mounted is an ordinary one made of two dials, and its lamp lit in 9 of 9 settings. A switch that lets paths interfere would light it in 5 of 9. No screen has produced that second switch. Its numbers here are calculated.</p>
+    <p>Two switches pass the same simple test. Send a signal down one path at a time, and both steer it to the right exit. Does a switch also keep paths together, so that they can add up or cancel? Bea sends three paths into it at once and watches a lamp where they meet.</p>
     <button id="bright-page" type="button" aria-expanded="false" aria-controls="bright-questions">Open Bea’s bright-lamp record</button>
     <div id="bright-questions" hidden>
-      <p><b>The lamp lit.</b> Bea seals that entry. Only now does she choose how the second detector will combine its paths. It lights one of three exits, and Ada gets a copy of the answer. Choose a question to see the spread across fresh preparations with the same bright entry.</p>
-      <label class="orbit-radius">Bea’s detector <select id="bright-choice"></select></label>
+      <p><b>The lamp lit.</b> Bea seals that entry. Only now does she choose how the second detector will mix its paths. One of three exits lights, and Ada gets a copy of the answer. Choose Bea’s question.</p>
+      <label class="orbit-radius">Bea’s question <select id="bright-choice"></select></label>
       <div class="ring-grid">
-        <section><h4>Level 4 and Level 202 patch</h4><p>We mounted a switch that routes signals using two ordinary dials. On both screens the lamp lit for all nine dial settings. The bars count which exit lit for each setting.</p><div id="bright-mounted"></div></section>
-        <section><h4>With a coherent switch installed</h4><p>This is the extra part that would let Ada build more quantum clocks. Here the lamp should light with odds of 5 in 9. The bars give the predicted chances among those bright entries.</p><div id="bright-coherent"></div></section>
-        <section class="clock-earth"><h4>Our universe</h4><p>In a laboratory, researchers used one photon to control a swap between two others. They checked where each input went, then tested whether a combination of paths kept its quantum pattern. Their photon test used two choices per photon. Bea has three.</p><p><a href="https://www.nature.com/articles/srep45353">Read the photon experiment by Ono and colleagues</a></p></section>
+        <section><h4>Level 4 and Level 202 OPH Universe</h4><p>We mounted a switch that steers signals with two ordinary dials. On both screens the lamp lit for all nine settings of the dials. The bars count which exit lit.</p><div id="bright-mounted"></div></section>
+        <section><h4>An interfering switch (calculated)</h4><p>This is the part that would let Ada build more quantum clocks. With it the lamp should light 5 times in 9. The bars give the calculated chances among those bright entries. No home has made such a switch.</p><div id="bright-coherent"></div></section>
+        <section class="clock-earth"><h4>Our universe</h4><p>In a laboratory, one particle of light controlled a swap between two others. The researchers checked where each input went and then tested whether a mix of paths kept its quantum pattern. They had two choices for each particle. Bea has three.</p><p><a href="https://www.nature.com/articles/srep45353">Read the experiment by Ono and colleagues</a></p></section>
       </div>
-      <p><b>Why the stars?</b> We picked one exit per question before opening the books. Imagine 100 bright entries for each of the four questions. The two-dial switch predicts 100 starred exits across those 400 entries. Changing the odds on its dials can only keep that prediction or raise it. The coherent switch predicts just 60. That gives Ada a way to test whether a future repair can supply the missing switch.</p>
+      <p><b>Why the stars?</b> For each question we starred one exit. We chose the stars from the theory, so that the two kinds of switch come out as far apart as possible. Imagine 100 bright entries for each of the four questions. A two-dial switch gives at least 100 starred exits among those 400, whatever the odds on its dials. An interfering switch gives 60. Fewer than 100 would be a sign of something dials cannot do. The test only counts if nothing inside the switch can steer which question Bea picks. It gives Ada a way to check whether a future rule supplies the missing switch.</p>
       <p id="bright-reading" aria-live="polite"></p>
     </div>`;
   get("modular-dials").append(bright);
@@ -147,8 +148,8 @@
       bar("Exit " + exit + (exit === q.starred ? " ★" : ""), weight + " in " + total, 0, 100*weight/total)));
     draw("bright-mounted", q.mounted, 9);
     draw("bright-coherent", q.coherent, 5);
-    get("bright-reading").textContent = q.name + " · Starred exit " + q.starred + ". The mounted switch gives " +
-      q.mounted[q.starred] + " in 9. The coherent switch predicts " + q.coherent[q.starred] + " in 5.";
+    get("bright-reading").textContent = q.name + " · starred exit " + q.starred + ". The two-dial switch gives " +
+      q.mounted[q.starred] + " in 9. An interfering switch would give " + q.coherent[q.starred] + " in 5.";
   }
   choice.addEventListener("change", paintBright);
   const page = get("bright-page"), readings = get("bright-questions");

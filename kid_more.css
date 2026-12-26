@@ -365,3 +365,9 @@
 .price-list th,.price-list td{padding:.35rem .9rem .35rem 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:bottom}
 .price-list th{font-weight:650;color:var(--ink)}
 .price-list .price-ideal td{color:#ab5818;font-weight:650}
+
+/* ---------- A short key under a row of menus, and lists of handed-over pieces ---------- */
+.menu-key{margin:.5rem 0 1rem;padding-left:1.15rem;max-width:84ch;font:.9rem/1.5 var(--sans);color:#3e586a}
+.menu-key li{margin:.25rem 0}
+.menu-key b{color:var(--ink)}
+.menu-key a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}

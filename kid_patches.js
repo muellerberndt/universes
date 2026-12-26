@@ -33,7 +33,7 @@
       report: "Two teams measure exploding stars in far-away galaxies. They expected to find the expansion slowing down. It is speeding up.",
       logic: "Something in the box is pushing.",
       patch: "Added <b>dark energy</b>, about 68% of everything.",
-      side: "Nobody knows what it is. It has a name and a number.",
+      side: "Nobody knows what it is. It has a name and a number. It also quietened an older complaint. In 1994 the box had come out younger than its oldest stars. <a href='#age-crisis'>The stars that were too old →</a>",
       bar: [5, 27, 68], seen: 5, sticker: "energy", office: ["push", "Dark energy"]},
     {tag: "today", year: "", title: "Known issues",
       bar: [5, 27, 68], seen: 5, sticker: null, office: null}
@@ -80,7 +80,7 @@
       <p class="kp-more"><a href="#tiny-press-office" data-office="${r.office[0]}">Ada’s press office on this one: ${r.office[1]} →</a></p>`;
     return `<h3><span>today</span>${r.title}</h3>
       <dl><dt>Works</dt><dd>The patched box fits the microwave sky and the galaxy maps in fine detail, and the patches have passed tests they were never designed for.</dd>
-      <dt>Open</dt><dd>About 95% of the contents has never been seen directly.</dd>
+      <dt>Open</dt><dd>About 95% of the contents has never been seen directly. And the box now has two rulers. Read off the microwave sky, space grows at a rate of 67. Read off nearby stars, the rate is 73. One box cannot grow at two rates. <a href="#ruler-test">Ada has to borrow one of them →</a></dd>
       <dt>Was it silly?</dt><dd>No. If you live in a box, every patch was the careful move. We gave the astronomers on our screens the same sky, and they reach for the same patches. <a href="#gravity">Watch them weigh the atoms →</a></dd>
       <dt>OPH’s bet</dt><dd>The box is the bug. In OPH, space is a picture that observers draw from the notes they share. The film of the universe is that picture run backwards. Nothing makes it the past of a container with one clock. If that is right, each patch stands in for something the box leaves out.</dd></dl>
       <ul class="kp-bets">
@@ -107,7 +107,7 @@
       </div>
       <article class="kp-note" data-note aria-live="polite"></article>
     </div>
-    <p class="hint">Sources: <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">Hubble, 1929 ↗</a> · <a href="https://www.aps.org/apsnews/2023/05/vera-rubin-paper-dark-matter">Rubin and Ford, 1970, told by APS News ↗</a> · <a href="https://arxiv.org/abs/1605.04909">a history of dark matter, Zwicky included ↗</a> · <a href="https://doi.org/10.1103/PhysRevD.23.347">Guth, 1981 ↗</a> · <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/educators/guide/1993/inflation.html">NASA on inflation ↗</a> · <a href="https://www.nobelprize.org/prizes/physics/2011/popular-information/">the 1998 discovery, Nobel Prize 2011 ↗</a> · <a href="https://science.nasa.gov/universe/overview/building-blocks/">NASA on what the universe is made of ↗</a></p>`;
+    <p class="hint">Sources: <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">Hubble, 1929 ↗</a> · <a href="https://www.aps.org/apsnews/2023/05/vera-rubin-paper-dark-matter">Rubin and Ford, 1970, told by APS News ↗</a> · <a href="https://arxiv.org/abs/1605.04909">a history of dark matter, Zwicky included ↗</a> · <a href="https://doi.org/10.1103/PhysRevD.23.347">Guth, 1981 ↗</a> · <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/educators/guide/1993/inflation.html">NASA on inflation ↗</a> · <a href="https://arxiv.org/abs/astro-ph/9504003">the age puzzle of 1995 ↗</a> · <a href="https://www.nobelprize.org/prizes/physics/2011/popular-information/">the 1998 discovery, Nobel Prize 2011 ↗</a> · <a href="https://arxiv.org/abs/2112.04510">Riess and colleagues on the two growth rates ↗</a> · <a href="https://science.nasa.gov/universe/overview/building-blocks/">NASA on what the universe is made of ↗</a></p>`;
   host.addEventListener("click", e => {
     const release = e.target.closest("[data-release]"), next = e.target.closest("[data-next]"), office = e.target.closest("[data-office]");
     if (release) at = Number(release.dataset.release);

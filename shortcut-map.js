@@ -40,20 +40,20 @@
     // null path in that witness. Dashes mark the observed network shortcut.
     const dash = direct && !folded ? 'stroke-dasharray="5 4"' : "";
     const pulse = animate && !reducedMotion.matches
-      ? `<circle r="4" fill="#d16c19"><animateMotion dur="${direct ? 0.85 : 2.1}s" path="${returnLine}" repeatCount="1" fill="freeze"/></circle>`
+      ? `<circle r="4" fill="#d16c19"><animateMotion dur="${direct ? 0.6 : 3}s" path="${returnLine}" repeatCount="1" fill="freeze"/></circle>`
       : "";
-    const desc = `${folded ? "Revised" : "Original"} station positions. ${direct ? "One contact" : "Five contacts"} each way between home 1 and home 3.`;
+    const desc = `${folded ? "The redrawn map" : "Our first map"}. ${direct ? "One link" : "Five links"} each way between home 1 and home 3.`;
     const out = workshop.querySelector(`[data-shortcut-screen="${record.level}"]`);
     out.innerHTML = `<svg viewBox="0 0 250 125" width="100%" style="display:block;max-width:25rem" role="img" aria-label="${desc}">
       <g fill="none" stroke="#9aa8b3" stroke-width="2">${background}</g>
       <path d="${line}" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" ${dash}/>
       <g fill="#61717d">${nodes}</g><g font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="#222c38">${endpoints}</g>${pulse}
-      </svg><strong>${marks} clock marks</strong><p>${direct ? "One contact out and one back." : "Five contacts out and five back."} Every one of the 128 packets gave this return time per digit.</p>`;
+      </svg><strong>${marks} marks</strong><p>${direct ? "One link out and one back, at 64 marks a link." : "Five links out and five back, at 64 marks a link."} Every digit of every report took exactly this long.</p>`;
   }
 
   function earth(animate) {
     const pulse = animate && !reducedMotion.matches
-      ? '<circle r="4" fill="#c25318"><animateMotion dur="1.5s" path="M47 65 L180 55 L47 65" repeatCount="1" fill="freeze"/></circle>'
+      ? '<circle r="4" fill="#c25318"><animateMotion dur="2.5s" path="M47 65 L180 55 L47 65" repeatCount="1" fill="freeze"/></circle>'
       : "";
     workshop.querySelector("#shortcut-earth").innerHTML = `<svg viewBox="0 0 250 125" width="100%" style="display:block;max-width:25rem" role="img" aria-label="A laser leaves Earth's telescope, bounces off a lunar reflector, and returns to Earth.">
       <circle cx="31" cy="66" r="18" fill="#538983"/><path d="M15 61q9 -10 16 -9l5 4 -6 3 1 5 -6 3 -3 8 -5 -4z" fill="#bdd4ac"/>
@@ -68,10 +68,10 @@
     const folded = shape.value === "folded";
     const direct = route.value === "direct";
     const result = [
-      "With the shortcut blocked, 640 marks leave enough time for a round trip on the original map. This route alone cannot catch its mistake.",
-      "The original map needs about 587 marks even at light speed. A 128-mark echo rules out those station positions.",
-      "The revised map keeps the old five-contact route. Blocking the shortcut still gives the full 640-mark trip.",
-      "The revised map puts the sender and reflector next door. A 128-mark round trip now fits, and every old contact still takes the same time."
+      "The long way round takes 640 marks. Our first map allows that, so this route alone could not catch the mistake.",
+      "On our first map even light needs about 587 marks there and back. The echo took 128. Homes 1 and 3 cannot be where we drew them.",
+      "The redrawn map keeps the long route of five links. It still takes 640 marks.",
+      "The redrawn map puts homes 1 and 3 next door, so 128 marks fit. Every other link keeps its 64 marks."
     ];
     verdict.textContent = result[2 * Number(folded) + Number(direct)];
   }

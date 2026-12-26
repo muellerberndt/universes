@@ -24,15 +24,15 @@
     const laps = Number(get("spin-laps").value);
     const q = Number(get("spin-query").value);
     const tagged = Number(get("spin-tag").value);
-    get("spin-count").textContent = laps + (laps === 1 ? " trip" : " trips");
+    get("spin-count").textContent = laps + (laps === 1 ? " walk" : " walks");
     for (const [level, suffix] of [["4","small"],["202","large"]]) {
       const example = rows[level][n], phase = example.pointer[laps];
       const clocks = node("div", undefined, "spin-dials");
-      clocks.append(dial("Direction", phase*60), dial("Half-angle", phase*30));
-      const status = !laps ? "The marker is at home." :
-        n === "6" ? "Both dials point home again." :
-        phase === 6 ? "The arrow is back. The second hand points the other way." :
-        phase === 0 ? "Both hands have returned to their starting marks." : "Read both hands when the marker returns.";
+      clocks.append(dial("First dial: direction", phase*60), dial("Second dial: half the angle", phase*30));
+      const status = !laps ? "The marker has not left yet." :
+        n === "6" ? "Both dials are back at the start." :
+        phase === 6 ? "The first dial is back at the start. The second points the opposite way." :
+        phase === 0 ? "Both dials are back at the start." : "Neither dial is back at the start yet.";
       get("spin-"+suffix).replaceChildren(clocks, node("p", status));
       const bins = example.menus[tagged][q];
       const board = node("div");
@@ -45,12 +45,12 @@
         line.append(node("span","Exit "+exit),node("b",String(count)),track);
         board.append(line);
       }
-      get("shutter-"+suffix).replaceChildren(board, node("p",sum+" ready signals"));
+      get("shutter-"+suffix).replaceChildren(board, node("p",sum+" runs with a ready signal"));
     }
     get("spin-explain").textContent = tagged ?
-      "With a path label left behind, all three exits get six. The two devices agree on the number of ready signals." :
-      n === "5" ? "Five contacts reverse the orientation sent to the second shutter. With the paths combined, changing Ada’s question changes the counts." :
-      "Six contacts restore the starting orientation. The first mixer gets all 18 at exit zero. This is the same instrument with a different circuit.";
+      "With the clerk, every exit gets six whatever Ada asks. Shutter and clerk send the same number of ready signals, so the first answer cannot tell them apart." :
+      n === "5" ? "The ring chosen in the box above has five homes. Each of the five relays on it flips a sign, so the signal reaches the second shutter the other way round. With the quantum shutter, a new question gives new counts." :
+      "The ring chosen in the box above has six homes. Six flips cancel. The first mixer then sends all 18 clicks to exit 0, and every other question gives six each. It is the same apparatus on a different ring.";
   }
   function renderSlits() {
     const mask = ["a","b","c"].map(letter => get("slit-"+letter).checked ? "1" : "0").join("");
@@ -64,12 +64,12 @@
       const dots = node("div", undefined, "slit-marks");
       dots.setAttribute("aria-hidden", "true");
       for (let i=0; i<observed; i++) dots.append(node("i"));
-      get("slits-"+suffix).replaceChildren(node("strong",observed+(observed===1?" mark":" marks")), dots,
-        node("p","First detector with "+(mask==="000"?"all shutters closed":mask==="111"?"all shutters open":mask.split("").map((v,i)=>v==="1"?"ABC"[i]:"").join(" and ")+" open")+"." ));
+      get("slits-"+suffix).replaceChildren(node("strong",observed+(observed===1?" click":" clicks")), dots,
+        node("p","First detector with "+(mask==="000"?"all slits closed":mask==="111"?"all slits open":mask.split("").map((v,i)=>v==="1"?"ABC"[i]:"").filter(Boolean).join(" and ")+" open")+"." ));
       if (level==="4") {
         const diff = first("111") - forecast;
-        get("slit-result").textContent = "With all three open, the pairs predict "+forecast+
-          " marks. Ada counts "+first("111")+". "+(diff===0?"Exactly the count she forecast.":Math.abs(diff)+" "+(diff<0?"fewer":"more")+" than she forecast.");
+        get("slit-result").textContent = "With all three slits open, the smaller readings predict "+forecast+
+          " clicks. Ada counts "+first("111")+". "+(diff===0?"Exactly as forecast.":Math.abs(diff)+" "+(diff<0?"fewer":"more")+" than forecast.");
       }
     }
   }
