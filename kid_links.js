@@ -820,7 +820,7 @@
         "What could Ada learn by taking two different routes and comparing the marks that come back?"],
       ["bulk", ["fifth-echo"], "the distance and volume calibrations",
         "Can readers check a map with one light trip they saved for last?"],
-      ["hilbert", ["paid-choices", "detector-memory", "face-clock", "stopwatch-letters"],
+      ["hilbert", ["nine-lamps", "paid-choices", "detector-memory", "face-clock", "stopwatch-letters"],
         "the square rule and the detector’s dice",
         "Where could a detector’s dice come from, and how would Ada catch a detector that cheats?"]
     ];

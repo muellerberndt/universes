@@ -1,0 +1,33 @@
+.nine-body { --nine-ink:#17384b; --nine-paper:#f5f9f8; color:var(--nine-ink) }
+.nine-body h3,.nine-body h4 { margin:1rem 0 .35rem }
+.nine-body fieldset { min-inline-size:0; border:1px solid #c7d9d3; padding:.65rem .9rem; border-radius:.5rem }
+.nine-body legend,.nine-body label { font-weight:650 }
+#nine-lamp-switches { display:grid; gap:.4rem }
+.nine-lamp-row { display:grid; grid-template-columns:minmax(3rem,auto) repeat(3,minmax(0,4.8rem)); align-items:center; gap:.35rem }
+.nine-body button,.nine-body select { font:inherit; line-height:1.3; color:var(--nine-ink); background:white; border:1px solid #8fa6a5; border-radius:.35rem; min-height:2.6rem; padding:.4rem .55rem; max-width:100%; cursor:pointer }
+.nine-body button:focus-visible,.nine-body select:focus-visible {outline:3px solid #a36316;outline-offset:2px}
+.nine-body button[aria-pressed=true],#nine-reveal {background:#086f65;color:white}
+.nine-lamp-row button::before {content:'○ ';font-weight:bold}
+.nine-lamp-row button[aria-pressed=true]::before {content:'● '}
+.nine-tools { display:flex; flex-wrap:wrap; gap:.8rem 1.4rem; margin:1rem 0 }
+.nine-tools label { display:grid; gap:.25rem; min-width:0 }
+.nine-worlds { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; margin:.8rem 0 }
+.nine-worlds>section {border-top:3px solid #087a70;background:var(--nine-paper);padding:.75rem;min-width:0}
+.nine-worlds>section:nth-child(2) {border-color:#7358af}
+.nine-worlds>section.nine-earth {border-color:#ab6520;background:#fcf7ef}
+.nine-worlds>section h3,.nine-worlds>section h4 {margin:0}
+.nine-human {margin:.5rem 0;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.nine-human li,.nine-loop-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.3rem }
+.nine-meter {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.1rem .5rem;margin:.65rem 0;font-variant-numeric:tabular-nums}
+.nine-meter span {grid-column:2;color:#43616a;font-size:.85em}
+.nine-meter i {height:.5rem;background:#dce8e5;display:block;border-radius:.5rem;overflow:hidden}
+.nine-meter em {height:100%;background:#087a70;display:block;transition:width .2s}
+#nine-large em {background:#7358af}
+@media(max-width:850px){.nine-worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.nine-worlds .nine-earth{grid-column:1/-1}}
+@media(max-width:450px){.nine-worlds{grid-template-columns:minmax(0,1fr)}.nine-tools{display:grid}.nine-body fieldset{padding:.4rem}.nine-lamp-row{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.nine-meter em{transition:none}}
+.nine-tools select {inline-size:100%;min-inline-size:0;box-sizing:border-box}
+@media(max-width:450px){.nine-tools{grid-template-columns:minmax(0,1fr)}}
+.nine-book-row {display:grid;grid-template-columns:3rem 1fr;gap:.3rem;align-items:baseline}
+.nine-book-row samp {min-height:1.5em;letter-spacing:.05em;font-weight:600;overflow-wrap:anywhere}
+.nine-body button:disabled {opacity:.58;cursor:default}

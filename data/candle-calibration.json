@@ -101,6 +101,174 @@
       "predictiveErrorSD": 0.11051351064891339
     },
     "maxErrorFlatIntegralMag": 4.263256414560601e-14,
+    "homogeneousForecastForBlindCheck": [
+      {
+        "releaseRow": 646,
+        "CID": "1998dx",
+        "mean": 17.375588289580634
+      },
+      {
+        "releaseRow": 647,
+        "CID": "PS16dnp",
+        "mean": 17.396800028094344
+      },
+      {
+        "releaseRow": 648,
+        "CID": "2007kh",
+        "mean": 17.430654360008237
+      },
+      {
+        "releaseRow": 649,
+        "CID": "ASASSN-17eb",
+        "mean": 17.42342881360783
+      },
+      {
+        "releaseRow": 650,
+        "CID": "PS15brr",
+        "mean": 17.40301835706236
+      },
+      {
+        "releaseRow": 651,
+        "CID": "2008hu",
+        "mean": 17.423943082072284
+      },
+      {
+        "releaseRow": 652,
+        "CID": "AT2016cor",
+        "mean": 17.450927138660877
+      },
+      {
+        "releaseRow": 653,
+        "CID": "PS16fbb",
+        "mean": 17.416512959459503
+      },
+      {
+        "releaseRow": 654,
+        "CID": "2003ic",
+        "mean": 17.431934816185827
+      },
+      {
+        "releaseRow": 655,
+        "CID": "ASASSN-16hc",
+        "mean": 17.439087955121302
+      },
+      {
+        "releaseRow": 656,
+        "CID": "1993O",
+        "mean": 17.468248070887554
+      },
+      {
+        "releaseRow": 657,
+        "CID": "2006ot",
+        "mean": 17.507755516433942
+      },
+      {
+        "releaseRow": 658,
+        "CID": "2006ot",
+        "mean": 17.48021159340881
+      },
+      {
+        "releaseRow": 659,
+        "CID": "AT2016htn",
+        "mean": 17.49851599771639
+      },
+      {
+        "releaseRow": 660,
+        "CID": "PS16evk",
+        "mean": 17.50286605390646
+      },
+      {
+        "releaseRow": 661,
+        "CID": "PS16n",
+        "mean": 17.520712371565736
+      },
+      {
+        "releaseRow": 662,
+        "CID": "2010dt",
+        "mean": 17.51489972169995
+      },
+      {
+        "releaseRow": 663,
+        "CID": "2006lu",
+        "mean": 17.542415588129845
+      },
+      {
+        "releaseRow": 664,
+        "CID": "PS16bby",
+        "mean": 17.60002817802816
+      },
+      {
+        "releaseRow": 665,
+        "CID": "PS16ayd",
+        "mean": 17.574651061293977
+      },
+      {
+        "releaseRow": 666,
+        "CID": "SN2017cpu",
+        "mean": 17.59251918437837
+      },
+      {
+        "releaseRow": 667,
+        "CID": "490007",
+        "mean": 17.604972001033925
+      },
+      {
+        "releaseRow": 668,
+        "CID": "AT2017oz",
+        "mean": 17.63856112039207
+      },
+      {
+        "releaseRow": 669,
+        "CID": "2006py",
+        "mean": 17.687473209660066
+      },
+      {
+        "releaseRow": 670,
+        "CID": "PS16aer",
+        "mean": 17.681245617900263
+      },
+      {
+        "releaseRow": 671,
+        "CID": "2005hj",
+        "mean": 17.706648971470603
+      },
+      {
+        "releaseRow": 672,
+        "CID": "2008eq",
+        "mean": 17.708178161966675
+      },
+      {
+        "releaseRow": 673,
+        "CID": "2006ob",
+        "mean": 17.739623433534565
+      },
+      {
+        "releaseRow": 674,
+        "CID": "2006ob",
+        "mean": 17.718308440742483
+      },
+      {
+        "releaseRow": 675,
+        "CID": "SN2016gmb",
+        "mean": 17.727195092212288
+      },
+      {
+        "releaseRow": 676,
+        "CID": "2001ah",
+        "mean": 17.730810305719935
+      },
+      {
+        "releaseRow": 677,
+        "CID": "2001ah",
+        "mean": 17.739078405584802
+      },
+      {
+        "releaseRow": 678,
+        "CID": "LSQ13crf",
+        "mean": 17.720209511355726
+      }
+    ],
+    "predictionCovarianceDigest": "01d32eaeb556fe123ed1a9142ede81859a235f60a5be8cab2e328ddba3e6ec15",
     "models": [
       {
         "q": 0.0,
