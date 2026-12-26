@@ -1,0 +1,14 @@
+.face-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.face-compare section { padding: .8rem 1rem; border: 1px solid #c6d5d9; border-radius: .6rem; }
+.face-compare h3 { margin-top: 0; }
+.face-compare select { display: block; max-width: 100%; margin: .4rem 0 .8rem; font: inherit; }
+#face-pairs { width: 100%; table-layout: fixed; border-spacing: .15rem; }
+#face-pairs caption { padding: .3rem 0; font-size: .92em; text-align: left; }
+#face-pairs th, #face-pairs td { text-align: center; padding: .2rem; font-variant-numeric: tabular-nums; }
+#face-earth p { margin: .3rem 0; }
+#face-earth meter { width: min(8rem, 36%); vertical-align: middle; margin: 0 .4rem; }

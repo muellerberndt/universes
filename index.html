@@ -22,6 +22,7 @@
 <script defer src="data/match_history.js"></script><script defer src="kid.js"></script><script defer src="particle_primer.js"></script><script defer src="constant_primer.js"></script>
 <script defer src="twin_sky.js"></script><script defer src="twin_slits.js"></script><script defer src="observatory.js"></script><script defer src="gravity.js"></script><script defer src="lessons.js"></script><script defer src="data/calibrated_sky.js"></script><script defer src="sky_power.js"></script><script defer src="data/journal_qubit.js"></script><script defer src="journal.js"></script><script defer src="kid_home.js"></script><script defer src="data/parallax_history.js"></script><script defer src="data/acoustic_source.js"></script><script defer src="data/polarimeter.js"></script><script defer src="data/lens_survey.js"></script><script defer src="data/acoustic_ruler.js"></script><script defer src="data/radial_ruler.js"></script><script defer src="data/light_cone.js"></script><script defer src="kid_figs.js"></script><script defer src="kid_maps.js"></script>
 <link rel="stylesheet" href="rewind.css"><script defer src="data/rewind.js"></script><script defer src="rewind.js"></script>
+<link rel="stylesheet" href="face-turns.css"><script defer src="data/face-turns.js"></script><script defer src="face-turns.js"></script>
 </head><body><a class="skip-science" href="#sketch">Skip to the universes</a>
 <header class="masthead"><div class="shell mast-inner">
 <a class="brand" href="#top" aria-label="OPH observatory"><span class="brand-seal" aria-hidden="true">◎</span><b>Universes</b><span class="separator"></span><span>OPH Observatory</span></a>
@@ -298,6 +299,7 @@
 <p><strong>Level 202.</strong> The matching finite test gives at least 0.91 bits, using the two lists without assuming an ideal input pair. The quarter-turn data allow zero bits. The spread between levels comes from finite counts. Each observer gets its own result before a message brings the two signs together.</p>
 <p><strong>Our universe.</strong> James and colleagues counted coincidences at 16 pairs of filter settings. In the four horizontal/vertical combinations, 768 out of 71,322 counts were crossed. The Level 202 reference reproduces all the entries in their published linear reconstruction from those counts. In another lab, two ways of measuring what a quartz plate did to a photon agreed at 99.9 ± 0.3% process fidelity. That percentage measures agreement between methods. <a href="https://arxiv.org/pdf/quant-ph/0103121">James et al., Eq. (3.21)</a> · <a href="https://arxiv.org/pdf/quant-ph/0303038">Altepeter et al., Fig. 2</a></p>
 <h3 id="gravity-tape-measure">Ada takes a tape measure to the gravity department</h3>
+<p><a href="#face-turns">Where do the shutter odds come from? Try the two triangles.</a></p>
 <p>Two switches each have three possible positions. One closes a shutter and two open it. The shutters set a pair of photon polarizations and operate two parts of a spherical light circuit. Ari and Bea compare the photon clicks. A separate team times light around the shell and around smaller rings inside it. Opening one shutter adds <strong>0.625%</strong> to the outer area while keeping the enclosed volume fixed. In the ideal instrument the change in shared uncertainty balances the change in mean area for every small shift in the four shutter probabilities.</p>
 <p>Ada asks for a gravity reading. “We measured the outside,” says the surveyor. “So did the tailor who made my hat,” says Ada. Three interiors can give exactly that outer area and volume. One is flat near the centre. Another has the curvature the area forecast calls for. The third bends twice as much. A little light circuit near the centre tells them apart. The sketch supplies how the shutter bends the circuit. A law that forces the right response still has work to do.</p>
 <p><strong>Small screens.</strong> At Levels 4–8 the fine hand resolves the outer change but leaves all three central options compatible in the matched case. <strong>Level 202.</strong> The calibrated fine hand resolves the central difference too. These are targeted follow-ups using repeated matched preparations. <strong>Our universe.</strong> Jacobson’s fixed-volume argument connects an entropy balance to gravity under a local equilibrium hypothesis. The little light circuit is a model experiment. No laboratory measurement of a shutter gravitating this way is used here. <a href="data/regional-ball.json">Compare the hand readings.</a> · <a href="https://doi.org/10.1103/PhysRevLett.116.201101">The fixed-volume argument.</a></p>
@@ -459,6 +461,25 @@
 <details class="dive"><summary>Follow a single click through three switches</summary>
 <div class="dive-body">
 <section id="branch-lab" aria-label="Follow a detector click"></section>
+</div></details>
+<details class="dive" id="face-turns"><summary>Can Ada catch two triangles copying each other?</summary><div class="dive-body">
+<p>Ada and Bea have three delivery doors apiece. Each door gets a third of the parcels. “Case closed,” says Ada. Bea would like to see both notebooks. The parcels were prepared together.</p>
+<p>Each observer can test what happens when the three possible routes are turned by one place. A wave can come back in step, a third of a cycle ahead, or a third behind. Two yes-or-no detectors can tell these three patterns apart. Then a neighbour records which door received the parcel.</p>
+<div class="face-compare">
+<section><h3>Small screens and Level 202</h3>
+<label for="face-mode">What do both observers read before delivery?</label>
+<select id="face-mode"><option value="bypass">Skip the turn reading</option><option value="merged">Group the two winding patterns together</option><option value="full">Tell all three patterns apart</option></select>
+<table id="face-pairs"><caption>Share of all deliveries. Ada’s door is the row, Bea’s is the column.</caption><thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody></tbody></table>
+<p id="face-verdict" aria-live="polite"></p></section>
+<section><h3>Our universe</h3><p>In a laboratory, a single photon enters one of three fibres. Which output clicks? Pick an input from the published experiment.</p>
+<label for="face-input">Input fibre</label> <select id="face-input"><option>1</option><option>2</option><option>3</option></select>
+<div id="face-earth" aria-live="polite"></div>
+<p>These percentages are among detected photons. Each row has its own losses and uncertainties. The Level 202 reference carries these measurements as a calibration. <a href="https://doi.org/10.1088/1367-2630/acdd1a">Laboratory readings, Table 1.</a></p>
+<button type="button" id="face-unseal" aria-expanded="false" aria-controls="face-two">Try predicting two photons</button>
+<div id="face-two" hidden><p>Send two photons into different inputs. When their arrivals overlap, two different outputs click together less often. Can the one-photon table predict how deep that dip will be?</p><p id="face-forecast"></p><p id="face-measurement"></p><p>The same chip gave two different answers. Treating every photon pair as perfectly matched misses the second one. The sketch keeps the source and detector calibration open. <a href="https://doi.org/10.1088/1367-2630/acdd1a">Open the laboratory’s Figure 3.</a></p></div></section>
+</div>
+<p><strong>What the sketch produces.</strong> With a resolved turn reading, any of the nine door pairs has probability 1/9. Call door A “shutter closed” and either other door “open.” There is one way for both to close, two ways for only Ada’s to open, two for only Bea’s and four for both to open. Those are the odds used in the <a href="#gravity-tape-measure">fixed-volume gravity experiment</a>. Homes 0 and 3 can compare the completed records at Levels 4–8 and in the Level 202 slice.</p>
+<p><strong>What we put in.</strong> The three routes must carry coherent alternatives. The sketch supplies a reversible local turn, calibrated binary detectors and the quantum rule for their clicks. The ideal conditional probabilities describe repeated matched preparations. Admission of those optical operations by the underlying repair still needs a proof.</p>
 </div></details>
 </div>
 <div class="topic-panel" id="particles" role="tabpanel" aria-labelledby="tab-particles" tabindex="-1" hidden>
