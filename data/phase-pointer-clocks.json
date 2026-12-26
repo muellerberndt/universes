@@ -1,6 +1,6 @@
 {
   "description": "Separate private-batch preparation, public readers 0 and 3; prepared clock divisions. Reader 0 starts on READY receipt, reader 3 on READY release. Both retain all their old transfer records.",
-  "completeReceiptSha256": "47486607843332522570207bfbcf7a237c811050a9798d7d433d2995ee80e84e",
+  "completeReceiptSha256": "7a8757bcbc8d1915c48d06ae3d74c50e1b5971f8760428220e6e41eae1f36edd",
   "cases": [
     {
       "level": 4,
@@ -36,6 +36,10 @@
             13902
           ],
           "questionRelease0": null,
+          "readyOnContinuousHands03": [
+            13766206913,
+            13766940545
+          ],
           "pointer7": null,
           "pointerArrivals03": [],
           "nineEquiprobablePairs": [
@@ -54,6 +58,10 @@
             14090
           ],
           "questionRelease0": 14218,
+          "readyOnContinuousHands03": [
+            13766206913,
+            13766940545
+          ],
           "pointer7": 1184,
           "pointerArrivals03": [
             15402,
@@ -115,6 +123,10 @@
             14090
           ],
           "questionRelease0": 14218,
+          "readyOnContinuousHands03": [
+            13766206913,
+            13766940545
+          ],
           "pointer7": 1190,
           "pointerArrivals03": [
             15408,
@@ -146,6 +158,10 @@
             14278
           ],
           "questionRelease0": null,
+          "readyOnContinuousHands03": [
+            13766206913,
+            13766940545
+          ],
           "pointer7": null,
           "pointerArrivals03": [],
           "nineEquiprobablePairs": [
@@ -164,6 +180,10 @@
             14090
           ],
           "questionRelease0": 14218,
+          "readyOnContinuousHands03": [
+            13766206913,
+            13766940545
+          ],
           "pointer7": 1192,
           "pointerArrivals03": [
             15410,
@@ -233,6 +253,10 @@
             9422
           ],
           "questionRelease0": null,
+          "readyOnContinuousHands03": [
+            68375713,
+            68022913
+          ],
           "pointer7": null,
           "pointerArrivals03": [],
           "nineEquiprobablePairs": [
@@ -251,6 +275,10 @@
             9642
           ],
           "questionRelease0": 9770,
+          "readyOnContinuousHands03": [
+            68375713,
+            68022913
+          ],
           "pointer7": 1088,
           "pointerArrivals03": [
             10858,
@@ -312,6 +340,10 @@
             9642
           ],
           "questionRelease0": 9770,
+          "readyOnContinuousHands03": [
+            68375713,
+            68022913
+          ],
           "pointer7": 1094,
           "pointerArrivals03": [
             10864,
@@ -343,6 +375,10 @@
             9862
           ],
           "questionRelease0": null,
+          "readyOnContinuousHands03": [
+            68375713,
+            68022913
+          ],
           "pointer7": null,
           "pointerArrivals03": [],
           "nineEquiprobablePairs": [
@@ -361,6 +397,10 @@
             9642
           ],
           "questionRelease0": 9770,
+          "readyOnContinuousHands03": [
+            68375713,
+            68022913
+          ],
           "pointer7": 1096,
           "pointerArrivals03": [
             10866,
