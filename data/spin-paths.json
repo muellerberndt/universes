@@ -1,0 +1,1327 @@
+{
+  "openings": [
+    {
+      "level": 4,
+      "seed": 321,
+      "archiveHash": "9edbd4749e75e4b16cc93d18f8469e6aa8c25a03994be8c3d3ece7e87a3c0f60",
+      "elementary": {
+        "5": {
+          "start": "0",
+          "outSide": 0,
+          "approach": 0,
+          "cycle": [
+            "0",
+            "256",
+            "768",
+            "1024",
+            "512"
+          ],
+          "turn": {
+            "closedLegs": 5,
+            "vectorSixths": 1,
+            "pointerTwelfths": 1,
+            "sixReplayPointer": 6,
+            "defectWindings": [
+              0,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "faceOffset": 0
+          },
+          "replay": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            0
+          ],
+          "unlicensedFlip": 7
+        },
+        "6": {
+          "start": "0",
+          "outSide": 1,
+          "approach": 0,
+          "cycle": [
+            "0",
+            "3",
+            "1",
+            "258",
+            "259",
+            "256"
+          ],
+          "turn": {
+            "closedLegs": 6,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          },
+          "replay": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unlicensedFlip": 6
+        }
+      },
+      "sourceTests": [
+        {
+          "donor": {
+            "source": "19",
+            "capture": "0",
+            "payments": 13205,
+            "returnLegs": 13,
+            "sourcePortWordDigest": "e6e7f73f910a5853d7dbabb4e9366f5cef62cc614236ff5939f67b9da9b50f5f",
+            "reverseReferenceSham": 0,
+            "closedLegs": 13218,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          },
+          "laterProbe": {
+            "source": "3",
+            "capture": "0",
+            "payments": 15253,
+            "returnLegs": 1,
+            "sourcePortWordDigest": "dc8a5ad14ba784279a26f63c46f1db89a2844b3ba9fc7b22a4ded4695a02151f",
+            "reverseReferenceSham": 0,
+            "closedLegs": 15254,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          }
+        },
+        {
+          "donor": {
+            "source": "23",
+            "capture": "0",
+            "payments": 2355,
+            "returnLegs": 13,
+            "sourcePortWordDigest": "a9c0416cb6f878df0881efb8fe6f75bc49ab6e28baa4dfecd729400c0cf3c530",
+            "reverseReferenceSham": 0,
+            "closedLegs": 2368,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          },
+          "laterProbe": {
+            "source": "3",
+            "capture": "0",
+            "payments": 14959,
+            "returnLegs": 1,
+            "sourcePortWordDigest": "e7c2a2f3602643c5355b59d8d578faac8e6196890aa5b9ecc007cc39a73c8a99",
+            "reverseReferenceSham": 0,
+            "closedLegs": 14960,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 13205,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "e6e7f73f910a5853d7dbabb4e9366f5cef62cc614236ff5939f67b9da9b50f5f",
+          "reverseReferenceSham": 0,
+          "closedLegs": 13218,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 19766,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "fe64da76698febae53981b0f3265e2e916bd33635a94ac5e8e97bfd425315071",
+          "reverseReferenceSham": 0,
+          "closedLegs": 19779,
+          "vectorSixths": 3,
+          "pointerTwelfths": 3,
+          "sixReplayPointer": 6,
+          "defectWindings": [
+            0,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 26881,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "f6fd8e0dd4feb8091bc30c251bf93a9ec013af9d70f2b17e9e68c0c79cf80403",
+          "reverseReferenceSham": 0,
+          "closedLegs": 26894,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 31975,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "613476ca2e58f3a1dbc4500345f29ffdfbade3cd033e5211d09d128685548d12",
+          "reverseReferenceSham": 0,
+          "closedLegs": 31988,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 65,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "781a3a1cd61021a1ce8f7848838cdfdc670a2e3f4d5d57cba0b9141a729c6db1",
+          "reverseReferenceSham": 0,
+          "closedLegs": 78,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 58808,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "759a47dcc587d5dc7571aee21d9c9500fa16e9ae816e037032695ed65964e174",
+          "reverseReferenceSham": 0,
+          "closedLegs": 58821,
+          "vectorSixths": 5,
+          "pointerTwelfths": 11,
+          "sixReplayPointer": 6,
+          "defectWindings": [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        }
+      ],
+      "sumFreshPhase": 2
+    },
+    {
+      "level": 4,
+      "seed": 881,
+      "archiveHash": "58df0731d63172736d56c32d87cc35f63df17213118daa9dbf74ebe06e8f4b33",
+      "elementary": {
+        "5": {
+          "start": "0",
+          "outSide": 0,
+          "approach": 0,
+          "cycle": [
+            "0",
+            "256",
+            "768",
+            "1024",
+            "512"
+          ],
+          "turn": {
+            "closedLegs": 5,
+            "vectorSixths": 1,
+            "pointerTwelfths": 1,
+            "sixReplayPointer": 6,
+            "defectWindings": [
+              0,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "faceOffset": 0
+          },
+          "replay": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            0
+          ],
+          "unlicensedFlip": 7
+        },
+        "6": {
+          "start": "0",
+          "outSide": 1,
+          "approach": 0,
+          "cycle": [
+            "0",
+            "3",
+            "1",
+            "258",
+            "259",
+            "256"
+          ],
+          "turn": {
+            "closedLegs": 6,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          },
+          "replay": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unlicensedFlip": 6
+        }
+      },
+      "sourceTests": [
+        {
+          "donor": {
+            "source": "19",
+            "capture": "0",
+            "payments": 31088,
+            "returnLegs": 13,
+            "sourcePortWordDigest": "674c97242c9ae733119cb6c02187ef21e09d8fde7ab2391236dd44908fe2a39e",
+            "reverseReferenceSham": 0,
+            "closedLegs": 31101,
+            "vectorSixths": 1,
+            "pointerTwelfths": 1,
+            "sixReplayPointer": 6,
+            "defectWindings": [
+              0,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "faceOffset": 0
+          },
+          "laterProbe": {
+            "source": "3",
+            "capture": "0",
+            "payments": 5,
+            "returnLegs": 1,
+            "sourcePortWordDigest": "3d60c92d2c4610ac1245238497b7902e66eef0ec669d2907ddeaa7e40254df41",
+            "reverseReferenceSham": 0,
+            "closedLegs": 6,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          }
+        },
+        {
+          "donor": {
+            "source": "23",
+            "capture": "0",
+            "payments": 45713,
+            "returnLegs": 13,
+            "sourcePortWordDigest": "d7fee93fbd682a92ce16561b5c2c07df746c746c293734d62cc88dacf2594227",
+            "reverseReferenceSham": 0,
+            "closedLegs": 45726,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          },
+          "laterProbe": {
+            "source": "3",
+            "capture": "0",
+            "payments": 1,
+            "returnLegs": 1,
+            "sourcePortWordDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "reverseReferenceSham": 0,
+            "closedLegs": 2,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "faceOffset": 0
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 31088,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "674c97242c9ae733119cb6c02187ef21e09d8fde7ab2391236dd44908fe2a39e",
+          "reverseReferenceSham": 0,
+          "closedLegs": 31101,
+          "vectorSixths": 1,
+          "pointerTwelfths": 1,
+          "sixReplayPointer": 6,
+          "defectWindings": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 18013,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "7f257780696841b0c013667f1dfe4ffd91c0181da20ab88405566ddab197a880",
+          "reverseReferenceSham": 0,
+          "closedLegs": 18026,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 14845,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "fef674b9a731d1f869495467b8fafe3e5ac0baaaa222b9d999c51d3c40ef6ea6",
+          "reverseReferenceSham": 0,
+          "closedLegs": 14858,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 30585,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "a763f37c8048872bfc61f11ec0f6b8d1a7218b9130ecff583b55f6cd9840943e",
+          "reverseReferenceSham": 0,
+          "closedLegs": 30598,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 3910,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "2dff1330d7fcb68906a105e8f6ca2d54881133c281cde0dccc7658f9f0ca1cf8",
+          "reverseReferenceSham": 0,
+          "closedLegs": 3923,
+          "vectorSixths": 5,
+          "pointerTwelfths": 5,
+          "sixReplayPointer": 6,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 14383,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "3c8511e2039bbaf5dfdbcc91950edb98338f07b2c42e0476a2f9067264471d8b",
+          "reverseReferenceSham": 0,
+          "closedLegs": 14396,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "faceOffset": 0
+        }
+      ],
+      "sumFreshPhase": 6
+    },
+    {
+      "level": 202,
+      "seed": 321,
+      "archiveHash": "e5d72bb2418905261940c7cfcdf4a6c0548b8853fa45bbcbca634c82bbff833a",
+      "elementary": {
+        "5": {
+          "start": "0",
+          "outSide": 0,
+          "approach": 0,
+          "cycle": [
+            "0",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+            "123947994148171612303484120256144569967825878055802728615871649113951085856808377342222976957446615908923352254691879682048",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576064",
+            "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032"
+          ],
+          "turn": {
+            "closedLegs": 5,
+            "vectorSixths": 1,
+            "pointerTwelfths": 1,
+            "sixReplayPointer": 6,
+            "defectWindings": [
+              1
+            ],
+            "faceOffset": 0
+          },
+          "replay": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            0
+          ],
+          "unlicensedFlip": 7
+        },
+        "6": {
+          "start": "0",
+          "outSide": 1,
+          "approach": 0,
+          "cycle": [
+            "0",
+            "3",
+            "1",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894018",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894019",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016"
+          ],
+          "turn": {
+            "closedLegs": 6,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          },
+          "replay": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unlicensedFlip": 6
+        }
+      },
+      "sourceTests": [
+        {
+          "donor": {
+            "source": "19",
+            "capture": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894439",
+            "payments": 557,
+            "returnLegs": 35,
+            "sourcePortWordDigest": "a8b54e6d8a05a7f0dc52aca9e5fd71e0bdbf914bb5f266858fd24ff754efce21",
+            "reverseReferenceSham": 0,
+            "closedLegs": 592,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          },
+          "laterProbe": {
+            "source": "3",
+            "capture": "0",
+            "payments": 85,
+            "returnLegs": 1,
+            "sourcePortWordDigest": "35ae4ef11fca894971eedc46475fec1ff8808467e77732b8bff0234fb82a76ab",
+            "reverseReferenceSham": 0,
+            "closedLegs": 86,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          }
+        },
+        {
+          "donor": {
+            "source": "23",
+            "capture": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894439",
+            "payments": 549,
+            "returnLegs": 39,
+            "sourcePortWordDigest": "c7d85d7e7a02aa4f018db3b6bcea9f46c2a0c12f12b4b403c5b2c20ae512305f",
+            "reverseReferenceSham": 0,
+            "closedLegs": 588,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          },
+          "laterProbe": {
+            "source": "3",
+            "capture": "0",
+            "payments": 85,
+            "returnLegs": 1,
+            "sourcePortWordDigest": "35ae4ef11fca894971eedc46475fec1ff8808467e77732b8bff0234fb82a76ab",
+            "reverseReferenceSham": 0,
+            "closedLegs": 86,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "source": "19",
+          "capture": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894439",
+          "payments": 557,
+          "returnLegs": 35,
+          "sourcePortWordDigest": "a8b54e6d8a05a7f0dc52aca9e5fd71e0bdbf914bb5f266858fd24ff754efce21",
+          "reverseReferenceSham": 0,
+          "closedLegs": 592,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "972",
+          "payments": 464,
+          "returnLegs": 32,
+          "sourcePortWordDigest": "f14efdd3f80ca08b8e439062f4986e3d330ebf75e846dd552215bdc9660f3349",
+          "reverseReferenceSham": 0,
+          "closedLegs": 496,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 321,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "b14d1e7e15467c15a1dd64e808c528ab4b58df3bfd98e07e9ddaee00621013d4",
+          "reverseReferenceSham": 0,
+          "closedLegs": 334,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "445",
+          "payments": 781,
+          "returnLegs": 29,
+          "sourcePortWordDigest": "aba05d5d9c3f7c9c572472170d0030897db585027c32371278ce122aa758c36b",
+          "reverseReferenceSham": 0,
+          "closedLegs": 810,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "426",
+          "payments": 1243,
+          "returnLegs": 31,
+          "sourcePortWordDigest": "f5b8debe36b9d864c2854c09eec2f33efe90769fc140a3f83daa12dcb3dbbd90",
+          "reverseReferenceSham": 0,
+          "closedLegs": 1274,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 163,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "3719bf3a85c2f81ad0b805ec2dac41dce579f2304dffc354330a2c94527b1c2c",
+          "reverseReferenceSham": 0,
+          "closedLegs": 176,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        }
+      ],
+      "sumFreshPhase": 0
+    },
+    {
+      "level": 202,
+      "seed": 881,
+      "archiveHash": "8de5fea2f2440fadf248aa8eb51d0dde89269e8d5ded90da35a554c634f46c88",
+      "elementary": {
+        "5": {
+          "start": "0",
+          "outSide": 0,
+          "approach": 0,
+          "cycle": [
+            "0",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+            "123947994148171612303484120256144569967825878055802728615871649113951085856808377342222976957446615908923352254691879682048",
+            "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576064",
+            "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032"
+          ],
+          "turn": {
+            "closedLegs": 5,
+            "vectorSixths": 1,
+            "pointerTwelfths": 1,
+            "sixReplayPointer": 6,
+            "defectWindings": [
+              1
+            ],
+            "faceOffset": 0
+          },
+          "replay": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            0
+          ],
+          "unlicensedFlip": 7
+        },
+        "6": {
+          "start": "0",
+          "outSide": 1,
+          "approach": 0,
+          "cycle": [
+            "0",
+            "3",
+            "1",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894018",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894019",
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016"
+          ],
+          "turn": {
+            "closedLegs": 6,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          },
+          "replay": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unlicensedFlip": 6
+        }
+      },
+      "sourceTests": [
+        {
+          "donor": {
+            "source": "19",
+            "capture": "0",
+            "payments": 207,
+            "returnLegs": 13,
+            "sourcePortWordDigest": "66c2043f3fa9be88f27383529ed474bff173ce6cf0f3febec01e54daacb82a97",
+            "reverseReferenceSham": 0,
+            "closedLegs": 220,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          },
+          "laterProbe": {
+            "source": "3",
+            "capture": "0",
+            "payments": 35,
+            "returnLegs": 1,
+            "sourcePortWordDigest": "c8b11e9aa2b4827634815f4fb17b147f5fd3a81cc18f714cd5f28c03688c792f",
+            "reverseReferenceSham": 0,
+            "closedLegs": 36,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          }
+        },
+        {
+          "donor": {
+            "source": "23",
+            "capture": "0",
+            "payments": 245,
+            "returnLegs": 13,
+            "sourcePortWordDigest": "51c7339dfd91bd74011deb1f6e8247cece9da06adcd902171908b8e2dede6fbd",
+            "reverseReferenceSham": 0,
+            "closedLegs": 258,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          },
+          "laterProbe": {
+            "source": "3",
+            "capture": "0",
+            "payments": 35,
+            "returnLegs": 1,
+            "sourcePortWordDigest": "c8b11e9aa2b4827634815f4fb17b147f5fd3a81cc18f714cd5f28c03688c792f",
+            "reverseReferenceSham": 0,
+            "closedLegs": 36,
+            "vectorSixths": 0,
+            "pointerTwelfths": 0,
+            "sixReplayPointer": 0,
+            "defectWindings": [
+              0
+            ],
+            "faceOffset": 0
+          }
+        }
+      ],
+      "fresh": [
+        {
+          "source": "19",
+          "capture": "0",
+          "payments": 207,
+          "returnLegs": 13,
+          "sourcePortWordDigest": "66c2043f3fa9be88f27383529ed474bff173ce6cf0f3febec01e54daacb82a97",
+          "reverseReferenceSham": 0,
+          "closedLegs": 220,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "607",
+          "payments": 651,
+          "returnLegs": 33,
+          "sourcePortWordDigest": "ae27b7ab8c08dc651e3721e5db8db53fc8646c93bbc22b720d031477823af8b0",
+          "reverseReferenceSham": 0,
+          "closedLegs": 684,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576863",
+          "payments": 741,
+          "returnLegs": 56,
+          "sourcePortWordDigest": "edcca9f49ff5d6fd09f647d5501dd6de30b7ab49579eb2b786bae4e5195420ea",
+          "reverseReferenceSham": 0,
+          "closedLegs": 797,
+          "vectorSixths": 1,
+          "pointerTwelfths": 1,
+          "sixReplayPointer": 6,
+          "defectWindings": [
+            1
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894439",
+          "payments": 1103,
+          "returnLegs": 35,
+          "sourcePortWordDigest": "50361545a769e4f5969aad43ea9355357c82896c8f578bf586881b00268bb596",
+          "reverseReferenceSham": 0,
+          "closedLegs": 1138,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "445",
+          "payments": 949,
+          "returnLegs": 29,
+          "sourcePortWordDigest": "b0bf2b61f1987e07b6991a5e5bbc9c3ecf6d75c6bb9eca804c086aafff34ef48",
+          "reverseReferenceSham": 0,
+          "closedLegs": 978,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        },
+        {
+          "source": "19",
+          "capture": "426",
+          "payments": 295,
+          "returnLegs": 31,
+          "sourcePortWordDigest": "f311c9a501bdeb803da86f266cbe68c216d6a5cde4f7c86cc56324198c71b311",
+          "reverseReferenceSham": 0,
+          "closedLegs": 326,
+          "vectorSixths": 0,
+          "pointerTwelfths": 0,
+          "sixReplayPointer": 0,
+          "defectWindings": [
+            0
+          ],
+          "faceOffset": 0
+        }
+      ],
+      "sumFreshPhase": 1
+    }
+  ],
+  "wholeMeshAtlas": [
+    {
+      "level": 4,
+      "homes": 5120,
+      "unorientedEdges": 7680,
+      "pentagons": 12,
+      "hexagons": 2550,
+      "vectorAndLiftCheckedOnAllDarts": true,
+      "graphSha256": "5bd04e55d71270e0343765a5bb15a9ca3df8ceeec94dbee8630978615967541e"
+    },
+    {
+      "level": 5,
+      "homes": 20480,
+      "unorientedEdges": 30720,
+      "pentagons": 12,
+      "hexagons": 10230,
+      "vectorAndLiftCheckedOnAllDarts": true,
+      "graphSha256": "4c1fd190d618594f6e0eba03b1f49f1444ab35bbc7eb4365ed3646b252074802"
+    },
+    {
+      "level": 6,
+      "homes": 81920,
+      "unorientedEdges": 122880,
+      "pentagons": 12,
+      "hexagons": 40950,
+      "vectorAndLiftCheckedOnAllDarts": true,
+      "graphSha256": "56d457f756500cf5fe69203e5b45070de86f4729d786c84099b99dbf6fe6ca76"
+    },
+    {
+      "level": 7,
+      "homes": 327680,
+      "unorientedEdges": 491520,
+      "pentagons": 12,
+      "hexagons": 163830,
+      "vectorAndLiftCheckedOnAllDarts": true,
+      "graphSha256": "471f721237edc77f1ce934be0a54345113962c4f14f81f2200361cabdd8d60af"
+    },
+    {
+      "level": 8,
+      "homes": 1310720,
+      "unorientedEdges": 1966080,
+      "pentagons": 12,
+      "hexagons": 655350,
+      "vectorAndLiftCheckedOnAllDarts": true,
+      "graphSha256": "97b8d03de6ca38d9b42b9b726b5ff0a3846df98b0c78010d7a5c6f620f2d4345"
+    }
+  ]
+}

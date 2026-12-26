@@ -34,3 +34,21 @@
 .shell-scrub { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .9rem; }
 .shell-scrub input { width:min(13rem,100%); }
 .shell-controls select { max-width:100%; }
+.spin-dials { display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-evenly; }
+.spin-reading { display:grid; justify-items:center; gap:.2rem; }
+.spin-reading b { font-variant-numeric:tabular-nums; }
+.spin-dial { position:relative; height:4.25rem; width:4.25rem; border:2px solid #68827d; border-radius:50%; background:repeating-conic-gradient(from -1deg,#68827d 0 2deg,transparent 2deg 30deg); }
+.spin-dial::before { position:absolute; content:""; inset:4px; border-radius:50%; background:#f1f7f5; }
+.spin-dial i { position:absolute; bottom:50%; left:calc(50% - 2px); width:4px; height:42%; background:#13776d; border-radius:2px; transform-origin:50% 100%; }
+.spin-dial i::before { content:""; position:absolute; top:-1px; left:-3px; border:5px solid transparent; border-top:0; border-bottom:7px solid #13776d; }
+.spin-grid section:nth-child(2) .spin-dial::before { background:#f5f2fb; }
+.spin-grid section:nth-child(2) .spin-dial i { background:#7659ba; }
+.spin-grid section:nth-child(2) .spin-dial i::before { border-bottom-color:#7659ba; }
+
+.slit-choices {display:flex;gap:0.75rem;align-items:center;border:0;padding:0;margin:0}
+.slit-choices label {display:flex;align-items:center;gap:0.25rem}
+.slit-choices legend {padding:0;font-size:.87rem}
+.slit-marks {display:flex;align-content:flex-start;flex-wrap:wrap;gap:4px;max-width:13rem;min-height:2.2rem;margin:.65rem 0}
+.slit-marks i {width:.55rem;height:.55rem;border-radius:50%;background:currentColor}
+#slits-small .slit-marks {color:#14796d}
+#slits-large .slit-marks {color:#7157bf}

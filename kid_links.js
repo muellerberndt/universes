@@ -816,6 +816,8 @@
       ["gravity", ["weigh-a-counter", "counter-rings", "gravity-arrow-memory", "observer-doors"],
         "Einstein’s gravity, the clocks and the distance scales",
         "Can counters that homes pass to their neighbours stand in for light times, areas and, one day, gravity?"],
+      ["particles", ["two-turns"], "the particle types and their detectors",
+        "What could Ada learn by taking two different routes and comparing the marks that come back?"],
       ["bulk", ["fifth-echo"], "the distance and volume calibrations",
         "Can readers check a map with one light trip they saved for last?"],
       ["hilbert", ["paid-choices", "detector-memory", "face-clock", "stopwatch-letters"],

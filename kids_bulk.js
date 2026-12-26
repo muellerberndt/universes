@@ -150,3 +150,48 @@
   section.querySelector("[data-volume-fits]").innerHTML = predictions.map(([label, growth, motion]) =>
     `<section><h4>${label}</h4><p><strong>+${growth.toFixed(2)}% volume</strong><br><meter min="0" max="6" value="${growth}" aria-label="${label}, volume gain on a zero to six percent scale">${growth.toFixed(2)}%</meter><br>${motion}</p></section>`).join("");
 })();
+
+(() => {
+  const workshop = document.querySelector("#fifth-echo .dive-body");
+  if (!workshop || document.getElementById("fork-clocks")) return;
+  const section = document.createElement("details");
+  section.id = "fork-clocks";
+  section.innerHTML = `
+    <summary>Can a friend wait four ticks inside a zero-tick round trip?</summary>
+    <p>At home 4, Ada borrows a clock from next door. A neighbour pays out counters through three doors in turn. Each time one arrives through her clock door, Ada counts a tick. Her friends keep their own clocks. They send messages back and forth to compare them.</p>
+    <div class="ring-grid">
+      <section><h4>Level 4 · two friends</h4>
+        <p><strong>Home 264 reads 11.</strong> After one earlier deposit at home 19, Ada predicts tick 11 from two earlier messages. Her friend reads exactly 11. Each echo leaves four of Ada’s ticks for travel.</p>
+        <p><strong>Home 7 waits four ticks.</strong> Its clock counts four between receiving and replying. Ada counts zero for the whole trip. The clocks looked equally fast at first, but that conversion fails on all three replies.</p></section>
+      <section><h4>Level 202 · two small patches</h4>
+        <p><strong>One round trip per friend</strong> in the first opening. In the second, one message goes out and the test counter settles before a reply arrives. Neither book has enough exchanges to predict a later tick.</p></section>
+      <section class="clock-earth"><h4>Our universe · two atomic clocks</h4>
+        <p><strong>Raise one clock 33 cm.</strong> NIST physicists did just that. The raised clock ticked a little faster. If that difference lasted a year it would gain about 1.3 ± 0.5 billionths of a second.</p>
+        <p><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905055">Read the atomic-clock measurement ↗</a></p></section>
+    </div>
+    <details><summary>Change who gets the next turn</summary>
+      <p>Keep the Level 4 counters and starting hands. This time give each clock a list of local appointments for exchanging messages. Choose a schedule and compare the last message at home 7.</p>
+      <div class="ring-toolbar" role="group" aria-label="Choose the clock schedule">
+        <button type="button" aria-pressed="true">Equal rates</button>
+        <button type="button" aria-pressed="false">Slow neighbour</button>
+        <button type="button" aria-pressed="false">Extra ticks at 7</button>
+      </div>
+      <p aria-live="polite" aria-atomic="true" data-fork-reading></p>
+    </details>
+    <p><a href="data/fork-clocks.json">Open the clock readings from both screen sizes.</a></p>`;
+  workshop.prepend(section);
+  const buttons = [...section.querySelectorAll("button")];
+  const output = section.querySelector("[data-fork-reading]");
+  const readings = [
+    [848, 848, "The early messages show one neighbour tick per Ada tick."],
+    [53, 53, "The neighbour now gets one tick for every sixteen of Ada’s. Both schedules leave 32 Ada ticks for the signal’s round trip after the wait is taken out."],
+    [848, 864, "The first twelve messages match the equal-rate schedule. Home 7’s clock then gets sixteen extra turns before the last message arrives."]
+  ];
+  function show(index) {
+    const [expected, actual, explanation] = readings[index];
+    output.textContent = `Ada sends at 832. She predicts ${expected} on her friend’s clock. The friend reads ${actual}. ${explanation}`;
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  }
+  buttons.forEach((button, i) => button.addEventListener("click", () => show(i)));
+  show(0);
+})();

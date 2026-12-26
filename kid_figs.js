@@ -171,7 +171,7 @@
   function brake() {
     const host = $("kid-brake");
     if (!host) return;
-    host.innerHTML = `<h3 class="kid-h">Your turn: add invisible matter until the forecast hits the clock</h3>
+    host.innerHTML = `<h3 class="kid-h">How much unseen matter would Ada put in her forecast?</h3>
       <p class="kid-lead">Matter pulls on everything and slows the growth of space. Slower growth means every bit of growth takes more time. Dark energy does the opposite. So the more matter Einstein’s forecast contains, the longer the last stretch takes compared with the first. Start with the matter the light meter found in step 1 and add more.</p>
       <div class="kf-panel">
         <div data-kf="pick"></div>
@@ -222,12 +222,12 @@
       out.textContent = "× " + fix(k, 1);
       const hidden = Math.max(0, k - 1);
       part("mix").innerHTML = `<div class="kf-mixbar"><span class="see" style="flex:1 1 0">visible</span>${hidden > .04 ? `<span class="dark" style="flex:${hidden.toFixed(2)} 1 0">invisible</span>` : ""}<i style="flex:${(12 - k).toFixed(2)} 1 0"></i></div>
-        <small>For every 1 part of matter the light meter found, this forecast adds <b>${fix(hidden, 1)}</b> parts that no light meter sees. Invisible share of all matter: <b>${fix(100 * hidden / k, 0)}%</b>.</small>`;
+        <small>For every 1 part of matter the light meter found, this forecast adds <b>${fix(hidden, 1)}</b> parts that no light meter sees. Share of the model’s matter assigned to the unseen component: <b>${fix(100 * hidden / k, 0)}%</b>.</small>`;
       const size = fix(Math.abs(gap), 2) + " " + r.u.word, verdict = part("verdict");
       const close = Math.abs(gap) / r.observed < .0012;
       verdict.className = "kf-verdict" + (close ? " hit" : "");
       verdict.innerHTML = close
-        ? `<b>Match.</b> The forecast needs ${fix(k, 1)} times the matter the light meter found. Of every ${fix(k, 1)} parts, ${fix(k - 1, 1)} are invisible. So the astronomer’s model in ${the(n)} books <b>${fix(r.dark, 1)}% of all matter as dark</b>. Humans get 84.4% for our universe, from the Planck satellite’s map of the sky.`
+        ? `<b>Match.</b> The forecast needs ${fix(k, 1)} times the matter the light meter found. Ada labels the extra column “dark” and enters <b>${fix(r.dark, 1)}% of the model’s matter</b>. Her stopwatch gets a vote on the forecast. It has yet to catch a particle. On Earth, the Planck team inferred 84.4% of matter in their cosmological fit to the microwave sky.`
         : gap < 0
           ? (k < 1.05 ? "With only the matter the light meter found, the" : "Closer. The") + ` forecast says the last stretch takes ${fix(now, 2)} ${r.u.word}. The clock took ${fix(r.observed, 2)}. The forecast is <b>${size} early</b>. Add matter.`
           : `Too much. The forecast says ${fix(now, 2)} ${r.u.word}, which is <b>${size} late</b>. Take some matter out.`;
@@ -702,7 +702,7 @@
       add("kit", "Size of the ripples in the old glow", "sound waves in the hot early gas left ripples of one favourite size; this is its angle on the sky", fix(f.theta100 / 100 * 180 / Math.PI, 4) + "°", fix(e.theta100[0] / 100 * 180 / Math.PI, 4) + " ± " + fix(e.theta100[1] / 100 * 180 / Math.PI, 4) + "°", gauge(f.residualSigma.theta100), "#kid-sky-tests");
     }
     if (U) add("kit", "How far those sound waves travelled", "the “sound ruler”, worked out from four kit numbers that the astronomers measured back", fix(U.earlyDragMpc * GLY, 1) + " million light-years", fix(U.earth.dragMpc * GLY, 1) + " ± " + fix(U.earth.dragSigmaMpc * GLY, 1) + " million light-years", gauge((U.earlyDragMpc - U.earth.dragMpc) / U.earth.dragSigmaMpc), "#kid-ruler");
-    add("kit", "Dark matter the astronomer’s model needs", "dark matter is matter that light passes straight through. As a share of all matter, worked out from a light meter and a clock", fix(big.ordinaryComparison.darkOfMatterPercent, 1) + "%", "84.4% in the Planck satellite team’s fit", chip("the same", true), "#gravity");
+    add("kit", "Dark matter the astronomer’s model needs", "the share of matter the astronomer assigns to an unseen component when fitting a light meter and a clock", fix(big.ordinaryComparison.darkOfMatterPercent, 1) + "%", "84.4% in the Planck satellite team’s fit", chip("the same", true), "#gravity");
     if (Q) { const worst = Math.max(...Q.windows.map(r => Math.abs(r.measured - r.earth) / r.earthSigma));
       add("kit", "Which way the old light wiggles", "light waves wiggle in a direction, called polarization. Six readings of it", "largest gap " + fix(worst, 1) + " error bars", "Planck satellite", chip("pass", true), "#kid-sky-tests"); }
     if (G) add("kit", "How gravity bent the old light", "clumps of matter act as weak lenses. Nine readings of that", score(G.jointLensChi2, G.lensBands.length), "Planck satellite", chip("pass", true), "#kid-sky-tests");
@@ -773,7 +773,7 @@
       ["Microwave sky", "A faint glow that reaches us from every direction. It is the oldest light there is, stretched into microwaves on its way."],
       ["Sound ruler", "Sound waves in the hot early gas travelled a fixed distance before the gas cleared. Galaxies bunch slightly at that spacing, about 480 million light-years today. Astronomers use it as a ruler."],
       ["DESI", "A telescope in Arizona that maps millions of galaxies."],
-      ["Dark matter", "Matter that light passes straight through. Astronomers infer it from its gravity."],
+      ["Dark matter", "An unseen component astronomers infer when fitting gravity measurements, including the motion of galaxies and the bending of light."],
       ["Dark energy", "Whatever makes the growth of space speed up. In the standard recipe it is written Λ."],
       ["ΛCDM", "The standard recipe for our universe: ordinary matter, cold dark matter (CDM) and dark energy (Λ), in Einstein’s expanding space."],
       ["Standard Model", "The rule book of particle physics: which particles exist and how likely each outcome in a detector is."],
