@@ -1292,7 +1292,7 @@ window.OPH_EARTH_REFERENCE = {
     "observedToBaryonicAcceleration": 5.3013590771017025,
     "luminosityCalibration": "disk 0.5 and bulge 0.7 solar mass-to-light units at 3.6 microns, gas at the table normalization",
     "source": "https://arxiv.org/abs/1606.09251",
-    "explanation": "At this radius, gas in the galaxy orbits faster than the visible-matter model predicts. The speed is an Earth record. Explaining that extra attraction is still a job for the sketch law."
+    "explanation": "At this radius the gas orbits faster than the stars and gas alone predict. In OPH, information shared across regions can contribute extra curvature with ordinary gravitational strength when the entropy and area calibrations hold. This sketch supplies the gravitational response. Deriving its size at each radius from the settled records remains open."
   },
   "byLevel": {
     "4": {

@@ -23,12 +23,12 @@
       branch[evidence.value].inferredHistory.find(row => row.scale === 1/inverseScale);
     document.getElementById("matter-epoch-answer").textContent = atEpoch ?
       "In my " + (evidence.value === "control" ? "changed sample" : "calibrated reference sample") + " at Level " + n +
-      ", my inferred dark share of all matter is " + atEpoch.darkOfMatterPercent.toFixed(1) + "% " +
+      ", my model assigns " + atEpoch.darkOfMatterPercent.toFixed(1) + "% of its matter budget to the dark component " +
       (inverseScale === 1 ? "at the late gate." : "at z = " + (inverseScale-1) + ", just as at my late gate.") +
       " The two matter densities are each " + matterFactor.toLocaleString("en-US") + " times their late values." :
       "With my original book I can carry a constant fraction backwards, but its value can be anywhere from 0% to 100% at every epoch. A clock measures the expansion. I need a separate ordinary-matter measurement to find the fraction.";
     document.getElementById("matter-epoch-basis").textContent = "A conserved amount in a comoving region is divided by that region’s proper volume. Both matter densities carry the same 1/a³ factor, which cancels in their ratio. " +
-      (atEpoch ? "The dark share of the entire energy budget here is " + atEpoch.darkOfTotalEnergyPercent.toFixed(1) + "%. " : "") +
+      (atEpoch ? "The model assigns " + atEpoch.darkOfTotalEnergyPercent.toFixed(1) + "% of its entire energy budget to this residual. " : "") +
       "Radiation carries 1/a⁴ and the vacuum density stays constant.";
     document.getElementById("dark-transfer-question").textContent = "Would changing the size make Level " + n + " look darker?";
     document.getElementById("dark-transfer-fixed").textContent =

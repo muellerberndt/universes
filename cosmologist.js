@@ -11,7 +11,7 @@
     ["sky", "How hot is your sky?"],
     ["volume", "How much space have you measured?"],
     ["memory", "What’s your earliest memory?"],
-    ["dark", "What fraction of your matter is dark?"],
+    ["dark", "How much dark matter would you infer?"],
     ["gravity", "Could your instruments see the extra gravity?"],
   ];
   const earth = window.OPH_OUR_UNIVERSE;
@@ -184,7 +184,7 @@
     const held = reading.heldOut;
     const altered = choice === "control";
     return {
-      lead:"After counting the ordinary matter, I put the unseen share at", value:percent(reading.darkOfMatterPercent), unit:"of all matter.",
+      lead:"After counting ordinary matter, my fit assigns", value:percent(reading.darkOfMatterPercent), unit:"of its matter budget to the dark component.",
       body:(altered ? "This time the experimenter gave me a half-baryonic sample and kept the total cold inventory fixed. My old instruments see the same total, but the new beam count changes." : "Home 1 sent a weak beam through a prepared sample. Ordinary matter scattered some of the light. I used that count to estimate the baryonic share, then subtracted it from the total I had already weighed.") + " " + evolution,
       evidence:proof.concat([
         "The calibration " + address(counts.calibration.tag) + " supplies a fully ionized hydrogen/helium sample, its dilution, the scattering response per electron and the mass per electron. " + (n < 202 ? "The baryonic fraction is transferred from the frozen Level 202 calibration. Physical operation of this apparatus at the tiny assigned radius remains open." : "The primary composition uses Planck’s Ωᵦh² = 0.02237 with this preparation’s Hubble scale.") + (altered ? " The control replaces that primary composition with a half-baryonic one." : ""),

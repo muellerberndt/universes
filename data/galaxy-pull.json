@@ -1,0 +1,37 @@
+{
+  "rings": [
+    {
+      "galaxy": "DDO154",
+      "radiusKpc": 5.92,
+      "observedKmS": 45.5,
+      "quotedRandomErrorKmS": 1.3,
+      "baryonsKmS": 16.25433480644471,
+      "predictedKmS": 47.58011774917312,
+      "scaleFromOtherGalaxies": 8.285209434464969e-11,
+      "excessAccelerationMS2": 9.886821650424683e-12,
+      "localUnaccountedPullPercent": 87.23809201787223
+    },
+    {
+      "galaxy": "NGC3198",
+      "radiusKpc": 44.08,
+      "observedKmS": 149.0,
+      "quotedRandomErrorKmS": 3.0,
+      "baryonsKmS": 64.71316751635636,
+      "predictedKmS": 161.75207138520292,
+      "scaleFromOtherGalaxies": 8.478468624549298e-11,
+      "excessAccelerationMS2": 1.3243381302009078e-11,
+      "localUnaccountedPullPercent": 81.13691252646278
+    }
+  ],
+  "galaxies": 115,
+  "radii": 960,
+  "rmsAccelerationFactors": {
+    "conditional_deep": 1.414313520608646,
+    "empirical_rar": 1.4158068865164068,
+    "baryons_only": 4.929133002683733,
+    "rescaled_baryons": 1.4971081692879098
+  },
+  "method": "Five groups of galaxies. Each forecast uses one scale fitted to the other four groups. Distances, tilts and stellar mass-to-light ratios use the catalogue calibration. The gas speeds come from Earth observations. This is a retrospective comparison.",
+  "source": "https://doi.org/10.3847/0004-6256/152/6/157",
+  "interpretation": "The local fraction is the shortfall in inward acceleration at this radius. The cosmological dark-matter fraction is a separate fit to other data. The calculation tests a supplied outskirts profile and its scale. It does not measure the OPH entropy contrast."
+}
