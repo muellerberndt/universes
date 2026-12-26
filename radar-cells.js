@@ -14,16 +14,53 @@
   const superscript = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const tau = 2*Math.PI;
 
-  const races = window.OPHRadarCells.races;
-  const pct = (fraction) => (100 * fraction).toFixed(1) + '%';
-  const smallRace = races['4'], patchRace = races['202'];
-  get('#radar-echo-outcome').textContent = 'The clock bell came first in ' +
-    smallRace.clockFirst.toLocaleString('en-US') + ' of ' + smallRace.trials.toLocaleString('en-US') +
-    ' races on Level 4 (' + pct(smallRace.clockFirst / smallRace.trials) + '), and ' +
-    patchRace.clockFirst.toLocaleString('en-US') + ' of ' + patchRace.trials.toLocaleString('en-US') +
-    ' on the Level 202 patch (' + pct(patchRace.clockFirst / patchRace.trials) + '). ' +
-    'The guided route predicted ' + pct(smallRace.guided) + '. Using the balance meter as a travel clock predicted ' +
-    pct(smallRace.logClock) + '.';
+  const raceControl = get('#radar-race-span');
+  function renderRace() {
+    const longSpan = raceControl.value === 'long';
+    const race = longSpan ? book.longRaces : book.races;
+    const small = race['4'], patch = race['202'];
+    get('#radar-race-setup').textContent = longSpan
+      ? 'The Level 4 sky map puts the end 16 edges away. We calibrated at the center and edge 8, then moved the signal to edge 12. On the Level 202 patch we could build the same local strip.'
+      : 'The lab placed the ends five edges away. We calibrated at the center and edge 3, then tried edge 4. Using the longer Level 4 ruler at that same corner makes the two rounded predictions coincide.';
+    const reads = [
+      ['Guided route predicts', small.guided],
+      ['Smooth balance curve predicts', small.logClock],
+      ...(longSpan ? [['Counted balance passes imply', small.integerClock]] : []),
+      ['Level 4 recorded', small.clockFirst / small.trials, small],
+      ['Level 202 patch recorded', patch.clockFirst / patch.trials, patch]
+    ];
+    if (longSpan) {
+      for (const [label, r] of [['Level 4 repeat', small], ['Level 202 patch repeat', patch]]) {
+        const repeat = {clockFirst:r.repeatClockFirst, trials:r.repeatTrials};
+        reads.push([label, repeat.clockFirst / repeat.trials, repeat]);
+      }
+    }
+    const elements = [];
+    const title = document.createElement('strong');
+    title.textContent = 'How often does the clock bell arrive first?';
+    elements.push(title);
+    for (const [label, value, observed] of reads) {
+      const row = document.createElement('div');
+      if (observed) row.className='radar-observation';
+      const name = document.createElement('span');
+      name.textContent = label;
+      const track = document.createElement('span');
+      track.className = 'radar-race-track';
+      track.setAttribute('aria-hidden','true');
+      const bar = document.createElement('i');
+      bar.style.width = (value * 100) + '%';
+      track.append(bar);
+      const result = document.createElement('strong');
+      result.textContent = (100 * value).toFixed(1) + '%' +
+        (observed ? ' (' + counts.format(observed.clockFirst) + '/' + counts.format(observed.trials) + ')' : '');
+      row.append(name, track, result);
+      elements.push(row);
+    }
+    get('#radar-echo-outcome').replaceChildren(...elements);
+    get('#radar-race-limit').textContent = 'Both forecasts give each ready home the same chance to send next. A missing counter stops the signal. The balance meter measures how long it takes to empty a box. Using that reading for the flight of a pulse gives the wrong arrival odds on this guide.';
+  }
+  raceControl.addEventListener('change',renderRace);
+  renderRace();
 
   function count(value) {
     const digits = String(value);

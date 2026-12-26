@@ -44,3 +44,17 @@
 #radar-cells .radar-phase-book span:last-child{grid-column:1/-1}
 #radar-cells .radar-phase-counts{font-weight:650;font-size:1rem;color:#134d4d}
 @media(max-width:450px){#radar-cells [data-radar-card] h3{min-height:2.5em}#radar-cells .radar-cards [data-radar-card] .radar-metric span{min-height:2.6em}}
+
+.radar-race-results {display:grid;gap:.55rem;margin:1rem 0;max-width:44rem}
+.radar-race-results > div {display:grid;grid-template-columns:minmax(9rem,1fr) 1fr minmax(10rem,auto);align-items:center;gap:.65rem}
+.radar-race-results strong {font-variant-numeric:tabular-nums}
+.radar-race-results > div strong {text-align:right}
+.radar-race-track {height:.48rem;background:#e5ecee;border-radius:1rem;overflow:hidden}
+.radar-race-track i {display:block;height:100%;background:#758aa0}
+.radar-race-results > .radar-observation i {background:#078578}
+@media(max-width:560px){
+  .radar-race-results > div {grid-template-columns:1fr auto;gap:.25rem}
+  .radar-race-track {grid-row:2;grid-column:1/-1}
+  .radar-race-results > div strong {font-size:.85rem}
+  #radar-race-span {max-width:100%}
+}
