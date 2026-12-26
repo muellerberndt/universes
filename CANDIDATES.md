@@ -42,9 +42,9 @@ The sole additional local certificate, L3 seed 881 loop 109 at v4–5, admits on
 
 | Level, seed, loop | Versions | Sign | New authors at successive readings | Sides with nonzero winding, local / new to loop |
 |---|---|---:|---:|---:|
-| [L2 · 20261224 · 86](https://universes.floatingpragma.ai/?level=2&seed=20261224&v=16&mode=wind&loop=86) | 16–17 | −1 | 22, 22 | 4 / 2 |
-| [L3 · 881 · 55](https://universes.floatingpragma.ai/?level=3&seed=881&v=8&mode=wind&loop=55) | 8–9 | +1 | 17, 17 | 4 / 4 |
-| [L3 · 20261224 · 87](https://universes.floatingpragma.ai/?level=3&seed=20261224&v=7&mode=wind&loop=87) | 7–8 | −1 | 12, 17 | 2 / 2 |
+| [L2 · 20261224 · 86](https://universes.floatingpragma.ai/atlas.html?level=2&seed=20261224&v=16&mode=wind&loop=86) | 16–17 | −1 | 22, 22 | 4 / 2 |
+| [L3 · 881 · 55](https://universes.floatingpragma.ai/atlas.html?level=3&seed=881&v=8&mode=wind&loop=55) | 8–9 | +1 | 17, 17 | 4 / 4 |
+| [L3 · 20261224 · 87](https://universes.floatingpragma.ai/atlas.html?level=3&seed=20261224&v=7&mode=wind&loop=87) | 7–8 | −1 | 12, 17 | 2 / 2 |
 
 Interpolate commands linearly along the four edges of each contact-by-version rectangle. Nonzero quadratic winding around the rectangle forces a zero in any continuous filling of the side. All six filtered intervals have this obstruction to a zero-free boundary. Only one of their twelve filtered endpoints gives a unique core on every triangulation. The original cumulative records retain their [continuation certificates](CORE.md). Whether an individual zero persists through a crossing remains unresolved.
 

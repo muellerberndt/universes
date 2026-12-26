@@ -1,7 +1,5 @@
 # Universes
 
-Visit a miniature universe with an imaginary young astronomer. Play Will it fit?, borrow an Earth second, ask about the sky and gravity on six sphere levels, and compare a two-slit experiment with physical measurements. Each comparison identifies the calibrated apparatus, the records delivered and the assumptions behind the inference. [Ask the cosmologist](https://universes.floatingpragma.ai/#cosmologist-interview) · [Try the double slit](https://universes.floatingpragma.ai/#quantum)
-
 ## Janus observer spectra
 
 [2+1D surface](https://universes.floatingpragma.ai/atlas.html) · [Curved 3+1D](https://universes.floatingpragma.ai/3d.html) · [Standard Model Candidates](https://universes.floatingpragma.ai/standard-model.html) · [Published simulations](https://floatingpragma.ai/experiments/) · [Reference law](https://github.com/FloatingPragma/observer-patch-holography/tree/80ca094d3c003cfe24343ce0c02244e93c341a54/model/candidate_laws/janus)

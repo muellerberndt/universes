@@ -1,6 +1,6 @@
 # What the larger Janus archives resolve
 
-[Interactive histories](https://universes.floatingpragma.ai/#large) · [Charge and spin tests](CHARGE.md) · [Published release](https://floatingpragma.ai/experiments/) · [Manifest](data/manifest.json)
+[Interactive histories](https://universes.floatingpragma.ai/atlas.html#large) · [Charge and spin tests](CHARGE.md) · [Published release](https://floatingpragma.ai/experiments/) · [Manifest](data/manifest.json)
 
 The [survey](data/survey.json) extends the [v4–35 pilot](data/named.json) to the last delivered record of **every released named receiver**. The 132 journals describe arrivals. Each of the three page sets (321, 881 and 20261224) supplies a different sequence of signs on those arrivals. The L9 settled sphere has 5,242,880 homes. Twelve have stored histories, giving 102,411 readings over the three seeds. The small spheres L0–L3 have complete journal coverage and [separate results](README.md).
 

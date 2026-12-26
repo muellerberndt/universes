@@ -8,9 +8,9 @@
 
 | L3 seed | Local versions | Rings in order | Sign | One-home shifts retaining the path |
 |---:|---|---|:---:|---:|
-| 20261224 | 28–31 | [500](https://universes.floatingpragma.ai/?level=3&seed=20261224&mode=wind&v=28&loop=500) → 74 → 493 → 194 | − | 22/32 |
-| 881 | 14–17 | [411](https://universes.floatingpragma.ai/?level=3&seed=881&mode=wind&v=14&loop=411) → 411 → 44 → 44 | + | 14/20 |
-| 321 | 12–15 | [388](https://universes.floatingpragma.ai/?level=3&seed=321&mode=wind&v=12&loop=388) → 388 → 549 → 549 | + | 9/20 |
+| 20261224 | 28–31 | [500](https://universes.floatingpragma.ai/atlas.html?level=3&seed=20261224&mode=wind&v=28&loop=500) → 74 → 493 → 194 | − | 22/32 |
+| 881 | 14–17 | [411](https://universes.floatingpragma.ai/atlas.html?level=3&seed=881&mode=wind&v=14&loop=411) → 411 → 44 → 44 | + | 14/20 |
+| 321 | 12–15 | [388](https://universes.floatingpragma.ai/atlas.html?level=3&seed=321&mode=wind&v=12&loop=388) → 388 → 549 → 549 | + | 9/20 |
 
 The first path passes the contacts of homes 297/302, 290/302 and 290/291, respectively. The first and last hexagons share no home. The two positive examples use different seeds. None of these three records identifies a particle and antiparticle produced together.
 

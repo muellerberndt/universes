@@ -1,0 +1,187 @@
+"use strict";
+
+(() => {
+  const host = document.getElementById("particle-primer");
+  if (!host) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #particle-primer { --pp-ink:#172e40;--pp-soft:#4c616f;--pp-line:#d8e2e4;--pp-teal:#087c72; margin:1.7rem 0; color:var(--pp-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    #particle-primer *,#particle-primer *::before,#particle-primer *::after { box-sizing:border-box; }
+    #particle-primer .pp-head h3 { margin:0; color:var(--pp-ink);font:650 clamp(1.35rem,2.4vw,1.9rem)/1.17 system-ui,sans-serif;letter-spacing:-.035em; }
+    #particle-primer .pp-head p,#particle-primer .dive-body p { margin:.55rem 0; max-width:85ch;font:normal .97rem/1.55 system-ui,sans-serif;color:var(--pp-ink); }
+    #particle-primer .pp-board { display:grid;grid-template-columns:minmax(13rem, 1fr) minmax(0,1.35fr);margin:1.05rem 0;background:#fff;border:1px solid var(--pp-line);border-radius:12px;overflow:hidden; }
+    #particle-primer .pp-port { margin:0;padding:1rem clamp(.85rem,2vw,1.4rem);text-align:center; }
+    #particle-primer .pp-port svg { display:block;margin:auto;width:100%;height:clamp(8rem,15vw,11rem); }
+    #particle-primer .pp-port figcaption,#particle-primer .pp-group p,#particle-primer .pp-helper { font:normal .85rem/1.45 system-ui,sans-serif;margin:.4rem 0;color:var(--pp-soft); }
+    #particle-primer .pp-port figcaption { min-height:2.7em; }
+    #particle-primer .pp-controls,#particle-primer .pp-picks { display:flex;gap:.42rem;align-items:center;flex-wrap:wrap; }
+    #particle-primer .pp-controls { justify-content:center; }
+    #particle-primer button { font:600 .85rem/1.2 system-ui,sans-serif; background:#fff;color:var(--pp-ink);border:1px solid #becdd1;border-radius:6px;min-height:40px;margin:0;padding:.47rem .72rem;cursor:pointer;text-transform:none;letter-spacing:normal; }
+    #particle-primer button:hover { background:#eef6f5; }
+    #particle-primer button[aria-pressed=true],#particle-primer button.pp-turn { color:#fff;background:#175e58;border-color:#175e58; }
+    #particle-primer button:focus-visible,#particle-primer summary:focus-visible { outline:2px solid #1c7696;outline-offset:3px; }
+    #particle-primer .pp-groups { display:grid;align-content:center;padding:.6rem clamp(.8rem,2vw,1.55rem);border-left:1px solid var(--pp-line); }
+    #particle-primer .pp-group { display:grid;grid-template-columns:2.9rem minmax(0,1fr);gap:.65rem;align-items:center;padding:.65rem 0; }
+    #particle-primer .pp-group + .pp-group { border-top:1px solid var(--pp-line); }
+    #particle-primer .pp-group svg { width:2.9rem;height:2.7rem; }
+    #particle-primer .pp-group h4 { font:650 1rem/1.25 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--pp-ink); margin:0; }
+    #particle-primer .pp-group p { margin:.2rem 0 0; }
+    #particle-primer .pp-bridge { margin:.55rem 0 1.2rem;font:normal .94rem/1.5 system-ui,sans-serif;color:var(--pp-ink); }
+    #particle-primer .dive { margin:.55rem 0; }
+    #particle-primer .pp-equation { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;max-width:35rem;margin:.85rem 0; }
+    #particle-primer .pp-equation div { border-top:2px solid var(--pp-line);padding:.42rem 0; }
+    #particle-primer .pp-equation div:last-child { border-color:var(--pp-teal); }
+    #particle-primer .pp-equation dt { font:normal .79rem/1.35 system-ui,sans-serif;color:var(--pp-soft); }
+    #particle-primer .pp-equation dd { margin:.35rem 0 0;color:var(--pp-ink);font:650 1.45rem/1 system-ui,sans-serif; }
+    #particle-primer .pp-equation div:last-child dd { color:var(--pp-teal); }
+    #particle-primer .pp-live { font:normal .86rem/1.5 system-ui,sans-serif; }
+    @media(max-width:570px) {
+      #particle-primer .pp-board { grid-template-columns:minmax(0,1fr); }
+      #particle-primer .pp-groups { border-left:0;border-top:1px solid var(--pp-line); }
+      #particle-primer .pp-port figcaption { min-height:0; }
+      #particle-primer .pp-group { padding:.55rem 0; }
+    }`;
+  document.head.append(style);
+
+  const icon = (name, drawing) => `<svg viewBox="0 0 48 44" role="img" aria-label="${name}" fill="none" stroke-width="1.8">${drawing}</svg>`;
+  const colourIcon = icon("Three slots for colour amplitudes", `
+    <path d="M13 31L24 9L37 31Z" stroke="#a8b8bb"/>
+    <circle cx="24" cy="9" r="5" fill="#087c72"/><circle cx="12" cy="31" r="5" fill="#7157bf"/><circle cx="37" cy="31" r="5" fill="#ab5818"/>`);
+  const weakIcon = icon("Two members of a weak pair", `
+    <path d="M10 22h28m-6-5 6 5-6 5M16 17l-6 5 6 5" stroke="#7157bf"/>
+    <circle cx="8" cy="22" r="5" fill="#7157bf"/><circle cx="40" cy="22" r="5" fill="#fff" stroke="#7157bf"/>`);
+  const phaseIcon = icon("One angle around a circle", `
+    <circle cx="24" cy="23" r="15" stroke="#ab5818"/>
+    <path d="M24 23l10-11" stroke="#ab5818"/><circle cx="24" cy="23" r="2.5" fill="#ab5818"/>`);
+
+  host.innerHTML = `
+    <header class="pp-head"><h3>How can twelve controls point to three forces?</h3>
+      <p>Particle physicists identify a particle by what their detectors agree on. Does a track bend in a magnetic field? How much energy arrives? Which other tracks appear when it collides? OPH starts with that kind of shared evidence.</p>
+    </header>
+    <div class="pp-board">
+      <figure class="pp-port">
+        <svg class="pp-cell" viewBox="0 0 218 157" role="img" aria-label="Twelve direction ports at the corners of an icosahedron. The marked port changes position under a turn."></svg>
+        <div class="pp-controls"><button class="pp-turn" type="button">Turn 72°</button><button class="pp-equal" type="button" aria-pressed="false">Pulse all ports</button></div>
+        <figcaption class="pp-port-caption" aria-live="polite"></figcaption>
+      </figure>
+      <div class="pp-groups">
+        <div class="pp-group">${colourIcon}<div><h4>SU(3) · Strong interaction</h4><p>Eight independent ways to mix three quark colour amplitudes. “Colour” is the name of a charge.</p></div></div>
+        <div class="pp-group">${weakIcon}<div><h4>SU(2) · Weak interaction</h4><p>Three independent ways to mix a weak pair, such as a left-handed neutrino and electron.</p></div></div>
+        <div class="pp-group">${phaseIcon}<div><h4>U(1) · Hypercharge</h4><p>One phase angle. Members with different hypercharges respond differently to the same turn.</p></div></div>
+      </div>
+    </div>
+    <p class="pp-bridge">Every tiny home has twelve direction ports and shares records through its three sides. If its twelve controls pass four response tests, the mathematics forces the split <strong>8 + 3 + 1</strong>. Identifying those changes with forces on actual particles takes another detector comparison.</p>
+    <details class="dive"><summary>Why this particular Lie group?</summary><div class="dive-body">
+      <p>A Lie group is a family of smooth transformations that you can compose and undo. A wheel gives a simple example. Its Lie algebra describes the tiny changes you can make from its starting orientation. In particle physics a transformation changes the internal description. Observers using different descriptions must still predict the same detector readings.</p>
+      <p>A quantum amplitude has a size and a phase. Add the amplitudes for indistinguishable alternatives. The squared size of the total gives the outcome probability in a normalized preparation. Give each port a small signed pulse. The proof asks for a finite-dimensional quantum description and a response linear in the pulse strengths. Four properties matter. Different pulse lists have distinguishable responses. Each response is reversible without losing probabilities. The extra change from performing two small pulses in opposite orders is itself available. Finally, the device can perform all sixty proper turns of the icosahedron with its own controls.</p>
+      <p>The common setting that survives every turn is an equal pulse on all twelve ports. Using the four tests, the theorem shows that this direction commutes with everything. The other eleven independent changes must come in two blocks of eight and three. For reversible complex mixing with determinant one, three amplitudes give eight independent changes, and two give three. This is the local symmetry written <strong>su(3) ⊕ su(2) ⊕ u(1)</strong>.</p>
+      <p>The distinction matters. Twelve separate phase dials would also give twelve reversible changes, but they could never turn one another into the relabelled dials. They fail the last test. The OPH reference actuator passes the tests, including all 144 ordered pairs of port controls and all sixty turns. Its construction supplies the actuator. The elementary detectors shown above use a supplied Standard Model response. Their outcomes alone cannot establish the actuator, a matter current or the strengths of the forces.</p>
+    </div></details>
+    <details class="dive"><summary>Try the charge arithmetic</summary><div class="dive-body">
+      <p>The Standard Model combines a member’s position in its weak pair, <i>T</i><sub>3</sub>, with the pair’s hypercharge, <i>Y</i>. The electric charge in units of the positive elementary charge is <strong>Q = T₃ + Y</strong>. Choose a member of a left-handed pair.</p>
+      <div class="pp-picks" role="group" aria-label="Choose a left-handed particle"></div>
+      <dl class="pp-equation"><div><dt>Weak component T₃</dt><dd></dd></div><div><dt>Hypercharge Y</dt><dd></dd></div><div><dt>Electric charge Q</dt><dd></dd></div></dl>
+      <p class="pp-live" aria-live="polite"></p>
+      <p>The extra input is <em>how matter responds</em>. One explicit OPH construction supplies five internal levels, three colour levels and a weak pair. Its charge assignments and allowed occupations can represent one family of quarks and leptons. Six combined group transformations act identically on that code, giving a quotient by ℤ₆. A different global group can share the same local algebra. Observers would need closed transport routes and charge measurements on the same moving excitations to identify the realized group and matter assignments.</p>
+      <p>After electroweak symmetry breaking, the two neutral electroweak fields mix. The photon couples to the surviving electric charge Q. Hypercharge alone is only one part of this calculation.</p>
+    </div></details>
+    <details class="dive"><summary>When would an observer call a signal a photon?</summary><div class="dive-body">
+      <p>A repair exchanges dated local reports across a shared side and preserves their origin addresses. A neighbour can learn what happened and later compare the copy with the author. The first edition at which a message can arrive measures the speed of copying in neighbour steps. A physical light speed needs distances and elapsed times measured by observers.</p>
+      <p>On the small optical bench an emitter changes a tagged pulse’s frequency to send a chosen bit. The receiver decodes the bit and can compare polarization. Scrambling the phase leaves the bit intact while reducing repeat polarization agreement from certainty to one half. The tagged pulse fits a null ray in the supplied spacetime. In a separate fifteen-event test, shortening the chart’s spatial distances by 1% preserves all 105 order comparisons while making all fifteen formerly lightlike pairs timelike. Order by itself cannot decide which signal travels at light speed.</p>
+      <p>To recognize a photon, follow the same excitation from emission to absorption and compare its energy, momentum, polarization and propagation with independent clocks and rulers. For a massive particle, use calibrated energy and momentum together to infer its rest energy. A charge tag or a persistent copied report supplies neither measurement. This sketch borrows the particle table and detector rules. Its native records have yet to establish the rest energies or the complete Standard Model spectrum.</p>
+    </div></details>`;
+
+  // All vertices share the same radius. Adjacent vertices have the shortest
+  // nonzero chord. Five rotations of 72 degrees undo the illustrated turn.
+  const vertices = [[0, 0, 1]];
+  for (let ring=0; ring<2; ring++) {
+    for (let k=0; k<5; k++) {
+      const a=(k + ring/2)*2*Math.PI/5;
+      vertices.push([2/Math.sqrt(5)*Math.cos(a), 2/Math.sqrt(5)*Math.sin(a), (1-2*ring)/Math.sqrt(5)]);
+    }
+  }
+  vertices.push([0,0,-1]);
+  const edgeSq = 2-2/Math.sqrt(5);
+  const edges=[];
+  for (let i=0;i<vertices.length;i++) {
+    for (let j=i+1;j<vertices.length;j++) {
+      if (Math.abs(vertices[i].reduce((v,x,k)=>v+(x-vertices[j][k])**2,0)-edgeSq)<1e-8) edges.push([i,j]);
+    }
+  }
+  const surface = host.querySelector(".pp-cell");
+  const caption = host.querySelector(".pp-port-caption");
+  const equalButton = host.querySelector(".pp-equal");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let turn=0, angle=0, equal=false, handle=0;
+  const tiltCos = Math.cos(.34), tiltSin = Math.sin(.34);
+  function diagram(rotation) {
+    const azimuth=rotation+.07;
+    const points=vertices.map(([x,y,z],index)=>{
+      const horizontal=x*Math.cos(azimuth)-y*Math.sin(azimuth);
+      const depth=x*Math.sin(azimuth)+y*Math.cos(azimuth);
+      return {index,x:109+64*horizontal,y:78-65*(z*tiltCos+depth*tiltSin),depth:depth*tiltCos-z*tiltSin};
+    });
+    const wire=edges.map(([a,b])=>{
+      const p=points[a],q=points[b],back=p.depth+q.depth<-.35;
+      return `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${back?"#bfcbd0":"#849ca6"}" stroke-width="${back?1.15:1.6}" ${back?'stroke-dasharray="3 3"':''}/>`;
+    }).join("");
+    const dots=[...points].sort((a,b)=>a.depth-b.depth).map(p=>{
+      const lit=equal||p.index===1;
+      return `<circle cx="${p.x}" cy="${p.y}" r="${lit?5.3:3.5}" fill="${lit?"#087c72":"#fff"}" stroke="${lit?"#075f59":"#697e89"}" stroke-width="1.5"/>`;
+    }).join("");
+    surface.innerHTML=wire+dots;
+  }
+  function captionText() {
+    if (equal) return "Every port has the same pulse. The pattern survives every turn.";
+    if (turn===0) return "Follow the teal port as a neighbour turns the cell.";
+    if (turn%5===0) return "Five turns bring the marked port back to its starting place.";
+    return "The marked port has moved "+(turn%5)+" of five positions around the upper ring.";
+  }
+  function describe() {
+    caption.textContent=captionText();
+    surface.setAttribute("aria-label", "Twelve direction ports. "+caption.textContent);
+  }
+  host.querySelector(".pp-turn").addEventListener("click",()=>{
+    cancelAnimationFrame(handle);
+    const start=angle,end=++turn*Math.PI*2/5, began=performance.now();
+    const tick=now=>{
+      const t=reduce.matches?1:Math.min(1,(now-began)/360);
+      angle=start+(end-start)*(t*t*(3-2*t));
+      diagram(angle);
+      if (t<1) handle=requestAnimationFrame(tick);
+    };
+    if (reduce.matches) { angle=end; diagram(angle); }
+    else handle=requestAnimationFrame(tick);
+    describe();
+  });
+  equalButton.addEventListener("click",()=>{
+    equal=!equal;
+    equalButton.setAttribute("aria-pressed",String(equal));
+    equalButton.textContent=equal?"Pulse one port":"Pulse all ports";
+    diagram(angle);describe();
+  });
+  diagram(0);describe();
+
+  const charges=[
+    ["Electron","−½","−½","−1","The electron carries one negative unit of electric charge."],
+    ["Neutrino","+½","−½","0","The two contributions cancel for the neutrino."],
+    ["Up quark","+½","+⅙","+⅔","An up quark contributes two thirds of a positive charge unit."],
+    ["Down quark","−½","+⅙","−⅓","A down quark contributes one third of a negative charge unit."],
+  ];
+  const picks=host.querySelector(".pp-picks");
+  const values=[...host.querySelectorAll(".pp-equation dd")];
+  const outcome=host.querySelector(".pp-live");
+  function pick(index) {
+    const [name,t,y,q,explanation]=charges[index];
+    values.forEach((el,i)=>{el.textContent=[t,y,q][i];});
+    picks.querySelectorAll("button").forEach((button,i)=>button.setAttribute("aria-pressed",String(index===i)));
+    outcome.textContent=name+" · "+t+" + ("+y+") = "+q+". "+explanation;
+  }
+  for(const [index,[name]] of charges.entries()){
+    const button=document.createElement("button");
+    button.type="button";button.textContent=name;
+    button.addEventListener("click",()=>pick(index));picks.append(button);
+  }
+  pick(0);
+})();

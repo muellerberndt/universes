@@ -3,6 +3,7 @@
 (() => {
   const tabs = Array.from(document.querySelectorAll(".topic-nav [role=tab]"));
   const panels = Array.from(document.querySelectorAll(".topic-panel"));
+  const chooser = document.getElementById("section-chooser");
   const rail = document.getElementById("tested-rail");
   const buttons = Array.from(rail.querySelectorAll("button"));
   window.ophTestedLevel = 7;
@@ -36,13 +37,17 @@
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
     }
-    rail.hidden = ["sketch", "laboratory", "quantum", "constants"].includes(next.id);
-    document.title = !anchor || anchor === "top" ? "Universes · The observer’s universe" : tabs.find(t => t.getAttribute("aria-controls") === next.id).textContent +
+    chooser.value = next.id;
+    rail.hidden = ["sketch", "laboratory", "bulk"].includes(next.id);
+    document.title = tabs.find(t => t.getAttribute("aria-controls") === next.id).textContent +
       " · Universes";
     window.dispatchEvent(new CustomEvent("oph:tab", {detail:{panel:next.id}}));
     requestAnimationFrame(() => {
       window.dispatchEvent(new Event("resize"));
-      if (followLink && target && target !== next && target.id !== "top") target.scrollIntoView();
+      if (followLink && target) {
+        if (target === next || target.id === "top") window.scrollTo(0, 0);
+        else target.scrollIntoView({block: "start"});
+      }
     });
   }
   function navigate(tab) {
@@ -65,6 +70,10 @@
       navigate(tabs[index]);
     });
   }
+  chooser.addEventListener("change", () => navigate(tabs.find(tab => tab.getAttribute("aria-controls") === chooser.value)));
+  document.addEventListener("toggle", event => {
+    if (event.target instanceof HTMLDetailsElement && event.target.open) window.dispatchEvent(new Event("resize"));
+  }, true);
   function restore() { activate(location.hash.slice(1), true); }
   window.addEventListener("hashchange", restore);
   window.addEventListener("popstate", restore);

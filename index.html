@@ -1,17 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
-<title>Universes · The observer’s universe</title><meta name="description" content="Ask an astronomer how old a Level 7 universe looks. Compare its sky, gravity and two-slit measurements with readings from our universe, and inspect the assumptions behind each answer."><link rel="canonical" href="https://universes.floatingpragma.ai/">
-<link rel="icon" href="favicon.ico?v=1" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" sizes="any">
-<script>
-  const atlasRequest = new URLSearchParams(location.search);
-  const atlasAnchors = new Set(["#explore", "#large", "#regions", "#tests", "#compare", "#witness", "#seeds", "#meaning"]);
-  if (location.hash === "#early") location.replace("3d.html" + location.search + "#early");
-  else if (atlasRequest.has("level") || atlasRequest.has("large") || atlasAnchors.has(location.hash)) {
-    location.replace("atlas.html" + location.search + location.hash);
-  }
-</script>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="kids_bulk.css"><link rel="stylesheet" href="kids_topics.css"><link rel="stylesheet" href="tiny_observatory.css"><link rel="stylesheet" href="fit_lab.css"><link rel="stylesheet" href="postcard.css"><link rel="stylesheet" href="branch_lab.css"><link rel="stylesheet" href="curvature_lab.css">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Universes · The observer’s universe</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Ask an astronomer how old a Level 7 universe looks. Compare its sky, gravity and two-slit measurements with readings from our universe, and inspect the assumptions behind each answer."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="kids_bulk.css"><link rel="stylesheet" href="kids_topics.css"><link rel="stylesheet" href="tiny_observatory.css"><link rel="stylesheet" href="fit_lab.css"><link rel="stylesheet" href="postcard.css"><link rel="stylesheet" href="branch_lab.css"><link rel="stylesheet" href="curvature_lab.css">
 <script defer src="data/level3.js"></script><script defer src="data/settlement.js"></script><script defer src="data/hilbert.js"></script><script defer src="app.js"></script>
 <script defer src="data/reductions_optics.js"></script><script defer src="data/reductions_quantum.js"></script><script defer src="reductions.js"></script>
 <script defer src="data/bulk_witness.js"></script><script defer src="data/joint_witness.js"></script><script defer src="data/physical_benchmarks.js"></script><script defer src="joint.js"></script>
@@ -27,29 +17,50 @@
 <script defer src="data/postcard.js"></script><script defer src="postcard.js"></script>
 <script defer src="data/branch_lab.js"></script><script defer src="branch_lab.js"></script>
 <script defer src="data/curvature_lab.js"></script><script defer src="curvature_lab.js"></script>
-</head><body><a class="skip-science" href="#sketch">Skip to the experiments</a>
+<link rel="stylesheet" href="twin_sky.css"><link rel="stylesheet" href="twin_slits.css"><link rel="stylesheet" href="observatory.css">
+<script defer src="data/level_forecast.js"></script><script defer src="data/full_publication.js"></script><script defer src="data/deep_receivers.js"></script>
+<script defer src="data/match_history.js"></script><script defer src="particle_primer.js"></script><script defer src="constant_primer.js"></script>
+<script defer src="twin_sky.js"></script><script defer src="twin_slits.js"></script><script defer src="observatory.js"></script><script defer src="gravity.js"></script><script defer src="lessons.js"></script><script defer src="data/calibrated_sky.js"></script><script defer src="sky_power.js"></script><script defer src="data/journal_qubit.js"></script><script defer src="journal.js"></script>
+</head><body><a class="skip-science" href="#sketch">Skip to the repair law</a>
 <header class="masthead"><div class="shell mast-inner">
 <a class="brand" href="#top" aria-label="OPH observatory"><span class="brand-seal" aria-hidden="true">◎</span><b>Universes</b><span class="separator"></span><span>OPH Observatory</span></a>
-<nav class="mast-public" aria-label="Universes resources"><a href="atlas.html">Janus atlas</a><a href="standard-model.html">Particle candidates</a><a href="https://floatingpragma.ai/ai-agents/">OPH guide ↗</a></nav>
+
 </div></header>
 <main class="shell" id="top">
-<header class="intro tiny-hero">
-<div class="hero-copy"><p class="section-label"><span class="stroke"></span>The tiny universe observatory</p>
-<h1>How small can a <em>universe</em> be?</h1>
-<p class="lede">Imagine visiting Level 7 with a ruler in your backpack. In one version of this universe, even a proton would be far too wide for the patch you can survey.</p>
-<nav class="intro-questions" aria-label="Start an experiment"><a class="first-visit" href="#fit-lab">Play “Will it fit?” <span aria-hidden="true">→</span></a><a href="#cosmologist-interview">Ask an astronomer <span aria-hidden="true">↗</span></a></nav>
-</div><figure class="hero-art"><img width="1050" height="700" fetchpriority="high" src="figures/tiny-observatory.jpg" alt="An imaginary young astronomer examines a glowing, marble-sized triangular sphere through a brass telescope."><figcaption>Imaginary visitor · illustration enlarged for human eyes</figcaption></figure>
-</header>
-<section class="experiment-shortcuts" aria-label="Choose an experiment">
-<a href="#quantum"><span class="shortcut-symbol photons" aria-hidden="true">⠿</span><span><strong>Fire one particle</strong><small>Make a double-slit fringe</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span></a>
-<a href="#borrow-second"><span class="shortcut-symbol timer" aria-hidden="true">◴</span><span><strong>Lend a universe one second</strong><small>Race a cosmic clock</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span></a>
-<a href="#gravity-discrepancy"><span class="shortcut-symbol gravity" aria-hidden="true">◎</span><span><strong>Hunt for missing gravity</strong><small>Compare two predictions</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span></a>
-</section>
-<p class="observed-principle"><strong>The state is not the universe.</strong> Here, a universe is the story observers can tell from the measurements they share. Each keeps time on its own clock. Our imaginary visitor lets you try those instruments.</p>
-<h2 class="kids-nav-heading">Pick a place to explore</h2>
-<nav class="topic-nav" role="tablist" aria-label="Science labs and observatory topics"><a role="tab" id="tab-sketch" href="#sketch" aria-controls="sketch" aria-selected="true" tabindex="0">Start here</a><a role="tab" id="tab-sky" href="#sky" aria-controls="sky" aria-selected="false" tabindex="-1">Look at the sky</a><a role="tab" id="tab-history" href="#history" aria-controls="history" aria-selected="false" tabindex="-1">Ask an astronomer</a><a role="tab" id="tab-growth" href="#growth" aria-controls="growth" aria-selected="false" tabindex="-1">Measure space</a><a role="tab" id="tab-bulk" href="#bulk" aria-controls="bulk" aria-selected="false" tabindex="-1">Match events</a><a role="tab" id="tab-particles" href="#particles" aria-controls="particles" aria-selected="false" tabindex="-1">Meet particles</a><a role="tab" id="tab-quantum" href="#quantum" aria-controls="quantum" aria-selected="false" tabindex="-1">Try two slits</a><a role="tab" id="tab-constants" href="#constants" aria-controls="constants" aria-selected="false" tabindex="-1">Units & rulers</a><a role="tab" id="tab-laboratory" href="#laboratory" aria-controls="laboratory" aria-selected="false" tabindex="-1">Explore the sphere</a></nav>
-<div class="level-rail" id="tested-rail" hidden><span>Tested sphere</span><div role="group" aria-label="Select a tested sphere level"><button type="button" data-tested-level="4" aria-pressed="false">Level 4</button><button type="button" data-tested-level="5" aria-pressed="false">Level 5</button><button type="button" data-tested-level="6" aria-pressed="false">Level 6</button><button type="button" data-tested-level="7" aria-pressed="true">Level 7</button><button type="button" data-tested-level="8" aria-pressed="false">Level 8</button></div></div>
+<nav class="topic-nav" role="tablist" aria-label="Observatory"><a role="tab" id="tab-sketch" href="#sketch" aria-controls="sketch" aria-selected="true" tabindex="0">Repair law</a><a role="tab" id="tab-history" href="#history" aria-controls="history" aria-selected="false" tabindex="-1">Age & size</a><a role="tab" id="tab-gravity" href="#gravity" aria-controls="gravity" aria-selected="false" tabindex="-1">Gravity</a><a role="tab" id="tab-sky" href="#sky" aria-controls="sky" aria-selected="false" tabindex="-1">Sky</a><a role="tab" id="tab-growth" href="#growth" aria-controls="growth" aria-selected="false" tabindex="-1">Expansion</a><a role="tab" id="tab-hilbert" href="#hilbert" aria-controls="hilbert" aria-selected="false" tabindex="-1">Hilbert space</a><a role="tab" id="tab-quantum" href="#quantum" aria-controls="quantum" aria-selected="false" tabindex="-1">Two slits</a><a role="tab" id="tab-particles" href="#particles" aria-controls="particles" aria-selected="false" tabindex="-1">Particles</a><a role="tab" id="tab-constants" href="#constants" aria-controls="constants" aria-selected="false" tabindex="-1">Constants</a><a role="tab" id="tab-bulk" href="#bulk" aria-controls="bulk" aria-selected="false" tabindex="-1">Settlements</a><a role="tab" id="tab-laboratory" href="#laboratory" aria-controls="laboratory" aria-selected="false" tabindex="-1">Sphere lab</a></nav>
+<label class="mobile-nav">Explore <select id="section-chooser"><option value="sketch">Repair law</option><option value="history">Age & size</option><option value="gravity">Gravity</option><option value="sky">Sky</option><option value="growth">Expansion</option><option value="hilbert">Hilbert space</option><option value="quantum">Two slits</option><option value="particles">Particles</option><option value="constants">Constants</option><option value="bulk">Settlements</option><option value="laboratory">Sphere lab</option></select></label>
+<aside class="mantra"><strong>The state is not the universe.</strong> The universe is the history observers describe from the records they compare and agree on.</aside>
+<div class="level-rail" id="tested-rail" hidden><span>Small universe</span><div role="group" aria-label="Select a tested sphere level"><button type="button" data-tested-level="4" aria-pressed="false">Level 4</button><button type="button" data-tested-level="5" aria-pressed="false">Level 5</button><button type="button" data-tested-level="6" aria-pressed="false">Level 6</button><button type="button" data-tested-level="7" aria-pressed="true">Level 7</button><button type="button" data-tested-level="8" aria-pressed="false">Level 8</button></div></div>
 <div class="topic-panel" id="sketch" role="tabpanel" aria-labelledby="tab-sketch" tabindex="-1">
+<section class="welcome" aria-labelledby="welcome-title">
+<div class="welcome-copy">
+<p class="eyeline">OPH · The repair-law sketch</p>
+<h1 id="welcome-title">How do you build a universe <em>from notes?</em></h1>
+<p class="lead">In Observer Patch Holography (OPH), imagine a sphere of tiny triangles. Each is a home with three neighbours and a notebook. The sphere runs the repairs. Observers build their picture of space by comparing notes.</p>
+<ol class="law-recipe">
+<li><strong>Record.</strong> A home writes down a reading, who made it and what their own clock said.</li>
+<li><strong>Repair.</strong> Collect the previous page from each neighbour. Add any missing notes. Keep each original once, even if it arrives twice.</li>
+<li><strong>Reconstruct.</strong> Compare the shared notes. From the timing and colour of light, an observer can infer distances and a history of expansion.</li>
+</ol>
+</div>
+<figure class="globe-box"><canvas id="book-globe" role="img" aria-label="Level 3 sphere showing the homes whose notes have reached observer zero"></canvas>
+<figcaption><div class="globe-readout"><strong>Level 3</strong><span id="globe-count"></span></div>
+<div class="anim-controls"><button id="globe-play" type="button">Play repair</button><input id="globe-step" type="range" min="1" max="48" value="12" aria-label="Publication edition"><output for="globe-step" id="globe-page"></output></div>
+<p class="hint">Green homes have been heard from. Gold marks new arrivals. Page numbers count deliveries. Only observers have clocks.</p></figcaption></figure>
+</section>
+<div class="law-scope">
+<p><b>We supply</b> the light signals, detector rules, local modular clocks and a family of expanding universes that obey Einstein’s equation.</p>
+<p><b>Settling tells us</b> which notes reach each observer. The universe they describe is the history they piece together from those shared readings.</p>
+</div>
+<details class="dive"><summary>When do two observers share a fact?</summary><div class="dive-body"><p>Ada sees a flash. She marks it against the turning hand of her own clock. That reading belongs to her history. Bea can compare it with her own record when Ada’s note reaches her. When both identify the same flash and agree on the reading, it becomes a shared fact. A detail in the computer’s memory that nobody can record has no such status.</p><p>In OPH, observers come first. Spacetime is a map of their shared history. Their clocks provide intervals and their signals give ranges. A <a href="#hilbert">Hilbert space</a> is a different tool for the same observers. It describes how their past readings constrain what they might see next.</p></div></details>
+<section id="quick-view" class="quick-view">
+<div class="intro-row"><h2>What would a late observer infer?</h2><a href="#history">Check the match →</a></div>
+<div id="quick-numbers"></div>
+<p class="hint">Gyr means billion years. We set the size of each triangle using our measured expansion rate. Level 202 uses a settled patch around one observer. Our universe uses <a href="https://arxiv.org/abs/1807.06209">Planck’s cosmological fit</a> and <a href="https://arxiv.org/abs/0911.1955">COBE’s sky readings</a>.</p>
+</section>
+<nav class="next-views" aria-label="Explore the comparisons"><a href="#gravity">Is any gravity missing? →</a><a href="#growth">Watch space grow →</a><a href="#hilbert">Does a wave collapse? →</a><a href="#fit-lab">Will a proton fit? →</a></nav>
+<details class="dive"><summary>Follow one sky reading through the repair</summary>
+<div class="dive-body">
 <section id="shared-clue" class="kids-clue" aria-labelledby="clue-heading">
 <header><h2 id="clue-heading">How do you build a world from a notebook?</h2><p>Imagine living on one triangle of the sphere. You can use your instruments and trade notes with three neighbours. Try following one real reading from the Level 7 experiment.</p></header>
 <div class="clue-actions" role="group" aria-label="Follow a sky reading"><button type="button" data-clue-step="0" aria-pressed="true" aria-controls="clue-reading">1 · Take a reading</button><button type="button" data-clue-step="1" aria-pressed="false" aria-controls="clue-reading">2 · Pass the note</button><button type="button" data-clue-step="2" aria-pressed="false" aria-controls="clue-reading">3 · Test a guess</button></div>
@@ -57,9 +68,12 @@
 <p class="clue-scope">We gave these homes a sky and working light meters. The repair rule tells them which neighbours’ notes they can read and keeps each original intact. <a href="#law">See the rule step by step ↗</a></p>
 <div class="our-universe"><h3 class="comparison-label">OUR UNIVERSE</h3><p>The COBE satellite also measured our sky at many frequencies. Scientists compared those readings with the spectrum expected from a glow near 2.725 K. <a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">NASA’s sky measurements ↗</a></p></div>
 </section>
-<nav class="lab-trail" aria-label="More miniature experiments"><a href="#cosmic-postcard">Print a cosmic postcard →</a><a href="#curvature-detective">Guess the missing reading →</a><a href="#branch-lab">Follow a detector click →</a></nav>
+</div></details>
+<details class="dive"><summary>Play “Will it fit?” with a metre stick or a proton</summary>
+<div class="dive-body">
 <section id="fit-lab" aria-label="Will it fit?"></section>
-<div class="kids-methods"><h2>Open the scientist’s notebook</h2><details class="kids-expert" id="guess-and-test"><summary>Which guesses could the astronomers cross out?</summary>
+</div></details>
+<div class="kids-methods"><h2>The scientist’s notebook</h2><details class="kids-expert" id="guess-and-test"><summary>Which guesses could the astronomers cross out?</summary>
 <div class="kids-expert-body"><h3>A bend, a fork and two faraway detectors</h3>
 <p><strong>Does space have to be perfectly flat?</strong> Give the astronomer a clock, two matter readings and a light counter. Let them fit the bend in space as well as the clock rate. At Levels 7 and 8 a clock that reads sixty-fourths of a tick lets a saved light count distinguish the two matter forecasts. With only whole ticks, a curved ordinary-matter universe can fool these instruments. The expanding Einstein family, light transfer and matter meters are supplied. <a href="#curvature-detective">Try both clocks</a></p>
 <p><strong>Where will one click land?</strong> In a tree of independently fair forks, each split halves a terminal’s share of the clicks. A separate wave meter measures how much the wave shrinks. On these balanced routes, squaring the measured wave size gives the terminal share without choosing a power in advance. This uses calibrated forks and a common response for the pilot wave and the one-click apparatus. <a href="#branch-lab">Change a switch</a></p>
@@ -77,7 +91,7 @@
 <tr><th>Geometry and universal coupling</th><td>Calibrated optical paths, pilot phases, an expanding 3+1D Einstein family and source transport give proper ranges and curvature.</td><td>Six measured edges, changes of free separations and clocks, and the source tensor reconstructed by the finite OPH decoder. Native area and entropy stationarity remain open.</td><td>Observers time light, measure distances and compare free-fall trajectories. The six named OPH beacon edges are specific to this survey.</td></tr>
 <tr><th>Level, horizon and late epoch</th><td>Absolute age, size and temperature need a proper area per home, the horizon correspondence, an energy budget and a late density gate. Level 202 supplies the physical reference endpoint.</td><td>Matched pilot intervals and thermometer bands. The fixed-area model competes with a macroscopic example that assigns Level 7 half the reference horizon radius.</td><td>The Planck CMB fit infers 13.797 ± 0.023 Gyr. The working OPH identification places that target at Level 202.</td></tr>
 <tr><th>Thermal sky and particle history</th><td>A redshifted source, radiation transfer, angular pattern, long-lived field sectors and specified detector exposures are supplied. The Standard Model gauge factors and representations enter the reference apparatus.</td><td>Reserved frequency bands and directions, sector-sensitive responses at registered epochs, and apparatus failures on small spheres. Recombination, acoustic peaks and continuity of the spectrum between measurements remain open.</td><td>COBE/FIRAS measures the thermal spectrum and WMAP maps the sky. The small-sphere camera is calibrated to a single quadrupole.</td></tr>
-</tbody></table></div><p class="experiment-scope">The tested receiver agrees on a finite record domain. Indistinguishability at Level 202 requires independent unit calibration, an instrument correspondence and the joint histories of physical experiments. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/docs/BASIS.md">OPH basis ↗</a></p></section></div></details>
+</tbody></table></div><p class="experiment-scope">The tested receiver agrees on a finite record domain. Indistinguishability at Level 202 requires independent unit calibration, an instrument correspondence and the joint histories of physical experiments. </p></section></div></details>
 <details class="kids-expert"><summary>How a clock and a light signal give a distance</summary><div class="kids-expert-body"><section id="law" class="law-block">
 <header class="section-head"><div><p class="label"><span class="stroke"></span>Repair and memory</p><h2>How the sphere settles</h2></div><p>After the experiment, each home starts with its own dossier. It compares the preceding pages of its three screen neighbours, keeps one copy of each addressed source, and seals the next edition.</p></header>
 <div class="law-walk"><div class="law-scrub"><div class="lab-control epoch-control"><label for="edition">Repair edition</label><input type="range" id="edition" min="1" max="2" step="1" value="1"><output for="edition" id="edition-label">1</output></div><div id="law-steps" class="step-picker" role="group" aria-label="Select a repair edition"></div><button type="button" class="map-law" id="map-edition">Show this edition on the sphere ↑</button></div><div class="step-evidence"><div class="label" id="law-step-home">Local record</div><h3 id="law-step-title">Emission</h3><p id="law-step-note"></p><code id="law-step-stamp"></code></div></div><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p>An experiment log distinguishes the time a detector fired from the time another laboratory received its message. Human range surveys report their own dated calibration and reserved measurements. The Level 3 lab’s 5,110 fitted and 1,275 reserved distances and 180,480 side services are run counts. Its numerical agreement tolerance is a computation setting. Those counts and tolerances have no measured terrestrial counterpart or conversion to seconds.</p></div></section>
@@ -91,35 +105,54 @@
 <article><h4>Inferred</h4><p>Beacon-frame coordinates and volumes, tested by withheld ranges. The quantum reconstruction identifies the inner products and observable dimension on its measured preparation menu.</p></article>
 </div></div>
 <div class="study-notes"><h3>Checks from the repair-law search</h3>
-<ul><li><strong>Availability.</strong> The edition slider counts distinct original dossiers that have reached the selected home. A copied outcome adds an addressable fact, never a fresh trial. A range excluded from a fit can arrive before the observer has enough records to issue the forecast.</li>
-<li><strong>Optical geometry.</strong> Inspect the recorded turnaround and the error made by erasing it. On the 20-home control, a round trip from 0 to 3 through home 1 yields 0.020408163265 length units. The direct chord yields 0.020407142934. Direct optical distances constrain geometry under the stated propagation model. Source identification, material backreaction and an independent derivation of Einstein gravity remain open.</li>
-<li><strong>Quantum access.</strong> A quarter-turn phase test distinguishes a complex-conjugate rival within the calibrated comparator family. The finite detector menu establishes its accessible span. A universal Born law, the interacting Standard Model, full A1–A3 and compatible refinement require further premises.</li></ul>
-<a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/Lean/README.md">Explore the OPH finite proof library ↗</a></div><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p>Earth-based ranging teams measure the time for a laser pulse to travel to a lunar reflector and back, about 2.5 seconds. A folded route measures a path length. The miniature bench uses its own clock and rod units. <a href="https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/">NASA lunar ranging</a></p></div></section></div></details>
+<ul><li><strong>Availability (§§10, 125).</strong> The edition slider counts distinct original dossiers that have reached the selected home. A copied outcome adds an addressable fact, never a fresh trial. A range excluded from a fit can arrive before the observer has enough records to issue the forecast.</li>
+<li><strong>Optical geometry (§§110–112).</strong> Inspect the recorded turnaround and the error made by erasing it. On the 20-home control, a round trip from 0 to 3 through home 1 yields 0.020408163265 length units. The direct chord yields 0.020407142934. Direct optical distances constrain geometry under the stated propagation model. Source identification, material backreaction and an independent derivation of Einstein gravity remain open.</li>
+<li><strong>Quantum access (§§14, 140).</strong> A quarter-turn phase test distinguishes a complex-conjugate rival within the calibrated comparator family. The finite detector menu establishes its accessible span. A universal Born law, the interacting Standard Model, full A1–A3 and compatible refinement require further premises.</li></ul>
+</div><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p>Earth-based ranging teams measure the time for a laser pulse to travel to a lunar reflector and back, about 2.5 seconds. A folded route measures a path length. The miniature bench uses its own clock and rod units. <a href="https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/">NASA lunar ranging</a></p></div></section></div></details>
 </div>
-</div>
-<div class="topic-panel" id="sky" role="tabpanel" aria-labelledby="tab-sky" tabindex="-1" hidden>
-<header class="topic-head"><p class="label"><span class="stroke"></span>Measurements on a late clock</p><h2>What colour is the sky light?</h2><p>Try a sky thermometer on five small worlds. The astronomer knows the frequency of one signal when it left home. Measuring the colour that arrives is a way to tell how much that light has stretched.</p></header>
-<div class="table-scroll"><table class="reading-table numeric-table" id="sky-table"><caption>Fixed proper area per home · calibrated continuum apparatus</caption><thead><tr><th>Sphere</th><th>Measured redshift</th><th>Late temperature (K)</th><th>Occupation at 2.5 × 10⁴⁰ Hz</th><th>Withheld sky beam (ppm)</th></tr></thead><tbody></tbody><tfoot><tr><th>OUR UNIVERSE</th><td>1089.92 ± 0.25, inferred last scattering</td><td>2.72548 ± 0.00057</td><td>Thermal extrapolation below any displayed positive code</td><td>Different sky, with no registered counterpart for this withheld beam</td></tr></tfoot></table></div>
-<p class="table-source"><a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck ΛCDM redshift</a> · <a href="https://arxiv.org/abs/0911.1955">Measured mean CMB temperature</a></p>
-<div class="reading-band" id="sky-record" aria-live="polite"></div><div class="lab-pair"><article class="lab-card"><h3>What arrived from the sky?</h3><figure class="late-chart"><a href="figures/level7-sky.png"><img src="figures/level7-sky.png" loading="lazy" alt="Reconstructed quadrupole temperature variations in the late Level 7 sky with six calibration beams and one withheld beam."></a><figcaption>Each level’s follow-up camera reads the same supplied angular pattern. The normalized map shown is shared across these five preparations. Each set of seven pointings has its own addresses. The star marks the withheld direction. <b>OUR UNIVERSE</b> appears below it in the NASA nine-year WMAP map, displayed in Galactic coordinates on a ±200 μK scale. There is no measured registration between the sky directions of the two observers. <a href="https://lambda.gsfc.nasa.gov/product/wmap/current/m_images.html">NASA / LAMBDA Archive Team</a></figcaption></figure><p id="history-sky-check"></p></article>
-<article class="lab-card"><h3>What spectrum fits the readings?</h3><figure class="late-chart"><a href="figures/level7-spectrum.png"><img src="figures/level7-spectrum.png" loading="lazy" alt="Thermal spectral radiance as a function of photon energy divided by thermal energy."></a><figcaption>The calibrated photon bands test a blackbody response. The assigned temperature fixes each physical frequency. <b>OUR UNIVERSE</b> points are the 43 published COBE/FIRAS bands, including the reported spectral residuals, plotted in the same dimensionless radiance units. <a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">NASA FIRAS spectrum and calibration</a></figcaption></figure><p id="history-field-check"></p></article></div>
-<p class="experiment-scope">The common-frequency monopole test differs from bands retuned to each sky. The angular source has the same dimensionless quadrupole on purpose. Quantization is included. The exposure required to realize the thermal detector at tiny physical radii is an additional premise. <a href="data/late_levels.js">Spectral and clock books ↗</a> · <a href="data/sky_levels.js">Angular measurements ↗</a></p>
-<section class="topic-block sky-question" id="hidden-ripple"><h3>Could an entire cosmic ripple hide between my seven pointings?</h3>
-<p>“My telescope got the seventh direction right. Would I bet my eighth on it?” The cosmologist has a choice of two skies that give exactly the same seven readings. Choose a direction for the next observation.</p>
-<div class="campaign-input"><label for="ripple-beam">Aim the comparison instrument</label><select id="ripple-beam"><option value="old">Repeat the seven registered directions</option><option value="new">Point somewhere new</option></select></div><p id="ripple-result" class="reading-band" aria-live="polite"></p>
-<details class="more"><summary>How can a ripple hide in plain sight?</summary><p>A temperature pattern at angular multipole 220 has 441 independent real coefficients. Seven point readings impose at most seven independent constraints. At least 434 independent patterns could therefore be added invisibly on these beams. The control constructs one such pattern and checks all seven original directions. Its strength in the eighth direction is chosen for this test.</p></details>
-<figure class="late-chart"><a href="figures/sky-power-comparison.png"><img src="figures/sky-power-comparison.png" loading="lazy" alt="Planck’s measured temperature power shows acoustic peaks, while the supplied quadrupole-only small-sphere sky has zero power above multipole two."></a>
-<figcaption><b>OUR UNIVERSE</b> · The Planck bin centred near multipole 225 gives 5,793 ± 87 μK². The plot puts both skies in fractional-temperature units. The dashed line is a choice made in preparing the small sphere. Seven pointings cannot establish that all its higher modes vanish. <a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-TT-binned_R3.01.txt">Planck TT band powers</a></figcaption></figure></section>
-<section class="topic-block" aria-labelledby="sky202-heading">
-<h3 id="sky202-heading">A 160 GHz reading at Level 202</h3>
-<p>Home 0 and two other homes measure the microwave monopole on the physical-scale preparation. The source calibration supplies a late temperature of 2.72548 K.</p>
-<div class="reading-metrics"><article><h3>Tagged line redshift</h3><p id="sky202-redshift"></p></article><article><h3>Mean occupation at 160 GHz</h3><p id="sky202-occupation"></p></article><article><h3>Recovered temperature</h3><p id="sky202-temperature"></p></article></div>
-<p class="reading-band" id="sky202-evidence"></p>
-<p class="experiment-scope" id="sky202-limit"></p><a class="inline-jump" href="data/late_202_slice.js">Open the Level 202 receiver records ↗</a><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p id="sky202-earth"></p><a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">COBE/FIRAS measurements</a> · <a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck last-scattering fit</a></div>
-</section>
 </div>
 <div class="topic-panel" id="history" role="tabpanel" aria-labelledby="tab-history" tabindex="-1" hidden>
-<header class="topic-head"><p class="label"><span class="stroke"></span>Late receiver · comoving clocks</p><h2>Ask someone who lives there</h2><p>The astronomer opens a notebook late in the universe’s story. Its own clock starts there. Can today’s light and the timing of a beacon reveal how long ago the story began?</p></header>
+<header class="brief"><h2>How old is my universe?</h2><p>Time two changes in the colour of a light signal. Use the first interval to set the scale, then check the next one. Extend that history backwards to infer an age.</p></header>
+<section id="age-comparison"></section>
+<section id="match-test"></section>
+<div id="history-lesson"></div>
+<section id="level-forecast"><div class="intro-row"><h3>What did the original ruler predict?</h3><label>Compare <select id="forecast-mode"><option value="ageSeconds">Age</option><option value="temperatureK">Sky temperature</option><option value="volumeM3">Surveyed volume</option></select></label></div>
+<p class="plain" id="trend-subtitle"></p>
+<figure class="trend"><canvas id="trend-chart" role="img"></canvas><figcaption><span class="line-key">Trend from Levels 4–8</span><span class="dot-key">Settled receiver</span><span class="earth-key" id="trend-earth-key">Our universe</span></figcaption></figure>
+<div class="level-scrub"><label for="trend-n">Level <output id="trend-readout">202</output></label><input id="trend-n" type="range" min="4" max="202" value="202"><button type="button" id="trend-end">Go to 202</button></div>
+<div id="trend-cards"></div><p class="hint" id="trend-difference"></p>
+<details class="dive"><summary>How much can we predict from five small spheres?</summary><div class="dive-body" id="trend-explanation"></div></details>
+</section>
+<details class="dive"><summary>What does Level 202 get right about our universe?</summary>
+<div class="dive-body">
+<section class="topic-block" aria-labelledby="age202-heading">
+<h3 id="age202-heading">The Level 202 clock and the distance ladder</h3>
+<p id="age202-provenance"></p>
+<div class="reading-metrics"><article><h3>Age from the original 83-record preparation</h3><p id="age202-age"></p></article><article><h3>Surveyed four-beacon volume</h3><p id="age202-volume"></p></article><article><h3>Reconstructed H₀</h3><p id="age202-expansion"></p></article></div>
+<p class="reading-band" id="age202-ladder"></p><div class="calibration-choices"><h3>Three Level 202 clock reconstructions</h3><p id="clock202-branches"></p></div><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p id="clock202-earth"></p><a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck joint CMB and lensing fit</a> · <a href="https://doi.org/10.3847/2041-8213/ac5c5b">SH0ES distance ladder</a></div>
+<p class="experiment-scope">The age extends the fitted history back to zero scale. A change before the first emission can preserve every later clock, light return and detector record. <a href="https://doi.org/10.3847/2041-8213/ac5c5b">SH0ES distance-ladder measurement ↗</a></p>
+<a class="inline-jump" href="#growth" data-open-202-growth>Inspect the Level 202 volume history ↗</a>
+</section>
+</div></details>
+<details class="dive"><summary>Ask the astronomer about another measurement</summary>
+<div class="dive-body">
+<section id="cosmologist-interview" aria-labelledby="interview-title">
+<header class="interview-heading"><div><h3 id="interview-title">Ask the late cosmologist</h3><p>Observer 0 speaks here in an imagined interview. Every answer comes from the selected experiment.</p></div>
+<div class="interview-controls"><label>Interview observer <select id="interview-level"><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7" selected>Level 7</option><option value="8">Level 8</option><option value="202">Level 202</option></select></label><label id="interview-branch-label" hidden>Level 202 preparation <select id="interview-branch"><option value="prior">Frozen 83-record survey</option><option value="benchmarkBranch">Planck H₀ and matter fraction</option><option value="exactTargetFit" selected>Explicit age target</option></select></label></div></header>
+<nav id="interview-questions" aria-label="Questions for observer 0"></nav>
+<div id="interview-dark-controls" class="interview-controls" hidden><label  for="interview-dark-mode">Which evidence can the astronomer use? <select id="interview-dark-mode"><option value="original">The original observer book</option><option value="primary">Add a calibrated baryon measurement</option><option value="control">Repeat with a half-baryonic matter sample</option></select></label></div>
+<div id="interview-gravity-controls" class="interview-controls" hidden>
+<label >Which observing book? <select id="interview-gravity-book"><option value="original">Original late survey</option><option value="expansion">Companion clock and baryon meter</option><option value="galaxy">New galaxy rotation experiment</option></select></label>
+<label id="gravity-radius-label" hidden>Physical radius calibration <select id="interview-gravity-radius"><option value="fixedCell">Fixed area per home</option><option value="halfRadius">Macroscopic mini-universe</option></select></label>
+<label id="gravity-clock-label" hidden>Companion clock resolution <select id="interview-gravity-clock"><option value="integer">Whole Planck-time ticks</option><option value="fractional">Phase readout · 1/64 tick</option><option value="eightTick">Degraded hand · eight-tick bins</option></select></label>
+<label id="gravity-spectrum-label" hidden>Spectrometer resolution <select id="interview-gravity-spectrum"><option value="primary">Fine frequency bins</option><option value="coarse">Coarse frequency bins</option></select></label>
+</div>
+<div id="interview-reading" aria-live="polite" aria-atomic="true"></div>
+<details id="interview-evidence"><summary>Follow the observer’s evidence</summary><div id="interview-receipts"></div></details>
+</section>
+</div></details>
+<details class="dive"><summary>Lend the universe a second</summary>
+<div class="dive-body">
 <section id="borrow-second" class="borrow-second" aria-labelledby="second-heading">
 <div class="second-intro"><div><p class="section-label">Your clock and the astronomer’s</p><h3 id="second-heading">Can I borrow one second?</h3><p>Put one Earth second beside the entire age a late astronomer infers. How many of those ages could you squeeze into it?</p></div>
 <div class="second-controls"><label for="second-level">Visit a level</label><select id="second-level"><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>202</option></select>
@@ -131,49 +164,110 @@
 <p class="second-earth"><strong>OUR UNIVERSE</strong> <span id="second-earth-age"></span> <a href="https://www.aanda.org/articles/aa/pdf/2020/09/aa33880-18.pdf#page=19">Planck’s cosmological fit ↗</a></p>
 <details><summary>Where did the age come from?</summary><p id="second-evidence"></p><a href="data/modular_clocks.js">Read the local clock book ↗</a></details>
 </section>
-<section id="cosmologist-interview" aria-labelledby="interview-title">
-<header class="interview-heading"><div><h3 id="interview-title">Ask the late cosmologist</h3><p>Observer 0 speaks here in an imagined interview. Every answer comes from the selected experiment.</p></div>
-<div class="interview-controls"><label>Interview observer <select id="interview-level"><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7" selected>Level 7</option><option value="8">Level 8</option><option value="202">Level 202</option></select></label><label id="interview-branch-label" hidden>Level 202 preparation <select id="interview-branch"><option value="prior">Frozen 83-record survey</option><option value="benchmarkBranch">Planck H₀ and matter fraction</option><option value="exactTargetFit" selected>Explicit age target</option></select></label></div></header>
-<nav id="interview-questions" aria-label="Questions for observer 0"></nav>
-<div id="interview-dark-controls" class="interview-controls" hidden><label id="dark-matter-question" for="interview-dark-mode">Which evidence can the astronomer use? <select id="interview-dark-mode"><option value="original">The original observer book</option><option value="primary">Add a calibrated baryon measurement</option><option value="control">Repeat with a half-baryonic matter sample</option></select></label></div>
-<div id="interview-gravity-controls" class="interview-controls" hidden>
-<label id="gravity-discrepancy">Which observing book? <select id="interview-gravity-book"><option value="original">Original late survey</option><option value="expansion">Companion clock and baryon meter</option><option value="galaxy">New galaxy rotation experiment</option></select></label>
-<label id="gravity-radius-label" hidden>Physical radius calibration <select id="interview-gravity-radius"><option value="fixedCell">Fixed area per home</option><option value="halfRadius">Macroscopic mini-universe</option></select></label>
-<label id="gravity-clock-label" hidden>Companion clock resolution <select id="interview-gravity-clock"><option value="integer">Whole Planck-time ticks</option><option value="fractional">Phase readout · 1/64 tick</option><option value="eightTick">Degraded hand · eight-tick bins</option></select></label>
-<label id="gravity-spectrum-label" hidden>Spectrometer resolution <select id="interview-gravity-spectrum"><option value="primary">Fine frequency bins</option><option value="coarse">Coarse frequency bins</option></select></label>
-</div>
-<div id="interview-reading" aria-live="polite" aria-atomic="true"></div>
-<details id="interview-evidence"><summary>Follow the observer’s evidence</summary><div id="interview-receipts"></div></details>
-</section>
-<section id="curvature-detective" aria-label="Can a bend in space hide missing matter?"></section>
+</div></details>
+<details class="dive"><summary>Compare clock precision, rulers and all five small levels</summary>
+<div class="dive-body">
 <details id="how-old" class="clock-question"><summary>Inspect the local clock and change its resolution</summary><label>Read the local modular hand <select id="hand-resolution"><option value="integer">Whole Planck-time ticks</option><option value="fractional">Fractional phase · 1/64 tick</option></select></label><p id="cosmologist-answer" class="clock-answer" aria-live="polite"></p><p id="cosmologist-provenance"></p><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p>From the observed CMB spectra and lensing, a late cosmologist fitting base ΛCDM infers <strong>13.797 ± 0.023 billion years</strong>, about 4.354 × 10¹⁷ s. Dividing that inference by one Planck time expresses it in local clock units. No observer lived through and counted those ticks. <a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck 2018 parameter table</a></p></div></details><div class="reading-metrics" id="age-metrics"></div><div class="reading-band" id="age-check" aria-live="polite"></div>
 <div class="table-scroll"><table class="reading-table numeric-table" id="age-table"><caption>Original fine optical clock · same late density gate across five levels</caption><thead><tr><th>Sphere</th><th>Inferred age (s)</th><th>Vacuum horizon scale (m)</th><th>Inferred particle horizon (m)</th><th>Surveyed volume (m³)</th></tr></thead><tbody></tbody><tfoot id="earth-age-row"></tfoot></table></div>
 <p class="experiment-scope">The measured region encloses four identified beacons. The particle horizon is the modelled maximum comoving light reach from the early limit, evaluated at the late epoch. The vacuum horizon is a scale from the whole-screen calibration. A total spatial extent and topology require further measurements.</p>
-<section class="topic-block" aria-labelledby="age202-heading">
-<h3 id="age202-heading">The Level 202 clock and the distance ladder</h3>
-<p id="age202-provenance"></p>
-<div class="reading-metrics"><article><h3>Age from the original 83-record preparation</h3><p id="age202-age"></p></article><article><h3>Surveyed four-beacon volume</h3><p id="age202-volume"></p></article><article><h3>Reconstructed H₀</h3><p id="age202-expansion"></p></article></div>
-<p class="reading-band" id="age202-ladder"></p><div class="calibration-choices"><h3>Three Level 202 clock reconstructions</h3><p id="clock202-branches"></p></div><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p id="clock202-earth"></p><a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck joint CMB and lensing fit</a> · <a href="https://doi.org/10.3847/2041-8213/ac5c5b">SH0ES distance ladder</a></div>
-<p class="experiment-scope">The age extends the fitted history back to zero scale. A change before the first emission can preserve every later clock, light return and detector record. <a href="https://doi.org/10.3847/2041-8213/ac5c5b">SH0ES distance-ladder measurement ↗</a></p>
-<a class="inline-jump" href="#growth" data-open-202-growth>Inspect the Level 202 volume history ↗</a>
-</section>
 <section class="topic-block"><h3>A second physical calibration</h3><p id="alternative-age"></p><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p>Both proposed size laws must reach a common physical endpoint. The declared endpoint age is 13.797 Gyr. The earlier fixed-area calibration infers 13.9184 Gyr. Their small-sphere ages depend on how physical area is transferred between levels.</p></div><a class="inline-jump" href="#growth">Play the two histories ↗</a></section>
+</div></details>
+</div>
+<div class="topic-panel" id="gravity" role="tabpanel" aria-labelledby="tab-gravity" tabindex="-1" hidden>
+<section id="gravity-visual">
+<header class="brief"><h2>Where does gravity come from?</h2><p>Drop a handful of beads near Earth. Even while they all fall freely, the gaps between them change. An observer can measure that change with light echoes. That is one way to spot curved spacetime.</p></header>
+<div id="tidal-example"></div>
+<div class="gravity-guide">
+<div><h3>From a screen to a room</h3><p>A screen has two directions. Watch it change on your own clock and you have a 2+1D history. Now point a light at a mirror. Two angles tell you where to look. The echo time tells you how far away it is. Repeat that on your clock and you can draw a 3+1D world.</p></div>
+<div><h3>Does space have to shrink?</h3><p>No. The OPH argument compares two balls enclosing the <em>same volume</em>. Suppose uncertainty in the records and the area of the boundary share a fixed total. More uncertainty inside then leaves a smaller boundary. That is a sign of curvature. The universe can still expand.</p></div>
+</div>
+<details class="dive"><summary>What limits the volume we can reconstruct?</summary><div class="dive-body">
+<p>Imagine doubling the radius of a room. Its walls need four times as much paint, but the room holds eight times as much air. If every patch of wall carries a fixed number of independent notes, the wall cannot describe every possible detail inside at the same resolution.</p>
+<p>A finite screen limits how much detail observers can distinguish. To turn that into a radius, this sketch gives each triangle a fixed area and equates the whole screen with a spherical vacuum horizon. Four times as many triangles then double the radius. Choosing another area changes the answer. The four beacons measure only the space between them.</p>
+</div></details>
+<details class="dive"><summary>Can the causal set tell us where gravity is?</summary><div class="dive-body">
+<p>If Bea reads Ari’s note before replying, the reply comes later. All such links form the causal set. They constrain which signals can reach which events. They leave room for different clock rates, distances and curvatures. In our <a href="#consensus-observatory">15-event experiment</a>, the very same order fits a flat chart and a curved one.</p>
+<p>For a gravity test, release two probes and keep timing echoes. Do they fall closer together or farther apart than a free-motion model predicts? A planet can stretch a group of falling probes in one direction and squeeze it in another. Locally measuring these relative motions adds information to the ordering.</p>
+<p>In the OPH proof, observers moving in ten suitable ways compare small regions. If the change in record uncertainty measures energy, the change in area at fixed volume measures curvature, and the two balance at the same rate in all ten views, the comparisons give Einstein’s equation. We supply Einstein expansion in the experiments below. Establishing that balance directly from these records is still open.</p>
+</div></details>
+<div class="intro-row"><h3 id="gravity-discrepancy">How far off is ordinary matter alone?</h3><label>Test <select id="gravity-test"><option value="fractional">Precise clock</option><option value="integer">Whole ticks</option><option value="galaxy">Galaxy rotation</option><option value="macro">Galaxy in larger model</option></select></label></div>
+<p id="gravity-question" class="plain"></p>
+<div class="gravity-key"><span>Ordinary matter alone</span><span id="gravity-reading-key">Clock reading</span></div>
+<div class="compare-three" id="gravity-gaps"></div><p class="hint" id="gravity-gap-note"></p>
+<div class="intro-row"><h3 id="dark-matter-question">What is the universe made of?</h3><div class="switcher" role="group" aria-label="Chart denominator"><button data-pie="whole" aria-pressed="true">All energy</button><button data-pie="matter" aria-pressed="false">Matter only</button></div></div>
+<p class="plain" id="budget-title"></p>
+<div id="gravity-pies" class="compare-three"></div>
+<p class="hint" id="budget-note"></p>
+<details class="dive"><summary>Where do the predictions and percentages come from?</summary><div class="dive-body" id="gravity-notes"></div></details>
+</section>
+<details class="dive"><summary>Can curved space fool the astronomer?</summary>
+<div class="dive-body">
+<section id="curvature-detective" aria-label="Can a bend in space hide missing matter?"></section>
+</div></details>
+<details class="dive"><summary>How the matter mix changes over time</summary>
+<div class="dive-body">
 <section id="dark-epochs" class="topic-block"><h3>Did the dark matter percentage grow up with my universe?</h3>
 <label>Inspect an inferred epoch <select id="matter-epoch"><option value="1">Late observer · today</option><option value="2">When separations were half as large</option><option value="1090">Epoch of the prepared distant line</option></select></label>
 <p id="matter-epoch-answer" class="reading-band"></p><p id="matter-epoch-basis"></p>
 <p class="experiment-scope">This comparison carries the illustrative baryon-meter result backwards under a specified transport law. The earlier books contain no independent composition measurement. Before formation of cold baryons, or where a component exchanges energy or becomes relativistic, the two conserved-dust description needs further premises.</p>
 <div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p>The human base ΛCDM fit gives 84.3% for cold dark matter divided by baryons plus cold dark matter. Both fitted rest-mass densities scale as 1/a³ over this interval. Counting nonrelativistic neutrinos in today’s nonbaryonic matter instead gives about 84.4% of all matter. Massive neutrinos change their thermal regime, so that late convention cannot simply be used at every earlier epoch. <a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck 2018 density fit</a></p></div></section>
+</div></details>
+<details class="dive"><summary>Try a different rule for smaller universes</summary>
+<div class="dive-body">
 <section id="dark-transfer" class="topic-block"><h3 id="dark-transfer-question">Would a smaller universe look darker?</h3>
 <p>Two astronomers agree about the Level 202 budget. One transfers the ordinary fraction of matter to the smaller sphere. The other transfers the number of ordinary baryons per thermal photon. Their next baryon measurement could settle the bet.</p>
 <label>Physical radius prescription <select id="dark-size"><option value="halfRadius">Macroscopic illustration · half the reference radius at Level 7</option><option value="fixedCell">Fixed proper area per home</option></select></label>
 <p id="dark-transfer-fixed"></p><p id="dark-transfer-photons" class="reading-band"></p><p id="dark-transfer-scope" class="experiment-scope"></p>
 <details class="more"><summary>Where does the square root come from?</summary><p id="dark-transfer-reason"></p></details>
 <div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p>The Planck CMB fit gives about 84.4% nonbaryonic matter by mass, or 26.6% of the present energy budget when massive neutrinos are included. Primordial deuterium offers a separate calibration of ordinary baryons per thermal photon. Human observers measure one universe and cannot compare that ratio across OPH levels. <a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck density fit</a> · <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf">Primordial abundance measurements</a></p></div></section>
+</div></details>
+</div>
+<div class="topic-panel" id="sky" role="tabpanel" aria-labelledby="tab-sky" tabindex="-1" hidden>
+<section id="sky-power-test"></section><div id="sky-lesson"></div>
+<details class="dive"><summary>What could the original seven-point camera see?</summary><div class="dive-body"><section id="sky-comparison"></section></div></details>
+<details class="dive"><summary>The Level 202 spectrum at 160 GHz</summary>
+<div class="dive-body">
+<section class="topic-block" aria-labelledby="sky202-heading">
+<h3 id="sky202-heading">A 160 GHz reading at Level 202</h3>
+<p>Home 0 and two other homes measure the microwave monopole on the physical-scale preparation. The source calibration supplies a late temperature of 2.72548 K.</p>
+<div class="reading-metrics"><article><h3>Tagged line redshift</h3><p id="sky202-redshift"></p></article><article><h3>Mean occupation at 160 GHz</h3><p id="sky202-occupation"></p></article><article><h3>Recovered temperature</h3><p id="sky202-temperature"></p></article></div>
+<p class="reading-band" id="sky202-evidence"></p>
+<p class="experiment-scope" id="sky202-limit"></p><a class="inline-jump" href="data/late_202_slice.js">Open the Level 202 receiver records ↗</a><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p id="sky202-earth"></p><a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">COBE/FIRAS measurements</a> · <a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck last-scattering fit</a></div>
+</section>
+</div></details>
+<details class="dive"><summary>Which ripples could the telescope miss?</summary>
+<div class="dive-body">
+<section class="topic-block sky-question" id="hidden-ripple"><h3>Could an entire cosmic ripple hide between my seven pointings?</h3>
+<p>“My telescope got the seventh direction right. Would I bet my eighth on it?” The cosmologist has a choice of two skies that give exactly the same seven readings. Choose a direction for the next observation.</p>
+<div class="campaign-input"><label for="ripple-beam">Aim the comparison instrument</label><select id="ripple-beam"><option value="old">Repeat the seven registered directions</option><option value="new">Point somewhere new</option></select></div><p id="ripple-result" class="reading-band" aria-live="polite"></p>
+<details class="more"><summary>How can a ripple hide in plain sight?</summary><p>A temperature pattern at angular multipole 220 has 441 independent real coefficients. Seven point readings impose at most seven independent constraints. At least 434 independent patterns could therefore be added invisibly on these beams. The control constructs one such pattern and checks all seven original directions. Its strength in the eighth direction is chosen for this test.</p></details>
+<figure class="late-chart"><a href="figures/sky-power-comparison.png"><img src="figures/sky-power-comparison.png" loading="lazy" alt="Planck’s measured temperature power shows acoustic peaks, while the supplied quadrupole-only small-sphere sky has zero power above multipole two."></a>
+<figcaption><b>OUR UNIVERSE</b> · The Planck bin centred near multipole 225 gives 5,793 ± 87 μK². The plot puts both skies in fractional-temperature units. The dashed line is a choice made in preparing the small sphere. Seven pointings cannot establish that all its higher modes vanish. <a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-TT-binned_R3.01.txt">Planck TT band powers</a></figcaption></figure></section>
+</div></details>
+<details class="dive"><summary>See all five skies, redshifts and detector readings</summary>
+<div class="dive-body">
+<div class="table-scroll"><table class="reading-table numeric-table" id="sky-table"><caption>Fixed proper area per home · calibrated continuum apparatus</caption><thead><tr><th>Sphere</th><th>Measured redshift</th><th>Late temperature (K)</th><th>Occupation at 2.5 × 10⁴⁰ Hz</th><th>Withheld sky beam (ppm)</th></tr></thead><tbody></tbody><tfoot><tr><th>OUR UNIVERSE</th><td>1089.92 ± 0.25, inferred last scattering</td><td>2.72548 ± 0.00057</td><td>Thermal extrapolation below any displayed positive code</td><td>Different sky, with no registered counterpart for this withheld beam</td></tr></tfoot></table></div>
+<p class="table-source"><a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck ΛCDM redshift</a> · <a href="https://arxiv.org/abs/0911.1955">Measured mean CMB temperature</a></p>
+<div class="reading-band" id="sky-record" aria-live="polite"></div><div class="lab-pair"><article class="lab-card"><h3>What arrived from the sky?</h3><figure class="late-chart"><a href="figures/level7-sky.png"><img src="figures/level7-sky.png" loading="lazy" alt="Reconstructed quadrupole temperature variations in the late Level 7 sky with six calibration beams and one withheld beam."></a><figcaption>Each level’s follow-up camera reads the same supplied angular pattern. The normalized map shown is shared across these five preparations. Each set of seven pointings has its own addresses. The star marks the withheld direction. <b>OUR UNIVERSE</b> appears below it in the NASA nine-year WMAP map, displayed in Galactic coordinates on a ±200 μK scale. There is no measured registration between the sky directions of the two observers. <a href="https://lambda.gsfc.nasa.gov/product/wmap/current/m_images.html">NASA / LAMBDA Archive Team</a></figcaption></figure><p id="history-sky-check"></p></article>
+<article class="lab-card"><h3>What spectrum fits the readings?</h3><figure class="late-chart"><a href="figures/level7-spectrum.png"><img src="figures/level7-spectrum.png" loading="lazy" alt="Thermal spectral radiance as a function of photon energy divided by thermal energy."></a><figcaption>The calibrated photon bands test a blackbody response. The assigned temperature fixes each physical frequency. <b>OUR UNIVERSE</b> points are the 43 published COBE/FIRAS bands, including the reported spectral residuals, plotted in the same dimensionless radiance units. <a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">NASA FIRAS spectrum and calibration</a></figcaption></figure><p id="history-field-check"></p></article></div>
+<p class="experiment-scope">The common-frequency monopole test differs from bands retuned to each sky. The angular source has the same dimensionless quadrupole on purpose. Quantization is included. The exposure required to realize the thermal detector at tiny physical radii is an additional premise. <a href="data/late_levels.js">Spectral and clock books ↗</a> · <a href="data/sky_levels.js">Angular measurements ↗</a></p>
+</div></details>
 </div>
 <div class="topic-panel" id="growth" role="tabpanel" aria-labelledby="tab-growth" tabindex="-1" hidden>
+<header class="brief"><h2>Watch space grow</h2><p>Follow the same four corners as the distances between them double. Each picture has its own ruler. Play them together to compare the ages their observers infer.</p></header>
+<section id="expanding-maps"><div class="compare-three" id="growth-maps"></div>
+<div class="anim-controls"><button type="button" id="grow-play">Play expansion</button><input id="grow-step" type="range" min="50" max="100" step="0.25" value="80" aria-label="Distance as a percent of the late value"><output for="grow-step" id="grow-read"></output></div>
+<div class="snapshots"><button data-snap="50">First survey</button><button data-snap="80">Middle</button><button data-snap="100">Late</button></div>
+<p class="hint">The slider matches relative distances across the three histories. The spheres have three actual surveys. Between them we use the fitted expansion. Our universe shows the same shape in the <a href="https://arxiv.org/abs/1807.06209">Planck model</a>. Each observer infers its own elapsed time.</p>
+</section>
+<div id="growth-lesson"></div><details class="dive"><summary>Compare these maps with four real spacecraft</summary>
+<div class="dive-body">
+<section id="cosmic-postcard" aria-labelledby="postcard-heading"></section>
+</div></details>
+<details class="dive"><summary>Replay the full history, from hot sky to late observer</summary>
+<div class="dive-body">
 <section id="late-history" class="reconstruction" aria-labelledby="late-title">
 <header class="section-head"><div><p class="label"><span class="stroke"></span>Composite observer</p><h2 id="late-title">The history a late observer infers</h2></div><p>Home 0 brings clocks, light returns and sky measurements into one book. It places itself at an epoch with a specified matter-to-vacuum ratio. Play the cosmological history that could explain its late readings. The composite’s instruments and ability to compare them are supplied.</p></header>
-<section id="cosmic-postcard" aria-labelledby="postcard-heading"></section>
 <div class="history-player">
 <div class="history-parameters"><label>Sphere level <select id="history-level"></select></label><label>Proper area calibration <select id="history-calibration"><option value="halfRadius">Macroscopic mini-universe</option><option value="fixedCell">Fixed Planck area per home</option></select></label><label id="endpoint-choice" hidden>Level 202 clock preparation <select id="endpoint-fit"><option value="exactTargetFit">Matches the human age by calibration</option><option value="benchmarkBranch">Uses the measured Hubble fit and matter fraction</option><option value="prior">Original 83-record survey</option></select></label></div>
 <div class="history-screen"><canvas id="history-beacons" aria-label="The reconstructed separations of four comoving beacons at the selected epoch"></canvas>
@@ -185,6 +279,9 @@
 <details class="more"><summary>Cooling, volume growth and the receiver’s clock</summary><figure class="late-chart"><a href="figures/level7-history.png"><img src="figures/level7-history.png" loading="lazy" alt="The inferred normalized temperature falls and the proper beacon volume rises along a cosmological comoving clock."></a><figcaption>The curves span a supplied emitting epoch to the late gate. Only the delivered detections and clock comparisons belong to the late observer’s own history. <b>OUR UNIVERSE</b> is the dashed reconstruction using the Planck late-age calibration at matched scale factors. The two normalized curves nearly overlap. The ages in seconds differ. <a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck parameters</a></figcaption></figure><p id="history-receipts"></p><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p id="earth-survey"></p></div></details>
 <details class="more"><summary>Which parts come from the repair?</summary><p>Neighbour publication determines which addressed reports home 0 can compare. The homogeneous three-dimensional Einstein bulk, radiation transfer, angular source, particle preparations and instruments supply physical readings. The late observer uses a supplied Standard Model detector dictionary. Its particle labels and any mass parameters come from that dictionary. A native rest-energy measurement, formation of the composite, recombination and acoustic peaks remain open. <a href="data/late_observer.js">Clock and thermal ledger ↗</a> · <a href="data/late_sky.js">Angular detector readings ↗</a></p></details>
 </section>
+</div></details>
+<details class="dive"><summary>Compare the two ways to assign a radius</summary>
+<div class="dive-body">
 <section id="levels" class="reconstruction" aria-labelledby="levels-title">
 <header class="section-head"><div><p class="label"><span class="stroke"></span>Observer comparisons</p><h2 id="levels-title">What changes with sphere level?</h2></div><p>Each sphere has its own test. Compare a home’s readings with the effective field and spacetime available to it. At Level 202, those predictions must also answer to the laboratories and telescopes in our universe.</p></header>
 <div class="lab-pair"><article class="lab-card"><h3>When can the observers check growth?</h3>
@@ -196,22 +293,16 @@
 <p class="experiment-scope">These forecasts assume a round vacuum horizon, the whole screen as its area, and 1.6309682414 Planck areas per home at every level. The clock interval is the time for a comoving volume to double at Level 3. Comparing corresponding local clock standards across levels makes the difference measurable.</p><div class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p id="earth-vacuum"></p><a href="https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/result_table_2018_68pcp120.pdf">Planck ΛCDM fit</a></div></article></div>
 <details class="more"><summary>Which particle experiments fit?</summary><p>Suppose a detector requests a radial baseline of one terrestrial reduced electron Compton wavelength, and takes the horizon radius as its upper limit. With the same physical units, Level 73 spans 0.637 of that baseline and Level 74 spans 1.274. Realizing an electron and building the rest of the detector require independent observer records. The small-sphere particle service uses supplied detector responses in bench units. Masses, running couplings and absolute rates still need a level law. <b>OUR UNIVERSE</b> · The reduced electron Compton wavelength is about 3.862 × 10⁻¹³ m. The fitted present Hubble radius exceeds it by roughly 3.6 × 10³⁸. <a href="https://physics.nist.gov/cgi-bin/cuu/Value?ecomwlbar">Electron wavelength calibration ↗</a></p></details>
 </section>
-
+</div></details>
 </div>
-<div class="topic-panel" id="bulk" role="tabpanel" aria-labelledby="tab-bulk" tabindex="-1" hidden>
-<header class="topic-head"><p class="label"><span class="stroke"></span>Shared event records</p><h2>Which event happened first?</h2><p>Two homes can hear about the same event without hearing about it at the same time. Match their notes, follow the arrows and try placing the agreed events on a map of space and time.</p></header>
-<section class="echo-space" id="build-space-from-echoes" aria-label="Build space from echoes"></section><div id="consensus-observatory"></div>
-</div>
-<div class="topic-panel" id="particles" role="tabpanel" aria-labelledby="tab-particles" tabindex="-1" hidden>
-<header class="topic-head"><p class="label"><span class="stroke"></span>Field sectors and detector readings</p><h2>How do you recognise a particle?</h2><p>A detector can catch a flash or mark a track. In this playground we gave the detectors the Standard Model rules. Compare the clues that rule would leave in the astronomer’s notebook at three different epochs.</p></header><section class="topic-block"><h3>Can a photon carry a chosen bit?</h3>
-<p>Two emitters vary the frequency of an addressed pulse. Each receiver reads the bit locally and measures polarization on the same tagged signal. A separate echo checks outward and return travel at the selected sphere level.</p>
-<div id="photon-result" aria-live="polite"></div>
-<p class="experiment-scope">The chart, optical propagation and detectors are supplied. Establishing a native counterpart with the full natural photon response requires an independently calibrated moving clock and ruler, and the polarization, emission and absorption readings of that same excitation.</p>
-<a href="data/photon_carrier.js">Inspect the tagged pulse and echo receipts ↗</a></section><section id="particle-history"><div id="particle-spectrum-view"></div></section>
-</div>
+<div class="topic-panel" id="hilbert" role="tabpanel" aria-labelledby="tab-hilbert" tabindex="-1" hidden>
+<header class="brief"><h2>What changes when a detector clicks?</h2><p>Ada and Bea compare a beam of light. Before the test they have predictions. After the test Ada has a record. Once Bea receives the same result, they can agree on a fact.</p></header>
+<section id="qubit-reader"></section></div>
 <div class="topic-panel" id="quantum" role="tabpanel" aria-labelledby="tab-quantum" tabindex="-1" hidden>
+<section id="slit-comparison"></section><div id="quantum-lesson"></div>
+<details class="dive" id="slit-options"><summary>Try other slit settings or mark a path</summary>
+<div class="dive-body">
 <header class="topic-head"><h2>Can one click make a stripe?</h2><p>Let one particle through, then another. A single click lands in one bin. Play the whole notebook to see where the hits gather. Close a slit or mark a path and watch the pattern change.</p></header>
-<nav class="lab-trail" aria-label="Quantum experiments"><a href="#quantum">Double slit</a><a href="#branch-lab">Follow a detector click →</a></nav>
 <div class="quantum-controls">
 <label>Sphere level <select id="quantum-level"></select></label>
 <label>Slit preparation <select id="quantum-setting"></select></label>
@@ -230,9 +321,31 @@
 <details class="quantum-table"><summary>Read the detector book in numbers</summary><table><caption>Recorded counts and predicted shares of all launches, including stops</caption><thead><tr><th scope="col">Screen phase</th><th scope="col">Recorded</th><th scope="col">Born</th><th scope="col">Fourth power</th></tr></thead><tbody id="quantum-cells"></tbody></table><p id="quantum-address"></p><p><a href="data/born_slits.js">Open all addressed click sequences ↗</a></p></details>
 <aside class="our-universe"><h3 class="comparison-label">OUR UNIVERSE</h3><p>Bach and colleagues sent 600 eV electrons through two nanofabricated slits and moved a mask to open either slit or both. Their published detector images show a fringe building from 2, 7, 209, 1,004 and 6,235 individual electron detections. Their published slits were 62 nm wide and 272 nm apart, center to center. Even a whole fixed-area diameter is only 6.67 × 10⁻³³ m at Level 7 and 1.33 × 10⁻³² m at Level 8. The prepared OPH bins specify relative phase and count stopped launches. Assigning a physical path length or a rescaled wavelength requires an additional calibration. <a href="https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018">Bach et al., figures 2 and 3 ↗</a></p></aside>
 <details class="quantum-premise"><summary>Could a comparison force the square?</summary><p>Prepare two equally bright outputs. Split just one of them into two distinguishable daughter channels, each with calibrated amplitude 1/√2 relative to its parent. Count either daughter as the same coarse outcome. Within the common family of normalized |A|<sup>q</sup> rules, the split multiplies that outcome’s odds by 2<sup>1−q/2</sup>. If the coarse rate stays fixed, q must equal 2. A fourth-power rule changes that rate from ½ to ⅓.</p><p>This unrun comparison requires a lossless amplitude calibration and evidence that the coarse rate stays fixed on the same preparation. It would select the square within this one family of alternatives.</p></details>
+</div></details>
+<details class="dive"><summary>Follow a single click through three switches</summary>
+<div class="dive-body">
 <section id="branch-lab" aria-label="Follow a detector click"></section>
+</div></details>
+</div>
+<div class="topic-panel" id="particles" role="tabpanel" aria-labelledby="tab-particles" tabindex="-1" hidden>
+<header class="brief"><h2>What did the detector catch?</h2><p>Three machines, three separate experiments. The tiny universes use a supplied Standard Model detector. Each entry below is one saved outcome.</p></header><section id="particle-view"></section><section id="particle-primer"></section>
+<details class="dive"><summary>Which signal could behave like a photon?</summary>
+<div class="dive-body">
+<section class="topic-block"><h3>Can a photon carry a chosen bit?</h3>
+<p>Two emitters vary the frequency of an addressed pulse. Each receiver reads the bit locally and measures polarization on the same tagged signal. A separate echo checks outward and return travel at the selected sphere level.</p>
+<div id="photon-result" aria-live="polite"></div>
+<p class="experiment-scope">The chart, optical propagation and detectors are supplied. Establishing a native counterpart with the full natural photon response requires an independently calibrated moving clock and ruler, and the polarization, emission and absorption readings of that same excitation.</p>
+<a href="data/photon_carrier.js">Inspect the tagged pulse and echo receipts ↗</a></section>
+</div></details>
+<details class="dive"><summary>Explore the spectrum, gauge groups and measured masses</summary>
+<div class="dive-body">
+<section id="particle-history"><div id="particle-spectrum-view"></div></section>
+</div></details>
 </div>
 <div class="topic-panel" id="constants" role="tabpanel" aria-labelledby="tab-constants" tabindex="-1" hidden>
+<header class="brief"><h2>Can we measure the constants?</h2><p>Give each observer the same laboratory tools. A ruler the size of a metre makes a surprisingly difficult piece of luggage.</p></header><section id="constant-view"></section><section id="constant-primer"></section>
+<details class="dive"><summary>Change the ruler, the calibration or the measuring device</summary>
+<div class="dive-body">
 <header class="topic-head"><h2>What do the instruments say the constants are?</h2><p>Read the late observer’s original book, then supply the standards needed to measure a speed, an electromagnetic coupling and a gravitational strength. Each comparison identifies what another observer can check.</p></header>
 <div class="constants-controls">
 <label>Sphere level <select id="constant-level"><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7" selected>Level 7</option><option value="8">Level 8</option><option value="202">Level 202</option></select></label>
@@ -249,8 +362,22 @@
 <section><header><h3>Gravitational constant <i>G</i></h3><p>A gravitational response to an independently calibrated mass</p></header><div><p id="constant-g" class="constant-value"></p><p id="constant-g-why"></p><details><summary>Open the source and gravity measurements</summary><div id="constant-g-receipts"></div></details>
 <aside class="our-universe"><h4 class="comparison-label">OUR UNIVERSE</h4><p>CODATA gives <strong>G = 6.67430(15) × 10⁻¹¹ m³ kg⁻¹ s⁻²</strong>. An atom interferometer sensed the pull of calibrated source masses and reported 6.67191(99) × 10⁻¹¹ in these units. <a href="https://www.nature.com/articles/nature13433">Rosi et al. ↗</a> · <a href="https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=45">CODATA 2022 adjustment ↗</a></p></aside></div></section>
 </div>
+</div></details>
+</div>
+<div class="topic-panel" id="bulk" role="tabpanel" aria-labelledby="tab-bulk" tabindex="-1" hidden>
+<header class="brief"><h2>When does everyone agree?</h2><p>Eight homes publish 83 readings. Each neighbour passes them on. Watch how many homes have received the complete survey by each edition.</p></header><section id="delivery-compare"></section><div id="bulk-lesson"></div>
+<details class="dive"><summary>Watch shared events appear in virtual spacetime</summary>
+<div class="dive-body">
+<header class="topic-head"><p class="label"><span class="stroke"></span>Shared event records</p><h2>Which event happened first?</h2><p>Two homes can hear about the same event without hearing about it at the same time. Match their notes, follow the arrows and try placing the agreed events on a map of space and time.</p></header>
+<div id="consensus-observatory"></div>
+</div></details>
+<details class="dive"><summary>Build a three-dimensional map from echoes</summary>
+<div class="dive-body">
+<section class="echo-space" id="build-space-from-echoes" aria-label="Build space from echoes"></section>
+</div></details>
 </div>
 <div class="topic-panel" id="laboratory" role="tabpanel" aria-labelledby="tab-laboratory" tabindex="-1" hidden>
+<header class="brief"><h2>Inside the repair</h2><p>You are looking at the wiring of a Level 3 screen. Choose a triangle to read its notebook. A triangle’s address tells us where to deliver a note. Its place in someone’s picture of space has to be worked out from the signals they record.</p></header>
 <div class="run-mark"><span class="run-dot"></span><span id="run-label">Loading experiment</span></div><div class="instrument" id="instrument">
 <section class="viewer" aria-labelledby="scene-title">
 <div class="scene-head"><div><p class="label pale">Spatial view</p><h2 id="scene-title">Observer screen</h2></div>
@@ -265,10 +392,12 @@
 <div class="tabs" role="group" aria-label="Reading type"><button type="button" data-tab="range" aria-pressed="true">Ranging</button><button type="button" data-tab="field" aria-pressed="false">Field</button><button type="button" data-tab="gravity" aria-pressed="false">Gravity</button></div>
 <section id="readings" aria-live="polite" aria-label="Selected readings"><p>Loading observer records…</p></section>
 </aside></div>
+<details class="dive"><summary>Build a Hilbert space and measure the growing volume</summary>
+<div class="dive-body">
 <section id="reconstruct" class="reconstruction">
 <header class="section-head"><div><p class="label"><span class="stroke"></span>Observer reconstructions</p><h2>Two uses of a record</h2></div></header>
 <div class="lab-pair">
-<article class="lab-card" id="hilbert"><p class="label">Quantum measurement</p><h3>Build the Hilbert space</h3>
+<article class="lab-card" id="hilbert-lab"><p class="label">Quantum measurement</p><h3>Build the Hilbert space</h3>
 <p class="lab-desc" id="hilbert-intro">Phase-sensitive detector records determine a matrix of inner products for a finite set of preparations.</p>
 <div id="hilbert-controls" class="lab-control"></div><div id="gram-figure"></div><div id="hilbert-readout"></div></article>
 <article class="lab-card" id="volume"><p class="label">Shared geometry</p><h3>Measure an expanding region</h3>
@@ -277,6 +406,9 @@
 <div class="volume-figure"><canvas id="volume-canvas" aria-label="Tetrahedron constructed from the six range measurements at the selected epoch"></canvas><div class="volume-legend"><span>Measured region</span><span>First epoch</span></div></div>
 <div id="volume-readout"></div><details id="volume-edges" class="more"><summary>Six beacon ranges</summary><div id="edges"></div></details>
 </article></div></section>
+</div></details>
+<details class="dive"><summary>Calibrate the instruments</summary>
+<div class="dive-body">
 <section id="reductions" class="reconstruction" aria-labelledby="reductions-title">
 <header class="section-head"><div><p class="label"><span class="stroke"></span>Follow-up experiments</p><h2 id="reductions-title">Two inputs observers can measure</h2></div><p>These Level 3 campaigns extend the reference apparatus. Each reader commits a forecast before receiving the reserved answer. The sphere and volume series above show the original experiment.</p></header>
 <div class="lab-pair">
@@ -292,6 +424,9 @@
 <p class="experiment-scope"><strong>Still supplied.</strong> Stable preparations, a balanced coherent comparator, its probability rule and fresh exposures. The inferred phase orientation is relative. Simultaneously reversing every dial and conjugating every overlap preserves the readings.</p>
 <details class="more"><summary>What the withheld count tests</summary><p>H and V serve as reference inputs. M and Q each exhaust their measured norm in that span. This fixes their overlap even with M–Q and Q–M withheld. A phase that drifts only for that pair passes calibration and returns 216 bright at dial B, where the reader predicted 88. The two continuations were checked at each of 1,280 homes in separate reader–detector campaigns.</p><a href="data/reductions_quantum.js">Inspect the quantum receipts ↗</a></details>
 </article></div></section>
+</div></details>
+<details class="dive"><summary>Trace the same photon through two experiments</summary>
+<div class="dive-body">
 <section id="joint-history" class="reconstruction" aria-labelledby="joint-title">
 <header class="section-head"><div><p class="label"><span class="stroke"></span>Observer 0 and home 730</p><h2 id="joint-title">One photon, two observers</h2></div><p>Home 0 predicts an echo. At arrival, 730 reads the photon’s polarization and can choose how long to hold it. The returned page lets 0 compare that result with the echo time on its own clock.</p></header>
 <div class="lab-pair"><article class="lab-card"><h3>A growing region with gravity</h3><p class="lab-desc">Fourteen staggered echoes place the two homes against four beacons. Half the net pilot count gives a chord in cycles. At any chosen epoch, 0 uses its local pilot frequency to convert the chord to a length.</p>
@@ -308,13 +443,16 @@
 <p>For the geometric comparison, Planck supplies the matter density under a flat dust-plus-Λ description. DESI measures transverse and radial clustering scales. Their ratio cancels the sound-horizon and Hubble units. Each row below compares the two lengths with their measured covariance. <a href="https://arxiv.org/abs/1807.06209">Planck ↗</a> · <a href="https://arxiv.org/html/2404.03002v3#S2.T1">DESI Table 1 ↗</a></p>
 <table class="physical-table"><caption>Distance residuals in standard errors, all five anisotropic DESI DR1 samples</caption><thead><tr><th scope="col">Redshift</th><th scope="col">Dust + Λ</th><th scope="col">Pure de Sitter</th></tr></thead><tbody id="physical-distances"></tbody></table>
 </details></section>
+</div></details>
+<details class="dive"><summary>Reconstruct the source of gravity</summary>
+<div class="dive-body">
 <section id="source-history" class="reconstruction" aria-labelledby="source-title">
 <header class="section-head"><div><p class="label"><span class="stroke"></span>Source measurement</p><h2 id="source-title">Equal energy, different gravity readings</h2></div><p>Observer 0 records each release’s energy debit, recoil and flight. The three preparations have the same opening energy density. Their pressures differ. Follow the clock and the same four beacons after that measurement.</p></header>
 <div class="lab-pair"><article class="lab-card"><h3>Weigh the source before the echo</h3><div class="campaign-input"><label for="source-kind">Preparation</label><select id="source-kind"></select></div><div class="forecast" id="source-reading" aria-live="polite"></div><p class="experiment-scope">The OPH finite decoder reconstructs ten stress components from ten directional energy scores computed from the sealed launch records. A separate reflecting-wall test checks pressure. The homogeneous continuation supplies how each measured momentum changes with expansion.</p></article>
 <article class="lab-card"><h3>Forecast a later appointment</h3><div class="forecast" id="source-clock" aria-live="polite"></div><p class="experiment-scope">The pilot triggers successive appointments after the scale grows by a factor of 1.08. Two earlier proper-time gaps calibrate the gravity coefficients. The next gap and the later volume test that calibration. The Einstein relation, clock units and collisionless transport are supplied.</p></article></div>
 <details class="more"><summary>What this establishes about fields and our universe</summary><p>A polarization analyzer on the same 0→730 photon can respond to its measured frequency. A later request at 0 can select a polarized electron–positron measurement using the returned sign. The calibrated weak-interaction benchmark agrees with the measured LEP muon asymmetry. These finite comparisons leave the native origin of the field law, the gravitational coupling and the full experimental histories of our universe open. <a href="https://arxiv.org/abs/hep-ex/0509008">SLD and LEP measurements ↗</a> · <a href="data/sourced_bulk.js">Clock and source books ↗</a> · <a href="data/source_joint.js">Joint field records ↗</a></p></details>
 </section>
-
+</div></details>
 </div>
 <footer><span>OPH · Repair-law experiments</span><a id="source-link" href="data/level3.js">View exported records ↗</a></footer>
 </main></body></html>

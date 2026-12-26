@@ -1,0 +1,22 @@
+#sky-comparison{margin:2rem 0;color:#19283d;background:#fff;font-family:var(--sans,Arial,sans-serif);padding:clamp(.5rem,2vw,1.35rem) 0}
+#sky-comparison .ts-heading{margin:0;font:650 clamp(1.55rem,3vw,2.25rem)/1.12 var(--sans,Arial,sans-serif);letter-spacing:-.045em}
+#sky-comparison .ts-intro{margin:.35rem 0 1.25rem;color:#445265;max-width:58ch}
+#sky-comparison .ts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #cbd1d5}
+#sky-comparison .ts-card{display:grid;grid-template-rows:subgrid;grid-row:span 5;min-width:0;padding:.85rem clamp(.45rem,1.8vw,1.4rem);align-content:start;border-inline-start:1px solid #dde1e4}
+#sky-comparison .ts-card:first-child{border-inline-start:0;padding-inline-start:0}
+#sky-comparison .ts-card:last-child{padding-inline-end:0}
+#sky-comparison .ts-col-title{margin:0 0 .75rem;font:650 clamp(.77rem,1.8vw,1.22rem)/1.22 var(--sans,Arial,sans-serif);color:var(--sky-series);letter-spacing:-.02em}
+#sky-comparison .ts-reading{margin:0;font:650 clamp(.83rem,2.3vw,1.7rem)/1.2 var(--sans,Arial,sans-serif);letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sky-comparison .ts-track{position:relative;margin:.65rem 5px .35rem;height:1px;background:#c7cdd2}
+#sky-comparison .ts-dot{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--sky-series);transform:translate(-50%,-50%)}
+#sky-comparison .ts-observation{margin:.3rem 0 1rem;font-size:clamp(.65rem,1.3vw,.82rem);color:#526173}
+#sky-comparison .ts-figure{min-width:0;margin:0}
+#sky-comparison .ts-map,#sky-comparison .ts-wmap{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain}
+#sky-comparison .ts-caption{margin:.6rem 0 .15rem;font-size:clamp(.68rem,1.4vw,.91rem);line-height:1.4}
+#sky-comparison .ts-scale{margin:.55rem 0 0;font-size:.76rem;color:#526173}
+#sky-comparison .ts-details{margin-top:.85rem;font-size:.86rem}
+#sky-comparison .ts-details summary{cursor:pointer;font-weight:600;min-height:32px}
+#sky-comparison .ts-evidence{max-width:76ch;color:#45556b}
+#sky-comparison .ts-evidence p{margin:.25rem 0 .55rem}
+#sky-comparison .ts-evidence a{text-decoration:underline;text-underline-offset:2px;color:#204e62}
+@media(max-width:500px){#sky-comparison{margin:1.25rem 0}#sky-comparison .ts-intro{font-size:.88rem}#sky-comparison .ts-card{padding-inline:.32rem}#sky-comparison .ts-col-title{min-height:2.1em;margin-bottom:.3rem}#sky-comparison .ts-observation{margin-bottom:.6rem}#sky-comparison .ts-reading{font-size:clamp(.68rem,3vw,.9rem)}#sky-comparison .ts-caption{font-size:.66rem}}

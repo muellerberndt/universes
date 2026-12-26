@@ -10,7 +10,7 @@
     "cores": [
       "Single cores",
       "189 of 371 protected stretches have one simple core at every reading under the tested fillings.",
-      "./?level=2&seed=20261224&v=16&mode=wind&loop=86"
+      "atlas.html?level=2&seed=20261224&v=16&mode=wind&loop=86"
     ],
     "fresh": [
       "New arrivals",
@@ -55,7 +55,7 @@
     "peak": [
       "Delay control",
       "One-version offsets explain all 12 long fixed peaks at the named centres on L4–L9.",
-      "./?large=l9#large"
+      "atlas.html?large=l9#large"
     ],
     "links": [
       "Linked hits",
@@ -70,7 +70,7 @@
     "interpolate": [
       "Interpolation",
       "Changing the spatial interpolation removes the second negative winding at Level 202 v93.",
-      "./?large=negative#large"
+      "atlas.html?large=negative#large"
     ],
     "pairWeight": [
       "Charge check",
@@ -214,7 +214,7 @@
           "links": [
             [
               "L8 records",
-              "./?large=l8#large"
+              "atlas.html?large=l8#large"
             ],
             [
               "Family couplings",
@@ -255,7 +255,7 @@
           "links": [
             [
               "L8 records",
-              "./?large=l8#large"
+              "atlas.html?large=l8#large"
             ],
             [
               "Family couplings",
@@ -908,7 +908,7 @@
             ],
             [
               "L4 records",
-              "./?large=both#large"
+              "atlas.html?large=both#large"
             ],
             [
               "Four zeros",
@@ -956,7 +956,7 @@
             ],
             [
               "L4 records",
-              "./?large=both#large"
+              "atlas.html?large=both#large"
             ],
             [
               "Four zeros",
@@ -1092,7 +1092,7 @@
             ],
             [
               "Delivery control",
-              "./?large=l9#large"
+              "atlas.html?large=l9#large"
             ],
             [
               "Family couplings",
@@ -1136,7 +1136,7 @@
             ],
             [
               "Delivery control",
-              "./?large=l9#large"
+              "atlas.html?large=l9#large"
             ],
             [
               "Family couplings",
@@ -1268,7 +1268,7 @@
           "links": [
             [
               "L8 control",
-              "./?large=l8#large"
+              "atlas.html?large=l8#large"
             ],
             [
               "Electroweak proof",
@@ -1310,7 +1310,7 @@
           "links": [
             [
               "Level 202 control",
-              "./?large=negative#large"
+              "atlas.html?large=negative#large"
             ],
             [
               "Electroweak proof",

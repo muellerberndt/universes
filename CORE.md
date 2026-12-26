@@ -1,6 +1,6 @@
 # Loop 420 connects four surface readings
 
-[Inspect the records](https://universes.floatingpragma.ai/?level=3&seed=321&v=7&mode=wind) · [Endpoint counts and contacts](data/core420.json) · [Independent check using the OPH readers](tools/verify_persistence.py)
+[Inspect the records](https://universes.floatingpragma.ai/atlas.html?level=3&seed=321&v=7&mode=wind) · [Endpoint counts and contacts](data/core420.json) · [Independent check using the OPH readers](tools/verify_persistence.py)
 
 **Result.** For every reconstruction in the class below, a connected component of the zeros of the comparison field meets the unique core at each of four consecutive sampled versions. The component need not be a single trajectory. Location within the hexagon can vary across reconstructions.
 
