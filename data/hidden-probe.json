@@ -1,0 +1,734 @@
+{
+  "model": "ordinary rotor, one external deposited unit followed by native payments to stability",
+  "receiptColumns": [
+    "payer",
+    "payer debit ordinal",
+    "receiver",
+    "receiver credit ordinal"
+  ],
+  "cases": [
+    {
+      "level": 2,
+      "seed": 321,
+      "oldFile": "L2-321-ordinary-original.npz",
+      "archiveSha256": "324fefce5cc65bf8ac05b9d07f8c2aacb1c60e622fc1f52e3372e66a5a94efcd",
+      "changedHome": "36",
+      "source": "128",
+      "receiver": "9",
+      "sameDirectedTallies": 960,
+      "samePaidBookSha256": "73e2b7846066e3f01bf3144eff4ea48cacc157f1cef25eed340203f9f85fb86f",
+      "distanceSourceToReceiver": 4,
+      "distanceChangeToReceiver": 3,
+      "distanceSourceToChange": 1,
+      "previousNine": true,
+      "runs": [
+        {
+          "transfers": 452,
+          "fullPathSha256": "b84240b0c69424d2dc77902152eb8a33714d02b461191932dd48959bcc8af28d",
+          "prefix": [
+            [
+              "128",
+              2,
+              "36"
+            ],
+            [
+              "36",
+              0,
+              "128"
+            ],
+            [
+              "128",
+              0,
+              "144"
+            ],
+            [
+              "144",
+              0,
+              "88"
+            ],
+            [
+              "88",
+              2,
+              "144"
+            ],
+            [
+              "144",
+              1,
+              "147"
+            ],
+            [
+              "147",
+              1,
+              "146"
+            ],
+            [
+              "146",
+              0,
+              "129"
+            ]
+          ],
+          "terminalHome": "0",
+          "terminalStock": 174,
+          "firstDebitAtChangedHome": [
+            "36",
+            424,
+            0,
+            "128"
+          ],
+          "receiverCount": 4,
+          "receiverInwardReceipts": [
+            [
+              "11",
+              398,
+              "9",
+              367
+            ],
+            [
+              "11",
+              401,
+              "9",
+              368
+            ],
+            [
+              "14",
+              329,
+              "9",
+              369
+            ],
+            [
+              "38",
+              376,
+              "9",
+              370
+            ]
+          ],
+          "completeNewTalliesSha256": "19c047d5a8f611bee094687043c07396261c27b6395ea5e2519dd590f1b395a8",
+          "phase": 0,
+          "sourceHand": 2,
+          "receiverHand": 1,
+          "changedOldLastTag": [
+            "36",
+            423,
+            2,
+            "8"
+          ]
+        },
+        {
+          "transfers": 440,
+          "fullPathSha256": "def5ce3b810c3cf7605d3492b5e8b2699012f9d92a200a7cac251a65fa91ad91",
+          "prefix": [
+            [
+              "128",
+              2,
+              "36"
+            ],
+            [
+              "36",
+              1,
+              "39"
+            ],
+            [
+              "39",
+              2,
+              "36"
+            ],
+            [
+              "36",
+              2,
+              "8"
+            ],
+            [
+              "8",
+              0,
+              "36"
+            ],
+            [
+              "36",
+              0,
+              "128"
+            ],
+            [
+              "128",
+              0,
+              "144"
+            ],
+            [
+              "144",
+              0,
+              "88"
+            ]
+          ],
+          "terminalHome": "0",
+          "terminalStock": 174,
+          "firstDebitAtChangedHome": [
+            "36",
+            424,
+            1,
+            "39"
+          ],
+          "receiverCount": 3,
+          "receiverInwardReceipts": [
+            [
+              "11",
+              398,
+              "9",
+              367
+            ],
+            [
+              "14",
+              329,
+              "9",
+              368
+            ],
+            [
+              "38",
+              376,
+              "9",
+              369
+            ]
+          ],
+          "completeNewTalliesSha256": "35beb7f80fb7e32a72e1d09fd6222580178acb4532fbf620fbe88f9f2430ade3",
+          "phase": 1,
+          "sourceHand": 2,
+          "receiverHand": 1,
+          "changedOldLastTag": [
+            "36",
+            423,
+            0,
+            "128"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "seed": 321,
+      "oldFile": "L2-321-ordinary-original.npz",
+      "archiveSha256": "324fefce5cc65bf8ac05b9d07f8c2aacb1c60e622fc1f52e3372e66a5a94efcd",
+      "changedHome": "36",
+      "source": "88",
+      "receiver": "9",
+      "sameDirectedTallies": 960,
+      "samePaidBookSha256": "73e2b7846066e3f01bf3144eff4ea48cacc157f1cef25eed340203f9f85fb86f",
+      "distanceSourceToReceiver": 3,
+      "distanceChangeToReceiver": 3,
+      "distanceSourceToChange": 2,
+      "previousNine": true,
+      "runs": [
+        {
+          "transfers": 465,
+          "fullPathSha256": "599beff6a527200621a039053fa0e0d265b0f22ad07ac8c58d8816523d645174",
+          "prefix": [
+            [
+              "88",
+              2,
+              "144"
+            ],
+            [
+              "144",
+              0,
+              "88"
+            ],
+            [
+              "88",
+              0,
+              "8"
+            ],
+            [
+              "8",
+              0,
+              "36"
+            ],
+            [
+              "36",
+              0,
+              "128"
+            ],
+            [
+              "128",
+              2,
+              "36"
+            ],
+            [
+              "36",
+              1,
+              "39"
+            ],
+            [
+              "39",
+              2,
+              "36"
+            ]
+          ],
+          "terminalHome": "0",
+          "terminalStock": 174,
+          "firstDebitAtChangedHome": [
+            "36",
+            424,
+            0,
+            "128"
+          ],
+          "receiverCount": 4,
+          "receiverInwardReceipts": [
+            [
+              "11",
+              398,
+              "9",
+              367
+            ],
+            [
+              "11",
+              401,
+              "9",
+              368
+            ],
+            [
+              "14",
+              329,
+              "9",
+              369
+            ],
+            [
+              "38",
+              376,
+              "9",
+              370
+            ]
+          ],
+          "completeNewTalliesSha256": "e91f27b10ba885b1031fbe299479cc2caedbeee07361f42082c7df4c63e2093c",
+          "phase": 0,
+          "sourceHand": 2,
+          "receiverHand": 1,
+          "changedOldLastTag": [
+            "36",
+            423,
+            2,
+            "8"
+          ]
+        },
+        {
+          "transfers": 467,
+          "fullPathSha256": "e4d63d811e3723f7ec1280dc629df2ff900339fcfa1c70d44b53a765c2f86ae6",
+          "prefix": [
+            [
+              "88",
+              2,
+              "144"
+            ],
+            [
+              "144",
+              0,
+              "88"
+            ],
+            [
+              "88",
+              0,
+              "8"
+            ],
+            [
+              "8",
+              0,
+              "36"
+            ],
+            [
+              "36",
+              2,
+              "8"
+            ],
+            [
+              "8",
+              1,
+              "11"
+            ],
+            [
+              "11",
+              0,
+              "9"
+            ],
+            [
+              "9",
+              1,
+              "11"
+            ]
+          ],
+          "terminalHome": "0",
+          "terminalStock": 174,
+          "firstDebitAtChangedHome": [
+            "36",
+            424,
+            2,
+            "8"
+          ],
+          "receiverCount": 5,
+          "receiverInwardReceipts": [
+            [
+              "11",
+              398,
+              "9",
+              367
+            ],
+            [
+              "11",
+              401,
+              "9",
+              368
+            ],
+            [
+              "14",
+              329,
+              "9",
+              369
+            ],
+            [
+              "38",
+              376,
+              "9",
+              370
+            ],
+            [
+              "11",
+              404,
+              "9",
+              371
+            ]
+          ],
+          "completeNewTalliesSha256": "8a16e330aa5451d53e6cf32d54d8e0bcc2f3f879dbfd003e2f45cd7d4ff2c889",
+          "phase": 2,
+          "sourceHand": 2,
+          "receiverHand": 1,
+          "changedOldLastTag": [
+            "36",
+            423,
+            1,
+            "39"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 202,
+      "seed": 321,
+      "oldFile": "L202-321-ordinary-original.npz",
+      "archiveSha256": "f6e34ff5bb6b02fab6297632c9ed72d01977c28a3b9d2db7a1fab7ef83c34834",
+      "changedHome": "6",
+      "source": "12",
+      "receiver": "7",
+      "sameDirectedTallies": 9678,
+      "samePaidBookSha256": "72ab77ce7d9a45ff79a1936e6c4287a73f20f9ac8f20ea7ef66961be71f4ec7c",
+      "distanceSourceToReceiver": 2,
+      "distanceChangeToReceiver": 1,
+      "distanceSourceToChange": 1,
+      "previousNine": true,
+      "runs": [
+        {
+          "transfers": 13,
+          "fullPathSha256": "b325a6a996d35b16ffd3fb98f53ff3b4c69be29bb3383c7baa9ed4e30bffb03d",
+          "prefix": [
+            [
+              "12",
+              0,
+              "6"
+            ],
+            [
+              "6",
+              0,
+              "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894025"
+            ],
+            [
+              "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894025",
+              2,
+              "6"
+            ],
+            [
+              "6",
+              1,
+              "7"
+            ],
+            [
+              "7",
+              1,
+              "6"
+            ],
+            [
+              "6",
+              2,
+              "12"
+            ],
+            [
+              "12",
+              1,
+              "15"
+            ],
+            [
+              "15",
+              2,
+              "12"
+            ]
+          ],
+          "terminalHome": "0",
+          "terminalStock": 93,
+          "firstDebitAtChangedHome": [
+            "6",
+            196,
+            0,
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894025"
+          ],
+          "receiverCount": 1,
+          "receiverInwardReceipts": [
+            [
+              "6",
+              197,
+              "7",
+              214
+            ]
+          ],
+          "completeNewTalliesSha256": "30ffded0c0c7a07b7ec9ad2f488a4a6dd2f2dc1bab8b553c11bc494c543dfaae",
+          "phase": 0,
+          "sourceHand": 0,
+          "receiverHand": 1,
+          "changedOldLastTag": [
+            "6",
+            195,
+            2,
+            "12"
+          ]
+        },
+        {
+          "transfers": 9,
+          "fullPathSha256": "32a7294ca6d66dbd3d3b9575bd099f5c9639cd241ccabd418ca53dc68827b585",
+          "prefix": [
+            [
+              "12",
+              0,
+              "6"
+            ],
+            [
+              "6",
+              2,
+              "12"
+            ],
+            [
+              "12",
+              1,
+              "15"
+            ],
+            [
+              "15",
+              2,
+              "12"
+            ],
+            [
+              "12",
+              2,
+              "1"
+            ],
+            [
+              "1",
+              2,
+              "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894018"
+            ],
+            [
+              "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894018",
+              1,
+              "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894019"
+            ],
+            [
+              "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894019",
+              2,
+              "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016"
+            ]
+          ],
+          "terminalHome": "0",
+          "terminalStock": 93,
+          "firstDebitAtChangedHome": [
+            "6",
+            196,
+            2,
+            "12"
+          ],
+          "receiverCount": 0,
+          "receiverInwardReceipts": [],
+          "completeNewTalliesSha256": "cf7ea98e04ed3e45632b8f53bdd85320a36102542bc36fe34d799e651a5894af",
+          "phase": 2,
+          "sourceHand": 0,
+          "receiverHand": 1,
+          "changedOldLastTag": [
+            "6",
+            195,
+            1,
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 202,
+      "seed": 321,
+      "oldFile": "L202-321-ordinary-original.npz",
+      "archiveSha256": "f6e34ff5bb6b02fab6297632c9ed72d01977c28a3b9d2db7a1fab7ef83c34834",
+      "changedHome": "132",
+      "source": "176",
+      "receiver": "133",
+      "sameDirectedTallies": 9678,
+      "samePaidBookSha256": "72ab77ce7d9a45ff79a1936e6c4287a73f20f9ac8f20ea7ef66961be71f4ec7c",
+      "distanceSourceToReceiver": 3,
+      "distanceChangeToReceiver": 2,
+      "distanceSourceToChange": 1,
+      "previousNine": false,
+      "runs": [
+        {
+          "transfers": 311,
+          "fullPathSha256": "345fe0022ae41bd261c9bd8512804888b853b453252a76ff92ebe8b66f7ec249",
+          "prefix": [
+            [
+              "176",
+              2,
+              "132"
+            ],
+            [
+              "132",
+              0,
+              "176"
+            ],
+            [
+              "176",
+              0,
+              "152"
+            ],
+            [
+              "152",
+              1,
+              "155"
+            ],
+            [
+              "155",
+              1,
+              "154"
+            ],
+            [
+              "154",
+              0,
+              "177"
+            ],
+            [
+              "177",
+              1,
+              "179"
+            ],
+            [
+              "179",
+              1,
+              "178"
+            ]
+          ],
+          "terminalHome": "968",
+          "terminalStock": 1,
+          "firstDebitAtChangedHome": [
+            "132",
+            148,
+            0,
+            "176"
+          ],
+          "receiverCount": 1,
+          "receiverInwardReceipts": [
+            [
+              "178",
+              152,
+              "133",
+              141
+            ]
+          ],
+          "completeNewTalliesSha256": "355700333ed8814d8b15c388631a47b11a6ed299d0f09ae4c22a8701e259300b",
+          "phase": 0,
+          "sourceHand": 2,
+          "receiverHand": 2,
+          "changedOldLastTag": [
+            "132",
+            147,
+            2,
+            "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788104"
+          ]
+        },
+        {
+          "transfers": 101,
+          "fullPathSha256": "452aac7aba8bd74d841ef5bf64b2282a8351fc3266e6087a45f39a2f7599ceb1",
+          "prefix": [
+            [
+              "176",
+              2,
+              "132"
+            ],
+            [
+              "132",
+              1,
+              "135"
+            ],
+            [
+              "135",
+              2,
+              "132"
+            ],
+            [
+              "132",
+              2,
+              "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788104"
+            ],
+            [
+              "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788104",
+              0,
+              "132"
+            ],
+            [
+              "132",
+              0,
+              "176"
+            ],
+            [
+              "176",
+              0,
+              "152"
+            ],
+            [
+              "152",
+              1,
+              "155"
+            ]
+          ],
+          "terminalHome": "968",
+          "terminalStock": 1,
+          "firstDebitAtChangedHome": [
+            "132",
+            148,
+            1,
+            "135"
+          ],
+          "receiverCount": 2,
+          "receiverInwardReceipts": [
+            [
+              "178",
+              152,
+              "133",
+              141
+            ],
+            [
+              "135",
+              142,
+              "133",
+              142
+            ]
+          ],
+          "completeNewTalliesSha256": "6d629cbeab154b1577a15182d54b5b279aeb9599a1ddd30c00e0b9b7f03acc0e",
+          "phase": 1,
+          "sourceHand": 2,
+          "receiverHand": 2,
+          "changedOldLastTag": [
+            "132",
+            147,
+            0,
+            "176"
+          ]
+        }
+      ]
+    }
+  ]
+}
