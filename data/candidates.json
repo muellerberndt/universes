@@ -15,27 +15,27 @@
     "fresh": [
       "New arrivals",
       "Three stretches keep their sign under both arrival filters. Boundary crossings prevent a continuity certificate in all six filtered cases.",
-      "https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md#new-arrivals-and-single-cores"
+      "./readings.html#candidates--new-arrivals-and-single-cores"
     ],
     "probe": [
       "Source reversal",
       "Reversing the winding changes 60 of 90 books through relay. None of the 45 probe replies changes.",
-      "https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md#does-reversing-a-source-winding-change-an-independent-reply"
+      "./readings.html#candidates--does-reversing-a-source-winding-change-an-independent-reply"
     ],
     "charge": [
       "Central sums",
       "No common nonzero linear charge rule fits the three Level 202 links, even with a shared gain.",
-      "https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md#can-two-central-sums-carry-the-same-charge"
+      "./readings.html#candidates--can-two-central-sums-carry-the-same-charge"
     ],
     "colour": [
       "Joint cores",
       "No shared quadratic and cubic zero occurs on the 7,500 tested triangles under affine interpolation.",
-      "https://github.com/muellerberndt/universes/blob/main/CANDIDATES.md#do-the-colour-and-weak-detectors-locate-one-core"
+      "./readings.html#candidates--do-the-colour-and-weak-detectors-locate-one-core"
     ],
     "half": [
       "Axis reversal",
       "A classical ellipse also reverses its axis after one circuit. An exchange phase remains unmeasured.",
-      "https://github.com/muellerberndt/universes/blob/main/CHARGE.md#the-half-angle-sign-on-a-surface"
+      "./readings.html#charge--the-half-angle-sign-on-a-surface"
     ],
     "neutral": [
       "Cancellation",
@@ -45,7 +45,7 @@
     "sector": [
       "Eight directions",
       "The eight-dimensional detector gives one isolated zero in the small spheres. It measures no matter representation.",
-      "https://github.com/muellerberndt/universes/blob/main/CHARGE.md"
+      "./readings.html#charge"
     ],
     "pulse": [
       "Report arrival",
@@ -75,7 +75,7 @@
     "pairWeight": [
       "Charge check",
       "No fixed, nonconstant weighting of the four sign pairs has a conserved mean on this path, with or without neighbour subtraction.",
-      "https://github.com/muellerberndt/universes/blob/main/FOLLOW.md#can-the-signs-carry-an-exactly-conserved-charge"
+      "./readings.html#follow--can-the-signs-carry-an-exactly-conserved-charge"
     ],
     "moveNegative": [
       "Four readings",
@@ -90,17 +90,17 @@
     "polarizer": [
       "Port rotation",
       "The double-angle coefficient vanishes exactly for the L0 reply. The L9 measurement agrees. The physical analyzer angle is uncalibrated.",
-      "https://github.com/muellerberndt/universes/blob/main/POLARIZATION.md"
+      "./readings.html#polarization"
     ],
     "bracket": [
       "Colour commands",
       "5,084 of 5,100 pairs generate all eight directions. The test compares local commands, leaving transport order open.",
-      "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+      "./readings.html#colour"
     ],
     "mirror": [
       "Mirror test",
       "At L9 and L202 the final reply changes with the middle question. Mirrors give no resolved difference. A physical helicity axis is missing.",
-      "https://github.com/muellerberndt/universes/blob/main/TURNS.md"
+      "./readings.html#turns"
     ]
   },
   "families": [
@@ -126,11 +126,11 @@
             ],
             [
               "Core test",
-              "https://github.com/muellerberndt/universes/blob/main/FOLLOW.md"
+              "./readings.html#follow"
             ],
             [
               "Pair cycles",
-              "https://github.com/muellerberndt/universes/blob/main/PAIR_CYCLES.md"
+              "./readings.html#pair_cycles"
             ],
             [
               "PDG",
@@ -172,11 +172,11 @@
             ],
             [
               "Core test",
-              "https://github.com/muellerberndt/universes/blob/main/FOLLOW.md"
+              "./readings.html#follow"
             ],
             [
               "Pair cycles",
-              "https://github.com/muellerberndt/universes/blob/main/PAIR_CYCLES.md"
+              "./readings.html#pair_cycles"
             ],
             [
               "PDG",
@@ -218,7 +218,7 @@
             ],
             [
               "Family couplings",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1717-1739-56ea9d77"
             ],
             [
               "PDG",
@@ -259,7 +259,7 @@
             ],
             [
               "Family couplings",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1717-1739-56ea9d77"
             ],
             [
               "PDG",
@@ -296,11 +296,11 @@
           "links": [
             [
               "Two-rate bound",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1320-L1353"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-1320-1353-56ea9d77"
             ],
             [
               "Conditional mass test",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/docs/FROZEN_PREDICTION_LADDER.md#L96-L109"
+              "./readings.html#source-frozen-prediction-ladder-96-109-56ea9d77"
             ],
             [
               "PDG",
@@ -336,11 +336,11 @@
           "links": [
             [
               "Two-rate bound",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1320-L1353"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-1320-1353-56ea9d77"
             ],
             [
               "Conditional mass test",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/docs/FROZEN_PREDICTION_LADDER.md#L96-L109"
+              "./readings.html#source-frozen-prediction-ladder-96-109-56ea9d77"
             ],
             [
               "PDG",
@@ -382,11 +382,11 @@
           "links": [
             [
               "Neutral detector",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38"
+              "./readings.html#source-readme-3-38-56ea9d77"
             ],
             [
               "Janus charge tests",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md"
+              "./readings.html#charge"
             ],
             [
               "PDG",
@@ -423,11 +423,11 @@
           "links": [
             [
               "Neutral detector",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38"
+              "./readings.html#source-readme-3-38-56ea9d77"
             ],
             [
               "Janus charge tests",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md"
+              "./readings.html#charge"
             ],
             [
               "PDG",
@@ -468,7 +468,7 @@
             ],
             [
               "Mixing constraint",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1347-L1353"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-1347-1353-56ea9d77"
             ],
             [
               "PDG",
@@ -509,7 +509,7 @@
             ],
             [
               "Mixing constraint",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1347-L1353"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-1347-1353-56ea9d77"
             ],
             [
               "PDG",
@@ -550,7 +550,7 @@
             ],
             [
               "Neutral detector",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38"
+              "./readings.html#source-readme-3-38-56ea9d77"
             ],
             [
               "PDG",
@@ -591,7 +591,7 @@
             ],
             [
               "Neutral detector",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/code/a5_closure/neutral_observer/README.md#L3-L38"
+              "./readings.html#source-readme-3-38-56ea9d77"
             ],
             [
               "PDG",
@@ -634,15 +634,15 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Eight-direction test",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare"
+              "./readings.html#charge--what-the-twelve-ports-let-observers-compare"
             ],
             [
               "Five levels",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1401-L1428"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1401-1428-56ea9d77"
             ],
             [
               "PDG",
@@ -678,15 +678,15 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Eight-direction test",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#what-the-twelve-ports-let-observers-compare"
+              "./readings.html#charge--what-the-twelve-ports-let-observers-compare"
             ],
             [
               "Five levels",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1401-L1428"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1401-1428-56ea9d77"
             ],
             [
               "PDG",
@@ -722,15 +722,15 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Apparatus and matter",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-582-606-56ea9d77"
             ],
             [
               "Family couplings",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1717-1739-56ea9d77"
             ],
             [
               "PDG",
@@ -766,15 +766,15 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Apparatus and matter",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L582-L606"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-582-606-56ea9d77"
             ],
             [
               "Family couplings",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1717-1739-56ea9d77"
             ],
             [
               "PDG",
@@ -810,7 +810,7 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Early links",
@@ -818,7 +818,7 @@
             ],
             [
               "Mass and clocks",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1368-L1374"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-1368-1374-56ea9d77"
             ],
             [
               "PDG",
@@ -854,7 +854,7 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Early links",
@@ -862,7 +862,7 @@
             ],
             [
               "Mass and clocks",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1368-L1374"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-1368-1374-56ea9d77"
             ],
             [
               "PDG",
@@ -904,7 +904,7 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "L4 records",
@@ -916,7 +916,7 @@
             ],
             [
               "Coincidence test",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core"
+              "./readings.html#charge--do-the-two-sectors-locate-the-same-core"
             ],
             [
               "PDG",
@@ -952,7 +952,7 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "L4 records",
@@ -964,7 +964,7 @@
             ],
             [
               "Coincidence test",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core"
+              "./readings.html#charge--do-the-two-sectors-locate-the-same-core"
             ],
             [
               "PDG",
@@ -1000,15 +1000,15 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Sign control",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge"
+              "./readings.html#charge--two-controls-on-electric-charge"
             ],
             [
               "Family couplings",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1717-1739-56ea9d77"
             ],
             [
               "PDG",
@@ -1044,15 +1044,15 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Sign control",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#two-controls-on-electric-charge"
+              "./readings.html#charge--two-controls-on-electric-charge"
             ],
             [
               "Family couplings",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1717-1739-56ea9d77"
             ],
             [
               "PDG",
@@ -1088,7 +1088,7 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Delivery control",
@@ -1096,7 +1096,7 @@
             ],
             [
               "Family couplings",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1717-1739-56ea9d77"
             ],
             [
               "PDG",
@@ -1132,7 +1132,7 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Delivery control",
@@ -1140,7 +1140,7 @@
             ],
             [
               "Family couplings",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1717-L1739"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1717-1739-56ea9d77"
             ],
             [
               "PDG",
@@ -1182,11 +1182,11 @@
           "links": [
             [
               "Arrival field",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/FIELDS.md#continuum-limit"
+              "./readings.html#source-fields-133-161-56ea9d77"
             ],
             [
               "Light test",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_the_particle_zoo_from_observer_consistency.tex#L1355-L1366"
+              "./readings.html#source-deriving-the-particle-zoo-from-observer-consistency-1355-1366-56ea9d77"
             ],
             [
               "PDG",
@@ -1223,15 +1223,15 @@
           "links": [
             [
               "Colour control",
-              "https://github.com/muellerberndt/universes/blob/main/COLOUR.md"
+              "./readings.html#colour"
             ],
             [
               "Loop prediction",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1235-L1267"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1235-1267-56ea9d77"
             ],
             [
               "Colour detector",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/CHARGE.md#do-the-two-sectors-locate-the-same-core"
+              "./readings.html#charge--do-the-two-sectors-locate-the-same-core"
             ],
             [
               "PDG",
@@ -1272,7 +1272,7 @@
             ],
             [
               "Electroweak proof",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564"
+              "./readings.html#source-electroweakbreakingcomposition-487-564-56ea9d77"
             ],
             [
               "PDG",
@@ -1314,7 +1314,7 @@
             ],
             [
               "Electroweak proof",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564"
+              "./readings.html#source-electroweakbreakingcomposition-487-564-56ea9d77"
             ],
             [
               "PDG",
@@ -1356,7 +1356,7 @@
             ],
             [
               "Electroweak proof",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/Lean/Screen/ElectroweakBreakingComposition.lean#L487-L564"
+              "./readings.html#source-electroweakbreakingcomposition-487-564-56ea9d77"
             ],
             [
               "PDG",
@@ -1399,11 +1399,11 @@
           "links": [
             [
               "Scalar detector",
-              "https://github.com/muellerberndt/universes/blob/d66d0462a51ca7dd83cdae55c8f2a9c742be6f72/SCALAR.md"
+              "./readings.html#scalar"
             ],
             [
               "Doublet theorem",
-              "https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.tex#L1660-L1711"
+              "./readings.html#source-deriving-standard-model-gauge-structure-from-observer-overlap-consistency-1660-1711-56ea9d77"
             ],
             [
               "PDG",

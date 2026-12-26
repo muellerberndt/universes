@@ -1,5 +1,5 @@
 import {globe} from "./globe.js"
-import {external,findings,methods,repo} from "./text.js"
+import {localLink,findings,methods} from "./text.js"
 import {survey} from "./survey.js"
 const $=id=>document.getElementById(id)
 const curved=document.body.dataset.view==="3d"
@@ -268,5 +268,5 @@ async function start(){
 }
 start().catch(err=>{
   console.error(err)
-  $("app").innerHTML=`<p>Could not load the analysis. ${external(repo,"Tables and methods on GitHub")}</p>`
+  $("app").innerHTML=`<p>Could not load the analysis. ${localLink("readings.html#readme","Tables and methods")}</p>`
 })

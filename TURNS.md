@@ -1,6 +1,6 @@
 # Does a Janus reply remember which way the questions turned?
 
-[Weak channels](https://universes.floatingpragma.ai/standard-model.html#w-minus) · [Counts and native replies](data/turns.json) · [Reader](tools/turns.py)
+[Weak channels](standard-model.html#w-minus) · [Counts and native replies](data/turns.json) · [Reader](tools/turns.py)
 
 **The middle question changes the final answer.** The change depends on the angles between the questions. Reflecting the path preserves those angles and gives no resolved difference here. A scalar product and the retained verdict predict this result. Inferring weak handedness would also need a physical direction of motion, a spin or polarization reference and a tagged reaction.
 
@@ -12,7 +12,7 @@ Observer 0 takes the three replies of each distinct author in its last delivered
 
 Fold B and C onto the five ports nearest A by choosing the nearer end of each axis. On this ring B is one or two steps in either direction from C. Compare one step with two, then compare each turn with its mirror. This is a test in the supplied port frame. It assigns no spatial trajectory to an author.
 
-After the first verdict the author retains w₁A. The [Janus full-page identity](https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/MEASUREMENTS.md#the-full-page) gives E[w₂ | w₁,A,B] = w₁(A · B). The next mean is w₂(B · C). With independent pole draws this yields
+After the first verdict the author retains w₁A. The [Janus full-page identity](readings.html#source-measurements-16-74-56ea9d77) gives E[w₂ | w₁,A,B] = w₁(A · B). The next mean is w₂(B · C). With independent pole draws this yields
 
     E[T | A,B,C] = sign(A · C) (A · B)(B · C) = ±1/5.
 
@@ -47,7 +47,7 @@ This local memory acts **before sealing** in the same author. The [other-home re
 
 ## Reproduce
 
-Use Python, NumPy, the [OPH checkout](https://github.com/FloatingPragma/observer-patch-holography/tree/56ea9d779d086f8036bd45c2577bfd116033699b) and the [pinned manifest](data/manifest.json). Under `RELEASE` place the primary observer journal and three complete page files for `sphere-L9` and `slice-L202-R3072` from `20261224-janus-v1`. From the Universes root run
+Use Python, NumPy, the OPH checkout (revision `56ea9d779d086f8036bd45c2577bfd116033699b`) and the [pinned manifest](data/manifest.json). Under `RELEASE` place the primary observer journal and three complete page files for `sphere-L9` and `slice-L202-R3072` from `20261224-janus-v1`. From the Universes root run
 
 ```sh
 PYTHONPATH="$OPH" python tools/turns.py "$RELEASE" > data/turns.json

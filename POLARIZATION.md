@@ -1,12 +1,12 @@
 # Does a Janus reply act like a linear polarizer?
 
-[Photon](https://universes.floatingpragma.ai/standard-model.html#photon) · [Analysis](tools/polarization.py) · [L9 estimates and L0 checks](data/polarization.json) · [L0 replies](data/polarization-l0.json)
+[Photon](standard-model.html#photon) · [Analysis](tools/polarization.py) · [L9 estimates and L0 checks](data/polarization.json) · [L0 replies](data/polarization-l0.json)
 
 **Observer 0 sees a directional response.** On 2,732,485 L9 comparisons the reply varies as the cosine of the port angle. A scalar product predicts the readings. With the port azimuth taken as the physical analyzer angle, the reply lacks the double-angle signal of a linear polarizer. This is an indirect detector check. The photon identity remains open.
 
 ## Which angles can the receiver distinguish?
 
-Take port 0 as a test axis. Its five neighbors in cyclic order are 1, 7, 10, 11 and 5. Call the retained input p, the question q and their azimuthal separation θ = 2πk/5. The reply contains signs x and y and the verdict w = xy. For p and q on this ring the [Janus full-page identity](https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/MEASUREMENTS.md#the-full-page) predicts
+Take port 0 as a test axis. Its five neighbors in cyclic order are 1, 7, 10, 11 and 5. Call the retained input p, the question q and their azimuthal separation θ = 2πk/5. The reply contains signs x and y and the verdict w = xy. For p and q on this ring the [Janus full-page identity](readings.html#source-measurements-16-74-56ea9d77) predicts
 
     E[w | p, q] = p · q = 1/5 + (4/5) cos θ.
 
@@ -29,7 +29,7 @@ The harmonic estimates weight the five conditional means by cₖ equal to 2/5 ti
 
 ## Prepared control · L0
 
-Run the [Janus law](https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/law.py) to settlement 1,728 times. Hold the seed-321 opening and schedule 0 fixed except for home 0’s first input, question and pole. Enumerate all 12³ choices. Home 1 at its version 4 has the same reply as home 0. Each stored row gives p, q, pole u, x, y and w. The input and pole are preparation labels.
+Run the [Janus law](readings.html#source-law-70-119-56ea9d77) to settlement 1,728 times. Hold the seed-321 opening and schedule 0 fixed except for home 0’s first input, question and pole. Enumerate all 12³ choices. Home 1 at its version 4 has the same reply as home 0. Each stored row gives p, q, pole u, x, y and w. The input and pole are preparation labels.
 
 Sum over u with the law’s exact weights in ℚ(√5). Both sign means vanish. For each of the twelve inputs, the five shifts of the second cosine harmonic have exactly zero inner product with the expected verdict across the five questions. These shifts span both second-harmonic components. Since
 
@@ -41,7 +41,7 @@ the same zero holds for every fixed event of the two signs and mixtures of input
 
 ## Reproduce
 
-From the site root, use NumPy and the dependencies of the [OPH checkout](https://github.com/FloatingPragma/observer-patch-holography/tree/56ea9d779d086f8036bd45c2577bfd116033699b). Set RER to that checkout and RELEASE to the extracted 20261224-janus-v1 directory containing sphere-L9. Keep Python assertions enabled.
+From the site root, use NumPy and the dependencies of the OPH checkout (revision `56ea9d779d086f8036bd45c2577bfd116033699b`). Set RER to that checkout and RELEASE to the extracted 20261224-janus-v1 directory containing sphere-L9. Keep Python assertions enabled.
 
 ```sh
 PYTHONPATH="$RER" python tools/polarization.py "$RELEASE"

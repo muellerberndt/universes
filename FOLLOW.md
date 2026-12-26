@@ -1,6 +1,6 @@
 # Following a core through four readings
 
-[View all three paths](https://universes.floatingpragma.ai/standard-model.html#experiments) · [Transfers](data/core-transfers.json) · [Paths, controls and charge test](data/follow-core.json)
+[View all three paths](standard-model.html#experiments) · [Transfers](data/core-transfers.json) · [Paths, controls and charge test](data/follow-core.json)
 
 **A negative core crosses three contacts in three successive intervals.** Two positive cores each change rings once in four readings. These are the longest paths with a change of ring under the tests below. They replace fixed-ring examples as the leads for testing motion. The signs measure winding. We have no measurement assigning electric charge to either sign.
 
@@ -8,9 +8,9 @@
 
 | L3 seed | Local versions | Rings in order | Sign | One-home shifts retaining the path |
 |---:|---|---|:---:|---:|
-| 20261224 | 28–31 | [500](https://universes.floatingpragma.ai/atlas.html?level=3&seed=20261224&mode=wind&v=28&loop=500) → 74 → 493 → 194 | − | 22/32 |
-| 881 | 14–17 | [411](https://universes.floatingpragma.ai/atlas.html?level=3&seed=881&mode=wind&v=14&loop=411) → 411 → 44 → 44 | + | 14/20 |
-| 321 | 12–15 | [388](https://universes.floatingpragma.ai/atlas.html?level=3&seed=321&mode=wind&v=12&loop=388) → 388 → 549 → 549 | + | 9/20 |
+| 20261224 | 28–31 | [500](atlas.html?level=3&seed=20261224&mode=wind&v=28&loop=500) → 74 → 493 → 194 | − | 22/32 |
+| 881 | 14–17 | [411](atlas.html?level=3&seed=881&mode=wind&v=14&loop=411) → 411 → 44 → 44 | + | 14/20 |
+| 321 | 12–15 | [388](atlas.html?level=3&seed=321&mode=wind&v=12&loop=388) → 388 → 549 → 549 | + | 9/20 |
 
 The first path passes the contacts of homes 297/302, 290/302 and 290/291, respectively. The first and last hexagons share no home. The two positive examples use different seeds. None of these three records identifies a particle and antiparticle produced together.
 
@@ -50,7 +50,7 @@ Only a constant weight survives, giving the same local answer for any preparatio
 
 ## Reproduce
 
-Use the [Janus release](https://floatingpragma.ai/experiments/) `20261224-janus-v1`, its manifest and all four complete every-journal directories. Set `OPH` to [the reference checkout](https://github.com/FloatingPragma/observer-patch-holography/tree/56ea9d779d086f8036bd45c2577bfd116033699b) with NumPy available. Run from the Universes root with assertions enabled.
+Use the [Release manifest](data/manifest.json) `20261224-janus-v1`, its manifest and all four complete every-journal directories. Set `OPH` to the reference checkout (revision `56ea9d779d086f8036bd45c2577bfd116033699b`) with NumPy available. Run from the Universes root with assertions enabled.
 
 ```sh
 PYTHONPATH="$OPH" python tools/core_transfers.py "$RELEASE" > data/core-transfers.json

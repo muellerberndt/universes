@@ -1,6 +1,6 @@
 # Loop 420 connects four surface readings
 
-[Inspect the records](https://universes.floatingpragma.ai/atlas.html?level=3&seed=321&v=7&mode=wind) · [Endpoint counts and contacts](data/core420.json) · [Independent check using the OPH readers](tools/verify_persistence.py)
+[Inspect the records](atlas.html?level=3&seed=321&v=7&mode=wind) · [Endpoint counts and contacts](data/core420.json) · [Independent check using the OPH readers](tools/verify_persistence.py)
 
 **Result.** For every reconstruction in the class below, a connected component of the zeros of the comparison field meets the unique core at each of four consecutive sampled versions. The component need not be a single trajectory. Location within the hexagon can vary across reconstructions.
 
@@ -25,9 +25,9 @@ The interpolation parameter orders the samples. These hypotheses give neither a 
 
 ## Why the four samples belong together
 
-**At a sample.** The [reference core reader](https://github.com/FloatingPragma/observer-patch-holography/blob/ce9af6416fa61418ca6238bc0e4b4abfb52d02f6/model/candidate_laws/janus/fields/cores.py) splits a polygon on each possible triangle incident to one edge, recursively counting all triangulations. A hexagon has 14. A strict sign of a component excludes zero on a triangle. Where the Jacobian determinant has constant strict sign, the oriented boundary degree counts simple zeros with that sign and no cancellation. The reader subdivides undecided triangles and fails if it cannot certify the result. All four calls return the singleton set {(0 positive, 1 negative)}.
+**At a sample.** The [reference core reader](readings.html#source-cores-9-49-ce9af641) splits a polygon on each possible triangle incident to one edge, recursively counting all triangulations. A hexagon has 14. A strict sign of a component excludes zero on a triangle. Where the Jacobian determinant has constant strict sign, the oriented boundary degree counts simple zeros with that sign and no cancellation. The reader subdivides undecided triangles and fails if it cannot certify the result. All four calls return the singleton set {(0 positive, 1 negative)}.
 
-**Between samples.** On each of six contacts for each of three intervals the [convex hull test](tools/hulls.py) excludes zero. The [reference implementation](https://github.com/FloatingPragma/observer-patch-holography/blob/ce9af6416fa61418ca6238bc0e4b4abfb52d02f6/model/candidate_laws/janus/fields/pair.py) independently gives the same 18 successful checks. Therefore Z avoids zero on the entire lateral boundary. The initial Brouwer degree on the hexagon interior is −1.
+**Between samples.** On each of six contacts for each of three intervals the [convex hull test](tools/hulls.py) excludes zero. The [reference implementation](readings.html#source-pair-22-89-ce9af641) independently gives the same 18 successful checks. Therefore Z avoids zero on the entire lateral boundary. The initial Brouwer degree on the hexagon interior is −1.
 
 **Continuation.** Apply the [Leray–Schauder continuation theorem, Theorem 7.2.1](https://www.ljll.fr/~smets/ULM/Brouwer_Degree_and_applications.pdf#page=55) to Z, with target zero, on the product of the open hexagon and [7,10]. Continuity, bounded domain, boundary avoidance and nonzero degree give a connected component of the zero set meeting both endpoint slices. Its projection onto the interval is connected and contains both endpoints. It therefore meets v8 and v9 as well. Each sampled slice has exactly one zero, so the component contains all four sampled cores.
 

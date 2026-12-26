@@ -1,10 +1,10 @@
 # Tests for the Janus particle table
 
-[All candidates](https://universes.floatingpragma.ai/standard-model.html#all) · [Scoring](https://universes.floatingpragma.ai/standard-model.html#scoring) · [Measurements](data/candidate-tests.json) · [Prepared controls](data/probe-control.json)
+[All candidates](standard-model.html#all) · [Scoring](standard-model.html#scoring) · [Measurements](data/candidate-tests.json) · [Prepared controls](data/probe-control.json)
 
 ## What the score means
 
-The table applies the [Collider’s five evidence questions](https://github.com/muellerberndt/large-defect-collider/blob/c2ec44e3b7541daf3ffd352b8e992586b4cbe300/science/electric_catalogue/RANKING.md) to Janus v1 alone. It lists 30 particle and conjugate channels. The neutrino rows describe distinct production and detection tags. Their separation leaves the Majorana question open. A change of colour basis mixes gluon components, so the octet shares one row. The [Particle Data Group tables](https://pdg.lbl.gov/2025/tables/contents_tables.html) give the reference charge, spin and reaction targets.
+The table applies the [Collider’s five evidence questions](readings.html#evidence-checklist) to Janus v1 alone. It lists 30 particle and conjugate channels. The neutrino rows describe distinct production and detection tags. Their separation leaves the Majorana question open. A change of colour basis mixes gluon components, so the octet shares one row. The [Particle Data Group tables](https://pdg.lbl.gov/2025/tables/contents_tables.html) give the reference charge, spin and reaction targets.
 
 | Point | Comparison on the proposed excitation |
 |---|---|
@@ -16,7 +16,7 @@ The table applies the [Collider’s five evidence questions](https://github.com/
 
 A direct observation or a finite implication with every premise established on the same records can earn a point. A preparation must support a common proposed carrier across its credited tests. Match each independent experimental design to at most one question per candidate. Repetitions, schedules, nested regions and conjugate controls do not multiply points. An indirect test can constrain an alternative without identifying a carrier. Open questions and indirect checks earn zero. The score measures evidence coverage. A zero leaves the identity undecided.
 
-**Current result.** All 30 channels tie at 0/5. Removing any one design leaves the scores unchanged. No species-specific charge, independent field excitation, material representation or flavour has been recovered from these records. The 150 entries are questions, many shared across conjugate hypotheses. Only the documented checks have been executed. See [the Janus gauge and matter premises](https://github.com/FloatingPragma/observer-patch-holography/blob/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/SCORECARD.md#L38-L40).
+**Current result.** All 30 channels tie at 0/5. Removing any one design leaves the scores unchanged. No species-specific charge, independent field excitation, material representation or flavour has been recovered from these records. The 150 entries are questions, many shared across conjugate hypotheses. Only the documented checks have been executed. See [the Janus gauge and matter premises](readings.html#source-scorecard-38-40-56ea9d77).
 
 ## Measurements on the current leads
 
@@ -42,9 +42,9 @@ The sole additional local certificate, L3 seed 881 loop 109 at v4–5, admits on
 
 | Level, seed, loop | Versions | Sign | New authors at successive readings | Sides with nonzero winding, local / new to loop |
 |---|---|---:|---:|---:|
-| [L2 · 20261224 · 86](https://universes.floatingpragma.ai/atlas.html?level=2&seed=20261224&v=16&mode=wind&loop=86) | 16–17 | −1 | 22, 22 | 4 / 2 |
-| [L3 · 881 · 55](https://universes.floatingpragma.ai/atlas.html?level=3&seed=881&v=8&mode=wind&loop=55) | 8–9 | +1 | 17, 17 | 4 / 4 |
-| [L3 · 20261224 · 87](https://universes.floatingpragma.ai/atlas.html?level=3&seed=20261224&v=7&mode=wind&loop=87) | 7–8 | −1 | 12, 17 | 2 / 2 |
+| [L2 · 20261224 · 86](atlas.html?level=2&seed=20261224&v=16&mode=wind&loop=86) | 16–17 | −1 | 22, 22 | 4 / 2 |
+| [L3 · 881 · 55](atlas.html?level=3&seed=881&v=8&mode=wind&loop=55) | 8–9 | +1 | 17, 17 | 4 / 4 |
+| [L3 · 20261224 · 87](atlas.html?level=3&seed=20261224&v=7&mode=wind&loop=87) | 7–8 | −1 | 12, 17 | 2 / 2 |
 
 Interpolate commands linearly along the four edges of each contact-by-version rectangle. Nonzero quadratic winding around the rectangle forces a zero in any continuous filling of the side. All six filtered intervals have this obstruction to a zero-free boundary. Only one of their twelve filtered endpoints gives a unique core on every triangulation. The original cumulative records retain their [continuation certificates](CORE.md). Whether an individual zero persists through a crossing remains unresolved.
 
@@ -78,7 +78,7 @@ The latter comparison shows sensitivity to the probe’s own input. Fixed Janus 
 
 ## Reproduction
 
-Run from the site root after the [small release setup](README.md#reproduce). Use NumPy and set `PYTHONPATH` to the [OPH checkout](https://github.com/FloatingPragma/observer-patch-holography/tree/56ea9d779d086f8036bd45c2577bfd116033699b). Retain the checked [recurrence and early link tables](EARLY.md#reproduce). Leave assertions enabled.
+Run from the site root after the [small release setup](README.md#reproduce). Use NumPy and set `PYTHONPATH` to the OPH checkout (revision `56ea9d779d086f8036bd45c2577bfd116033699b`). Retain the checked [recurrence and early link tables](EARLY.md#reproduce). Leave assertions enabled.
 
 ```sh
 python tools/candidate_tests.py "$RELEASE" > data/candidate-tests.json

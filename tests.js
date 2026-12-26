@@ -1,4 +1,4 @@
-import {repo,external} from "./text.js"
+import {localLink} from "./text.js"
 
 const fmt=n=>n.toLocaleString("en-US")
 const label=r=>r.run.startsWith("sphere")?r.run.slice(7):"Level 202"
@@ -13,7 +13,7 @@ export function regions(analysis){
     <p>Observer 0 can reconstruct a loop around each pair of hits. With bilinear interpolation along the boundary, a connected set of zeros meets both v5 and v6 in each region. The field can also contain other zeros.</p>
     <div class="tablebox"><table aria-label="Winding around linked receivers"><thead><tr><th>Seed</th><th>Receivers at v5 → v6</th><th>v4</th><th>v5</th><th>v6</th><th>v7</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
     <p>All three loops return to zero winding at v7. The records leave open which zeros connect. A question mark indicates an unresolved reading.</p>
-    ${external(repo+"/blob/main/EARLY.md#what-the-surrounding-loops-prove","Boundary proof")} <a href="data/continuation.json" download>All 53 loops ↓</a>
+    ${localLink("readings.html#early--what-the-surrounding-loops-prove","Boundary proof")} <a href="data/continuation.json" download>All 53 loops ↓</a>
   </details>`
 }
 
@@ -41,9 +41,9 @@ export function tests(data){
     <p>Join the measured commands along each edge, then compute the field. Or compute the field at each end and join those values directly. The L8 and L9 examples keep their signs either way. At Level 202, observer 0 loses the second negative winding under the field interpolation.</p>
     <p>Across 720 nonzero readings, 131 intervals repeat and 28 pass the boundary test. None of those 28 repeats its signed pair on another seed. Core counts use the command interpolation and all 14 triangulations. No charge or species follows.</p>
     <div class="links">
-      ${external(repo+"/blob/main/EARLY.md","Comparisons")}
-      ${external(repo+"/blob/main/CHARGE.md","Charge and spin")}
-      ${external(repo+"/blob/main/FULL_RINGS.md","Loop analysis")}
+      ${localLink("readings.html#early","Comparisons")}
+      ${localLink("readings.html#charge","Charge and spin")}
+      ${localLink("readings.html#full_rings","Loop analysis")}
       <a href="data/full-rings.json" download>Loop data ↓</a>
     </div>
   </details>`
@@ -70,11 +70,11 @@ export function early(data,controls){
   <tbody>${runs.map(([name,...nums])=>`<tr><td>${name}</td>${nums.map(n=>`<td>${fmt(n)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
   <p>A link joins two rank-3 hits at the same receiver or one contact away. The 53 links reduce to 49 distinct inputs after merging repeated reports across levels. Each cyclic swap of the later seeds gives 22. No link reaches v7.</p>
   <p>Eight links keep the projected length. None also keeps both signed totals. Only two later hits survive removal of the four earlier authors. The data allow simple relay of reports.</p>
-  ${external(repo+"/blob/main/EARLY.md","Method and controls")} <a href="data/early.json" download>Readings ↓</a> <a href="data/controls.json" download>Controls ↓</a>
+  ${localLink("readings.html#early","Method and controls")} <a href="data/early.json" download>Readings ↓</a> <a href="data/controls.json" download>Controls ↓</a>
   </details>
   <details><summary>Four simultaneous zeros</summary>
     <p>Of ${fmt(summary.both)} hits in both quadratic tests, four also pass the cubic test. In all four, opposite ports have exactly reversed commands. That symmetry already forces the cubic zero.</p>
     <div class="tablebox"><table aria-label="Simultaneous detector zeros"><thead><tr><th>Level</th><th>Seed</th><th>Receiver</th><th>Record</th><th>4 × squared length · rank 3</th></tr></thead><tbody>${details.join("")}</tbody></table></div>
-    ${external(repo+"/blob/main/EARLY.md#why-the-cubic-vanishes","Symmetry proof")}
+    ${localLink("readings.html#early--why-the-cubic-vanishes","Symmetry proof")}
   </details>`
 }

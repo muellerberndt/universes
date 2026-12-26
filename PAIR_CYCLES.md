@@ -1,6 +1,6 @@
 # Can the observers follow a core across a contact?
 
-**Yes, under the reconstruction below.** On [Level 3, seed 20261224](https://universes.floatingpragma.ai/atlas.html?level=3&seed=20261224&v=40&mode=wind), observers localize one negative core in ring 541 at v40 and in ring 208 at v41. A connected set of zeros joins those readings through the contact shared by homes 1057 and 1059. The same rings at the same versions on seeds 321 and 881 have no cores on either sampled slice.
+**Yes, under the reconstruction below.** On [Level 3, seed 20261224](atlas.html?level=3&seed=20261224&v=40&mode=wind), observers localize one negative core in ring 541 at v40 and in ring 208 at v41. A connected set of zeros joins those readings through the contact shared by homes 1057 and 1059. The same rings at the same versions on seeds 321 and 881 have no cores on either sampled slice.
 
 [Transfer and triangulation checks](data/pair-check.json) · [All closed two-sign cycles](data/pair-cycles.json)
 
@@ -40,7 +40,7 @@ These are conditional surface reconstructions. No electric charge, spin, mass, b
 
 ## Reproduce
 
-Use the complete every-journal directories L0–3 of release `20261224-janus-v1`, Python with NumPy and the [OPH reference detector](https://github.com/FloatingPragma/observer-patch-holography/tree/56ea9d779d086f8036bd45c2577bfd116033699b/model/candidate_laws/janus/fields). From this site’s root, with `RELEASE` and `OPH` pointing to the archive and OPH checkout, run
+Use the complete every-journal directories L0–3 of release `20261224-janus-v1`, Python with NumPy and the [OPH reference detector](readings.html#pair_cycles). From this site’s root, with `RELEASE` and `OPH` pointing to the archive and OPH checkout, run
 
 ```sh
 python tools/pair_cycles.py "$RELEASE" --out data/pair-cycles.json

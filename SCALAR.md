@@ -30,7 +30,7 @@ The comparison establishes finite localization of signed extrema in a surface-fi
 
 ## Reproduce
 
-Use the public [release](https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/README.md) and its manifest. Supply the four sphere-L0-every-journal through sphere-L3-every-journal directories with their check.json, journals-all.u32 and pages files. The reader uses only the signed pages and the actual delivery lists, plus metadata for integrity checks. It never reads private openings or simulates arrivals.
+Use the public [Release manifest](data/manifest.json) and its manifest. Supply the four sphere-L0-every-journal through sphere-L3-every-journal directories with their check.json, journals-all.u32 and pages files. The reader uses only the signed pages and the actual delivery lists, plus metadata for integrity checks. It never reads private openings or simulates arrivals.
 
 ```sh
 python tools/scalar.py path/to/release > data/scalar.json

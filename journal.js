@@ -4,7 +4,6 @@
   const get=id=>document.getElementById(id);
   const sign=v=>v==="Mperp"?"M⊥":v;
   const percent=x=>Math.round(100*x)+"%";
-  const LEAN="https://github.com/FloatingPragma/observer-patch-holography/blob/main/Lean/EventAlgebra/";
   let level=window.ophTestedLevel,step=0,timer;
   const marks=Array.from({length:12},(_,i)=>
     `<circle cx="60" cy="12" r="2.6" fill="#7895a1" transform="rotate(${i*30} 60 60)"/>`).join("");
@@ -58,7 +57,7 @@
     <p class="hint">Green · 9 of 25 · 36% H &nbsp; &nbsp; Purple · 16 of 25 · 64% V</p>
     <p class="kf-p">Squares suit the job. By Pythagoras, the squared shadows of an arrow of length one always add up to one, as chances must: 9/25 + 16/25 = 1. The plain shadows add up to 7/5.</p>
     <div class="kid-measure"><b>Check it at home.</b> Hold two polarized sunglasses lenses behind each other and turn one of them by 53°, the lean of Ada’s arrow. About 36% of the light that passed the first lens gets through the second. Étienne-Louis Malus published that law for bright beams in 1809. One particle of light cannot send 36% of itself through. It clicks H or it clicks V, and 36% becomes its odds. <a href="https://en.wikipedia.org/wiki/Polarizer#Malus's_law_and_other_properties">Malus’s law ↗</a></div>
-    <p class="kf-p">Is the square a brute fact of nature? OPH says no. Take any table of odds for detector questions and make three demands. The same question gets the same odds however the detector is built. The odds of answers that exclude each other add up. All the answers together get 100%. A <a href="https://arxiv.org/abs/quant-ph/9909073">theorem by Paul Busch</a> shows that only the square rule passes, provided the demands hold for every detector question. That includes fuzzy questions, asked through a filter so leaky that it sometimes stops the very light it was built to pass. A computer has <a href="${LEAN}OperationalBornBridge.lean">checked the proof</a>.</p>
+    <p class="kf-p">Is the square a brute fact of nature? OPH says no. Take any table of odds for detector questions and make three demands. The same question gets the same odds however the detector is built. The odds of answers that exclude each other add up. All the answers together get 100%. A <a href="https://arxiv.org/abs/quant-ph/9909073">theorem by Paul Busch</a> shows that only the square rule passes, provided the demands hold for every detector question. That includes fuzzy questions, asked through a filter so leaky that it sometimes stops the very light it was built to pass. A computer has <a href="readings.html#source-operationalbornbridge-208-239-f0c6de97">checked the proof</a>.</p>
     <p class="kf-p">Our universes take a shortcut. We typed the square rule into every detector, so the astronomers find it because we put it there. Showing that detectors built from the sharing rule alone meet the three demands is open work.</p>
 
     <h3 class="kid-h" id="q-collapse">What collapses? A forecast</h3>
@@ -84,13 +83,13 @@
     <details class="dive" id="q-proofs"><summary>What OPH proves about notebooks, and what this sketch types in</summary><div class="dive-body">
     <p>OPH proves five rules for records. Each is a theorem with stated demands, and a computer has checked the proofs.</p>
     <ol class="kq-rules">
-      <li><b>The square rule.</b> Demands: equal detector questions get equal odds, the odds of answers that exclude each other add up, and any two questions can be split into a common finer one. Then the odds are the squared shadows. <a href="${LEAN}OperationalBornBridge.lean">Proof file ↗</a></li>
-      <li><b>The update.</b> Demand: an ideal detector leaves alone every preparation that was sure of its answer. Then the forecast after a click is the one in the textbooks, called Lüders’ rule. <a href="${LEAN}InstrumentSelectionByCertainStates.lean">Proof file ↗</a></li>
+      <li><b>The square rule.</b> Demands: equal detector questions get equal odds, the odds of answers that exclude each other add up, and any two questions can be split into a common finer one. Then the odds are the squared shadows. <a href="readings.html#source-operationalbornbridge-208-239-f0c6de97">Proof passage</a></li>
+      <li><b>The update.</b> Demand: an ideal detector leaves alone every preparation that was sure of its answer. Then the forecast after a click is the one in the textbooks, called Lüders’ rule. <a href="readings.html#source-instrumentselectionbycertainstates-831-856-f0c6de97">Proof passage</a></li>
       <li><b>Notes keep.</b> Lines in a notebook can be read in any order and read again with the same result.</li>
-      <li><b>No message.</b> Describe two laboratories as separate parts. Whatever one of them does, the odds in the other stay the same. <a href="${LEAN}SlotLocalitySurface.lean">Proof file ↗</a></li>
-      <li><b>The pair limit.</b> Two lists written beforehand fit the pair pattern in at most 75% of the rounds. Questions that disturb each other can reach 85.4% and no more. <a href="${LEAN}TsirelsonSaturation.lean">Proof file ↗</a></li>
+      <li><b>No message.</b> Describe two laboratories as separate parts. Whatever one of them does, the odds in the other stay the same. <a href="readings.html#source-slotlocalitysurface-143-201-f0c6de97">Proof passage</a></li>
+      <li><b>The pair limit.</b> Two lists written beforehand fit the pair pattern in at most 75% of the rounds. Questions that disturb each other can reach 85.4% and no more. <a href="readings.html#source-tsirelsonsaturation-618-669-f0c6de97">Proof passage</a></li>
     </ol>
-    <p>The sketch types in the square rule for every detector, ideal filters, the two laboratories as separate parts and the prepared pair. Nothing on this page shows that the sharing rule produces such a pair or meets the demands by itself. That is open work. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/flagship/from_observer_consensus_to_standard_physics.pdf">The OPH paper, theorem “The rules for records” ↗</a></p></div></details>
+    <p>The sketch types in the square rule for every detector, ideal filters, the two laboratories as separate parts and the prepared pair. Nothing on this page shows that the sharing rule produces such a pair or meets the demands by itself. That is open work. <a href="readings.html#source-from-observer-consensus-to-standard-physics-1076-1140-f0c6de97">The theorem and its proof</a></p></div></details>
     <details class="dive"><summary>Build the arrows from the recorded counts</summary><div class="dive-body" id="jq-build"></div></details>
     <details class="dive"><summary>What is the observer’s algebra? What does the clock do?</summary><div class="dive-body">
     <p>An algebra describes questions you can combine, including doing one operation after another. Ada’s model has a two-level system for the light, a clock and a journal. Each saved history labels its own block of possible next questions. A yes or no check on the history selects whole blocks. Those checks commute.</p>

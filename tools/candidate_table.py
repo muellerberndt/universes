@@ -60,7 +60,7 @@ def receipts():
 
 def link(label, url):
     external = url.startswith("https://")
-    assert external or url.startswith(("./", "#", "3d.html", "data/"))
+    assert external or url.startswith(("./", "#", "3d.html", "atlas.html", "data/"))
     attrs = (
         ' target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-describedby="new-tab"'
         if external

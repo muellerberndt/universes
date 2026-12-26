@@ -1,6 +1,6 @@
 # What persists when observers compare their records?
 
-[Surface](https://universes.floatingpragma.ai/atlas.html?level=2&seed=881&v=16&mode=wind&loop=86) · [Early readings](https://universes.floatingpragma.ai/3d.html#early) · [Level 202 regions](https://universes.floatingpragma.ai/atlas.html#regions)
+[Surface](atlas.html?level=2&seed=881&v=16&mode=wind&loop=86) · [Early readings](3d.html#early) · [Level 202 regions](atlas.html#regions)
 
 **Three regions on Level 202 contain a connected set of detector zeros between two readings, conditional on bilinear boundary interpolation.** This is a statement about the surface reconstructed from reports. Whether the two selected hits in each region belong to the same component remains open. A curved description of delivery order adds no measurement of a particle's motion, mass or charge.
 
@@ -81,7 +81,7 @@ On L0–L3 the reference detector reproduced all 95,580 loop readings. Of these,
 | 3 | 16 | 4 |
 | 4 | 1 | 1 |
 
-[Loop 86 on L2](https://universes.floatingpragma.ai/atlas.html?level=2&seed=881&v=16&mode=wind&loop=86) joins homes 248, 288, 291, 289, 250, 251. At v15–18 seeds 881 and 20261224 both give 0, −1, −1, 0. At v16 and v17 all 14 triangulations agree on one negative core. Seed 321 gives four zeros of the index. This was the only cross-seed overlap with a protected interval and a unique core at both ends in both runs. No protected stretch of three or more readings repeats with all its certificates in another seed.
+[Loop 86 on L2](atlas.html?level=2&seed=881&v=16&mode=wind&loop=86) joins homes 248, 288, 291, 289, 250, 251. At v15–18 seeds 881 and 20261224 both give 0, −1, −1, 0. At v16 and v17 all 14 triangulations agree on one negative core. Seed 321 gives four zeros of the index. This was the only cross-seed overlap with a protected interval and a unique core at both ends in both runs. No protected stretch of three or more readings repeats with all its certificates in another seed.
 
 Across the search, five protected intervals coincide in location and version across two seeds, two with the same sign. Holding level, version and polygon size fixed and permuting one set of comparable addresses would give an average of 4.36 overlaps and 2.25 signed overlaps. This is the sum of n₁n₂/N within strata, also split by sign for the signed count. The selected example gives weak evidence for a preferred address.
 
