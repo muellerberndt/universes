@@ -38,7 +38,7 @@
       tab.tabIndex = selected ? 0 : -1;
     }
     chooser.value = next.id;
-    rail.hidden = ["sketch", "laboratory", "bulk"].includes(next.id);
+    rail.hidden = ["sketch", "quantum", "laboratory", "bulk", "related"].includes(next.id);
     document.title = tabs.find(t => t.getAttribute("aria-controls") === next.id).textContent +
       " · Universes";
     window.dispatchEvent(new CustomEvent("oph:tab", {detail:{panel:next.id}}));

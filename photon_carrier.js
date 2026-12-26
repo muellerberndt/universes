@@ -35,13 +35,13 @@
       const bin = path.receivedBins.find(b => b.inputBit === Number(bit.value));
       append(outcomes, "li", "Home " + path.source + " emits at frequency " + bin.emitted +
         ". Home " + path.receiver + " measures " + bin.received + " and decodes " + bin.decodedBit +
-        " on edition " + path.editionPair[1] + ". Its confirmation reaches the emitter on edition " +
+        " on page " + path.editionPair[1] + ". Its confirmation reaches the emitter on page " +
         path.confirmationsAtSource + ".");
     }
   }
   bit.addEventListener("change", showBit);
   showBit();
-  comparison("NASA’s Psyche spacecraft sent encoded near-infrared laser light to Palomar. The video signal took 101 seconds to reach Earth at 267 megabits per second. This is a measured source-to-receiver message. The two frequency bins and editions above are specific to the OPH bench. Laboratory spectroscopists calibrate identified lines against measured wavelengths and level differences.", [
+  comparison("NASA’s Psyche spacecraft sent encoded near-infrared laser light to Palomar. The video signal took 101 seconds to reach Earth at 267 megabits per second. This is a measured source-to-receiver message. The two frequency bins and the page numbers above belong to the OPH bench alone. Laboratory spectroscopists calibrate identified lines against measured wavelengths and level differences.", [
     ["NASA optical communications", "https://www.nasa.gov/directorates/stmd/tech-demo-missions-program/deep-space-optical-communications-dsoc/nasas-tech-demo-streams-first-video-from-deep-space-via-laser/"],
     ["NIST Atomic Spectra Database", "https://www.nist.gov/pml/atomic-spectra-database"]
   ]);
@@ -58,7 +58,7 @@
     ["NIST two-way clock transfer", "https://www.nist.gov/publications/femtosecond-synchronization-optical-clocks-over-free-space-links"]
   ]);
   const bound = append(root, "p", "");
-  comparison("Rotating two perpendicular optical cavities constrained directional variation in the speed of light at about 10⁻¹⁷. Its observable is a change in resonance frequency with orientation. There is no measured counterpart for the six routed reports or the 105 pair classifications. Independent rulers and clocks would distinguish charts that agree only on publication order.", [
+  comparison("Rotating two perpendicular optical cavities constrained directional variation in the speed of light at about 10⁻¹⁷. Its observable is a change in resonance frequency with orientation. There is no measured counterpart for the six routed reports or the 105 pair classifications. Independent rulers and clocks would distinguish charts that agree only on the order of the pages.", [
     ["Rotating optical resonators", "https://arxiv.org/abs/1002.1284"]
   ]);
   function selectLevel(level) {
@@ -77,7 +77,7 @@
       echo.controlShift + " of a cycle to one leg and subtracting it from the other preserves the round-trip sum " +
       "and exceeds the " + echo.discrepancyBudget + "-cycle allowance on each leg.";
     bound.textContent = "On the same level, " + fan.firstReports.length +
-      " first reports cross between neighbours through home 0. They reach the other neighbour at edition " +
+      " first reports cross between neighbours through home 0. They reach the other neighbour on page " +
       fan.firstReports[0].firstEdition + ". All " + fan.timelikeInConstructedChart +
       " paths are timelike in the tested chart. A report of a detection can arrive after the light that produced it.";
     const rival = fan.sameOrderDifferentNullPairs;

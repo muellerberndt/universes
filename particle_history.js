@@ -28,7 +28,7 @@
       cartridge. For the hadronic ticket, the illustration grants two accepted channels, equal acceptance
       and a pointlike Born muon reference intensity. These assumptions give 2233/3233 for a hadronic tag and
       1000/3233 for a muon-pair tag. This separate follow-up adds no records to the 83 thermal receipts.</p>
-      <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>CMS lets different analysts retrieve one collision by its run, luminosity section and event number. A saved OPH ticket, the first-to-second-edition transfer and the count of 83 primary thermal records belong to this simulation. Detector trials supply sample counts, charged tracks and background estimates. <a href="https://opendata.cern.ch/visualise/events/CMS">CMS public event records ↗</a></p></div>
+      <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>CMS lets different analysts retrieve one collision by its run, luminosity section and event number. A saved OPH ticket, the transfer from page 1 to page 2 and the count of 83 survey readings belong to this simulation. Detector trials supply sample counts, charged tracks and background estimates. <a href="https://opendata.cern.ch/visualise/events/CMS">CMS public event records ↗</a></p></div>
     </details>
     <details class="more"><summary>How the gauge groups label these sectors</summary>
       <p>The assumed Standard Model uses SU(3) color, SU(2) weak isospin and U(1) hypercharge.
@@ -147,7 +147,7 @@
     book.hidden = row.epoch !== "late";
     if (!book.hidden) {
       document.getElementById("particle-book-route").textContent =
-        `Home ${sample.author} seals three detector originals at its local late gate, edition 1. Home 0 first receives the complete unchanged seal across side ${sample.receiverSide} at edition 2. Editions count publication on home 0's book. The effective detector outputs are supplied; the side-copy rule transports their exact contents.`;
+        `Home ${sample.author} seals three detector originals at its local late gate, page 1. Home 0 first receives the complete unchanged seal across side ${sample.receiverSide} on page 2. Page numbers count the swaps in home 0’s notebook. The effective detector outputs are supplied; the side-copy rule transports their exact contents.`;
       const copies = document.getElementById("particle-copies");
       copies.replaceChildren();
       sample.receiverCopies.forEach(record => {

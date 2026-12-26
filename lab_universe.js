@@ -60,25 +60,24 @@
 
   compare(".viewer .scene-foot", "screen", ["scene-title", "coverage-strip", "coverage-label"], () => {
     if (!el("coverage-strip").hidden) {
-      return ["Coloured homes and edition counts measure how this fixed graph republishes dossiers. Earth-based instruments record source IDs, local times and arrivals. No surveyed sky or laboratory reports a physical count of these 1,280 homes, side repairs or editions."];
+      return ["The teal homes are the ones whose notes have reached the selected home at the chosen step. Instruments on Earth record who sent a signal, when it left and when it arrived. Nobody has counted homes or pages in our universe."];
     }
-    if (textOf("scene-title").includes("Recovered")) {
-      return ["The rotating reconstruction and replay show model coordinates and the route of an identified echo. MMS uses spacecraft navigation to locate four actual vertices; in 2016 their reported separation was about 7.2 km. The screen has no measured mapping to those spacecraft or to metres.", ["formation"]];
+    if (textOf("scene-title").includes("Reconstruction")) {
+      return ["The dots are positions in the model, and the moving light is one echo. NASA’s MMS mission locates four real spacecraft by navigation. In 2016 they flew about 7.2 km apart. Nothing ties the dots on this page to those spacecraft or to metres.", ["formation"]];
     }
-    return ["This triangulation visualizes 1,280 simulation homes. No astronomical catalogue reports these sites or their three neighbours. Homes, camera angle, highlighted endpoints and publication editions have no physical counterpart established here."];
+    return ["This ball is a drawing of the computer’s 1,280 homes. Nothing in our sky has been matched to it. No telescope sees homes, their neighbours or their pages."];
   });
 
   compare("#readings", "observer", ["readings", "home-title"], () => {
     const tab = lab.querySelector("[data-tab][aria-pressed=true]")?.dataset.tab;
     if (tab === "field") return [
-      "The PKS 1830−211 absorber's measured z = 0.88582 gives a frequency ratio νreceived/νrest = 0.53027. A photon polarimeter also reconstructs polarization from analyzer counts. Those observations use different sources; neither measures the particular sign pair or packet address selected here.",
+      "Astronomers read the same kind of ratio in our sky. Spectral lines of the PKS 1830−211 absorber arrive at 0.53027 of their laboratory frequency, a measured redshift of 0.88582. Laboratories work out the wiggle direction of single photons from filter counts. Those are separate experiments on other light, and neither measured the pulse selected here.",
       ["line", "polarimeter"]];
     if (tab === "gravity") return [
-      "Planck inferred H₀ = 67.4 ± 0.5 km/s/Mpc under flat ΛCDM. LISA Pathfinder measured relative-acceleration noise of 5.2 ± 0.1 fm s⁻²/√Hz at 0.7–20 mHz. A noise spectrum, a cosmological expansion rate and the bench's de Sitter tidal eigenvalue are distinct readings. The bench needs a clock-to-seconds calibration to compare H; its Ricci scalar also depends on the assumed matter history.",
+      "Humans measure how fast our space grows too. The Planck satellite’s data give 67.4 ± 0.5 km/s per megaparsec under the standard model of cosmology. The LISA Pathfinder spacecraft measured how little two free-falling test masses jitter against each other. The growth rate on this page is counted in the sphere’s own clock units. Nothing translates those into seconds, so the two rates cannot be set side by side. The curvature number also depends on the assumed history of matter, which here is empty space.",
       ["planck", "fall"]];
-    const pulse = selected("echo-select");
     return [
-      (pulse ? pulse + ". " : "") + "APOLLO records photon send and return times about 2.5 seconds apart and has demonstrated 1 mm one-way range precision. Its lunar reflector is passive. This sphere adds a programmed dwell and reports its range, fit residual and four clock stamps in uncalibrated bench units. A pulse ID or receipt edition carries no measured time in seconds.",
+      "Humans do this with the Moon. The APOLLO experiment fires laser pulses at a reflector on the Moon and times the echo, about 2.5 seconds later. It has shown that this gives the one-way distance to a millimetre. That reflector just reflects. The far home on this page waits a moment before it replies. The clock units of the sphere have no translation into seconds.",
       ["lunar", "ranging"]];
   });
 

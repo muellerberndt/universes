@@ -22,8 +22,8 @@
       <g class="cp-small"><text x="30" y="78">source</text><text x="81" y="78">probe</text><text x="138" y="78">probe</text><text x="190" y="78">source</text></g>`,
     alpha: `
       <title id="cp-alpha-title">Comparing two electrical standards</title>
-      <desc id="cp-alpha-desc">A vacuum line and a quantum Hall resistance standard feed a comparison meter. Adjusting a dial brings its signed reading to zero.</desc>
-      <g class="cp-notation"><text x="50" y="26">vacuum line</text><text x="50" y="76">Hall standard</text></g>
+      <desc id="cp-alpha-desc">The resistance of empty space and that of a quantum Hall chip feed a comparison meter. Adjusting a dial brings its signed reading to zero.</desc>
+      <g class="cp-notation"><text x="50" y="26">empty space</text><text x="50" y="76">Hall chip</text></g>
       <path class="cp-line" d="M13 34H87L110 50H137 M13 64H87L110 50"/>
       <path class="cp-rule" d="M137 60A28 28 0 0 1 193 60"/>
       <path class="cp-line" d="M165 60V38"/><circle class="cp-node" cx="165" cy="60" r="3.5"/>
@@ -32,19 +32,19 @@
   const cards = [
     {
       id:"speed", title:"c · Speed of light", colour:"#087c72",
-      sentence:"A record travels at most one link per publication, and observers can test a light pulse’s speed by timing its echo across a measured distance.",
+      sentence:"A note moves at most one home per page, so news has a top speed. Observers measure the speed of light by timing a flash to a mirror and back across a measured distance.",
       summary:"What sets the speed?",
-      detail:"The repair rule puts a limit on how fast news can spread from neighbour to neighbour. Turning that limit into a speed takes a clock and a ruler. In the model’s lab, a separate rod gives the distance and a calibrated clock gives the round-trip time. The SI definition assigns vacuum light exactly 299,792,458 metres per second. Showing that every observer and every kind of signal shares the same limiting speed remains open."
+      detail:"The sharing rule puts a limit on how fast news can spread from neighbour to neighbour. Turning that limit into a speed takes a clock and a ruler. In the model’s lab, a separate rod gives the distance and a calibrated clock gives the round-trip time. The SI definition assigns vacuum light exactly 299,792,458 metres per second. Showing that every observer and every kind of signal shares the same limiting speed remains open."
     },
     {
       id:"gravity", title:"G · Strength of gravity", colour:"#7157bf",
-      sentence:"Observers measure a source’s mass without using gravity, then move it and watch how the acceleration of a nearby probe changes.",
+      sentence:"Observers first find the mass of a heavy ball without using gravity: they push it and watch how it recoils. Then they move the ball and watch how a small probe nearby speeds up towards it.",
       summary:"Why compare mass and motion?",
       detail:"The proof connects measured energy to curvature when changes in information and boundary area balance in regions of fixed volume, checked in enough directions. Establishing that balance on this repair remains open. In the model’s lab, observers find the source mass from recoil and compare probe motion at two distances. The lab supplies the force law and Earth’s coupling. Its readings recover an effective G for this source and probe. A common value for all materials still needs an independent test."
     },
     {
-      id:"alpha", title:"α · Fine-structure constant", colour:"#ab5818",
-      sentence:"Observers balance a vacuum line against a calibrated electrical standard to measure α, the unit-free strength of electromagnetism at low energy.",
+      id:"alpha", title:"α · Alpha, the fine-structure constant", colour:"#ab5818",
+      sentence:"Observers balance two electrical resistances against each other: that of empty space and that of a quantum Hall chip. Divide the first by the second and halve the result. That is α, a pure number with no units.",
       summary:"Where does the number come from?",
       detail:"The dial compares the vacuum’s electrical impedance with a quantum Hall resistance standard. Half their ratio is α, about 1/137 in our universe. The model supplies both electrical responses, so the signed readings narrow the allowed value. Deriving it from the repair requires establishing how charges respond and screen one another. Counting possible charge states alone leaves that strength undetermined."
     }
@@ -74,12 +74,10 @@
     #constant-primer summary:focus-visible{outline:2px solid var(--cp-accent);outline-offset:3px}
     @media(max-width:650px){
       #constant-primer .cp-grid{grid-template-columns:1fr}
-      #constant-primer article,#constant-primer article:first-child{display:grid;grid-template-columns:minmax(122px,34%) minmax(0,1fr);column-gap:.75rem;padding:.7rem 0;border-inline-start:0}
+      #constant-primer article,#constant-primer article:first-child{padding:.8rem 0;border-inline-start:0}
       #constant-primer article+article{border-top:1px solid #dce1e5}
-      #constant-primer article h3,#constant-primer article p{grid-column:2}
-      #constant-primer svg{grid-column:1;grid-row:1/3;align-self:center;height:auto;margin:0}
-      #constant-primer article p{margin-top:.25rem;font-size:.85rem}
-      #constant-primer article .dive{grid-column:1/-1}
+      #constant-primer svg{height:auto;max-width:300px;margin:.4rem auto .5rem}
+      #constant-primer article p{margin-top:.25rem;font-size:.9rem}
     }`;
   function mount(){
     const host=document.getElementById("constant-primer");

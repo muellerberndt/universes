@@ -6,17 +6,17 @@
   const report = window.OPH_CURVATURE_LAB;
   const format = n => Math.round(n).toLocaleString("en-US");
   host.innerHTML = `<h3>Can a bend in space hide missing matter?</h3>
-    <p>An astronomer times three arriving flashes. Two explanations can fit those times by changing how space curves. A second instrument counts the turns of a light wave. Can both explanations predict its last reading?</p>
-    <div class="curve-choices"><label>Sphere<select data-choice="level"><option>7</option><option>8</option><option>202</option></select></label>
+    <p>An astronomer times three arriving flashes. Two explanations can fit those times by changing how space curves. A second instrument counts the wave crests of a light beam. Can both explanations predict its last reading?</p>
+    <div class="curve-choices"><label>Universe<select data-choice="level"><option value="7">Level 7</option><option value="8">Level 8</option><option value="202">Level 202</option></select></label>
     <label>Clock precision<select data-choice="hand"><option value="fractional">Read 1/64 of a tick</option><option value="integer">Read whole ticks</option></select></label></div>
     <p data-view="clues"></p><div class="curve-models"><div><b>All the measured matter pulls</b><span data-view="full"></span></div><div><b>Only ordinary matter pulls</b><span data-view="rival"></span></div></div>
     <button class="curve-open" type="button" aria-expanded="false">Reveal the last light count</button>
     <div data-view="answer" aria-live="polite" aria-atomic="true"></div>
     <details><summary>What did the astronomer assume?</summary>
-    <p>Each explanation uses Einstein’s equations for a universe that expands the same way in every direction. We keep the measured amounts of ordinary matter, radiation and vacuum energy, the clock and the calibrated light counter. We allow the overall clock rate and the bend in space to change.</p>
-    <p data-view="curvature"></p><p>Home 1 made all three wave readings. Observer 0 already had them in edition 3. This game covers the last reading while the models make their predictions from the saved records.</p>
+    <p>Each explanation uses Einstein’s equations for a universe that expands the same way in every direction. We keep the measured amounts of ordinary matter, radiation and dark energy, the clock and the calibrated light counter. We allow the overall clock rate and the bend in space to change.</p>
+    <p data-view="curvature"></p><p>The astronomer’s companion made all three light counts, and the astronomer had them on page 3 of its notebook. This game covers the last count while the two explanations make their predictions from the saved notes.</p>
     <a href="data/curvature_lab.js">See the saved readings and error bounds ↗</a></details>
-    <aside class="curve-earth"><b>OUR UNIVERSE</b><p>Planck’s microwave sky, its gravitational lensing map and patterns in galaxy surveys give a space-curvature parameter of +0.0007 ± 0.0019 (68% interval). Zero fits. Earth’s instruments made different measurements from the light counter here. <a href="${report.earth.sourceUrl}">Planck’s curvature comparison ↗</a></p></aside>`;
+    <aside class="curve-earth"><b>OUR UNIVERSE</b><p>The Planck satellite’s map of the microwave sky, its map of how gravity bends that light and the patterns in galaxy surveys give a bend of +0.0007 ± 0.0019. Zero, which is flat space, fits. Earth’s instruments made different measurements from the light counter here. <a href="${report.earth.sourceUrl}">The Planck satellite’s curvature comparison ↗</a></p></aside>`;
   const find = name => host.querySelector(`[data-view="${name}"]`);
   const level = host.querySelector('[data-choice="level"]');
   const hand = host.querySelector('[data-choice="hand"]');
@@ -55,7 +55,7 @@
       `Even after choosing its best allowed bend, the ordinary-matter-only explanation misses by at least ${Math.floor(limit).toLocaleString("en-US")} counter marks. The explanation with all the measured matter fits.`;
     find("answer").innerHTML=revealed ? `<p class="curve-answer">The last light count was ${format(last)}.</p><p>${answer}</p>` + chart(reading.fullForecast,reading.rivalForecast,last) : "";
     const omega=reading.omegaInterval.map(v => Number(v.toPrecision(3)).toString().replace("-","−"));
-    find("curvature").textContent=`The total-matter clock fit puts the dimensionless curvature parameter ΩK between ${omega[0]} and ${omega[1]} (rounded). Exactly flat space and tiny bends in both directions can give the same recorded answers. These readings cannot establish the shape of the whole universe.`;
+    find("curvature").textContent=`With all the measured matter, the clock readings allow a bend in space between ${omega[0]} and ${omega[1]} (rounded). Astronomers write that number as ΩK, and zero means flat. Flat space and tiny bends either way give the same recorded answers. So these readings cannot settle the shape of the whole universe.`;
   }
   [level,hand].forEach(select => select.addEventListener("change",() => {revealed=false;draw();}));
   open.addEventListener("click",() => {revealed=!revealed;draw();});

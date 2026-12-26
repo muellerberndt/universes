@@ -27,7 +27,9 @@
     #particle-primer .pp-group svg { width:2.9rem;height:2.7rem; }
     #particle-primer .pp-group h4 { font:650 1rem/1.25 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--pp-ink); margin:0; }
     #particle-primer .pp-group p { margin:.2rem 0 0; }
+    #particle-primer .pp-group small { display:block;margin-top:.15rem;font-size:.76rem;color:#74858f; }
     #particle-primer .pp-bridge { margin:.55rem 0 1.2rem;font:normal .94rem/1.5 system-ui,sans-serif;color:var(--pp-ink); }
+    #particle-primer .pp-bridge a { color:#076f68;text-decoration:underline;text-underline-offset:2px; }
     #particle-primer .dive { margin:.55rem 0; }
     #particle-primer .pp-equation { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;max-width:35rem;margin:.85rem 0; }
     #particle-primer .pp-equation div { border-top:2px solid var(--pp-line);padding:.42rem 0; }
@@ -45,40 +47,40 @@
   document.head.append(style);
 
   const icon = (name, drawing) => `<svg viewBox="0 0 48 44" role="img" aria-label="${name}" fill="none" stroke-width="1.8">${drawing}</svg>`;
-  const colourIcon = icon("Three slots for colour amplitudes", `
+  const colourIcon = icon("Three dots joined in a triangle", `
     <path d="M13 31L24 9L37 31Z" stroke="#a8b8bb"/>
     <circle cx="24" cy="9" r="5" fill="#087c72"/><circle cx="12" cy="31" r="5" fill="#7157bf"/><circle cx="37" cy="31" r="5" fill="#ab5818"/>`);
-  const weakIcon = icon("Two members of a weak pair", `
+  const weakIcon = icon("Two dots that can swap", `
     <path d="M10 22h28m-6-5 6 5-6 5M16 17l-6 5 6 5" stroke="#7157bf"/>
     <circle cx="8" cy="22" r="5" fill="#7157bf"/><circle cx="40" cy="22" r="5" fill="#fff" stroke="#7157bf"/>`);
-  const phaseIcon = icon("One angle around a circle", `
+  const phaseIcon = icon("One dial", `
     <circle cx="24" cy="23" r="15" stroke="#ab5818"/>
     <path d="M24 23l10-11" stroke="#ab5818"/><circle cx="24" cy="23" r="2.5" fill="#ab5818"/>`);
 
   host.innerHTML = `
-    <header class="pp-head"><h3>How can twelve controls point to three forces?</h3>
-      <p>Particle physicists identify a particle by what their detectors agree on. Does a track bend in a magnetic field? How much energy arrives? Which other tracks appear when it collides? OPH starts with that kind of shared evidence.</p>
+    <header class="pp-head"><h3>Twelve ports, three forces: 12 = 8 + 3 + 1</h3>
+      <p>A home is a triangle that swaps pages with three neighbours. Inside every home sits a tiny cell shaped like a twenty-sided die. The die has twelve corners. Each corner is a <b>port</b>, a spot where the cell can be given a small push. The particle forces of the Standard Model have twelve carriers too. They come in three families of 8, 3 and 1.</p>
     </header>
     <div class="pp-board">
       <figure class="pp-port">
-        <svg class="pp-cell" viewBox="0 0 218 157" role="img" aria-label="Twelve direction ports at the corners of an icosahedron. The marked port changes position under a turn."></svg>
-        <div class="pp-controls"><button class="pp-turn" type="button">Turn 72°</button><button class="pp-equal" type="button" aria-pressed="false">Pulse all ports</button></div>
+        <svg class="pp-cell" viewBox="0 0 218 157" role="img" aria-label="Twelve ports at the corners of a twenty-sided die. The marked port changes position under a turn."></svg>
+        <div class="pp-controls"><button class="pp-turn" type="button">Turn the cell by a fifth</button><button class="pp-equal" type="button" aria-pressed="false">Push all twelve ports</button></div>
         <figcaption class="pp-port-caption" aria-live="polite"></figcaption>
       </figure>
       <div class="pp-groups">
-        <div class="pp-group">${colourIcon}<div><h4>SU(3) · Strong interaction</h4><p>Eight independent ways to mix three quark colour amplitudes. “Colour” is the name of a charge.</p></div></div>
-        <div class="pp-group">${weakIcon}<div><h4>SU(2) · Weak interaction</h4><p>Three independent ways to mix a weak pair, such as a left-handed neutrino and electron.</p></div></div>
-        <div class="pp-group">${phaseIcon}<div><h4>U(1) · Hypercharge</h4><p>One phase angle. Members with different hypercharges respond differently to the same turn.</p></div></div>
+        <div class="pp-group">${colourIcon}<div><h4>8 · The strong force</h4><p>It holds quarks together inside protons and neutrons. Its eight carriers are called gluons. <small>Physicists’ code: SU(3)</small></p></div></div>
+        <div class="pp-group">${weakIcon}<div><h4>3 · The weak force</h4><p>It turns one kind of particle into another. Some radioactivity works this way, and so does the first step of the Sun’s burning. Three carriers. <small>Code: SU(2)</small></p></div></div>
+        <div class="pp-group">${phaseIcon}<div><h4>1 · One more dial</h4><p>A single carrier. Blended with one of the weak three it gives the photon, which carries light, electricity and magnetism. <small>Code: U(1), called hypercharge</small></p></div></div>
       </div>
     </div>
-    <p class="pp-bridge">Every tiny home has twelve direction ports and shares records through its three sides. If its twelve controls pass four response tests, the mathematics forces the split <strong>8 + 3 + 1</strong>. Identifying those changes with forces on actual particles takes another detector comparison.</p>
-    <details class="dive"><summary>Why this particular Lie group?</summary><div class="dive-body">
+    <p class="pp-bridge"><strong>What is shown, and what is open.</strong> A theorem says that if the twelve ports of a cell pass four tests, mathematics leaves one way to sort them: <strong>8 + 3 + 1</strong>. The cell in the sketch passes all four. We built it to, so the cell belongs to the kit. Whether its twelve pushes act as forces on moving particles has to be checked with detectors, and that check is open. School counts four forces. The fourth, gravity, has <a href="#gravity">a tab of its own</a>.</p>
+    <details class="dive"><summary>The four tests, and why they leave 8 + 3 + 1</summary><div class="dive-body">
       <p>A Lie group is a family of smooth transformations that you can compose and undo. A wheel gives a simple example. Its Lie algebra describes the tiny changes you can make from its starting orientation. In particle physics a transformation changes the internal description. Observers using different descriptions must still predict the same detector readings.</p>
       <p>A quantum amplitude has a size and a phase. Add the amplitudes for indistinguishable alternatives. The squared size of the total gives the outcome probability in a normalized preparation. Give each port a small signed pulse. The proof asks for a finite-dimensional quantum description and a response linear in the pulse strengths. Four properties matter. Different pulse lists have distinguishable responses. Each response is reversible without losing probabilities. The extra change from performing two small pulses in opposite orders is itself available. Finally, the device can perform all sixty proper turns of the icosahedron with its own controls.</p>
       <p>The common setting that survives every turn is an equal pulse on all twelve ports. Using the four tests, the theorem shows that this direction commutes with everything. The other eleven independent changes must come in two blocks of eight and three. For reversible complex mixing with determinant one, three amplitudes give eight independent changes, and two give three. This is the local symmetry written <strong>su(3) ⊕ su(2) ⊕ u(1)</strong>.</p>
       <p>The distinction matters. Twelve separate phase dials would also give twelve reversible changes, but they could never turn one another into the relabelled dials. They fail the last test. The OPH reference actuator passes the tests, including all 144 ordered pairs of port controls and all sixty turns. Its construction supplies the actuator. The elementary detectors shown above use a supplied Standard Model response. Their outcomes alone cannot establish the actuator, a matter current or the strengths of the forces.</p>
     </div></details>
-    <details class="dive"><summary>Try the charge arithmetic</summary><div class="dive-body">
+    <details class="dive"><summary>Try the charge arithmetic of electrons and quarks</summary><div class="dive-body">
       <p>The Standard Model combines a member’s position in its weak pair, <i>T</i><sub>3</sub>, with the pair’s hypercharge, <i>Y</i>. The electric charge in units of the positive elementary charge is <strong>Q = T₃ + Y</strong>. Choose a member of a left-handed pair.</p>
       <div class="pp-picks" role="group" aria-label="Choose a left-handed particle"></div>
       <dl class="pp-equation"><div><dt>Weak component T₃</dt><dd></dd></div><div><dt>Hypercharge Y</dt><dd></dd></div><div><dt>Electric charge Q</dt><dd></dd></div></dl>
@@ -87,7 +89,7 @@
       <p>After electroweak symmetry breaking, the two neutral electroweak fields mix. The photon couples to the surviving electric charge Q. Hypercharge alone is only one part of this calculation.</p>
     </div></details>
     <details class="dive"><summary>When would an observer call a signal a photon?</summary><div class="dive-body">
-      <p>A repair exchanges dated local reports across a shared side and preserves their origin addresses. A neighbour can learn what happened and later compare the copy with the author. The first edition at which a message can arrive measures the speed of copying in neighbour steps. A physical light speed needs distances and elapsed times measured by observers.</p>
+      <p>A repair exchanges dated local reports across a shared side and preserves their origin addresses. A neighbour can learn what happened and later compare the copy with the author. The first page on which a message can arrive measures the speed of copying in neighbour steps. A physical light speed needs distances and elapsed times measured by observers.</p>
       <p>On the small optical bench an emitter changes a tagged pulse’s frequency to send a chosen bit. The receiver decodes the bit and can compare polarization. Scrambling the phase leaves the bit intact while reducing repeat polarization agreement from certainty to one half. The tagged pulse fits a null ray in the supplied spacetime. In a separate fifteen-event test, shortening the chart’s spatial distances by 1% preserves all 105 order comparisons while making all fifteen formerly lightlike pairs timelike. Order by itself cannot decide which signal travels at light speed.</p>
       <p>To recognize a photon, follow the same excitation from emission to absorption and compare its energy, momentum, polarization and propagation with independent clocks and rulers. For a massive particle, use calibrated energy and momentum together to infer its rest energy. A charge tag or a persistent copied report supplies neither measurement. This sketch borrows the particle table and detector rules. Its native records have yet to establish the rest energies or the complete Standard Model spectrum.</p>
     </div></details>`;
@@ -133,14 +135,14 @@
     surface.innerHTML=wire+dots;
   }
   function captionText() {
-    if (equal) return "Every port has the same pulse. The pattern survives every turn.";
-    if (turn===0) return "Follow the teal port as a neighbour turns the cell.";
-    if (turn%5===0) return "Five turns bring the marked port back to its starting place.";
-    return "The marked port has moved "+(turn%5)+" of five positions around the upper ring.";
+    if (equal) return "All twelve ports get the same push. This pattern looks the same after every turn. It is the 1 in 8 + 3 + 1.";
+    if (turn===0) return "A neighbour can turn this cell. Press the button and follow the teal port.";
+    if (turn%5===0) return "Five turns bring the teal port back to where it started.";
+    return "The teal port has moved "+(turn%5)+" of five places around the upper ring.";
   }
   function describe() {
     caption.textContent=captionText();
-    surface.setAttribute("aria-label", "Twelve direction ports. "+caption.textContent);
+    surface.setAttribute("aria-label", "Twelve ports. "+caption.textContent);
   }
   host.querySelector(".pp-turn").addEventListener("click",()=>{
     cancelAnimationFrame(handle);
@@ -158,7 +160,7 @@
   equalButton.addEventListener("click",()=>{
     equal=!equal;
     equalButton.setAttribute("aria-pressed",String(equal));
-    equalButton.textContent=equal?"Pulse one port":"Pulse all ports";
+    equalButton.textContent=equal?"Push one port":"Push all twelve ports";
     diagram(angle);describe();
   });
   diagram(0);describe();

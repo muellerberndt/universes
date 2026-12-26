@@ -24,38 +24,6 @@
     return link;
   }
 
-  // Mollweide projection of the published ring-block means. Longitude 0 is at centre.
-  function mapPicture(map) {
-    const canvas = document.createElement("canvas");
-    canvas.width = 480;
-    canvas.height = 240;
-    const context = canvas.getContext("2d");
-    const picture = context.createImageData(canvas.width, canvas.height);
-    const stops = [[18, 67, 129], [37, 145, 173], [215, 236, 217], [244, 176, 86], [160, 59, 43]];
-    for (let row = 0; row < canvas.height; row++) {
-      const v = 1 - 2 * (row + 0.5) / canvas.height;
-      const theta = Math.asin(v), cosTheta = Math.cos(theta);
-      const lat = Math.asin((2 * theta + Math.sin(2 * theta)) / Math.PI);
-      const rr = Math.min(map.height - 1, Math.floor((0.5 - lat / Math.PI) * map.height));
-      for (let col = 0; col < canvas.width; col++) {
-        const u = 2 * (col + 0.5) / canvas.width - 1;
-        if (u * u + v * v > 1) continue;
-        const turn = u / (2 * cosTheta);
-        const cc = Math.min(map.width - 1, Math.floor((turn - Math.floor(turn)) * map.width));
-        const reading = map.values[rr * map.width + cc];
-        const weight = Math.max(0, Math.min(4, 2 + 2 * reading / map.cap));
-        const k = Math.min(3, Math.floor(weight)), blend = weight - k;
-        const pos = 4 * (row * canvas.width + col);
-        for (let ch = 0; ch < 3; ch++) {
-          picture.data[pos + ch] = Math.round(stops[k][ch] * (1 - blend) + stops[k + 1][ch] * blend);
-        }
-        picture.data[pos + 3] = 255;
-      }
-    }
-    context.putImageData(picture, 0, 0);
-    return canvas.toDataURL("image/png");
-  }
-
   function localTemperature(value) {
     if (value < 10000) return value.toFixed(5) + " K";
     const [mantissa, exponent] = value.toExponential(2).split("e");
@@ -69,6 +37,8 @@
       #sky-power-test {background:#fff;margin-bottom:1.5rem}
       #sky-power-test .sp-map {margin:.35rem 0 .7rem}
       #sky-power-test .sp-map img {display:block;width:100%;height:auto;aspect-ratio:2;object-fit:contain}
+      #sky-power-test .sp-map a {display:block}
+      #sky-power-test .sp-how {margin:.2rem 0 0}
       #sky-power-test figcaption {font:.8rem/1.35 var(--sans);color:var(--muted);margin-top:.35rem}
       #sky-power-test a {color:#076f68;text-decoration:underline;text-underline-offset:2px}
       #sky-power-test .sp-name {margin:.68rem 0 .05rem;font-size:.8rem}
@@ -104,24 +74,25 @@
 
   function drawPower(svg, width, rows, full) {
     const w = Math.max(230, Math.round(width) || 580), h = w < 460 ? 162 : 180;
-    const left = 40, right = w - 14, top = 23, bottom = h - 40;
+    const left = 46, right = w - 14, top = 23, bottom = h - 40;
     const x = ell => left + (ell - 37) / (356 - 37) * (right - left);
     const y = power => bottom - power / 6350 * (bottom - top);
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
     const elements = [
       vector("title", {}, "Angular power of the microwave sky"),
       vector("desc", {}, full
-        ? "A model curve and eleven nearly overlapping Planck measurements peak near angular degree 225."
+        ? "A model curve and eleven nearly overlapping Planck measurements peak at patches about 0.8 degrees across."
         : "The model uses eight measured powers. Three diamond predictions lie below the observed circles; their errors are 1.32, 1.31 and 0.49 published error bars."),
-      vector("text", {x:left, y:11}, "Earth-equivalent power (µK²)")
+      vector("text", {x:w < 460 ? 4 : left, y:11}, w < 460 ? "How patchy the sky is (taller = stronger spots)" : "How patchy the sky is at this patch size (taller = stronger spots)")
     ];
-    for (const t of [0, 3000, 6000]) {
+    for (const t of [0, 2000, 4000, 6000]) {
       elements.push(vector("line", {x1:left, x2:right, y1:y(t), y2:y(t), stroke:"#d9e2e8"}),
         vector("text", {x:left-7, y:y(t)+4, "text-anchor":"end"}, t.toLocaleString("en-US")));
     }
-    const xticks = w < 430 ? [50, 225, 345] : [50, 100, 150, 225, 285, 345];
-    for (const t of xticks) elements.push(vector("text", {x:x(t), y:bottom+16, "text-anchor":"middle"}, String(t)));
-    elements.push(vector("text", {x:(left+right)/2,y:h-4,"text-anchor":"middle"}, "Angular degree ℓ  →  smaller patches"));
+    // The same patch sizes label the chart of test 1 further down the page.
+    const size = r => (360 / (r.degrees[0] + r.degrees[1])).toFixed(1) + "°";
+    for (const i of (w < 430 ? [0, 6, 10] : [0, 2, 4, 6, 8, 10])) elements.push(vector("text", {x:x(rows[i].ell), y:bottom+16, "text-anchor":"middle"}, size(rows[i])));
+    elements.push(vector("text", {x:(left+right)/2,y:h-4,"text-anchor":"middle"}, "Patch size on the sky  →  smaller patches"));
     const power = r => full ? r.referencePower : r.modelPower;
     const line = rows.map((r,i) => (i ? "L" : "M") + x(r.ell).toFixed(2) + " " + y(power(r)).toFixed(2)).join(" ");
     elements.push(vector("path", {d:line, fill:"none", stroke:"#6654ae", "stroke-width":2.7, "stroke-linejoin":"round"}));
@@ -146,28 +117,31 @@
     attachStyles();
     const header = node("header", "brief");
     header.append(node("h2","","What does the sky look like?"),
-      node("p","","Point a microwave telescope anywhere and you see a faint glow, the oldest light there is. The maps show where that glow is a little warmer or cooler than its average. Every simulated astronomer receives the same pattern of patches. The temperature of the glow depends on the size of the universe."));
+      node("p","","Point a microwave telescope anywhere and you see a faint glow, the oldest light there is. Each map shows the whole sky, flattened into an oval the way a world map flattens the globe. Red and yellow spots are a touch warmer than average, blue ones a touch cooler. The differences are tiny, about a ten-thousandth of a degree."));
     const grid = node("div");
     const Kid = window.Kid;
     const redshiftOf = n => n === "earth" ? earth.lastScatteringZ : history[n].redshift;
     function renderStrip() {
-      const map = maps.get(full);
-      const alt = "Simulated microwave sky with independently chosen patch positions. "+(full ? "All eleven band powers were supplied." : "Eight band powers were supplied and three were estimated.");
+      const kit = "One microwave sky made from the kit’s recipe and blurred like the photograph beside it. The spots sit in other places than on our sky.";
       Kid.strip(grid, {rows:true,
         picture:(n,big) => n === "earth"
-          ? `<figure class="sp-map"><img src="figures/our-sky-wmap.png" width="480" height="240" alt="The observed pattern of warmer and cooler microwave light across our sky."><figcaption><a href="${wmapUrl}">Photographed by NASA’s WMAP satellite</a></figcaption></figure>`
-          : `<figure class="sp-map"><img src="${map}" width="480" height="240" alt="${alt}">${big ? "<figcaption>Simulated sky</figcaption>" : ""}</figure>`,
+          ? `<figure class="sp-map"><a href="figures/our-sky-wmap.png"><img src="figures/our-sky-wmap.png" width="480" height="240" loading="lazy" alt="The observed pattern of warmer and cooler microwave light across our sky."></a><figcaption>A photograph. <a href="${wmapUrl}">NASA’s WMAP satellite</a> took nine years over it.</figcaption></figure>`
+          : big
+          ? `<figure class="sp-map"><a href="figures/level202-sky-kit.png"><img src="figures/level202-sky-kit.png" width="480" height="240" loading="lazy" alt="${kit}"></a><figcaption>A simulation, seen through a camera as sharp as WMAP’s.</figcaption></figure>`
+          : `<figure class="sp-map"><img src="figures/level202-sky-kit-small.webp" width="480" height="240" loading="lazy" alt="${kit}"></figure>`,
         value:n => localTemperature(Kid.temperature(n)),
-        caption:n => n === 202 || n === "earth" ? "its light waves arrived "+Math.round(redshiftOf(n)+1).toLocaleString("en-US")+" times longer than they set out" : "",
-        note:"The glow of a baby universe is hotter than anything in ours. A young, small universe has had little time and little room to cool. In every universe the light waves arrive "+Math.round(redshiftOf(202)+1).toLocaleString("en-US")+" times longer than they set out, because that stretch is part of the kit."});
+        caption:n => n === 202 || n === "earth" ? "the glow today" : "",
+        note:"<b>Why are the spots in different places?</b> The kit is everything we typed in. Its recipe says how many spots of each size a sky gets. Where they land is a roll of the dice. Our sky is one roll and the simulated sky is another, so compare the kind of pattern: how big the blobs are, how fine the speckle is, how much red there is. Every simulated universe got the same roll, which is why the Level 202 map and the five baby maps look alike. Their glow differs in temperature: a small, young universe has had little time and little room to cool."});
     }
+    const compare = node("p","kid-note sp-how");
+    compare.innerHTML = "The eye says the two big maps are the same kind of sky. The chart below checks that with numbers, one patch size at a time. Two satellites appear on this page. NASA’s WMAP took the photograph. The Planck satellite, a later and sharper one, measured the numbers in the charts.";
     const section = node("div","sp-section");
     section.append(node("h3","","Do the patch sizes match our sky?"));
     const controls = node("div","switcher");
     controls.setAttribute("role","group");
     controls.setAttribute("aria-label","Choose the sky calibration");
-    const supply = node("button","","Supply all 11 bands");
-    const predict = node("button","","Leave out 3 bands");
+    const supply = node("button","","All 11 sizes typed in");
+    const predict = node("button","","Leave out 3 sizes");
     supply.type = predict.type = "button";
     controls.append(supply,predict);section.append(controls);
     const graph = node("figure","sp-chart");
@@ -175,37 +149,38 @@
     const keys = node("div","sp-keys");
     const modelKey = node("span"), realKey = node("span"), predictKey = node("span");
     modelKey.append(node("i"),"All six simulated skies");
-    realKey.append(node("b"),"Planck");
-    predictKey.append(node("em"),"Filled in from the neighbours");
+    realKey.append(node("b"),"Our sky, measured by the Planck satellite");
+    predictKey.append(node("em"),"Guessed from the neighbouring sizes");
     keys.append(modelKey,realKey,predictKey);graph.append(keys,svg);
     const outcome = node("p","sp-outcome");outcome.setAttribute("aria-live","polite");
     const details = node("details","dive");
     const body = node("div","dive-body");
     details.append(node("summary","","What did the cameras measure, and what was supplied?"),body);
-    const inputs=node("p","","Four model cameras measure 259,200 temperature differences across the sky. Observer 0 receives their complete copies by publication edition 8. That number counts copies in order. The camera’s pointing angles, sensitivity and the sky’s pattern are supplied.");
+    const inputs=node("p","","Four model cameras measure 259,200 temperature differences across the sky. The astronomer holds complete copies of all four camera books by page 8. A page number counts swaps of notes between neighbours. It is no clock time. The cameras’ pointing angles, their sensitivity and the sky’s pattern are part of the kit.");
     const means=node("p");
     means.append("The small model stays much hotter under the fixed-area calibration. To compare patch strengths at different temperatures, we divide each temperature difference by the local mean, then express it at Earth’s mean of "+earth.temperatureK.toFixed(5)+" K. The heat and redshift numbers above come from the thermal history. Earth’s last-scattering redshift is inferred from the microwave data. ",source("Mean temperature measurement","https://doi.org/10.1088/0004-637X/707/2/916")," · ",source("Planck cosmological parameters",earth.planckTable));
     const camera=node("p");
-    camera.append("Each band measures patch strength around one angular scale. The peak near ℓ = 225 corresponds to patches about 0.8° across. WMAP supplies Earth’s picture and Planck supplies the power measurements. Our model uses independently chosen phases, so matching band powers leaves the locations of individual patches free. Both model thumbnails average the original readings into blocks. ",source("Planck’s measured temperature bands",book.source.url));
+    camera.append("Each band measures patch strength around one patch size. Astronomers label a band by a number ℓ, and the patch size is about 180° divided by ℓ. The peak near ℓ = 225 corresponds to patches about 0.8° across. WMAP supplies Earth’s picture and the Planck satellite supplies the strength measurements. Our model uses independently chosen phases, so matching band powers leaves the locations of individual patches free. ",source("Planck’s measured temperature bands",book.source.url));
     const comparison=node("p","","With all 11 powers supplied, thermometer rounding guarantees agreement within "+(Math.ceil(1000*book.reference.maxGuaranteedSigma)/1000).toFixed(3)+" of one published error bar. With three powers withheld, a smooth curve through the other eight supplies their estimates. The error-bar comparisons below use Planck’s published uncertainty for each band.");
     const table=node("table","sp-table");
-    table.append(node("caption","","The three withheld comparisons"));
+    table.append(node("caption","","The three sizes that were left out. Strengths are in µK², millionths of a degree squared."));
     const thead=node("thead"), head=node("tr");
-    for(const name of ["Degree ℓ","Observed µK²","Predicted µK²","Error bars"]) {
+    for(const name of ["Patch size (band ℓ)","Observed µK²","Guessed µK²","Miss in error bars"]) {
       const th=node("th","",name);th.scope="col";head.append(th);
     }
     thead.append(head);const tbody=node("tbody");
     for(const r of book.rows.filter(r=>r.role==="withheld")){
       const tr=node("tr");
-      [r.ell.toFixed(0),Math.round(r.earthPower).toLocaleString("en-US"),Math.round(r.modelPower).toLocaleString("en-US"),r.residualSigma.toFixed(2).replace("-","−")].forEach(t=>tr.append(node("td","",t)));
+      [(180/r.ell).toFixed(2)+"° ("+r.ell.toFixed(0)+")",Math.round(r.earthPower).toLocaleString("en-US"),Math.round(r.modelPower).toLocaleString("en-US"),r.residualSigma.toFixed(2).replace("-","−")].forEach(t=>tr.append(node("td","",t)));
       tbody.append(tr);
     }
     table.append(thead,tbody);
-    body.append(inputs,means,camera,comparison,table);
-    host.replaceChildren(header,grid,section,graph,outcome,details);
+    const painting=node("p");
+    painting.append("How the simulated picture was painted. The spots between half a degree and six degrees across are the ones in the camera book that reached the astronomer. The broadest blobs and the finest grain lie outside that book. We filled them in from the same recipe, the standard model of cosmology with the Planck satellite’s numbers, using a second roll of the dice. Then we blurred everything to one degree, the sharpness of WMAP’s nine-year map, and painted it with NASA’s colours. Read back from the two finished pictures, spots of every size agree in strength to within about a quarter. The broadest blobs differ by the luck of the dice, and NASA’s picture keeps a little more of the finest grain. ",source("The script that paints it","tools/make_kit_sky.py"));
+    body.append(inputs,painting,means,camera,comparison,table);
+    host.replaceChildren(header,grid,compare,section,graph,outcome,details);
     let level = history[window.ophTestedLevel] && Number(window.ophTestedLevel) < 9 ? Number(window.ophTestedLevel) : 7;
     let full = true;
-    const maps = new Map();
     function setLevel(n) {
       if(!history[n] || n < 4 || n > 8)return;
       level=n;
@@ -217,11 +192,10 @@
       full=all;
       supply.setAttribute("aria-pressed",String(full));predict.setAttribute("aria-pressed",String(!full));
       predictKey.hidden=full;
-      if(!maps.has(full))maps.set(full,mapPicture(full ? book.referenceSky : book.sky));
-      renderStrip();
+      if(!grid.firstChild)renderStrip();
       outcome.textContent = full
-        ? "All 11 bands match within the measurement errors because their observed strengths were supplied."
-        : "Here three bands were left out and a smooth curve through the other eight fills them in. The filled-in peak is slightly lower than Planck’s. All three values fall within two error bars. This tests how smooth the curve is. It involves no physics of the early universe.";
+        ? "The line runs through every circle. That is no surprise: the strength of all 11 patch sizes was typed in from the Planck satellite’s measurements. What the match does show is that four cameras, the copying from home to home and the astronomer’s arithmetic pass the numbers on unharmed. The peak says that spots about 0.8° across, a bit wider than the full Moon, are the strongest. Test 1 further down takes eight of the eleven typed-in numbers away and lets a recipe set them."
+        : "Three sizes were left out, and a smooth curve through the other eight guesses them (the diamonds). The guessed peak comes out a little low, each time within two error bars. An error bar is the plus-or-minus that comes with a measurement, drawn here as the small stroke through each circle. This checks only that the curve is smooth. For a harder test, see “Eight knobs come off the camera” further down, where a recipe sets eight of the eleven.";
       draw();
     }
     supply.addEventListener("click",()=>version(true));

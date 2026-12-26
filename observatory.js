@@ -167,9 +167,9 @@
       ctx.fillText("Home 0",labelX,y-43);
     }
     const count=integer(book.known[edition-1]);
-    get("globe-count").textContent=count+" of 1,280 homes heard from";
+    get("globe-count").textContent="Home 0 has heard from "+count+" of 1,280 homes";
     get("globe-page").textContent="Page "+edition;
-    globe.setAttribute("aria-label",`Page ${edition}. Observer 0 has notes from ${count} homes, with the newest ones in gold.`);
+    globe.setAttribute("aria-label",`Page ${edition}. Home 0, the astronomer, has notes from ${count} homes, with the newest ones in gold.`);
   }
   wirePlayer(get("globe-play"),get("globe-step"),showGlobe,"sketch",7200);
   new ResizeObserver(showGlobe).observe(globe);
@@ -182,13 +182,13 @@
     const ageCell=n=>{
       const s=Kid.age(n);
       return {html:star(n)?Kid.time(s):Kid.sci(s)+" s", bar:share(n,s,Kid.age(8)),
-        sub:n==="earth"?"Planck satellite fit, ± 0.023":
+        sub:n==="earth"?"from the Planck satellite’s map of the sky, ± 0.023 billion years":
           n===202?Kid.sci(s/Kid.TICK,3)+" clock ticks":Math.round(s/Kid.TICK)+" clock ticks"};
     };
     const sizeCell=n=>{
       const r=Kid.radius(n);
       return {html:Kid.length(r), bar:share(n,r,Kid.radius(8)),
-        sub:star(n)?(r/Kid.LIGHT_YEAR/1e9).toFixed(1)+" billion light-years"+(n==="earth"?", from the Planck fit":""):""};
+        sub:star(n)?(r/Kid.LIGHT_YEAR/1e9).toFixed(1)+" billion light-years"+(n==="earth"?", worked out from the same map":""):""};
     };
     const skyCell=n=>{
       const t=Kid.temperature(n);
@@ -201,30 +201,34 @@
         {label:"Size",hint:"how far its astronomer can see",cell:sizeCell},
         {label:"Sky temperature",short:"Sky",hint:"of the glow that fills its sky",cell:skyCell}],
       gap:"Each level up doubles the age and the size, and cools the sky. 194 doublings separate Level 8 from Level 202.",
-      note:`Select a baby universe to explore it in the exhibits. The Level 202 values match ours because we set the size of a triangle and the early sky from our own measurements. <a href="#kit">See what we handed the observers.</a>`});
+      note:`The highlighted row is the baby universe that the close-ups on the other tabs show. Pick another row to switch. A tick is one step of an astronomer’s clock, ${Kid.sci(Kid.TICK,3)} seconds. K stands for kelvin, degrees above absolute zero. The Level 202 values match ours because we chose the size of a triangle and the early sky from our own measurements. So this row shows that the Level 202 astronomer measures those values back correctly. It is no forecast. <a href="#kit">See what we handed the astronomers.</a>`});
     Kid.board(get("age-comparison"),{
       columns:[
-        {label:"Age",hint:"from the astronomer’s clock and Einstein’s expansion curve",cell:ageCell},
-        {label:"Observable radius",short:"Size",hint:"the farthest a light signal could have come",cell:sizeCell}],
+        {label:"Age",hint:"from two timed waits and Einstein’s growth curve",cell:ageCell},
+        {label:"How far it can see",short:"Size",hint:"the farthest place a light signal could have come from",cell:sizeCell}],
       gap:"One level up, twice the age and twice the size. 194 doublings separate Level 8 from Level 202.",
-      note:"The bars compare the baby universes with each other: each is twice as long as the one above. A tick is the shortest step of the observer’s clock, one Planck time. The radius is the particle horizon of the fitted model, in today’s distance units."});
+      note:`The bars compare the baby universes with each other: each is twice as long as the one above. A tick is one step of the hand of an astronomer’s clock. We set it to one Planck time, ${Kid.sci(Kid.TICK,3)} seconds. The ± 0.023 is an error bar. It says how unsure a measurement is. <b>How can the Level 202 astronomer see 46.1 billion light-years in a universe that is 13.8 billion years old?</b> Space kept stretching while the light was on its way. The place the light left has moved much farther away than the distance the light covered.`});
     get("age-comparison").insertAdjacentHTML("beforeend",Kid.say(level,
       `<p>“A proton from your lab is <b>${number(8.4e-16/row.particleHorizonM)} times wider than everything I can see</b>. Good thing nobody asked me to pack one.”</p><p class="kb-sub">The astronomer of Level ${level}, whose universe is ${Math.round(row.ageSeconds/Kid.TICK)} clock ticks old.</p>`));
-    const gauge=(name,x,centre,error,unit)=>{
+    // One gigaparsec in billions of light-years.
+    // The follow-up stretch 1,090.95 in the dive below is OPH_ACOUSTIC_SOURCE.massiveFollowup202.redshift + 1;
+    // that data file loads after this script.
+    const GLY=3.2615638;
+    const gauge=(name,x,centre,error,digits,unit)=>{
       const z=(x-centre)/error;
-      return `<section><h4>${name}</h4><strong>${x.toFixed(3)} ${unit}</strong>
+      return `<section><h4>${name}</h4><strong>${x.toFixed(digits)} ${unit}</strong>
         <div class="sigma-scale" aria-hidden="true"><i style="left:${50+z*25}%"></i></div>
-        <p>Planck &nbsp;${centre} ± ${error} ${unit}</p><b>${Math.abs(z).toFixed(2)} σ ${z<0?"below":"above"} centre</b></section>`;
+        <p>Humans &nbsp;${centre.toFixed(digits)} ± ${error.toFixed(digits)} ${unit}</p><b>${Math.abs(z).toFixed(2)} error bars ${z<0?"below":"above"} the human value</b></section>`;
     };
-    get("match-test").innerHTML=`<div class="intro-row"><h3>How close is Level 202?</h3></div>
-      <p class="plain">The shaded band spans one quoted uncertainty (σ) either side of <a href="${ref.planckSource}">Planck’s fit</a>. The purple dot is observer 0’s answer.</p>
-      <div class="sigma-pair">${gauge("Age",endpoint.ageGyr,earth.ageGyr,earth.ageUncertaintyGyr,"Gyr")}
-      ${gauge("Distance to the microwave source",ref.sourceComovingDistanceGpc,ref.planckComovingDistanceGpc,ref.planckComovingDistanceErrorGpc,"Gpc")}</div>
-      <p class="hint">The redshift and fitted expansion give the distance in today’s coordinates. One gigaparsec (Gpc) is about 3.26 billion light-years. Both checks share inputs with Planck, so the agreement shows consistency with the calibration.</p>
+    get("match-test").innerHTML=`<div class="intro-row"><h3>Does the Level 202 age match ours?</h3></div>
+      <p class="plain">Two checks against the human values, which come from the <a href="${ref.planckSource}">Planck satellite team’s fit</a> to the microwave sky. The shaded band is the human value with one error bar on each side. The purple dot is the answer of the Level 202 astronomer.</p>
+      <div class="sigma-pair">${gauge("Age",endpoint.ageGyr,earth.ageGyr,earth.ageUncertaintyGyr,3,"billion years")}
+      ${gauge("Distance to the place the oldest light came from",ref.sourceComovingDistanceGpc*GLY,ref.planckComovingDistanceGpc*GLY,ref.planckComovingDistanceErrorGpc*GLY,2,"billion light-years")}</div>
+      <p class="hint">Both dots sit well inside the band. Level 202 and our universe agree on both numbers, closer than humans can measure. The kit is built from the Planck satellite team’s numbers, so the agreement is expected. It shows that the clock and the growth curve were put together correctly. The distance says how far away that place is today. It has kept moving away since the light left. It is a little less than the 46.1 billion light-years on the board above, because the oldest light set out when the hot early fog cleared, some time after the start. <a href="#kid-score">The score card on the Start page has more checks.</a></p>
       <details class="dive"><summary>Which answers did we put in?</summary><div class="dive-body">
-      <p>We used the expansion rate (67.36 km/s per megaparsec), matter share (31.53%), microwave temperature (2.72548 K) and redshift of last scattering (1089.92). These fix the radius scale and the source of the light in a flat expanding model with matter, radiation and dark energy. A source at that redshift is a choice. We have yet to produce a transparent early universe from the repair alone.</p>
-      <p>Each observer has a local clock. We give its rotating hand an ideal counter, read it to 1/64 of a tick and assign each tick one Planck time. The observer times an expansion interval and uses the fitted history to infer the age. The uncertainty from the instrument and time standard alone spans ${ref.measuredAgeIntervalGyr.map(v=>v.toFixed(5)).join(" to ")} Gyr. The two purple dots show offsets in units of the published errors, with no claim of separate statistical evidence.</p>
-      <p>The old area was 1.631 Planck areas per triangle. It gave ${ref.frozenAgeGyr.toFixed(3)} Gyr, ${((ref.frozenAgeGyr-earth.ageGyr)/earth.ageUncertaintyGyr).toFixed(1)} σ high. The new area is 1.604. We reissued the instruments and ran the local exchanges again, keeping the earlier results below. <a href="data/match_history.js">New receiver records</a></p></div></details>`;
+      <p>We typed in how fast space grows (67.36 km/s per megaparsec), matter’s share (31.53%), the temperature of the microwave sky (2.72548 K) and how much the oldest light got stretched (1,090.92 times, which astronomers write as redshift 1089.92). These fix the size of the universe and the place the oldest light came from, in a flat expanding space with matter, light and dark energy. Putting the source of the glow at that stretch is our choice. A follow-up run works the stretch out from a recipe for how atoms form and gets 1,090.95. Getting an early universe that turns clear out of the sharing rule alone is an open problem.</p>
+      <p>Every home has its own clock. We give its turning hand an ideal lap counter, read it to 1/64 of a tick and set each tick to one Planck time. A companion at home 1 times two waits, and the astronomer uses the fitted curve to work out the age. Counting only the errors of the clock and of the time standard, the age lies between ${ref.measuredAgeIntervalGyr.map(v=>v.toFixed(5)).join(" and ")} billion years. The two purple dots show the gaps in human error bars. They add no new evidence, because the kit was built from the same human numbers.</p>
+      <p>The first triangle size was OPH’s own estimate, 1.631 Planck areas. It gave ${ref.frozenAgeGyr.toFixed(3)} billion years, ${((ref.frozenAgeGyr-earth.ageGyr)/earth.ageUncertaintyGyr).toFixed(1)} error bars above the human value. The tuned size is 1.604. We handed out the instruments again and reran the swaps. The earlier results are kept in the boxes below. <a href="data/match_history.js">The new records</a></p></div></details>`;
   }
 
   const mode=get("forecast-mode"), selected=get("trend-n");
@@ -314,7 +318,7 @@
   }
   function drawGrowth() {
     const a=Number(growth.value)/100;
-    get("grow-read").textContent=Number(growth.value)+"% of late";
+    get("grow-read").textContent="Distances: "+Math.round(Number(growth.value))+"% of today’s";
     for (const b of document.querySelectorAll("[data-snap]")) b.setAttribute("aria-pressed",String(b.dataset.snap===growth.value));
     Array.from(growthPanels.children).forEach((card,i)=>{
       const n=Kid.ALL[i];
@@ -327,11 +331,12 @@
       const epochs=(source||endpoint).volumeSamples;
       const sample=source && epochs.find(row=>row.a===a);
       const ratio=sample ? sample.volumeM3/epochs[0].volumeM3 : (2*a)**3;
-      const reading=(+ratio.toFixed(2))+"× volume";
+      const reading=(+ratio.toFixed(2))+"× the first volume";
       card.querySelector("strong").textContent=reading;
-      card.querySelector(".model-time").innerHTML="Age "+time(age,2);
+      card.querySelector(".model-time").innerHTML=(a===1?"Age today: ":"Age then: ")+
+        (Kid.kind(n)==="small" ? Math.round(age/Kid.TICK).toLocaleString("en-US")+" ticks" : time(age,1));
       card.querySelector(".model-space").innerHTML=source ?
-        `${sample?"Survey":"Model"} · ${number(sample?sample.volumeM3:epochs.at(-1).volumeM3*a**3)} m³` : "ΛCDM model";
+        `Pyramid volume, ${sample?"measured":"on the curve"}: <span>${number(sample?sample.volumeM3:epochs.at(-1).volumeM3*a**3)} m³</span>` : "from the best-fit model";
       const c=card.querySelector("canvas");
       const surface=setup(c);
       if (!surface) return;
@@ -362,7 +367,7 @@
       }
       shape(1,true);
       shape(a,false);
-      c.setAttribute("aria-label",Kid.name(n)+": "+reading+" relative to the first survey at half the final separation.");
+      c.setAttribute("aria-label",Kid.name(n)+": the pyramid has "+reading+", the volume at the first survey, when the beacons were half as far apart as today.");
     });
   }
   wirePlayer(get("grow-play"),growth,drawGrowth,"growth",7600);
@@ -374,27 +379,29 @@
 
   function displays() {
     const tags=n=>n==="earth"?null:n===202?runs.endpointTags:runs.full.find(r=>r.level===n).tags;
+    // Plain names for the saved detector tags. The odds are those of the detector menu in the kit.
+    const plain={"Aligned":"Straight through","Orthogonal":"Side exit","Hadronic tag":"A spray of particles","Muon-pair tag":"Two muons"};
     const meaning={
       "Aligned":"the likelier exit, 3 chances in 4","Orthogonal":"the other exit, 1 chance in 4",
-      "Hadronic tag":"a spray of hadrons, 69% of the time","Muon-pair tag":"a pair of muons, 31% of the time"};
+      "Hadronic tag":"built from quarks, 69% of the time","Muon-pair tag":"heavy cousins of the electron, 31% of the time"};
     const particle=(i,earthText,earthSub)=>n=>{
       if (n==="earth") return {html:earthText,sub:earthSub};
       const text=tags(n)[i];
-      return {html:text.replace(/,.*$/,""),sub:i===1?text.replace(/^.*, /,"charge "):meaning[text]||""};
+      return {html:plain[text]||text.replace(/,.*$/,""),sub:i===1?text.replace(/^.*, /,"electric charge ").replace(/ e$/,"")+", 1 chance in 2":meaning[text]||""};
     };
     Kid.board(get("particle-view"),{
       columns:[
-        {label:"One photon meets a filter",short:"Photon",hint:"a polarizer turned by 30° with two exits",cell:particle(0,"Aligned 3 times in 4","measured with single photons")},
-        {label:"One charged lepton",short:"Lepton",hint:"is it an electron or its antiparticle?",cell:particle(1,"Electrons and positrons","charges −1 e and +1 e")},
-        {label:"One collision",short:"Collision",hint:"an electron meets a positron",cell:particle(2,"Hadrons and muon pairs","both kinds are observed")}],
-      gap:"One saved outcome per universe. Run it again and the dice can land differently.",
-      note:`Each simulated astronomer receives three original notes from home 3. The answers differ from universe to universe because every detector rolls its own dice, with odds from the Standard Model. The filter, the charge standards and the collision rates are part of the kit. The row for our universe lists what laboratory instruments detect. <a href="https://doi.org/10.1103/PhysRevLett.128.062004">BESIII measurements</a>`});
+        {label:"One photon meets a filter",short:"Photon",hint:"a particle of light and a polarizing filter turned by 30°, with two exits",cell:particle(0,"Straight through 3 times in 4","measured with single photons")},
+        {label:"Electron or positron?",short:"Charge",hint:"a coin flip loads an electron or its mirror twin, the positron, and the detector reads the charge",cell:particle(1,"Electrons and positrons","electric charges −1 and +1")},
+        {label:"One collision",short:"Collision",hint:"an electron hits a positron and something new flies out",cell:particle(2,"Sprays and muon pairs","both kinds are observed")}],
+      gap:"One roll of the dice per universe. Run it again and the dice can land differently, so compare the odds.",
+      note:`The three detectors sit at home 3, next door to the astronomer, and their results arrive as notes with page 2. The answers differ from universe to universe because every detector rolls its own dice. The odds come from the Standard Model and are part of the kit, as are the filter and the charge standards. So this board shows that an astronomer can read particle results from its notes. Where the odds come from is a separate question, and the sketch leaves it open. The row for our universe lists what laboratory instruments detect. The 69% for the spray comes from <a href="https://doi.org/10.1103/PhysRevLett.128.062004">collider measurements by the BESIII experiment</a>.`});
     const alpha=window.OPH_ALPHA_CALIBRATION;
     const gravity=window.OPH_SI_GRAVITY;
     const ruler=window.OPH_SI_RULER;
     const noRoom={html:'<span class="too-big">No room for the lab</span>'};
     const light=n=>{
-      if (n==="earth") return {html:integer(ruler.cSI)+" m/s",sub:"exact: this number defines the metre"};
+      if (n==="earth") return {html:integer(ruler.cSI)+" m/s",sub:"exact by agreement: the metre is defined from it"};
       const bench=ruler.byLevel[n].fixedCell;
       return bench.calibratedC ? {html:integer(Math.round(bench.calibratedC))+" m/s",
         sub:"between "+bench.fittedCInterval.map(v=>integer(Math.round(v))).join(" and ")} : noRoom;
@@ -409,32 +416,35 @@
       const bench=gravity.byLevel[n].bench.fixedCell;
       return bench.value ? {html:number(bench.value,5),sub:"between "+bench.interval.map(v=>(v*1e11).toFixed(4)).join(" and ")+" × 10⁻¹¹"} : noRoom;
     };
+    const top=ruler.byLevel[202].fixedCell, pullTop=gravity.byLevel[202].bench.fixedCell, dialTop=alpha.byLevel[202].inverseAlphaBounds;
+    const within=(x,[low,high])=>low<=x&&x<=high;
+    const allInside=top.calibratedC&&pullTop.value&&within(ruler.cSI,top.fittedCInterval)&&within(alpha.earth.inverseAlpha,dialTop)&&within(gravity.earth.value,pullTop.interval);
     Kid.board(get("constant-view"),{
       columns:[
         {label:"Speed of light",short:"Light",hint:"time a flash along a metre stick",cell:light},
-        {label:"1/α, the strength of electric forces",short:"1/α",hint:"compare two electrical resistances",cell:charge},
+        {label:"1/α, say “one over alpha”",short:"1/α",hint:"alpha is the strength of electric forces · compare two electrical resistances",cell:charge},
         {label:"G, the strength of gravity",short:"G",hint:"watch two masses pull on each other",cell:pull}],
       gap:"The light and gravity experiments need a lab about a metre wide. No baby universe has the room.",
-      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the distance the Level 8 astronomer can see. The electric measurement compares two resistances. That needs no ruler, so it runs in every universe. We gave the larger universes a dial with more digits, so their answer is narrower. The three values are part of the kit. The astronomers read them back within the precision of their instruments. The light and gravity benches come from an earlier experiment with the first triangle size (1.631 Planck areas instead of 1.604). Whether a bench fits is the only thing that depends on it. <a href="${alpha.earth.source}">SI constants</a>`});
+      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the distance the Level 8 astronomer can see, so the two experiments that need a metre-wide lab stay shut in every baby universe. The electric measurement compares two resistances. It needs no ruler, so it runs everywhere. Its answer appears on a dial, a readout with a fixed number of binary digits, the 0s and 1s of a computer. Each larger universe got a dial with more digits, which narrows its answer. Handing out the dials was our choice, and the chart below shows what the extra digits buy. ${allInside?"The Level 202 astronomer has room for all three labs, and each human value lies inside its range. ":""}The light and gravity labs were run earlier, with a triangle 1.7% larger in area than the one on the rest of the site. That matters only for whether a lab fits, and it changes none of the verdicts. <a href="${alpha.earth.source}">The constants as humans measure them</a>`});
   }
 
   const delivery=get("delivery-compare");
   const lastRun=runs.full.at(-1);
   delivery.innerHTML=`<div class="intro-row"><h3>Seven screens, run in full</h3></div>
-    <p class="plain">Once per page, every home hands its notes to three neighbours. A bigger screen needs more pages before the last home holds the whole survey. Each level up doubles the count.</p>
+    <p class="plain">A bigger screen needs more pages before the last home holds the complete survey. Each level up doubles that number. The first five screens are the baby universes. Levels 9 and 10 were run for this test only, to watch the doubling go on.</p>
     <figure class="kid-fig"><svg id="whole-chart" viewBox="0 0 700 262" role="img"></svg>
-    <figcaption>Share of homes that hold the complete survey, page by page. The page axis is stretched so that every doubling takes the same width.</figcaption></figure>
+    <figcaption>Share of homes that hold the complete survey, page by page, with one curve per screen. The page axis is stretched so that every doubling takes the same width. The black line follows the slider.</figcaption></figure>
     <div class="kid-runs" id="whole-pair"></div>
-    <div class="anim-controls"><button id="whole-play" type="button">Play deliveries</button><input id="whole-progress" type="range" min="0" max="1000" value="700" aria-label="Shared publication edition"><output id="whole-edition"></output></div>
-    <p class="hint">Observer 0 holds the complete survey by page 8 on every screen. An astronomer needs the notes that reach its own home, and those arrive early. A page number counts rounds of sharing. It is no clock time.</p>
-    <div class="intro-row"><h3>Four observers in the Level 202 OPH Universe</h3></div>
-    <p class="plain">The whole Level 202 screen is out of reach, so we follow the ${integer(deep.exploredHomes)} homes around the instruments. See which observers have enough notes to reconstruct growth.</p>
+    <div class="anim-controls"><button id="whole-play" type="button">Play the pages</button><input id="whole-progress" type="range" min="0" max="1000" value="700" aria-label="Page of the seven runs"><output id="whole-edition"></output></div>
+    <p class="hint">The astronomer lives at home 0, among the instruments, and holds the complete survey by page 8 on every screen. It works with the notes that reach its own home, and those arrive early. A page number counts swaps of notes. It is no clock time, so the ${Kid.sci(96*2**198,2)} pages of the Level 202 OPH Universe are no age.</p>
+    <div class="intro-row"><h3>Four homes in the Level 202 OPH Universe</h3></div>
+    <p class="plain">The whole Level 202 screen is too large to run, so we follow the ${integer(deep.exploredHomes)} homes around the instruments. Four of them are shown: the astronomer at home 0 and three readers further out. A note moves one home per page, so a reader ${deep.rows[2].distanceFromZero} steps away waits about ${deep.rows[2].distanceFromZero} pages. Then it reaches the same conclusions from the same notes.</p>
     <div id="deep-bars"></div>
-    <div class="anim-controls"><button id="deep-play" type="button">Play the Level 202 patch</button><input id="deep-progress" type="range" min="1" max="${deep.lastEdition}" value="${deep.cut}" aria-label="Level 202 edition"><output id="deep-edition"></output></div>
+    <div class="anim-controls"><button id="deep-play" type="button">Play the Level 202 pages</button><input id="deep-progress" type="range" min="1" max="${deep.lastEdition}" value="${deep.cut}" aria-label="Page in the Level 202 patch"><output id="deep-edition"></output></div>
     <p class="hint" id="delivered-notes"></p>
-    <details class="dive"><summary>What counts as a full settlement?</summary><div class="dive-body"><p>For Levels 4–10 we started with eight authors and followed their records across every triangle until one more exchange added nothing anywhere. On Level 10, a home reuses the previous union if all of its inputs stayed the same. We checked every record’s first delivery at every home against the shortest route. With the new calibration, all 173 originals (83 survey, 85 clock and five scattering reports) use those same eight sender routes on Levels 4–8. We verified all 1,745,920 homes on these five spheres. The Level 202 local survey adds two microwave measurements. The instrument outcomes, light model and clock standards are supplied.</p>
-    <p>At Level 202 these are exact local histories up to the stated page for the specified sources. Our universe has no measured publication count. The comparison we can make with our own sky is the temperature observers infer from the light they receive.</p>
-    <p><a href="#sky">Compare sky temperatures</a> · <a href="data/full_publication.js">All seven settlements</a> · <a href="data/matched_delivery.js">Calibrated delivery checks</a> · <a href="data/deep_receivers.js">Four Level 202 histories</a></p></div></details>`;
+    <details class="dive"><summary>When does a home have everything?</summary><div class="dive-body"><p>For Levels 4 to 10 we started with the eight homes that carry instruments and followed their readings across every triangle, until one more swap added nothing anywhere. From that page on, every home holds everything. On Level 10 the program reuses a home’s previous merged notebook when none of its inputs changed. We checked the first arrival of every reading at every home against the shortest route. On Levels 4 to 8 that covers 173 readings (83 survey readings, 85 clock readings and five scattering reports) from the same eight homes, at all 1,745,920 homes of these five screens. The Level 202 patch adds two microwave measurements. The instrument results, the model of light and the clock standards are part of the kit.</p>
+    <p>At Level 202 the four histories are exact up to the page shown, for the readings listed. Nobody has counted pages in our universe. What we can compare with our own sky is the temperature observers work out from the light they receive.</p>
+    <p><a href="#sky">Compare sky temperatures</a> · <a href="data/full_publication.js">All seven runs</a> · <a href="data/matched_delivery.js">Arrival checks</a> · <a href="data/deep_receivers.js">Four Level 202 histories</a></p></div></details>`;
   const page=get("whole-progress"), cut=get("deep-progress");
   const pageOf=()=>Math.max(1,Math.round(lastRun.complete**(Number(page.value)/1000)));
   // One curve per full run, on a page axis where each doubling is equally wide.
@@ -445,10 +455,10 @@
   get("whole-chart").innerHTML=
     [0,.5,1].map(f=>`<path d="M${plot.l} ${py(f)}H${plot.w-plot.r}" stroke="#dfe6ed"/><text x="${plot.l-7}" y="${py(f)+4}" text-anchor="end">${100*f}%</text>`).join("")+
     [1,10,100,1000].map(k=>`<text x="${px(k)}" y="${plot.h-plot.b+16}" text-anchor="middle">${integer(k)}</text>`).join("")+
-    `<text x="${(plot.l+plot.w-plot.r)/2}" y="${plot.h-5}" text-anchor="middle">Page (rounds of sharing)</text>
+    `<text x="${(plot.l+plot.w-plot.r)/2}" y="${plot.h-5}" text-anchor="middle">Page (one swap of notes per page)</text>
     <path d="M${px(8)} ${py(0)}V${py(1)}" stroke="#7157bf" stroke-width="1.4" stroke-dasharray="4 4"/>
-    <text x="${px(8)+6}" y="${py(.78)}" style="fill:#7157bf;font-weight:600">page 8: observer 0</text>
-    <text x="${px(8)+6}" y="${py(.78)+15}" style="fill:#7157bf">has its survey</text>`+
+    <text x="${px(8)+6}" y="${py(.78)}" style="fill:#7157bf;font-weight:600">page 8: the astronomer</text>
+    <text x="${px(8)+6}" y="${py(.78)+15}" style="fill:#7157bf">(home 0) has its survey</text>`+
     runs.full.map((r,i)=>{
       const points=[];
       let prior=0;
@@ -460,35 +470,41 @@
       }
       return `<path d="${points.join("")}" fill="none" stroke="${shades[i]}" stroke-width="2.4" stroke-linejoin="round"/>
         <text x="${px(r.complete)}" y="${plot.t-9}" text-anchor="middle" style="font-weight:650;fill:${shades[i]}">L${r.level}</text>`;
-    }).join("")+`<path id="whole-marker" d="" stroke="#142d43" stroke-width="1.5"/>`;
+    }).join("")+`<path id="whole-marker" d="" stroke="#142d43" stroke-width="1.5"/>
+    <text id="whole-marker-label" y="${py(.42)}" style="fill:#142d43;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round"></text>`;
   function showCoverage() {
     const edition=pageOf();
     get("whole-edition").textContent="Page "+integer(edition);
     get("whole-marker").setAttribute("d",`M${px(edition)} ${py(0)}V${py(1)}`);
+    const tag=get("whole-marker-label"), nearEdge=px(edition)>plot.w-plot.r-120;
+    tag.setAttribute("x",px(edition)+(nearEdge?-7:7));
+    tag.setAttribute("text-anchor",nearEdge?"end":"start");
+    tag.textContent="slider: page "+integer(edition);
     get("whole-chart").setAttribute("aria-label","Share of homes holding the complete survey on page "+integer(edition)+": "+
       runs.full.map(r=>"Level "+r.level+" "+Math.round(100*r.allCompleteByEdition[Math.min(edition,r.complete)]/r.homes)+"%").join(", ")+".");
-    get("whole-pair").innerHTML=runs.full.map((r,i)=>{
+    get("whole-pair").innerHTML=`<p class="kr-cap">Share of homes that hold the complete survey on page ${integer(edition)}. Move the slider to turn the pages.</p>`+runs.full.map((r,i)=>{
       const count=r.allCompleteByEdition[Math.min(edition,r.complete)];
       const percent=count*100/r.homes;
       const text=count===r.homes?"100":count===0?"0":percent<.1?"<0.1":percent>99.9?">99.9":percent.toFixed(1);
       return `<div class="kr-row" style="--tone:${shades[i]}"><b>Level ${r.level}</b><span>${integer(r.homes)} homes</span>
-        <div class="distribution"><i style="width:${percent}%"></i></div><b>${text}%</b><span>last home on page ${integer(r.complete)}</span></div>`;
+        <div class="distribution"><i style="width:${percent}%"></i></div><b>${text}%</b><span>all homes by page ${integer(r.complete)}</span></div>`;
     }).join("")+`<div class="kr-row kr-big"><b>Level 202 OPH Universe</b>
-      <div class="distribution"><i style="width:0%"></i></div><b>0%</b><span>${Kid.trianglesShort(202)} homes · about ${Kid.sci(96*2**198,2)} pages by the same doubling</span></div>`;
+      <div class="distribution"><i style="width:0%"></i></div><b>0%</b><span>${Kid.trianglesShort(202)} homes · all homes by about page ${Kid.sci(96*2**198,2)}, if the doubling goes on</span></div>`;
   }
   function showDeep() {
     const k=Number(cut.value);
     get("deep-edition").textContent="Page "+k;
     get("deep-bars").innerHTML=deep.rows.map(row=>{
       const count=row.surveyAtEdition[k-1];
-      return `<div><span>Home ${row.home}</span><div class="distribution"><i style="width:${100*count/83}%"></i></div>
-      <b>${count} / 83</b><span>${k>=row.growthEdition?"Growth known":k>=row.warmBandEdition?"Sky known":"Waiting"}</span></div>`;
+      const where=row.distanceFromZero?row.distanceFromZero+" steps away":"the astronomer";
+      return `<div><span>Home ${row.home}<small>${where}</small></span><div class="distribution"><i style="width:${100*count/83}%"></i></div>
+      <b>${count} / 83</b><span>${k>=row.growthEdition?"Can measure how space grows":k>=row.warmBandEdition?"Can read the sky temperature":"No readings"}</span></div>`;
     }).join("");
-    const r=deep.rows[2];
+    const r=deep.rows[2], got=r.surveyAtEdition[k-1];
     get("delivered-notes").textContent=k<r.warmBandEdition ?
-      "The signal from the telescope has yet to reach home "+r.home+"." :
-      k<r.growthEdition ? "Home "+r.home+" can already infer 2.72548 K from the light. Advance one page to complete the range survey." :
-      "Home "+r.home+" can infer eightfold volume growth. Its two sky readings agree on the temperature.";
+      "On page "+k+" no reading has reached home "+r.home+". It sits "+r.distanceFromZero+" steps from the astronomer, and a note moves one home per page." :
+      k<r.growthEdition ? "On page "+k+" home "+r.home+" holds "+got+" of the 83 readings. They are enough to work out the sky temperature, "+r.atCutBandFitK.toFixed(5)+" K. The last echo timings arrive one page later." :
+      "Home "+r.home+" holds "+(got===83?"all 83":got+" of the 83")+" readings. From the echo timings it works out that the pyramid between the four beacons grew to eight times its volume. The astronomer reached the same answer on page "+deep.rows[0].growthEdition+". Its two readings of the sky’s glow give one temperature.";
   }
   wirePlayer(get("whole-play"),page,showCoverage,"bulk",9300);
   wirePlayer(get("deep-play"),cut,showDeep,"bulk",9200);

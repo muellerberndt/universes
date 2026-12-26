@@ -34,14 +34,14 @@
     <p>Follow one home and its three neighbours as they receive addressed pages. Select a point in either view to inspect its original event and the readers who have its copy.</p>
     <div class="cv-tools">
       <label>Reader <select id="cv-reader"></select></label>
-      <label>Publication edition <input type="range" min="1" max="4" step="1" value="3" id="cv-edition"><output id="cv-value">3</output></label>
-      <button type="button" class="cv-play" id="cv-play">Play delivery</button>
+      <label>Page <input type="range" min="1" max="4" step="1" value="3" id="cv-edition"><output id="cv-value">3</output></label>
+      <button type="button" class="cv-play" id="cv-play">Play the pages</button>
       <label><input type="checkbox" id="cv-control"> Halve chart distances</label>
     </div>
     <div class="cv-panels">
       <figure><h3>Committed pages and delivered copies</h3><svg id="cv-dag" role="group" aria-label="Directed graph of fifteen page commitments"></svg>
         <figcaption>Time runs upward. Solid lines join consecutive pages of a home. Dashed lines carry a neighbour’s page. Green points are in the selected reader’s book.</figcaption>
-        <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>LIGO’s Livingston instrument recorded GW150914 about 7 milliseconds before Hanford. Analysts compared two local strain records to identify one merger. The playback here advances in publication editions. No observed duration or terrestrial network corresponds to each edition or drawn side. <a href="https://www.ligo.caltech.edu/page/press-release-gw150914">LIGO event timing ↗</a></p></div></figure>
+        <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>LIGO’s Livingston instrument recorded GW150914 about 7 milliseconds before Hanford. Analysts compared two local strain records to identify one merger. The playback here advances one page at a time. A page or a drawn side matches no measured duration and no network on Earth. <a href="https://www.ligo.caltech.edu/page/press-release-gw150914">LIGO event timing ↗</a></p></div></figure>
       <figure><h3>Projection of the virtual spacetime</h3><svg id="cv-bulk" role="group" aria-label="Conformal time and one spatial projection of the same pages"></svg>
         <figcaption>Vertical position is conformal time. Horizontal position is one projection of three spatial coordinates. All-pairs tests use the three coordinates.</figcaption>
         <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>In NIST’s photon Bell test, light needed 617 nanoseconds to travel between the detectors. The detections finished more than 40 nanoseconds before a signal could join them. That spacelike classification uses measured timing and separation. The fifteen plotted points have no identified physical coordinates in our universe. <a href="https://www.nist.gov/news-events/news/2015/11/nist-team-proves-spooky-action-distance-really-real">NIST detector timing ↗</a></p></div></figure>
@@ -52,7 +52,7 @@
     <p class="cv-result" id="cv-test"></p>
     <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>The null, timelike and spacelike counts and the distance-halving control refer to this finite set. In physical ranging, NASA times laser pulses returning from lunar reflectors, typically after about 2.5 seconds. Halving an inferred range while holding its measured travel time fixed would conflict with that calibration. The SI defines the vacuum speed of light as exactly 299,792,458 m/s. <a href="https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/">NASA lunar laser ranging ↗</a> · <a href="https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-1">BIPM unit definition ↗</a></p></div>
     <details><summary>What the chart establishes</summary>
-    <p>The audited set is the complete causal past of observer 0’s third publication, including that page. A record precedes another exactly when local succession and message delivery link them. We compare this closure with <i>Δη &gt; 0</i> and <i>Δη² ≥ Δx² + Δy² + Δz²</i> for every pair. Coincident readings at different home addresses stay distinct.</p>
+    <p>The audited set is everything that led up to page 3 of home 0, including that page. A record precedes another exactly when local succession and message delivery link them. We compare this closure with <i>Δη &gt; 0</i> and <i>Δη² ≥ Δx² + Δy² + Δz²</i> for every pair. Coincident readings at different home addresses stay distinct.</p>
     <p>The chart fits flat spacetime and positive conformal rescalings. For example, <i>a(η) = −1/η</i> gives a vacuum Einstein spacetime with <i>Λ = 3</i> in the chosen chart units. Publication receipts do not select that curvature. The thermal detector and ranging experiments use their own acquired clock records. Extending the chart to the entire sphere, or identifying these coordinates with each physical aperture, needs further comparisons.</p>
     <p id="cv-reference"></p>
     <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>Planck’s microwave spectra give a present expansion rate of 67.4 ± 0.5 km/s/Mpc under flat ΛCDM. That empirical fit uses calibrated physical units and includes matter. The selected path’s H = 1 and the example vacuum Λ = 3 use chart units. Its 70 fitted and 15 withheld returns belong to that apparatus. <a href="https://arxiv.org/abs/1807.06209">Planck cosmological parameter analysis ↗</a></p></div>
@@ -78,7 +78,7 @@
   function stop() {
     clearInterval(timer);
     timer = null;
-    el("play").textContent = "Play delivery";
+    el("play").textContent = "Play the pages";
   }
   function selectLevel(level) {
     if (!evidence.byLevel[level]) return;
@@ -93,7 +93,7 @@
     el("control").checked = false;
     render();
   }
-  const label = n => n.home + " @ v" + n.edition;
+  const label = n => n.home + " (page " + n.edition + ")";
   function diagram(target, bulk, visible, changed) {
     target.replaceChildren();
     target.setAttribute("viewBox", "0 0 420 205");
@@ -107,7 +107,7 @@
     [1,2,3].forEach(v => {
       const y = 176 - (v-1)*70;
       target.append(svgElement("line", {x1:37,x2:408,y1:y,y2:y,class:"cv-track"}));
-      target.append(svgElement("text", {x:1,y:y + 3,class:"cv-axis"}, bulk ? "η " + (v-5) : "v" + v));
+      target.append(svgElement("text", {x:1,y:y + 3,class:"cv-axis"}, bulk ? "η " + (v-5) : "page " + v));
     });
     if (bulk) target.append(svgElement("text", {x:225,y:201,class:"cv-axis","text-anchor":"middle"}, "spatial projection →"));
     if (bulk && changed) {
@@ -158,20 +158,20 @@
     const detail = el("detail");
     detail.replaceChildren();
     const title = document.createElement("strong");
-    title.textContent = "Home " + label(n) + " · " + (visible.has(selected) ? "available" : "awaiting delivery");
+    title.textContent = "Home " + label(n) + " · " + (visible.has(selected) ? "in this reader’s notebook" : "not in this reader’s notebook");
     detail.append(title);
     const lines = [
-      "Predecessor pages · " + parents,
-      "Holders at edition " + frame.edition + " · " + (holders.join(", ") || "none of these four readers"),
+      "Built from · " + parents,
+      "Readers who hold it by page " + frame.edition + " · " + (holders.join(", ") || "none of these four readers"),
       "Chart (η, x, y, z) · (" + [n.eta, x, y, z].join(", ") + ")"
     ];
     if (n.originalTags.length) lines.push("Opening instrument records · " + n.originalTags.length + ", including " + n.originalTags[0]);
     for (const line of lines) {
       const p = document.createElement("p"); p.textContent=line; detail.append(p);
     }
-    el("agreement").textContent = "At edition " + frame.edition + ", the four books contain " + frame.occurrences
-      + " occurrences of " + frame.unique + " distinct pages in the displayed set. All four can compare "
-      + frame.agreed.length + " of the 15 pages.";
+    el("agreement").textContent = "By page " + frame.edition + " the four notebooks hold " + frame.occurrences
+      + " copies of " + frame.unique + " different pages from the set shown. All four readers hold "
+      + frame.agreed.length + " of the 15 pages, so those they can compare.";
     const a = row.audit, c=row.control;
     el("test").textContent = changed
       ? "Changed chart · halving spatial separations adds " + c.falseRelations + " causal pairs. The orange line joins home "
@@ -186,7 +186,7 @@
   el("play").addEventListener("click",() => {
     if (timer !== null) { stop(); return; }
     if (+el("edition").value >= 3) { el("edition").value=1; render(); }
-    el("play").textContent="Pause delivery";
+    el("play").textContent="Pause";
     timer=setInterval(() => {
       el("edition").value=+el("edition").value+1; render();
       if (+el("edition").value === 4) stop();

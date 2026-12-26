@@ -125,8 +125,7 @@ body{background:white;color:var(--ink);font:16px/1.52 var(--sans)}
 #deep-bars>div{display:grid;grid-template-columns:100px 1fr 65px 120px;gap:14px;align-items:center;margin:8px 0;font-size:.9rem}
 #deep-bars .distribution{margin:0}
 #deep-bars b{text-align:right;font-variant-numeric:tabular-nums}
-#sky-comparison,#slit-comparison.ts-exhibit{border:none;border-radius:0;padding:0;margin:0 0 24px}
-#slit-comparison .ts-heading p{max-width:72ch}
+#sky-comparison{border:none;border-radius:0;padding:0;margin:0 0 24px}
 #top>footer{border-color:var(--line);color:var(--muted);margin:12px 0 0;gap:16px}
 @media(max-width:960px){
   .shell{width:calc(100% - 44px)}

@@ -4,11 +4,15 @@
   const get=id=>document.getElementById(id);
   const sign=v=>v==="Mperp"?"M⊥":v;
   const percent=x=>Math.round(100*x)+"%";
+  const LEAN="https://github.com/FloatingPragma/observer-patch-holography/blob/main/Lean/EventAlgebra/";
   let level=window.ophTestedLevel,step=0,timer;
   const marks=Array.from({length:12},(_,i)=>
     `<circle cx="60" cy="12" r="2.6" fill="#7895a1" transform="rotate(${i*30} 60 60)"/>`).join("");
+  const first=books[level].sequence;
   get("qubit-reader").innerHTML=`
-    <p class="plain">The first filter asks about polarization, the direction in which light vibrates. H means horizontal and V means vertical. M is the slanted direction Ada prepared.</p>
+    <nav class="kf-jump" aria-label="On this page"><span>On this page</span><a href="#q-click">One click</a><a href="#q-arrow">A forecast is an arrow</a><a href="#q-collapse">What collapses?</a><a href="#q-pair">Spooky action?</a><a href="#q-sizes">Every universe</a><a href="#q-words">Three spooky words</a></nav>
+    <h3 class="kid-h" id="q-click">One particle of light, one click</h3>
+    <p class="kid-lead">Light vibrates in a direction, called its polarization. A polarizing filter asks one particle of light a yes-or-no question: do you vibrate my way? Ada prepares light that vibrates on a slant, which we call M. Her filter asks: horizontal (H) or vertical (V)? Each particle gives one click. Bea lives next door and learns the answer when Ada’s note arrives.</p>
     <div class="intro-row"><h3 id="journal-title"></h3><label>Replay <select id="journal-trial"></select></label></div>
     <div class="journal-stage">
       <div class="jq-clock"><b>Ada’s clock</b>
@@ -21,36 +25,62 @@
     <div class="jq-forecast"><div><b id="jq-question"></b><div class="jq-prob"><i id="jq-left"></i></div><div class="globe-readout" id="jq-odds"></div></div>
       <p aria-live="polite" id="jq-story"></p></div>
     <div class="anim-controls"><button type="button" id="journal-play">Play trial</button><input type="range" value="0" min="0" max="4" step="1" aria-label="Step through Ada’s recorded ticks" id="journal-step"><button type="button" id="journal-next">Next tick</button></div>
-    <p class="hint">These are saved outcomes. Replay a different trial to see another path. We schedule one new entry per tick. Bea keeps her own time. The replay follows which notes reached whom.</p>
+    <p class="hint">These are saved outcomes. Pick another trial in the menu to see a different run. Ada writes one new line per tick of her clock. Bea keeps her own time.</p>
+
+    <h3 class="kid-h" id="q-arrow">Where does Ada keep her forecast? In an arrow</h3>
     <div class="illustrated"><div>
-      <svg viewBox="0 0 232 155" role="img" aria-label="The slanted M arrow has horizontal length three fifths and vertical length four fifths.">
+      <svg viewBox="0 0 232 155" role="img" aria-label="The slanted M arrow has a shadow of three fifths on the H line and four fifths on the V line.">
         <path d="M34 12V128H205" stroke="#a6bac6" stroke-width="2" fill="none"/>
         <path d="M34 128H106V32" stroke="#7157bf" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
         <path d="M34 128L106 32L103 48M106 32L91 40" stroke="#087c72" stroke-width="4" fill="none"/>
         <text x="124" y="29">M</text><text x="69" y="148">3/5</text><text x="130" y="84">4/5</text>
         <text x="209" y="148">H</text><text x="15" y="24">V</text>
       </svg></div><div>
-      <h3>What is a Hilbert space?</h3>
-      <p>Picture a map of possible preparations. Each is an arrow. You can add arrows, measure their lengths and ask how much one points along another. A Hilbert space gives precise rules for doing this, even for arrows whose components carry a wave’s phase.</p>
-      <p>The arrow describes the observer’s predictions. Here two coordinates reproduce the comparisons in the journal. H and V are independent directions for predictions. They say nothing about where the light is in a room.</p></div></div>
-    <div class="intro-row"><h3>Why square the arrow?</h3></div>
-    <p class="plain">Ada’s M arrow casts shadows of 3/5 and 4/5 along H and V. The <b>Born rule</b> squares each length. The two chances are 9/25 and 16/25. Together they make one.</p>
+      <p>Before the click, no notebook holds an answer. Ada has odds. Physicists store such odds in an arrow. The arrow for slanted light leans between the H line and the V line. Its shadow on the H line is 3/5 long. Its shadow on the V line is 4/5 long.</p>
+      <p>A <b>Hilbert space</b> is the sheet these arrows are drawn on, together with the rules for adding arrows and measuring shadows. It is a map of what an observer expects. H and V are two possible answers. They say nothing about where the light is in a room.</p></div></div>
+
+    <h3 class="kid-h" id="q-square">Why square the arrow?</h3>
+    <p class="kf-p">The chance of an answer is the square of its shadow. For H that is 3/5 × 3/5 = 9/25. For V it is 4/5 × 4/5 = 16/25. Physicists call this the <b>Born rule</b>.</p>
     <div class="jq-squares" role="img" aria-label="9 horizontal and 16 vertical out of 25 equally weighted possibilities">${Array.from({length:25},(_,i)=>`<i class="${i<9?"h":"v"}"></i>`).join("")}</div>
-    <p class="hint">Green · 36% H &nbsp; &nbsp; Purple · 64% V. The demonstration uses a complete set of weighted trials. Those weights are supplied.</p>
-    <p class="plain">OPH asks that the same detector question get the same odds however you build it. Grouping distinct outcomes must add their chances, and all possibilities together must add to one. If these rules hold for <em>every</em> quantum detector question, including fuzzy ones, they force the Born rule. The experiment checks a finite set of questions. Establishing the full set from repair is still open.</p>
-    <div class="intro-row"><h3>What collapses?</h3></div>
-    <p class="plain">Ada learns one answer. She keeps the part of the prediction that fits that answer and scales its chance back to one. That update is called collapse. In OPH there is no wave sweeping across a pre-existing room to change Bea’s notebook. Bea needs the message.</p>
-    <div class="intro-row"><h3>Can you change the answer by asking first?</h3></div>
+    <p class="hint">Green · 9 of 25 · 36% H &nbsp; &nbsp; Purple · 16 of 25 · 64% V</p>
+    <p class="kf-p">Squares suit the job. By Pythagoras, the squared shadows of an arrow of length one always add up to one, as chances must: 9/25 + 16/25 = 1. The plain shadows add up to 7/5.</p>
+    <div class="kid-measure"><b>Check it at home.</b> Hold two polarized sunglasses lenses behind each other and turn one of them by 53°, the lean of Ada’s arrow. About 36% of the light that passed the first lens gets through the second. Étienne-Louis Malus published that law for bright beams in 1809. One particle of light cannot send 36% of itself through. It clicks H or it clicks V, and 36% becomes its odds. <a href="https://en.wikipedia.org/wiki/Polarizer#Malus's_law_and_other_properties">Malus’s law ↗</a></div>
+    <p class="kf-p">Is the square a brute fact of nature? OPH derives it. Take any table of odds for detector questions and make three demands. The same question gets the same odds however the detector is built. The odds of answers that exclude each other add up. All the answers together get 100%. A <a href="https://arxiv.org/abs/quant-ph/9909073">theorem by Paul Busch</a> shows that only the square rule passes, provided the demands hold for every detector question, fuzzy ones included. A computer has <a href="${LEAN}OperationalBornBridge.lean">checked the proof</a>. In this sketch the square rule comes in the kit: we typed it into every detector.</p>
+
+    <h3 class="kid-h" id="q-collapse">What collapses? A forecast</h3>
+    <p class="kid-lead">Physicists call Ada’s arrow a wave function. When her detector clicks, the arrow jumps to the answer. That jump is the famous collapse of the wave function. Follow two notebooks through one click and watch what jumps and what stays put.</p>
+    <div id="kid-collapse"></div>
+
+    <h3 class="kid-h" id="q-order">Was the answer there all along?</h3>
+    <p class="kf-p">Suppose the light carried its answer the whole time and the H/V filter only uncovered it. Then slanted light would come out of the question as slanted as it went in. Ada tests that. She asks “slanted?” straight away. Then she asks it again with an H/V question in between.</p>
     <div id="jq-order"></div>
-    <p class="hint">Two operations <b>commute</b> when swapping their order makes no difference. Asking H or V can change the next M result. Reading the two saved notes in either order leaves both answers intact. Some questions are compatible even before measurement.</p>
-    <div class="intro-row"><h3>Does every universe get the same quantum rules?</h3></div>
-    <p class="plain">Each astronomer runs Ada’s experiment 625 times and keeps count.</p>
+    <p class="kf-p">With nothing in between, slanted light says “slanted” every time. After an H/V question only ${first.returnMCount} of ${first.total} do. The question was an event. It wrote an answer and left a new forecast behind. No envelope does that.</p>
+    <p class="hint">Reading a note is different. Notes can be read in any order and as often as you like, and they never change. Physicists say that such readings <b>commute</b>. The H/V question and the M question do not.</p>
+
+    <div id="kid-pair"></div>
+
+    <h3 class="kid-h" id="q-sizes">Do the quantum rules depend on the size of the universe?</h3>
+    <p class="kid-lead">No. The rules for clicks never mention the size of the screen, so every astronomer gets the same odds. What a small universe runs short of is time.</p>
     <div id="jq-comparison"></div>
+
+    <div id="kid-quantum-sum"></div>
+
+    <h2 class="kid-h">More to explore</h2>
+    <details class="dive" id="q-proofs"><summary>What OPH proves about notebooks, and what this sketch types in</summary><div class="dive-body">
+    <p>OPH proves five rules for records. Each is a theorem with stated demands, and a computer has checked the proofs.</p>
+    <ol class="kq-rules">
+      <li><b>The square rule.</b> Demands: equal detector questions get equal odds, the odds of answers that exclude each other add up, and any two questions can be split into a common finer one. Then the odds are the squared shadows. <a href="${LEAN}OperationalBornBridge.lean">Proof file ↗</a></li>
+      <li><b>The update.</b> Demand: an ideal detector leaves alone every preparation that was sure of its answer. Then the forecast after a click is the one in the textbooks, called Lüders’ rule. <a href="${LEAN}InstrumentSelectionByCertainStates.lean">Proof file ↗</a></li>
+      <li><b>Notes keep.</b> Lines in a notebook can be read in any order and read again with the same result.</li>
+      <li><b>No message.</b> Describe two laboratories as separate parts. Whatever one of them does, the odds in the other stay the same. <a href="${LEAN}SlotLocalitySurface.lean">Proof file ↗</a></li>
+      <li><b>The pair limit.</b> Two lists written beforehand fit the pair pattern in at most 75% of the rounds. Questions that disturb each other can reach 85.4% and no more. <a href="${LEAN}TsirelsonSaturation.lean">Proof file ↗</a></li>
+    </ol>
+    <p>The sketch types in the square rule for every detector, ideal filters, the two laboratories as separate parts and the prepared pair. Nothing on this page shows that the sharing rule produces such a pair or meets the demands by itself. That is open work. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/flagship/from_observer_consensus_to_standard_physics.pdf">The OPH paper, theorem “The rules for records” ↗</a></p></div></details>
     <details class="dive"><summary>Build the arrows from the recorded counts</summary><div class="dive-body" id="jq-build"></div></details>
     <details class="dive"><summary>What is the observer’s algebra? What does the clock do?</summary><div class="dive-body">
     <p>An algebra describes questions you can combine, including doing one operation after another. Ada’s model has a two-level system for the light, a clock and a journal. Each saved history labels its own block of possible next questions. A yes or no check on the history selects whole blocks. Those checks commute.</p>
     <p>The clock uses two weights, ¾ and ¼. Modular flow rotates a clock question by an angle of <i>s</i> ln 3 after <i>s</i> modular units. Two probes read the phase and a counter remembers full laps. We call a 30° advance one tick.</p>
-    <p>During that rotation the order of two questions still matters exactly when it did before. In symbols, [σ(A), σ(B)] = σ([A, B]). Our detector couples a question to a <em>new</em> record. The projections for H and M still fail to commute. Checks on their recorded outcomes now commute. Booking one write at each tick is an extra law of this apparatus.</p>
+    <p>During that rotation the order of two questions matters exactly when it did before. In symbols, [σ(A), σ(B)] = σ([A, B]). Our detector couples a question to a <em>new</em> record. The projections for H and M fail to commute. Checks on their recorded outcomes commute. Booking one write at each tick is an extra law of this apparatus.</p>
     <p>For the ideal sharp instrument the recorded answer has its proper weight, and every preparation certain to give that answer is left unchanged. For a quantum operation satisfying these conditions the selected state must be PρP divided by its trace. Here P selects the answer and ρ summarizes expectations before the click. This is Lüders’ update. Merely copying notes cannot fix the instrument.</p>
     <p><a href="https://arxiv.org/abs/quant-ph/9909073">Busch’s probability theorem</a> · <a href="#modular-clock">Try the clock</a> · <a href="data/journal_qubit.js">Detector and journal records</a></p></div></details>
     <details class="dive"><summary>Which parts were supplied, and what could have gone differently?</summary><div class="dive-body" id="jq-scope"></div></details>`;
@@ -73,15 +103,15 @@
     get("jq-peer-time").textContent=step<2?"No click received":step===2?"Received at her tick "+copy.peerReceiptClock.ticks:"Confirmed at her tick "+copy.clock.ticks;
     const odds=[seq.initialProbabilities,seq.repeatConditional[trial.first],seq.returnConditional[trial.first]][step]||{[trial.last]:1,[trial.last==="M"?"Mperp":"M"]:0};
     const keys=Object.keys(odds);
-    get("jq-question").textContent=["Next · H or V?","Repeat the same test","Return to the original direction","Reread the last test","Reread the last test"][step];
+    get("jq-question").textContent=["Ada’s forecast · H or V?","Ada’s forecast · the same test again","Ada’s forecast · back to the slanted test","Ada’s forecast · the last test again","Ada’s forecast · the last test again"][step];
     get("jq-left").style.width=percent(odds[keys[0]]);
     get("jq-odds").innerHTML=keys.map(k=>`<span>${sign(k)} · ${percent(odds[k])}</span>`).join("");
     get("jq-story").textContent=[
-      "Ada prepares slanted light. She knows the odds. Neither notebook contains a click yet.",
-      "Ada records "+trial.first+". Her prediction for an immediate repeat jumps to certainty. Bea has yet to receive that reading.",
-      "The repeat agrees. Bea can now read the same first click. Changing the filter brings uncertainty back.",
+      "Ada prepares slanted light. She knows the odds. Neither notebook contains a click.",
+      "Ada records "+trial.first+". Her forecast for an immediate repeat jumps to certainty. Bea has received nothing.",
+      "The repeat agrees. Bea can read the same first click in her copy. Changing the filter brings uncertainty back.",
       "The final test says "+sign(trial.last)+". Both earlier answers stay in Ada’s book. Bea sends confirmation of the first click.",
-      "Ada receives Bea’s reply. They can compare the same original click. Two copies still count as one observation."
+      "Ada receives Bea’s reply. They can compare the same original click. Two copies count as one observation."
     ][step];
     scrub.value=step;
     scrub.setAttribute("aria-valuetext",steps[step]+", Ada’s tick "+stamp.ticks);
@@ -110,32 +140,42 @@
     const cal=seq.tickSchedule;
     select.replaceChildren(...seq.tickExamples.map((t,i)=>new Option("Trial "+t.id,i)));
     move(0);
-    const orderRow=(label,count)=>`<div><span>${label}</span><div class="distribution"><i style="width:${100*count/seq.total}%"></i></div><b>${count} / ${seq.total} M</b></div>`;
-    get("jq-order").innerHTML=orderRow("Prepare M → ask M",book.controls.bypass.returnM)+orderRow("Prepare M → ask H/V twice → ask M",seq.returnMCount);
-    const Kid=window.Kid;
+    const orderRow=(label,count)=>`<div><span>${label}</span><div class="distribution"><i style="width:${100*count/seq.total}%"></i></div><b>${count} of ${seq.total} say “slanted”</b></div>`;
+    get("jq-order").innerHTML=orderRow("Prepare slanted light → ask “slanted?”",book.controls.bypass.returnM)+orderRow("Prepare slanted light → ask H/V → ask “slanted?”",seq.returnMCount);
+    const Kid=window.Kid,bell=window.OPH_BELL_PAIRS;
     const plan=n=>books[n].sequence.tickSchedule;
+    const share=(a,b)=>(100*a/b).toFixed(1)+"%";
+    const oddsBar=h=>`<span class="kq-odds" role="img" aria-label="${h}% H, ${100-h}% V"><i><s style="width:${h}%"></s></i><em>${h}% H · ${100-h}% V</em></span>`;
+    const pairCell=n=>{
+      if(n==="earth")return {html:"80% and 84%",sub:"Delft 2015 · Innsbruck 1998",chip:"measured"};
+      const run=bell&&bell.byLevel[n];
+      return run ? {html:share(run.wins,run.trials),sub:run.wins.toLocaleString("en-US")+" of "+run.trials.toLocaleString("en-US")+" rounds",chip:"recorded"} :
+        {html:"85%",sub:"the forecast of the same kit",chip:"no run at this level",ok:false};
+    };
     Kid.board(get("jq-comparison"),{
       columns:[
-        {label:"First test: H or V?",short:"First test",hint:"the Born rule says 36% and 64%",cell:n=>n==="earth" ?
-          {html:"36% H · 64% V",sub:"the Born rule, checked in many laboratories"} :
-          {pair:[{value:plan(n).firstCounts.H,label:plan(n).firstCounts.H+" H"},{value:plan(n).firstCounts.V,label:plan(n).firstCounts.V+" V"}]}},
-        {label:"Ask the same question again",short:"Repeat",hint:"does the answer repeat?",cell:n=>n==="earth" ?
-          {html:"88 ± 5%",sub:"a real filter is a little leaky"} :
-          {html:plan(n).matchedRepeats+" of "+plan(n).trials,sub:"same answer every time"}},
-        {label:"Length of the experiment",short:"Duration",hint:plan(4).entries.toLocaleString("en-US")+" notebook entries, one per tick",cell:n=>n==="earth" ?
-          {html:Kid.sci(plan(4).bookedDurationSeconds,2)+" s",sub:"if a human lab could count single ticks"} :
+        {label:"First click: H or V?",short:"First click",hint:"odds for one particle of slanted light",cell:n=>n==="earth" ?
+          {html:oddsBar(36),sub:"the square rule · Malus’s law, one particle at a time"} :
+          {html:oddsBar(Math.round(100*plan(n).firstCounts.H/plan(n).trials))}},
+        {label:"The same question again",short:"Repeat",hint:"ideal filter, nothing in between",cell:n=>n==="earth" ?
+          {html:"100%",sub:"for an ideal filter"} :
+          {html:percent(plan(n).matchedRepeats/plan(n).trials),sub:plan(n).matchedRepeats+" of "+plan(n).trials+" repeats agreed"}},
+        {label:"The far-apart pair",short:"Pairs",hint:"rounds that fit the pattern · answer sheets stop at 75%",cell:pairCell},
+        {label:"Is there time for 625 tries?",short:"Time",hint:plan(4).entries.toLocaleString("en-US")+" notebook lines, one per tick",cell:n=>n==="earth" ?
+          {html:Kid.sci(plan(4).bookedDurationSeconds,2)+" s",sub:"the same ticks counted in our seconds"} :
           n===202 ? {html:Kid.sci(plan(n).bookedDurationToLateAge,2),sub:"of the age of its universe"} :
           {html:plan(n).bookedDurationToLateAge.toFixed(1)+" times",sub:"the age of its universe"}}],
-      gap:"The same counts at every size. The odds are part of the kit.",
-      note:`The baby universes are so young that the experiment outlasts them. We let the clocks and the apparatus run on past the astronomer’s “today”. The row for our universe uses the average agreement between a meter and the output photon in a <a href="https://arxiv.org/pdf/quant-ph/0312048#page=3">laboratory study by Pryde and colleagues</a>. That apparatus used different inputs and selected successful runs. The sketch assumes a perfect filter and enumerates a complete set of weighted trials, so its counts are exact.`});
+      gap:"The same odds on every screen. The rules for clicks are part of the kit.",
+      note:`<b>Why exactly 36% and 64%?</b> Ada’s 625 tries run through every one of 625 ticket pairs once, so the counts come out at exactly 225 H and 400 V. A laboratory that launches 625 fresh particles would get 225 H give or take about 12. <b>Too young for the experiment.</b> It lasts many times the age of a baby universe, so we let the clocks and the apparatus run on past the astronomer’s “today”.`});
+    get("jq-comparison").insertAdjacentHTML("beforeend",`<div class="kid-measure"><b>What did real laboratories measure?</b> Real filters leak a little. In a <a href="https://arxiv.org/pdf/quant-ph/0312048#page=3">2004 experiment by Pryde and colleagues</a>, a gentle meter and the photon itself agreed in 88 ± 5% of the selected events, averaged over six preparations. That number describes their instrument, and nobody has run that instrument on a screen. For pairs, physicists quote a score S. Answer sheets reach 2 at most and the quantum rules 2.83. The share of rounds that fit the pattern is 1/2 + S/8. A <a href="https://arxiv.org/abs/1508.05949">2015 experiment in Delft</a> found S = 2.42 ± 0.20 in 245 rounds and a <a href="https://arxiv.org/abs/quant-ph/9810080">1998 experiment in Innsbruck</a> S = 2.73 ± 0.02. Their dials sat at other angles than Cleo’s and Dan’s.</div>`);
     const cmp=rec.phaseCounts,held=rec.heldOut;
     get("jq-build").innerHTML=`<p>Ada and Bea compare four preparations in pairs. They count bright flashes at two settings, giving 32 recorded counts. The calibrated comparator turns each bright fraction into a signed overlap by doubling it and subtracting one.</p>
     <p>For H against M the result is ${cmp[0][2].zero.bright}/50 bright, giving 0.6. For V against M it is ${cmp[1][2].zero.bright}/50, giving 0.8. That draws the slanted arrow. A second setting, a quarter turn later, detects a phase that the first misses. It distinguishes M = (0.6, 0.8) from Q = (0.6, 0.8i). The i marks a quarter-turn.</p>
     <p>Putting all the overlaps in a grid gives a table of rank ${rec.rank}. Two independent columns reproduce the rest. That is why a two-dimensional complex Hilbert space fits these questions. It describes probabilities for possible results. The journal stores the results that happened.</p>
     <p>On page ${held.forecastEdition} Ada predicted ${held.forecast} bright for a new comparison. On page ${held.home0FirstSeen} she received ${held.bright} out of ${held.total}. Reversing the phase convention in the preparation keeps the first settings but changes that answer to ${rec.conjugateControl.forecast}. <a href="#hilbert-lab">Inspect a Level 3 overlap table</a></p>`;
-    get("jq-scope").innerHTML=`<p>The detector, preparations, phases, probability weights and sharp output channels were supplied. We enumerated all 625 pairs of tickets. The exact percentages follow from those weights. The repair delivered each original and preserved its identity, including ${book.publication.tickCadence.matchingSingleCopies} matching copies at home 3. Reversing neighbour priority gave the same records.</p>
-      <p>Replace the selected beam with freshly prepared M before repeating. The first results stay the same, but ${book.controls.nonrepeatable.mismatches} repeats now disagree. Reading a saved answer and repeating a physical test are different operations.</p>
-      <p>We booked ${cal.entries.toLocaleString("en-US")} entries at consecutive ticks. At Level ${level}, the full run spans ${cal.bookedDurationToLateAge.toFixed(1)} times the age inferred at the late gate. We extend the clock and ideal apparatus beyond that gate by assumption. These small screens do not establish that a real laboratory could survive the experiment.</p>`;
+    get("jq-scope").innerHTML=`<p>The preparations, phase controls, sharp output channels and the equivalence of the two measuring arrangements were supplied. We ran through all 625 pairs of tickets. The optical calibration and a fair choice between the two equivalent arrangements fix the odds, and the detector computes them from that equivalence. The sharing rule delivered each original and preserved its identity, including ${book.publication.tickCadence.matchingSingleCopies} matching copies at home 3. Reversing neighbour priority gave the same records.</p>
+      <p>Replace the selected beam with freshly prepared M before repeating. The first results stay the same, but ${book.controls.nonrepeatable.mismatches} repeats disagree. Reading a saved answer and repeating a physical test are different operations.</p>
+      <p>We booked ${cal.entries.toLocaleString("en-US")} entries at consecutive ticks. At Level ${level}, the full run spans ${cal.bookedDurationToLateAge.toFixed(1)} times the age the astronomer infers. We extend the clock and the ideal apparatus beyond that age by assumption. These small screens do not establish that a real laboratory could survive the experiment.</p>`;
   }
   window.addEventListener("oph:level",e=>{level=Number(e.detail.level);refresh();});
   refresh();

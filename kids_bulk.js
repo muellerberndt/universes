@@ -18,11 +18,11 @@
   let survey = 2;
 
   host.innerHTML = `<h3>Build space from echoes</h3>
-    <p>Four beacons on Level 7 trade flashes. Observer 0 reads their replies and works out how much space fits between them.</p>
+    <p>Four beacons on Level 7 trade flashes. The astronomer at home 0 reads their replies and works out how much space fits between them.</p>
     <div class="echo-steps" role="group" aria-label="Build the four-beacon survey"></div>
     <div class="echo-layout"><figure><svg viewBox="0 0 380 225" role="img" aria-labelledby="echo-title echo-description"></svg><figcaption></figcaption></figure>
     <div class="echo-status"><div aria-live="polite" aria-atomic="true"></div><div class="echo-surveys" role="group" aria-label="Choose a measured survey"></div></div></div>
-    <p class="echo-footer">The fixed-area model gives one chart unit a length of ${power(run.epoch.vacuumRadiusM)} metres. For the same echoes, a ruler twice that long would give eight times the volume in cubic metres. <a href="data/late_levels.js">See the six echo records and volume bounds ↗</a></p>`;
+    <p class="echo-footer">Every triangle has a fixed area in the sketch, which makes one unit of this drawing ${power(run.epoch.vacuumRadiusM)} metres long. For the same echoes, a ruler twice that long would give eight times the volume in cubic metres. <a href="data/late_levels.js">See the six echo records and volume bounds ↗</a></p>`;
   const svg = host.querySelector("svg");
   const caption = host.querySelector("figcaption");
   const status = host.querySelector("[aria-live]");
@@ -59,7 +59,7 @@
     const ref = surveys[0].chartCoordinates.map(project);
     const firstPair = [homes.indexOf(sender), homes.indexOf(mirror)];
     const visible = step === 0 ? firstPair : homes.map((_,i) => i);
-    const cap = step === 0 ? "One of the six measured baselines." :
+    const cap = step === 0 ? "One of the six measured distances." :
       step === 3 && survey > 0 ? "Dashed lines show the first survey on the same scale." :
       "The drawing uses the six measured distances. Its viewing angle is a choice.";
     const edges = step === 0 ? line(firstPair, xy, "#176751") :
@@ -79,12 +79,12 @@
         `One way: ${((local-wait)/2).toLocaleString("en-US")} phase steps on this calibrated route.`],
       ["Six lengths pin down four corners.",
         `From home ${homes[0]}, three lines reach the other beacons. The three distances between those beacons fix the angles between the lines. All four corners cannot lie on one flat sheet within the measured errors.`,
-        `The receiver has ${row.stampCount} tagged stamps: four per baseline.`],
+        `The astronomer has ${row.stampCount} time stamps: four per distance.`],
       ["How tiny is this pyramid?",
         `The last survey encloses <strong>${power(surveys[2].volumeM3)} m³</strong>. Picture a cube one centimetre along each edge on your kitchen table. That cube has about ${power(1e-6/surveys[2].volumeM3,3)} times the surveyed volume.`,
         "Both numbers describe a small region. Four beacons cannot tell us the volume of a whole universe."],
       [corners[survey] + ": " + power(row.volumeM3) + " m³",
-        `Home 1 reads each of the three pilot flashes on its own clock. Observer 0 later compares the six ranges from each survey. The late pyramid encloses about ${run.volume.lateToEarlyRatio.toFixed(0)} times the space of the early one.`,
+        `Home 1 reads each of the three reference flashes on its own clock. The astronomer later compares the six distances from each survey. The late pyramid encloses about ${run.volume.lateToEarlyRatio.toFixed(0)} times the space of the early one.`,
         `The clock recorded three appointments. The curve of continuous expansion between them belongs to the fitted model.`]
     ][step];
     status.innerHTML = `<h4>${content[0]}</h4><p>${content[1]}</p><p class="echo-result">${content[2]}</p>`;

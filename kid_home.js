@@ -94,8 +94,8 @@
   if (dial) {
     const digits = Kid.triangles(202).toString().length;
     dial.innerHTML = `<h2 class="kid-h">Why do we build baby universes?</h2>
-      <p class="kid-lead">A level says how often the triangles of the screen have been split. Level 0 is a ball of 20 triangles. Each level up splits every triangle into four, so the screen has four times as many triangles and twice the radius. Its observers get a universe twice as large and twice as old, with a cooler sky.</p>
-      <p class="kid-lead">The screen of our own universe is Level 202. Its number of triangles has ${digits} digits. Everything we can see contains about 10<sup>80</sup> atoms. Turn every atom into a memory chip that holds one notebook and you are short by a factor of 10<sup>${digits - 81}</sup>. So we run small screens completely. On the big screen we follow the patch of triangles whose notes can reach one observer.</p>
+      <p class="kid-lead">A level says how often the triangles of the screen have been split. Level 0 is a ball of 20 triangles. For the next level, split every triangle into four and blow the ball up until each piece is as large as the old triangle was. So one level up means four times as many triangles of the same size. The screen has four times the area and twice the radius. Its astronomer gets a universe twice as large and twice as old, with a cooler sky.</p>
+      <p class="kid-lead">A screen the size of our own universe is Level 202. Its number of triangles has ${digits} digits. Everything we can see contains about 10<sup>80</sup> atoms. Turn every atom into a memory chip that holds one notebook and you are short by a factor of 10<sup>${digits - 81}</sup>. So we run small screens completely. On the big screen we follow the patch of triangles whose notes can reach one astronomer.</p>
       <div class="kid-dial">
         <canvas id="kd-ball" role="img"></canvas>
         <div>
@@ -113,7 +113,7 @@
           <div class="kd-jumps" id="kd-jumps" role="group" aria-label="Jump to a level"></div>
         </div>
       </div>
-      <p class="kid-note">Levels 4 to 8 and the Level 202 patch show what their observers recorded. Every other level uses the size rule of the sketch: one level up doubles every length and every duration. The triangles keep the same area at every level, ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas, about ${Kid.sci(cal.areaPerHomeM2, 2)} m².</p>`;
+      <p class="kid-note">Slide through the levels to see what fits. A proton first fits at Level ${firstLevelFor(1.7e-15)}, you at Level ${firstLevelFor(1.7)} and the Earth at Level ${firstLevelFor(1.2742e7)}. For Levels 4 to 8 and the Level 202 patch, the numbers are what their astronomers recorded. Every other level uses the doubling rule: one level up doubles every length and every duration. A triangle has the same area at every level, about ${Kid.sci(cal.areaPerHomeM2, 2)} m². That is ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas. A Planck area is the natural unit of area that comes out of the constants of nature, and it is tiny.</p>`;
     const range = get("kd-range"), ball = get("kd-ball");
     const jumps = [[0, "Level 0"], [4, "Level 4"], [8, "Level 8"],
       [firstLevelFor(1.7e-15), "Room for a proton"], [firstLevelFor(1.7), "Room for you"],
@@ -124,8 +124,8 @@
       const n = Number(range.value);
       get("kd-n").textContent = n;
       const tag = get("kd-tag");
-      tag.textContent = n === 202 ? "the screen our universe runs on" :
-        Kid.SMALL.includes(n) ? "we run every triangle" : "from the size rule";
+      tag.textContent = n === 202 ? "the size that fits our universe" :
+        Kid.SMALL.includes(n) ? "we run every triangle" : "from the doubling rule";
       tag.className = n === 202 ? "ours" : Kid.SMALL.includes(n) ? "run" : "";
       get("kd-count").textContent = Kid.grouped(Kid.triangles(n));
       const r = radiusAt(n), age = ageAt(n), sky = skyAt(n);
@@ -137,8 +137,8 @@
       let text = n === 202 ? "<b>This is the one.</b> Its astronomer reads the age, the size and the sky temperature that we measure." :
         (fits ? `Wide enough to hold <b>${fits[1]}</b>.` : "Too small to hold a single proton.") +
         (next && fits ? ` Too small for ${next[1]}.` : "");
-      if (n < 4) text = "Too few triangles for an observer with a telescope. Our runs start at Level 4.";
-      else if (ticks < 1e4) text += ` Its whole history lasts <b>${Math.round(ticks).toLocaleString("en-US")} ticks</b> of the observer’s clock.`;
+      if (n < 4) text = "Too few triangles for an astronomer with a telescope. Our runs start at Level 4.";
+      else if (ticks < 1e4) text += ` Its astronomer works out an age of <b>${Math.round(ticks).toLocaleString("en-US")} clock ticks</b>.`;
       else if (n === 201) text += " Half the age we measure, with a sky at 3.85 K. Our telescopes read 2.73 K.";
       else if (n === 203) text += " Twice the age we measure, with a sky at 1.93 K. Our telescopes read 2.73 K.";
       else if (n > 203) text = "Larger and older than anything we measure. Its sky is colder than ours.";
@@ -166,7 +166,7 @@
       const f = 2 ** (n - 202);
       return `<article${yes ? ' class="yes"' : ""}><h4>Level ${n}</h4><span class="verdict">${verdict}</span>
         <dl><div><dt>Age its astronomer infers</dt><dd>${(gyr * f).toFixed(n === 202 ? 3 : 1)} billion years</dd></div>
-        <div><dt>Expansion rate</dt><dd>${(h0 / f).toFixed(n === 202 ? 2 : 1)} <small>km/s per megaparsec</small></dd></div>
+        <div><dt>How fast space grows</dt><dd>${(h0 / f).toFixed(n === 202 ? 2 : 1)} <small>km/s per megaparsec</small></dd></div>
         <div><dt>Sky temperature</dt><dd>${(sky / Math.sqrt(f)).toFixed(n === 202 ? 5 : 2)} K</dd></div>
         <div><dt>How far it can see</dt><dd>${(reach * f).toFixed(1)} <small>billion light-years</small></dd></div></dl>
         <p>${remark}</p></article>`;
@@ -174,14 +174,16 @@
     // Which level a measured expansion rate points to, for a given triangle area.
     const levelFor = (rate, area) => 202 + Math.log2(h0 / rate) - Math.log(area / cal.areaPerHomePlanckSquared) / Math.log(4);
     const marks = [
-      [levelFor(67.36, cal.areaPerHomePlanckSquared), "microwave sky, our triangle size"],
+      [levelFor(67.36, cal.areaPerHomePlanckSquared), "microwave sky, our tuned triangle size"],
       [levelFor(67.36, cal.frozenAreaPerHomePlanckSquared), "microwave sky, OPH’s own triangle size"],
-      [levelFor(73.04, cal.areaPerHomePlanckSquared), "nearby supernovae, our triangle size"],
-      [levelFor(73.04, cal.frozenAreaPerHomePlanckSquared), "nearby supernovae, OPH’s own triangle size"]];
+      [levelFor(73.04, cal.areaPerHomePlanckSquared), "exploding stars, our tuned triangle size"],
+      [levelFor(73.04, cal.frozenAreaPerHomePlanckSquared), "exploding stars, OPH’s own triangle size"]];
     const low = Math.min(...marks.map(m => m[0])), high = Math.max(...marks.map(m => m[0]));
-    const x = n => 40 + 620 * (n - 200.5) / 3;
-    const line = `<svg viewBox="0 0 700 118" role="img" aria-label="A number line of levels from 201 to 203. The four estimates from measured expansion rates lie between ${low.toFixed(2)} and ${high.toFixed(2)}, next to Level 202.">
-      <path d="M40 62H660" stroke="#b9c7d2" stroke-width="2"/>
+    // Drawn twice: a wide line for desks and a narrow one that stays readable on a phone.
+    const lineSvg = W => {
+      const pad = W < 500 ? 30 : 40, x = n => pad + (W - 2 * pad) * (n - 200.5) / 3;
+      return `<svg class="${W < 500 ? "kd-narrow" : "kd-wide"}" viewBox="0 0 ${W} 118" role="img" aria-label="A number line of levels from 201 to 203. The four estimates from measured growth rates lie between ${low.toFixed(2)} and ${high.toFixed(2)}, next to Level 202.">
+      <path d="M${pad} 62H${W - pad}" stroke="#b9c7d2" stroke-width="2"/>
       ${[201, 202, 203].map(n => `<path d="M${x(n)} 50V74" stroke="${n === 202 ? "#7157bf" : "#8ea1b1"}" stroke-width="${n === 202 ? 3 : 2}"/>
         <text x="${x(n)}" y="96" text-anchor="middle" style="font-weight:700;font-size:14px;fill:${n === 202 ? "#7157bf" : "#506579"}">Level ${n}</text>`).join("")}
       ${[201.5, 202.5].map(n => `<path d="M${x(n)} 56V68" stroke="#c9d4dc" stroke-width="1.5"/>`).join("")}
@@ -190,16 +192,21 @@
       <path d="M${x((low + high) / 2)} 44V30" stroke="#ab5818" stroke-width="1.5"/>
       <text x="${x((low + high) / 2)}" y="22" text-anchor="middle" style="font-weight:650;fill:#ab5818">what our measurements point to: ${low.toFixed(2)} to ${high.toFixed(2)}</text>
       <text x="${x(201)}" y="112" text-anchor="middle">half as old</text><text x="${x(203)}" y="112" text-anchor="middle">twice as old</text></svg>`;
-    why.innerHTML = `<h2 class="kid-h">How do we know our universe runs on Level 202?</h2>
-      <p class="kid-lead">Levels are whole numbers. There is a Level 201 and a Level 203, and nothing in between. Each step changes every answer by a large factor, so the neighbours of Level 202 look nothing like home.</p>
+    };
+    const line = lineSvg(700) + lineSvg(360);
+    const own = cal.frozenAreaPerHomePlanckSquared, tuned = cal.areaPerHomePlanckSquared, ownAge = M.comparison.frozenAgeGyr;
+    why.innerHTML = `<h2 class="kid-h">If our universe runs on a screen, why must it be Level 202?</h2>
+      <p class="kid-lead">Levels are whole numbers. There is a Level 201 and a Level 203, and nothing in between. One level up doubles the age, so there is no fine adjustment. OPH has its own estimate for the size of a triangle, ${own.toFixed(3)} Planck areas. With that size, Level 202 comes out ${ownAge.toFixed(2)} billion years old. Humans measure ${E.ageGyr.toFixed(2)}. Level 201 gives half of that and Level 203 twice as much. One whole number comes close, and its neighbours miss by a factor of two.</p>
+      <p class="kid-lead">Then we tuned. We made the triangles ${(100 * (1 - tuned / own)).toFixed(1)}% smaller, ${tuned.toFixed(3)} Planck areas, so that Level 202 expands at exactly the rate the Planck satellite team infers. The cards show the three levels with the tuned size.</p>
       <div class="kid-three">
         ${card(201, "Too young, too hot", false, "The oldest star clusters in our galaxy are about 13 billion years old. They would be older than this universe.")}
-        ${card(202, "Matches what we measure", true, "The age, the expansion rate and the temperature of the microwave sky all land on our measurements.")}
-        ${card(203, "Too old, too cold", false, "Space would expand at half the rate that every method on Earth measures.")}
+        ${card(202, "Matches what we measure", true, "The age, the growth of space and the sky temperature all land on our measurements. We tuned the triangle size for the growth rate and typed in the temperature of the early sky.")}
+        ${card(203, "Too old, too cold", false, "Space would grow at half the rate that every method on Earth measures.")}
       </div>
-      <p class="kid-measure"><b>What humans measure.</b> Age ${E.ageGyr} ± ${E.ageUncertaintyGyr} billion years. Expansion rate between 67 and 73 km/s per megaparsec, depending on the method. Sky temperature ${E.temperatureK} ± ${E.temperatureErrorK} K. <a href="https://arxiv.org/abs/1807.06209">Planck satellite</a> · <a href="https://doi.org/10.3847/2041-8213/ac5c5b">supernova distance ladder</a> · <a href="https://arxiv.org/abs/0911.1955">sky temperature</a> · <a href="https://arxiv.org/abs/2007.06594">oldest star clusters</a></p>
-      <figure class="kid-fig">${line}<figcaption>Work backwards from a measured expansion rate to a level and you land between ${low.toFixed(2)} and ${high.toFixed(2)}. The spread comes from two ways of measuring the expansion and two values for the area of a triangle. The nearest whole number is 202 every time.</figcaption></figure>
-      <p class="kid-note">The area of a triangle is the one size we chose. With ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas, Level 202 expands at the ${h0} km/s per megaparsec that the Planck satellite team infers. OPH’s own estimate of that area is ${cal.frozenAreaPerHomePlanckSquared.toFixed(3)}, which gives an age of ${M.comparison.frozenAgeGyr.toFixed(2)} billion years at Level 202. Level 201 or 203 would need triangles four times larger or four times smaller. The values for 201 and 203 come from the size rule. We ran the patch around one observer at Level 202.</p>`;
+      <p class="kid-note">How fast space grows: the speed at which a galaxy one megaparsec away moves off. A megaparsec is 3.26 million light-years. A galaxy twice as far away moves off twice as fast.</p>
+      <p class="kid-measure"><b>What humans measure.</b> Age ${E.ageGyr} ± ${E.ageUncertaintyGyr} billion years. Space grows at between 67 and 73 km/s per megaparsec, depending on the method. Sky temperature ${E.temperatureK} ± ${E.temperatureErrorK} K. Sources: <a href="https://arxiv.org/abs/1807.06209">the Planck satellite’s map of the microwave sky</a> · <a href="https://doi.org/10.3847/2041-8213/ac5c5b">distances from exploding stars</a> · <a href="https://arxiv.org/abs/0911.1955">sky temperature</a> · <a href="https://arxiv.org/abs/2007.06594">oldest star clusters</a></p>
+      <figure class="kid-fig">${line}<figcaption>Work backwards from a measured growth rate to a level and you land between ${low.toFixed(2)} and ${high.toFixed(2)}. The four dots come from two ways of measuring the growth (the microwave sky gives 67, exploding stars give 73) and two triangle sizes (our tuned ${tuned.toFixed(3)} and OPH’s own ${own.toFixed(3)}). The nearest whole number is 202 every time.</figcaption></figure>
+      <p class="kid-note">To make Level 201 or Level 203 fit instead, the triangles would have to be four times larger or four times smaller. A nudge of ${(100 * (1 - tuned / own)).toFixed(1)}% is all that Level 202 needs. With OPH’s own size the Level 202 age is ${(100 * (ownAge / E.ageGyr - 1)).toFixed(1)}% above the measured one. That is ${((ownAge - E.ageGyr) / E.ageUncertaintyGyr).toFixed(0)} error bars, and an error bar says how unsure a measurement is. Two results that far apart disagree. With the tuned size the gap shrinks to ${Math.abs((top.ageGyr - E.ageGyr) / E.ageUncertaintyGyr).toFixed(2)} error bars. The values for Levels 201 and 203 come from the doubling rule. At Level 202 we ran the patch of triangles around one astronomer.</p>`;
   }
 
   // ---------- What the observers were handed ----------
@@ -207,27 +214,27 @@
   if (kit) {
     const icon = body => `<svg viewBox="0 0 26 26" fill="none" stroke="#076f68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
     const cards = [
-      ["The screen and the notebook rule", icon('<path d="M13 3l9 16H4z"/><path d="M13 3v16M8.5 11h9"/>'),
-        "Triangles write down readings, swap pages with three neighbours and keep each original once. This is the repair rule under study.", "the rule itself", true],
+      ["The screen and the sharing rule", icon('<path d="M13 3l9 16H4z"/><path d="M13 3v16M8.5 11h9"/>'),
+        "Homes write down readings, swap pages with their three neighbours and keep each original once. This is the sharing rule, the one piece under study. Researchers call it the repair rule.", "the rule itself", true],
       ["Clocks", icon('<circle cx="13" cy="13" r="9.5"/><path d="M13 7.5V13l4 2.5"/>'),
-        `Every observer has its own clock. One tick lasts one Planck time, ${Kid.sci(Kid.TICK, 2)} seconds.`, "handed over"],
+        `Every home has its own clock. We set one tick to one Planck time, ${Kid.sci(Kid.TICK, 2)} seconds.`, "handed over"],
       ["Light", icon('<path d="M2 13c2.5-6 4.5-6 7 0s4.5 6 7 0 4.5-6 8 0"/>'),
         "Signals travel at the speed of light and stretch as space expands, which shifts their colour.", "handed over"],
       ["Einstein’s expanding space", icon('<circle cx="13" cy="13" r="4"/><circle cx="13" cy="13" r="9.5" stroke-dasharray="2.5 3"/>'),
-        "Space grows by the equations of general relativity, with the mix of matter and dark energy that we infer for our own universe.", "handed over"],
+        "Space grows the way Einstein’s theory of gravity, general relativity, says. The mix of matter and dark energy is the one we infer for our own universe. Dark energy is the name for whatever makes the growth speed up.", "handed over"],
       ["A hot early sky", icon('<path d="M13 3c3 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.5 2.5-5 .5 2 1.500 3 2.5 3 0-3-1-5 1-9z"/>'),
-        `A glow that left its source when distances were ${Math.round(cal.emissionRedshift + 1).toLocaleString("en-US")} times smaller, as in our sky.`, "handed over"],
+        `A glow that set out when all distances were ${Math.round(cal.emissionRedshift + 1).toLocaleString("en-US")} times smaller than today, as in our own sky.`, "handed over"],
       ["Quantum detectors", icon('<rect x="4" y="5" width="18" height="16" rx="2"/><circle cx="9.5" cy="10.5" r="1.4"/><circle cx="16.5" cy="15.500" r="1.4"/><circle cx="16.5" cy="10.5" r="1.4"/>'),
-        "Detectors click with the probabilities of the Standard Model of particle physics, including the Born rule.", "handed over"],
+        "Detectors click with the chances that our particle physics predicts. Physicists call that rule book the Standard Model, and its rule for chances the Born rule.", "handed over"],
       ["The size of a triangle", icon('<path d="M4 20h18M4 20V8M4 20l6-10 5 6 3-4 4 8"/>'),
-        `${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas, set so that Level 202 expands at the rate we measure.`, "tuned by us"]
+        `${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas. We nudged OPH’s own estimate of ${cal.frozenAreaPerHomePlanckSquared.toFixed(3)} so that Level 202 expands at the rate we measure.`, "tuned by us"]
     ];
-    kit.innerHTML = `<h2 class="kid-h">What we handed the observers</h2>
-      <p class="kid-lead">This study is a sketch. The repair rule moves notes around the screen. Everything else on this list comes from the physics of our own universe, and we gave it to the observers as a kit. So a match between Level 202 and our universe follows from the kit and from one tuned size.</p>
-      <p class="kid-lead">Here is what the sketch does test. Do the notes an observer needs arrive? Do different observers end up with the same record of each event? Could a human-like observer in a tiny, young universe work out the same physics that we did?</p>
+    kit.innerHTML = `<h2 class="kid-h">What we handed the astronomers</h2>
+      <p class="kid-lead">We call this study a sketch because one piece of it is new: the sharing rule, which moves notes around the screen. Everything else on this list is physics copied from our own universe. We handed it to the astronomers as a kit. So when Level 202 matches our universe, the match comes from the kit and from one tuned size.</p>
+      <p class="kid-lead">Here is what the sketch does test. Do the notes an astronomer needs arrive? Do different observers end up with the same record of each event? Could a human-like astronomer in a tiny, young universe work out the same physics that we did?</p>
       <div class="kid-cards">${cards.map(([title, picture, text, tag, law]) =>
         `<article class="kid-card"><h4>${picture}${title}</h4><p>${text}</p><span class="tag${law ? " law" : ""}">${tag}</span></article>`).join("")}</div>
-      <p class="kid-note">The research plan is to take the pieces of the kit away one at a time and see how much the repair rule produces by itself. Each piece that goes turns a supplied number into a prediction that can fail.</p>`;
+      <p class="kid-note">The research plan is to take the pieces of the kit away one at a time and see how much the sharing rule produces by itself. Each piece that goes turns a number we supplied into a prediction that can fail.</p>`;
   }
 
   // ---------- Questions for the astronomers ----------
@@ -236,15 +243,15 @@
     const ticks = n => Math.round(M.byLevel[n].ageSeconds / Kid.TICK);
     const cards = [
       ["history", "How old is each universe?", `From ${ticks(4)} ticks of a clock to ${top.ageGyr.toFixed(1)} billion years.`],
-      ["gravity", "Would they invent dark matter too?", "Every astronomer weighs the atoms and comes up short."],
+      ["gravity", "Would they invent dark matter too?", "Every astronomer weighs the atoms. The clock runs longer than they allow."],
       ["sky", "What does the sky look like?", "The same speckled glow at very different temperatures."],
       ["growth", "Watch space grow", "Four beacons drift apart in every universe."],
       ["hilbert", "What changes when a detector clicks?", "Ada gets a result. Bea has to wait for the note."],
       ["quantum", "Two slits, one dot at a time", "Stripes build up from single hits."],
-      ["particles", "What did the detector catch?", "Photons, electrons and sprays of hadrons."],
+      ["particles", "What did the detector catch?", "Particles of light, electrons and sprays of heavier particles."],
       ["constants", "Can they measure the constants?", "A metre stick is awkward luggage in a universe smaller than a proton."],
       ["bulk", "When does everyone agree?", "How many pages a note needs to reach every home."],
-      ["laboratory", "Look inside the repair", "Open the notebooks of a Level 3 screen."]
+      ["laboratory", "Watch the sharing rule at work", "Open the notebooks of a Level 3 screen."]
     ];
     questions.innerHTML = '<h2 class="kid-h">Pick a question for the astronomers</h2><div class="kid-qs">' +
       cards.map(([id, q, t]) => `<a href="#${id}"><b>${q}</b><span>${t}</span></a>`).join("") + "</div>";
@@ -254,7 +261,7 @@
   const tour = [["sketch", "Start"], ["history", "How old is each universe?"], ["gravity", "Would they invent dark matter too?"],
     ["sky", "What does the sky look like?"], ["growth", "Watch space grow"], ["hilbert", "What changes when a detector clicks?"],
     ["quantum", "Two slits, one dot at a time"], ["particles", "What did the detector catch?"],
-    ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["laboratory", "Look inside the repair"]];
+    ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
   tour.forEach(([id], i) => {
     const panel = get(id), next = tour[(i + 1) % tour.length];
     if (!panel || panel.querySelector(".kid-next")) return;

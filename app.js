@@ -15,11 +15,11 @@ function pulseState(){
   const h=home().gravity.h;
   // Uniform motion along a comoving ray is linear in conformal time.
   const leg=(from,to)=>h ? Math.expm1(-h*(t-from))/Math.expm1(-h*(to-from)) : (t-from)/(to-from);
-  if(travel<=0)return [0,"At emission"];
-  if(travel>=1)return [0,"Returned"];
-  if(t<p.arrive)return [leg(p.send,p.arrive),"Outbound"];
-  if(t<=p.reply)return [1,"At reflector"];
-  return [1-leg(p.reply,p.receive),"Returning"];
+  if(travel<=0)return [0,"Pulse leaves"];
+  if(travel>=1)return [0,"Echo is back"];
+  if(t<p.arrive)return [leg(p.send,p.arrive),"On the way out"];
+  if(t<=p.reply)return [1,"Waiting at the far home"];
+  return [1-leg(p.reply,p.receive),"On the way back"];
 }
 function updateTravel(value){
   travel=Math.min(1,Math.max(0,value));byId("travel").value=Math.round(travel*1000);
@@ -27,15 +27,15 @@ function updateTravel(value){
 }
 function stopTravel(reset=false){
   playing=false;if(timer!=null)cancelAnimationFrame(timer);timer=null;
-  byId("replay").textContent="▷ Replay echo";
-  if(reset){travel=0;byId("travel").value=0;byId("phase").textContent="At emission";}
+  byId("replay").textContent="▷ Play the echo";
+  if(reset){travel=0;byId("travel").value=0;byId("phase").textContent="Pulse leaves";}
 }
 function replay(){
   if(!state.data||state.tab!=="range")return;
   if(playing){stopTravel();return;}
   if(state.mode!=="reconstruction")setMode("reconstruction");
   if(travel===1)updateTravel(0);
-  playing=true;byId("replay").textContent="Ⅱ Pause echo";
+  playing=true;byId("replay").textContent="Ⅱ Pause the echo";
   const start=performance.now()-4800*travel;
   function advance(now){
     if(!playing)return;updateTravel((now-start)/4800);
@@ -98,11 +98,11 @@ function draw(){
       const a=deg*Math.PI/180,r=size+8,edge=r+(deg%30===0?4:2);
       ctx.beginPath();ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a));ctx.lineTo(cx+edge*Math.cos(a),cy+edge*Math.sin(a));ctx.stroke();
     }
-    if(state.peer!=null)byId("peer-label").textContent=(state.tab==="field"?"Field peer":"Pulse peer")+(views[state.peer][2]<=.04?" · far side":"");
+    if(state.peer!=null)byId("peer-label").textContent=peerName()+(views[state.peer][2]<=.04?" · on the far side":"");
     if(!state.cover&&state.peer!=null&&views[state.peer][2]>.04)labelPoint(project(centers[state.peer]),"P "+pad(state.peer),"#efac73",w,h,true);
     if(views[state.home][2]>.04)labelPoint(project(centers[state.home]),"H "+pad(state.home),"#a4e8c6",w,h,false);
   }else{
-    if(state.peer!=null)byId("peer-label").textContent=state.tab==="field"?"Field peer":"Pulse peer";
+    if(state.peer!=null)byId("peer-label").textContent=peerName();
     const pts=spatial.map(p=>project(p.map((x,i)=>(x-origin[i])/extent)));
     const ids=pts.map((p,i)=>[i,p[2]]).sort((a,b)=>a[1]-b[1]);
     if(state.peer!=null){
@@ -162,7 +162,7 @@ canvas.addEventListener("pointermove",e=>{
     drag.x=e.clientX;drag.y=e.clientY;
   }else if(!drag&&e.pointerType==="mouse"){
     const next=hit(e.clientX-r.left,e.clientY-r.top);
-    if(next!==state.hover){state.hover=next;canvas.title=next==null?"Drag to rotate":"Select home "+next;mark();}
+    if(next!==state.hover){state.hover=next;canvas.title=next==null?"Drag to turn":"Open the notebook of home "+next;mark();}
   }
 });
 canvas.addEventListener("pointerup",e=>{
@@ -196,7 +196,7 @@ function timeline(rows,precise){
   const list=node("ol","timeline");
   for(const [i,[action,h,page,stamp,isPeer]] of rows.entries()){
     const item=node("li",isPeer?"remote":""),title=node("span","",action);
-    title.append(node("small","step-home","H"+h+" · v"+page));
+    title.append(node("small","step-home","home "+h));
     const proper=node("code","stamp",f6(stamp));proper.title=precise?.[i] || String(stamp);
     item.append(node("i","point"),title,proper);list.append(item);
   }
@@ -205,6 +205,10 @@ function timeline(rows,precise){
 function partner(p){
   return p.source===state.home?p.mirror:p.source;
 }
+function peerName(){
+  return state.tab==="field"?"P · other end of the pulse":"P · echo target";
+}
+const raised=s=>String(s).replace(/[-0-9]/g,c=>"⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]);
 function distanceFromClocks(p,h){
   const turn=p.reply-p.arrive,total=p.receive-p.send;
   if(h===0)return (total-turn)/2;
@@ -216,35 +220,47 @@ function rangeView(container){
   const r=home().range,pulses=r.pulses,p=pulses[state.target];
   if(!p){container.append(node("p","note","No echo delivered to this home."));state.peer=null;return;}
   state.peer=partner(p);
+  const test=pulses.find(q=>q.role==="held-out"),beacons=state.data.summary.anchors;
+  container.append(node("p","lab-plain",test
+    ?"Four echoes, to the beacon homes "+beacons.slice(0,-1).join(", ")+" and "+beacons.at(-1)+", place this home in space. That placement predicts its distance to a fifth home, number "+partner(test)+". The fifth echo was kept out of the placement, and it gives the same distance."
+    :"This home is one of the four beacons. The other homes time echoes to it, and those echoes place them in space."));
   const form=node("div","row form-row"),sel=node("select","");
-  sel.id="echo-select";const lab=node("label","","Pulse");lab.htmlFor=sel.id;
+  sel.id="echo-select";const lab=node("label","","Echo");lab.htmlFor=sel.id;
   for(let i=0;i<pulses.length;i++){
-    const q=pulses[i],opt=node("option","","H"+q.source+" → H"+q.mirror+" · "+(q.role==="held-out"?"Held out":"Fit"));
+    const q=pulses[i],opt=node("option","","Home "+q.source+" → "+q.mirror+" · "+(q.role==="held-out"?"the test echo":"used for placing"));
     opt.value=i;sel.append(opt);
   }
   sel.value=state.target;sel.onchange=()=>{stopTravel(true);state.target=Number(sel.value);renderReadings();};form.append(lab,sel);
-  const header=node("div","receipt-head");header.append(node("h3","","Clock receipts"),node("span","","Proper time τ"));
+  const header=node("div","receipt-head");header.append(node("h3","","The four clock readings"),node("span","","each home reads its own clock"));
+  const err=Number(p.error),[digits,power]=Math.abs(err).toExponential(2).split("e"),held=p.role==="held-out";
+  const rate=home().gravity.h,half=(p.receive-p.send-(p.reply-p.arrive))/2;
   const details=node("details","more");
-  details.append(node("summary","","Turnaround and fit"));
-  details.append(line("Reflector dwell (proper)",f6(p.turnaround)),line("Range if dwell is ignored",f6(p.naive)),line("Pulse address",p.id),line("Pulse available here","v"+(p.source===state.home?p.receivePage:p.mirrorCopyPage)),line("Observer reconstruction","v"+home().range.readyPage));
-  const err=Number(p.error);
-  container.append(form,metric(f6(distanceFromClocks(p,home().gravity.h)),"length units","Recovered distance at emission"),line(p.role==="held-out"?"Held-out prediction":"Fitted prediction",f6(p.predicted)),line("Absolute difference",err===0?"0":Math.abs(err).toExponential(2)),header,
-    timeline([["Send",p.source,p.sendPage,p.send,false],["Receive",p.mirror,p.arrivePage,p.arrive,true],["Reply",p.mirror,p.replyPage,p.reply,true],["Return",p.source,p.receivePage,p.receive,false]],p.clockText),details);
+  details.append(node("summary","","More about this echo"));
+  details.append(line("Wait at the far home before the reply",f6(p.turnaround)),line("Distance if the wait is ignored",f6(p.naive)),line("Size of the difference",err===0?"0":digits+" × 10"+raised(Number(power))),line("Name of this echo",p.id),line("Notebook pages of the four readings",[p.sendPage,p.arrivePage,p.replyPage,p.receivePage].join(", ")),line("This home holds the whole echo by","page "+(p.source===state.home?p.receivePage:p.mirrorCopyPage)),line("This home has placed itself by","page "+home().range.readyPage));
+  container.append(form,metric(f6(distanceFromClocks(p,rate)),"length units","Distance between the two homes when the pulse left, worked out from the four clock readings below"),
+    line(held?"Predicted without this echo":"Distance in the placement",f6(p.predicted)),line("Difference",err===0?"exactly 0":"0 to "+(-Number(power)-1)+" decimal places"),
+    node("p","note",held?"Prediction and echo agree. The match is this exact because the clocks, the mirrors and the growth of space are ideal ones from the kit. What the test shows is that four echoes are enough to place a home.":"This echo was used for the placement, so the agreement is expected. Choose the test echo to see the check."),
+    header,
+    timeline([["Pulse leaves",p.source,p.sendPage,p.send,false],["Pulse arrives",p.mirror,p.arrivePage,p.arrive,true],["Reply leaves",p.mirror,p.replyPage,p.reply,true],["Echo is back",p.source,p.receivePage,p.receive,false]],p.clockText));
+  if(rate)container.append(line("Half the round trip, wait removed",f6(half)),node("p","note","Light covers one length unit per clock unit. In a space that stood still, half the round trip would be the distance. This space grows while the pulse travels, so the distance at the start was shorter."));
+  container.append(details);
 }
 function fieldView(container){
   const f=home().field;state.peer=f.source===state.home?f.receiver:f.source;
   const sign=n=>Number(n)>0?"+1":"−1";
-  container.append(metric(f6(f.frequencyRatio),"ν received / ν emitted","Frequency ratio on the tagged field pulse"),
-    line("Emitter","Home "+f.source+" · v"+f.emissionVersion),line("Receiver","Home "+f.receiver+" · v"+f.arrivalVersion),
-    line("First polarization",sign(f.firstSign)),line("Later analyzer",String(f.setting)),line("Later polarization",sign(f.repeatSign)+" · v"+f.continuationVersion),line("Tagged packet",f.packet),
-    node("p","note","Frequency and polarization are readings of the same tagged pulse. The ideal photon preparation and instruments are supplied."));
+  container.append(node("p","lab-plain","One light pulse arrives here with a tag that names its sender. This home reads two things off it: how far its frequency dropped on the way, and which way the light wiggles."),
+    metric(f6(f.frequencyRatio),"received ÷ sent","Frequency on arrival divided by the frequency at the sender"),
+    line("Sent by","Home "+f.source),line("Received by","Home "+f.receiver),
+    line("Wiggle direction, first reading",sign(f.firstSign)),line("Filter setting for the second reading",f.setting==="repeat"?"the same again":String(f.setting)),line("Wiggle direction, second reading",sign(f.repeatSign)),line("Name of the pulse",f.packet),line("Notebook pages of sending and the two readings",[f.emissionVersion,f.arrivalVersion,f.continuationVersion].join(", ")),
+    node("p","note","A ratio below 1 means the waves arrived stretched: space grew while the pulse was on its way. The wiggle direction is the light’s polarization, read as +1 or −1. Asking again with the same filter setting gives the same answer. The ideal light pulse and the instruments are part of the kit."));
 }
 function gravityView(container){
   const g=home().gravity;state.peer=null;
-  container.append(metric(f6(g.h),"inverse clock units","Expansion rate inferred from local free fall"),
-    line("Separation at first reading",f6(g.firstLength)),line("Separation at second reading",f6(g.secondLength)),line("Third separation",f6(g.thirdLength)),
-    line("First clock interval",f6(g.firstGap)),line("Second clock interval",f6(g.secondGap)),line("Tidal eigenvalue",f6(g.tidal)),line("Ricci scalar",f6(g.ricci)),
-    node("p","note","These local readings use the expanding de Sitter vacuum family, its proper-clock calibration and ideal test bodies."));
+  container.append(node("p","lab-plain","Two beads float freely next to this home. The home measures the gap between them three times and reads its clock in between. The gap keeps growing, and from that the home works out how fast space grows here."),
+    metric(f6(g.h),"per clock unit","Growth rate of space, worked out from the drifting beads"),
+    line("Gap at the first reading",f6(g.firstLength)),line("Gap at the second reading",f6(g.secondLength)),line("Gap at the third reading",f6(g.thirdLength)),
+    line("Clock time from reading 1 to 2",f6(g.firstGap)),line("Clock time from reading 2 to 3",f6(g.secondGap)),line("Pull that drives the beads apart (tidal eigenvalue)",f6(g.tidal)),line("Curvature of spacetime (Ricci scalar)",f6(g.ricci)),
+    node("p","note","Every home in this run reads the same numbers here. The beads, the clock and the steady growth of empty space are ideal ones from the kit."));
 }
 function renderReadings(){
   if(!state.data)return;
@@ -253,7 +269,7 @@ function renderReadings(){
   for(const button of document.querySelectorAll("[data-tab]"))button.setAttribute("aria-pressed",button.dataset.tab===state.tab);
   if(state.tab==="range")rangeView(container);else if(state.tab==="field")fieldView(container);else gravityView(container);
   byId("peer-locator").hidden=state.peer==null;
-  byId("peer-label").textContent=state.tab==="field"?"Field peer":"Pulse peer";
+  byId("peer-label").textContent=peerName();
   mark();
 }
 function chooseHome(id,focus=true){
@@ -278,7 +294,7 @@ function setMode(mode){
   if(mode==="reconstruction"&&state.cover){state.cover=false;showCoverage();}
   state.mode=mode;state.hover=null;byId("surface-mode").setAttribute("aria-pressed",mode==="screen");
   byId("space-mode").setAttribute("aria-pressed",mode==="reconstruction");
-  byId("scene-title").textContent=mode==="screen"?"Observer screen":"Recovered positions";
+  byId("scene-title").textContent=mode==="screen"?"Screen: one triangle per home":"Reconstruction: homes placed by their echoes";
   canvas.setAttribute("aria-label",mode==="screen"?"Rotatable OPH screen, one triangle per home.":"Rotatable positions reconstructed from light returns.");
   resetView();
 }

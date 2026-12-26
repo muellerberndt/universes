@@ -1,0 +1,226 @@
+"use strict";
+
+// Quantum clicks: what collapses, the far-apart pair and three spooky words.
+// journal.js lays out the tab and leaves three empty boxes for this file.
+(() => {
+  const F = window.KidFig, B = window.OPH_BELL_PAIRS;
+  const $ = id => document.getElementById(id);
+  if (!F) return;
+  const {txt, seg, dot, frame, figure, INK, MUTED, LINE} = F;
+  const TEAL = "#087c72", PURPLE = "#7157bf", EARTH = "#ab5818";
+  const pct = (a, b, d = 0) => (100 * a / b).toFixed(d) + "%";
+  const nice = n => n.toLocaleString("en-US");
+
+  // ---- 1 · What collapses? ---------------------------------------------------
+  function collapse() {
+    const host = $("kid-collapse");
+    if (!host) return;
+    const odds = h => `<span class="kq-odds" role="img" aria-label="${h}% H, ${100 - h}% V"><i><s style="width:${h}%"></s></i><em>${h === 0 ? "V for certain" : h === 100 ? "H for certain" : h + "% H · " + (100 - h) + "% V"}</em></span>`;
+    const book = line => `<span class="kq-book${line ? "" : " empty"}">${line || "no line"}</span>`;
+    const cell = (who, h, line, tag) => `<div class="kq-cell${tag ? " " + tag[0] : ""}"><h5>${who}</h5><small>Forecast</small>${odds(h)}<small>Notebook</small>${book(line)}${tag ? `<span class="kq-tag">${tag[1]}</span>` : ""}</div>`;
+    const row = (n, when, ada, bea, say) => `<div class="kq-row"><div class="kq-when"><b>${n}</b><span>${when}</span></div>${ada}${bea}<p class="kq-say">${say}</p></div>`;
+    host.innerHTML = '<div class="kq-collapse">' +
+      row(1, "Before the click", cell("Ada · home 0", 36, ""), cell("Bea · home 3", 36, ""),
+        "Two observers with the same information. Both forecasts read 36 to 64. Neither notebook holds an answer.") +
+      row(2, "Ada’s detector clicks V", cell("Ada · home 0", 0, "click: V", ["hot", "jumped"]), cell("Bea · home 3", 36, "", ["cold", "unchanged"]),
+        "Ada’s forecast jumps. Bea’s stays where it was, and Bea is right to keep it. From her notebook, 36 to 64 is the best forecast anyone can make. Nothing has reached her.") +
+      row(3, "One page later, Ada’s note arrives", cell("Ada · home 0", 0, "click: V"), cell("Bea · home 3", 0, "Ada’s click: V", ["hot", "jumped"]),
+        "Bea reads the note and her forecast jumps too. Both notebooks hold the same line. From here on it is a shared fact.") +
+      `</div>
+      <p class="kf-p">Told as a story about a wave that fills space, the jump is alarming. How would a wave that is everywhere hear about one click at once? Told as a story about notebooks, it is bookkeeping. A forecast belongs to whoever keeps it. Ada’s changes when Ada learns something. Bea’s changes when the note reaches Bea.</p>
+      <aside class="kid-box"><h3>Like opening an envelope? Almost</h3><p>Your forecast for an exam result collapses, too, when you open the envelope. One difference matters. The exam result sat in the envelope the whole time. Ada’s answer was written nowhere before the click. The click wrote it. The next experiment shows how she can tell.</p></aside>`;
+  }
+
+  // ---- 2 · The far-apart pair ---------------------------------------------------
+  function pair() {
+    const host = $("kid-pair");
+    if (!host || !B) return;
+    const NAME = {Z: "upright", X: "slanted", "tilt+": "leaning right", "tilt-": "leaning left"};
+    const DEG = B.dialAnglesDegrees;
+    const IDEAL = [80, 80, 90, 90];
+    let level = 202;
+    const sheet = {Z: 1, X: 1, "tilt+": 1, "tilt-": 1};
+
+    // One digit per round: the dial pair (settingOrder) and the two signs
+    // (signOrder: Cleo's sign first, Dan's second).
+    function tally(n) {
+      const rec = B.byLevel[n], S = rec.settings, O = rec.outcomes;
+      const cells = [0, 1, 2, 3].map(() => ({n: 0, same: 0}));
+      const cleo = {right: [0, 0], left: [0, 0]}, dan = {upright: [0, 0], slanted: [0, 0]};
+      let fits = 0;
+      for (let i = 0; i < S.length; i++) {
+        const s = Number(S[i]), o = Number(O[i]), a = o >> 1, b = o & 1, same = a === b;
+        cells[s].n++;
+        if (same) cells[s].same++;
+        if (same !== (s === 3)) fits++;
+        const c = s === 0 || s === 2 ? cleo.right : cleo.left;
+        c[1]++; c[0] += a;
+        const d = s < 2 ? dan.upright : dan.slanted;
+        d[1]++; d[0] += b;
+      }
+      return {cells, cleo, dan, fits, total: S.length};
+    }
+    const runs = {7: tally(7), 202: tally(202)};
+    for (const n of [7, 202]) if (runs[n].fits !== B.byLevel[n].wins) console.warn("pair recount differs at Level " + n);
+
+    host.innerHTML = `
+      <h3 class="kid-h" id="q-pair">Spooky action at a distance?</h3>
+      <p class="kid-lead">This is the experiment behind the most famous complaint about quantum mechanics. A source prepares particles of light two at a time. One flies to Cleo and its partner to Dan, in laboratories far apart. Each has a filter with a dial. For every pair, a coin in each laboratory picks one of two dial positions, too late for news of it to reach the other laboratory before its own click. Each detector writes + in its notebook when the particle passes the filter and − when it does not.</p>
+      <div class="kid-fig" data-fig="setup"></div>
+      <div class="kd-jumps kq-level" role="group" aria-label="Choose a universe"><span>Notebooks from</span><button type="button" data-kq-level="7" aria-pressed="false">Level 7</button><button type="button" data-kq-level="202" aria-pressed="true">Level 202 OPH Universe</button></div>
+      <div class="kq-steps">
+        <section><h4><b>1</b>One notebook alone: coin flips</h4><div data-part="coins"></div></section>
+        <section><h4><b>2</b>Two notebooks side by side: a pattern</h4><div data-part="grid"></div></section>
+        <section><h4><b>3</b>Did each particle carry an answer sheet?</h4><div data-part="sheet"></div></section>
+        <section><h4><b>4</b>What the notebooks say</h4><div class="kid-fig" data-fig="ruler"></div>
+          <p class="kq-take">Level 7 fits the pattern in ${nice(runs[7].fits)} of ${nice(runs[7].total)} rounds and the Level 202 OPH Universe in ${nice(runs[202].fits)} of ${nice(runs[202].total)}. The whiskers show how far luck moves such a count. Both sit about ten points above anything an answer sheet can do, at the 85% the quantum rules forecast for these dial positions. Laboratories on Earth find the same. A <a href="https://arxiv.org/abs/1508.05949">2015 experiment in Delft</a> with laboratories 1.3 km apart came out near 80%. A <a href="https://arxiv.org/abs/quant-ph/9810080">1998 experiment in Innsbruck</a> came out near 84%. The <a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">2022 Nobel Prize in Physics</a> went to experiments of this kind. No sheet of answers written beforehand can do that. The answers were written when the detectors clicked.</p></section>
+      </div>
+      <h4 class="kq-h">So does something travel faster than light?</h4>
+      <div class="kq-tell">
+        <article class="spooky"><h5>The spooky telling</h5>
+          <p>Picture each particle as a little thing that carries its own answers. Then the pattern is impossible, unless Cleo’s particle tells Dan’s which question it was asked. The news would have to cross the gap at once. Einstein called that “spooky action at a distance” and refused to believe it.</p></article>
+        <article class="oph"><h5>The notebook telling</h5>
+          <p><b>One forecast for the pair.</b> No little things are carrying answers. There is one forecast, and it is about the pair: a table that says how often the two notes will match for each pair of questions. It cannot be cut into one forecast for Cleo’s particle and another for Dan’s. Physicists call such a pair <b>entangled</b>.</p>
+          <p><b>One line per click.</b> A click writes one line, in the laboratory where it happens. Cleo’s click lets Cleo sharpen her forecast of Dan’s note. That is collapse again, and it happens in Cleo’s bookkeeping. In Dan’s laboratory nothing changes, as step 1 showed.</p>
+          <p><b>The match is a fact where the notebooks meet.</b> It is written for the first time at Ada’s home, when the second list arrives on her page 4. Both lists travelled there page by page, like any other note.</p>
+          <p><b>No line, no answer.</b> A question nobody asked has no line in any notebook. So there never was an answer sheet, and the 75% limit has nothing to bite on.</p></article>
+      </div>
+      <p class="kf-p">Would the scientists who live on the screen find the pattern spooky? Very likely. Their notes add up to a picture of particles, laboratories and distances, and inside that picture the pattern looks as uncanny to them as it did to Einstein. On the screen itself nothing uncanny happened. Every line was written in one home, and every comparison waited for the notes to arrive.</p>
+      <p class="kid-note">What we typed in: the source of pairs and their storage, the coin-picked dials, the far-apart appointment and the square rule for clicks. The sharing rule carried both lists to Ada. The archive holds this experiment for Level 7 and the Level 202 OPH Universe. OPH proves that one laboratory’s choice never changes the other’s odds, and that no pair fits the pattern in more than 85.4% of the rounds. <a href="#q-proofs">What is proved and what is typed in</a> · <a href="data/bell_pairs.js">All 2,048 recorded rounds ↗</a></p>`;
+    const part = key => host.querySelector(`[data-part="${key}"]`), fig = key => host.querySelector(`[data-fig="${key}"]`);
+
+    // The two laboratories, the source and the home where the lists meet.
+    figure(fig("setup"), w => {
+      const narrow = w < 600, h = narrow ? 268 : 244, xc = w / 2, xl = narrow ? 44 : w * .16, xr = w - xl, y = 50, r = narrow ? 26 : 32;
+      const pages = B.byLevel[level].firstPageAtComparer;
+      const dial = (cx, a1, a2, tone) => {
+        const end = (deg, k) => [cx + k * r * Math.sin(deg * Math.PI / 180), y - k * r * Math.cos(deg * Math.PI / 180)];
+        const line = (deg, dash) => { const p = end(deg, .82), q = end(deg, -.82); return seg(p[0], p[1], q[0], q[1], {stroke: tone, width: 4, cap: true, dash}); };
+        return dot(cx, y, r, "#fff", {stroke: "#c9d6de", width: 2}) + line(a2, "2 7") + line(a1);
+      };
+      const edge = narrow ? 2 : null;
+      const label = (cx, lines, side) => lines.map((s, i) => txt(edge === null ? cx : side < 0 ? edge : w - edge, y + r + 18 + i * 15, s,
+        {anchor: edge === null ? "middle" : side < 0 ? "start" : "end", size: i ? 11.5 : 13, weight: i ? 400 : 680, fill: i ? MUTED : INK})).join("");
+      const noteY = y + r + 56, noteW = narrow ? 84 : 104;
+      const adaW = narrow ? 158 : 190, adaY = h - 52;
+      const lx = edge === null ? xl : edge + noteW / 2, rx = edge === null ? xr : w - edge - noteW / 2;
+      const arrow = (x0, x1, text, left) => {
+        const ya = noteY + 28, yb = adaY + 20, mx = (x0 + x1) / 2;
+        return `<path d="M${x0.toFixed(1)} ${ya} Q${x0.toFixed(1)} ${yb} ${x1.toFixed(1)} ${yb}" fill="none" stroke="#8ea1b1" stroke-width="1.8" stroke-dasharray="5 5"/>` +
+          `<path d="M${(x1 - (left ? 8 : -8)).toFixed(1)} ${yb - 5}L${x1.toFixed(1)} ${yb}L${(x1 - (left ? 8 : -8)).toFixed(1)} ${yb + 5}" fill="none" stroke="#8ea1b1" stroke-width="1.8"/>` +
+          (narrow ? txt(left ? x0 + 8 : x0 - 8, ya + 16, text, {anchor: left ? "start" : "end", size: 11.5, halo: true})
+            : txt(mx + (left ? 14 : -14), yb - 8, text, {anchor: "middle", size: 11.5, halo: true}));
+      };
+      let s = "";
+      // flight paths
+      s += seg(xl + r + 6, y, xc - 48, y, {stroke: "#8ea1b1", width: 1.8, dash: "3 6"}) + seg(xc + 48, y, xr - r - 6, y, {stroke: "#8ea1b1", width: 1.8, dash: "3 6"});
+      s += dot((xl + r + xc - 48) / 2, y, 5, "#d38846") + dot((xc + 48 + xr - r) / 2, y, 5, "#d38846");
+      s += `<rect x="${(xc - 46).toFixed(1)}" y="${y - 17}" width="92" height="34" rx="9" fill="#fff7ec" stroke="#d38846" stroke-width="1.8"/>` + txt(xc, y + 5, narrow ? "source" : "pair source", {anchor: "middle", size: 12.5, weight: 650, fill: INK});
+      s += dial(xl, DEG.Z, DEG.X, TEAL) + dial(xr, DEG["tilt+"], DEG["tilt-"], PURPLE);
+      s += label(xl, ["Cleo · home 1", narrow ? "upright or slanted" : "dial: upright or slanted"], -1) + label(xr, ["Dan · home 12", narrow ? "leaning right or left" : "dial: leaning right or left"], 1);
+      const boxes = [[lx, "+ − − + −"], [rx, "− − + + −"]].map(([cx, signs]) => {
+        const x0 = cx - noteW / 2;
+        return `<rect x="${x0.toFixed(1)}" y="${noteY}" width="${noteW}" height="26" rx="5" fill="#fff" stroke="#c9d6de" stroke-width="1.5"/>` +
+          txt(cx, noteY + 18, signs + " …", {anchor: "middle", size: 12.5, weight: 650, fill: INK});
+      }).join("");
+      s += boxes;
+      s += arrow(lx, xc - adaW / 2 - 4, (narrow ? "page " : "arrives on her page ") + pages["1"], true) + arrow(rx, xc + adaW / 2 + 4, (narrow ? "page " : "arrives on her page ") + pages["12"], false);
+      s += `<rect x="${(xc - adaW / 2).toFixed(1)}" y="${adaY}" width="${adaW}" height="40" rx="9" fill="#f4f8fa" stroke="#c9d6de" stroke-width="1.5"/>` +
+        txt(xc, adaY + 17, "Ada · home 0", {anchor: "middle", size: 13, weight: 680, fill: INK}) + txt(xc, adaY + 32, narrow ? "compares the two lists" : "lays the two lists side by side", {anchor: "middle", size: 11.5});
+      return frame(w, h, s, "A source sends one particle to Cleo at home 1 and its partner to Dan at home 12. Each laboratory has a dial with two positions and writes a list of plus and minus signs. Cleo’s list reaches Ada at home 0 on page " + pages["1"] + " and Dan’s on page " + pages["12"] + ".");
+    });
+
+    // Luck moves a count of about 1,000 rounds by about one point; the whisker is two of those.
+    figure(fig("ruler"), w => {
+      const narrow = w < 600, left = narrow ? 18 : 214, right = 46, top = 46, gap = narrow ? 46 : 34;
+      const sd = 100 * Math.sqrt(.85 * .15 / 1024);
+      const rows = [
+        {label: "Level 7", sub: nice(runs[7].fits) + " of " + nice(runs[7].total) + " rounds", p: 100 * runs[7].fits / runs[7].total, e: 2 * sd, c: TEAL},
+        {label: "Level 202 OPH Universe", sub: nice(runs[202].fits) + " of " + nice(runs[202].total) + " rounds", p: 100 * runs[202].fits / runs[202].total, e: 2 * sd, c: PURPLE},
+        {label: "Our universe · Delft 2015", sub: "245 rounds", p: 50 + 100 * 2.42 / 8, e: 100 * .20 / 8, c: EARTH},
+        {label: "Our universe · Innsbruck 1998", sub: "", p: 50 + 100 * 2.73 / 8, e: 100 * .02 / 8, c: EARTH}];
+      const bottom = top + gap * rows.length + (narrow ? 10 : 6), h = bottom + 44;
+      const x = p => left + (w - left - right) * (p - 50) / 50;
+      const ceiling = 50 + 100 * Math.SQRT2 / 4;
+      let s = `<rect x="${x(50).toFixed(1)}" y="${top - 8}" width="${(x(75) - x(50)).toFixed(1)}" height="${bottom - top + 8}" fill="#eef1f4"/>`;
+      s += txt((x(50) + x(75)) / 2, bottom - 6, narrow ? "answer sheets" : "within reach of answer sheets", {anchor: "middle", size: 11, fill: "#7b8c9a"});
+      for (let p = 50; p <= 100; p += 10) s += seg(x(p), bottom, x(p), bottom + 5, {stroke: "#8ea1b1"}) + txt(x(p), bottom + 19, p + "%", {anchor: "middle", size: 11.5});
+      s += seg(x(50), bottom, x(100), bottom, {stroke: "#8ea1b1"}) + txt((x(50) + x(100)) / 2, bottom + 38, "Share of rounds that fit the pattern", {anchor: "middle", size: 12, fill: INK});
+      s += seg(x(75), top - 16, x(75), bottom, {stroke: INK, width: 2}) + txt(x(75) - 6, top - 22, narrow ? "sheets stop at 75%" : "answer sheets stop at 75%", {anchor: "end", size: 12, weight: 650, fill: INK});
+      s += seg(x(ceiling), top - 16, x(ceiling), bottom, {stroke: PURPLE, width: 2, dash: "5 4"}) + txt(Math.min(x(ceiling) + 6, w - 2), top - (narrow ? 36 : 22), narrow ? "quantum rules stop at 85.4%" : "the quantum rules stop at 85.4%", {anchor: narrow ? "end" : "start", size: 12, weight: 650, fill: PURPLE});
+      rows.forEach((row, i) => {
+        const y = top + gap * i + (narrow ? 22 : 12);
+        if (narrow) s += txt(left, y - 11, row.label + (row.sub ? " · " + row.sub : ""), {size: 11.5, fill: INK, halo: true});
+        else s += txt(0, y + 1, row.label, {size: 12.5, weight: 650, fill: INK}) + (row.sub ? txt(0, y + 15, row.sub, {size: 11}) : "");
+        s += seg(x(row.p - row.e), y, x(row.p + row.e), y, {stroke: row.c, width: 3, cap: true}) + dot(x(row.p), y, 6, row.c, {stroke: "#fff", width: 2});
+        const clash = x(row.p + row.e) < x(ceiling) && x(row.p + row.e) + 52 > x(ceiling);
+        s += txt(clash ? x(row.p - row.e) - 8 : x(row.p + row.e) + 8, y + 4, row.p.toFixed(1) + "%", {anchor: clash ? "end" : "start", size: 12, weight: 650, fill: row.c, halo: true});
+      });
+      return frame(w, h, s, "Share of rounds that fit the pattern. Answer sheets reach at most 75 percent. Level 7 reaches " + rows[0].p.toFixed(1) + " percent, Level 202 " + rows[1].p.toFixed(1) + " percent, the Delft experiment about 80 percent and the Innsbruck experiment about 84 percent. The quantum rules allow at most 85.4 percent.");
+    });
+
+    const coin = (label, c) => `<div><span>${label}</span><i class="kq-half"><s style="width:${(100 * c[0] / c[1]).toFixed(1)}%"></s></i><b>${pct(c[0], c[1])}</b><small>${c[0]} of ${c[1]} rounds</small></div>`;
+    function sheetHtml() {
+      const fit = [["Z", "tilt+", false], ["Z", "tilt-", false], ["X", "tilt+", false], ["X", "tilt-", true]].map(([a, b, differ]) => (sheet[a] === sheet[b]) !== differ);
+      const n = fit.filter(Boolean).length;
+      const flip = key => `<button type="button" class="kq-flip ${sheet[key] > 0 ? "plus" : "minus"}" data-kq-flip="${key}" aria-label="Answer if the dial is ${NAME[key]}: ${sheet[key] > 0 ? "plus" : "minus"}. Press to flip it.">${sheet[key] > 0 ? "+" : "−"}</button>`;
+      const mark = (i, want) => `<td class="${fit[i] ? "ok" : "bad"}"><span>should be ${want}</span><b>${fit[i] ? "✓ fits" : "✗ misses"}</b></td>`;
+      return `<p class="kf-p">The obvious explanation: at the source, each pair gets a hidden answer sheet with one answer for every dial position. Then nothing has to travel between the laboratories. Fill in a sheet. Press an answer to flip it, and try to make all four boxes fit.</p>
+        <div class="kq-sheet">
+          <div class="kq-card"><h5>Cleo’s particle answers</h5><label>if her dial is upright ${flip("Z")}</label><label>if her dial is slanted ${flip("X")}</label></div>
+          <div class="kq-card"><h5>Dan’s particle answers</h5><label>if his dial is leaning right ${flip("tilt+")}</label><label>if his dial is leaning left ${flip("tilt-")}</label></div>
+          <table class="kq-grid mini"><thead><tr><td></td><th scope="col">leaning right</th><th scope="col">leaning left</th></tr></thead><tbody>
+            <tr><th scope="row">upright</th>${mark(0, "the same")}${mark(1, "the same")}</tr><tr><th scope="row">slanted</th>${mark(2, "the same")}${mark(3, "different")}</tr></tbody></table>
+        </div>
+        <p class="kq-score" aria-live="polite"><b>This sheet fits ${n} of the 4 boxes.</b> ${n === 3 ? "No sheet does better." : "One flip raises it to 3."}</p>
+        <p class="kq-take">No sheet fits all four. The first three boxes force all four answers to be equal, and the fourth box wants two of them to differ. The coins pick each box equally often, so particles with answer sheets fit the pattern in at most 3 rounds out of 4. That is 75%. Mixing different sheets cannot beat the best one.</p>`;
+    }
+    function render() {
+      const t = runs[level];
+      host.querySelectorAll("[data-kq-level]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.kqLevel) === level)));
+      part("coins").innerHTML = `<p class="kf-p">Take one laboratory’s notebook and ignore the other. How often did it write +?</p>
+        <div class="kq-coins">${coin("Cleo wrote + when Dan’s dial was leaning right", t.cleo.right)}${coin("Cleo wrote + when Dan’s dial was leaning left", t.cleo.left)}${coin("Dan wrote + when Cleo’s dial was upright", t.dan.upright)}${coin("Dan wrote + when Cleo’s dial was slanted", t.dan.slanted)}</div>
+        <p class="kq-take">Half and half, whatever the other laboratory’s dial did. Dan cannot tell from his notebook what Cleo chose, and Cleo cannot tell what Dan chose. Nothing that happens in one laboratory shows up in the other. The few percent of scatter are the luck of about 500 coin flips.</p>`;
+      const box = s => {
+        const c = t.cells[s], differ = s === 3, k = differ ? c.n - c.same : c.same;
+        return `<td class="${differ ? "diff" : "same"}"><b>${pct(k, c.n)}</b> ${differ ? "different answers" : "the same answer"}<i class="kq-meter"><s style="width:${(100 * k / c.n).toFixed(1)}%"></s></i><small>${k} of ${c.n} rounds · forecast ${IDEAL[s]}%</small></td>`;
+      };
+      part("grid").innerHTML = `<p class="kf-p">Lay the two lists side by side, round by round, and sort the rounds by the two dial positions.</p>
+        <div class="kq-gridwrap"><table class="kq-grid"><thead><tr><td></td><th scope="col">Dan’s dial<br><b>leaning right</b></th><th scope="col">Dan’s dial<br><b>leaning left</b></th></tr></thead>
+          <tbody><tr><th scope="row">Cleo’s dial<br><b>upright</b></th>${box(0)}${box(1)}</tr><tr><th scope="row">Cleo’s dial<br><b>slanted</b></th>${box(2)}${box(3)}</tr></tbody></table></div>
+        <p class="kq-take">A pattern appears that neither notebook shows alone. The answers agree in three of the boxes and disagree in the fourth. A round <b>fits the pattern</b> when it does what its box says. The forecast comes from the square rule again. The closer the two dial directions are, the more often the answers agree, and here the dials are 27°, 27°, 18° and 72° apart.</p>`;
+    }
+    part("sheet").innerHTML = sheetHtml();
+    host.addEventListener("click", e => {
+      const pick = e.target.closest("[data-kq-level]"), flip = e.target.closest("[data-kq-flip]");
+      if (pick) { level = Number(pick.dataset.kqLevel); render(); }
+      if (flip) {
+        const key = flip.dataset.kqFlip;
+        sheet[key] = -sheet[key];
+        part("sheet").innerHTML = sheetHtml();
+        host.querySelector(`[data-kq-flip="${key}"]`).focus();
+      }
+    });
+    render();
+  }
+
+  // ---- 3 · Three spooky words ---------------------------------------------------
+  function words() {
+    const host = $("kid-quantum-sum");
+    if (!host) return;
+    const row = (word, spooky, plain) => `<div class="kq-wrow" role="row"><h5 role="rowheader">${word}</h5><p role="cell">${spooky}</p><p role="cell">${plain}</p></div>`;
+    host.innerHTML = `<h3 class="kid-h" id="q-words">Three spooky words in a universe of notebooks</h3>
+      <div class="kq-words" role="table" aria-label="Three quantum words, told two ways">
+        <div class="kq-wrow head" role="row"><span role="columnheader">The word</span><b role="columnheader">The spooky telling</b><b role="columnheader">The notebook telling</b></div>` +
+      row("Collapse of the wave function", "A wave that fills space vanishes everywhere at once, the instant somebody looks.", "An observer reads a line and updates her own forecast. Everyone else keeps theirs until a note arrives.") +
+      row("Entanglement", "Two particles stay mysteriously linked, however far apart they fly.", "One forecast about two future notes. It cannot be cut into two separate forecasts.") +
+      row("Spooky action at a distance", "Measuring a particle here changes its partner over there, faster than light.", "A click writes a line here. Over there the odds stay as they were. The pattern appears where the two notebooks are compared.") +
+      `</div>
+      <p class="kf-p">The astronomers on every screen meet these effects with the same odds as our laboratories, because the rules for clicks are in the kit. Their physicists would argue about them for a century, as ours have. Most of the trouble comes from one picture: a room full of little things that carry their properties around with them. OPH starts from notebooks. A fact is a line that observers can compare, and a universe is the history they agree on.</p>
+      <p class="kid-note">Read on at this level: <a href="https://www.quantamagazine.org/how-bells-theorem-proved-spooky-action-at-a-distance-is-real-20210720/">How Bell’s theorem proved “spooky action at a distance” is real ↗</a> (Quanta Magazine) · <a href="https://www.youtube.com/watch?v=zcqZHYo7ONs">Bell’s theorem in 17 minutes ↗</a> (minutephysics, video) · <a href="https://www.youtube.com/watch?v=ZuvK-od647c">Entanglement in 9 minutes ↗</a> (Veritasium, video) · <a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">The 2022 Nobel Prize in plain words ↗</a> · <a href="#q-proofs">What OPH proves</a></p>`;
+  }
+
+  collapse();
+  pair();
+  words();
+})();
