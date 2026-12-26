@@ -23,6 +23,9 @@
     const ctx = Number(byId("pair-context").value);
     const mode = byId("pair-model").value;
     const noisy = mode === "calibrated";
+    const plotted = mode === "plotted";
+    const convention = byId("pair-orientation").value;
+    byId("pair-chart-convention").hidden = !plotted;
     const reference = mode === "reference";
     byId("pair-rule").textContent = "The first rule counts pairs where " + rules[ctx][0] +
       ". The second counts pairs where " + rules[ctx][1] + ". Door C wraps around to A.";
@@ -31,7 +34,8 @@
       const record = earth.screens[n]["7"];
       const offsets = [[0,2],[0,1],[2,0],[0,2]][ctx];
       const target = data.referenceChannel.levels[n][ctx].offsetTargets;
-      const pp = reference ? offsets.map(i => fraction(target[i])) : noisy ? record.calibratedReadings.slice(ctx*2,ctx*2+2) : record.beforeNoise.map(fraction);
+      const chipSource = window.OPH_CHIP_SOURCE.screens[n][convention];
+      const pp = plotted ? chipSource.readings.slice(2*ctx,2*ctx+2).map(v=>v[0]) : reference ? offsets.map(i => fraction(target[i])) : noisy ? record.calibratedReadings.slice(ctx*2,ctx*2+2) : record.beforeNoise.map(fraction);
       rows += '<tr><th scope="row">' + label + '</th>' + pp.map(v=>bar(v)).join("") + '</tr>';
     }
     rows += '<tr><th scope="row">Our universe</th>' + earth.readings.slice(ctx*2,ctx*2+2)
@@ -39,6 +43,14 @@
     byId("pair-readings").innerHTML = rows;
     const screen = earth.screens["4"]["7"];
     const score = reference ? fraction(data.referenceChannel.total) : noisy ? screen.calibratedScore : fraction(screen.native);
+    if (plotted) {
+      const book = window.OPH_CHIP_SOURCE.screens["4"][convention];
+      const diff = 100*book.difference22Minus11[0];
+      byId("pair-verdict").textContent = "With this reading of the source plot, the predicted score is " + book.score[0].toFixed(4) +
+        ". The lab reported 2.7307 ± 0.0142. The predicted change in matching exits from 1·1 to 2·2 is " +
+        (diff >= 0 ? "+" : "−") + Math.abs(diff).toFixed(2) + " percentage points. Earth’s chip recorded +3.47.";
+      return;
+    }
     if (reference) {
       const altered = 100*fraction(data.referenceChannel.levels["4"][ctx].changeFraction);
       byId("pair-verdict").textContent = "Here we supplied the answers. Compared with the simple noise model, the reporting rule changes " +
@@ -84,7 +96,7 @@
     for (const [i,name] of menus.entries()) byId(id).add(new Option(name,i));
     byId(id).value = id==="pair-ada" ? "1" : "3";
   }
-  for (const id of ["pair-context","pair-model"]) byId(id).addEventListener("change",chip);
+  for (const id of ["pair-context","pair-model","pair-orientation"]) byId(id).addEventListener("change",chip);
   for (const id of ["pair-source","pair-ada","pair-bea"]) byId(id).addEventListener("change",pairs);
   chip(); pairs();
 })();

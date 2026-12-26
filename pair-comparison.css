@@ -17,3 +17,5 @@
 .pair-grid td{padding:.4rem .1rem;font-size:.88em}
 .pair-workshop details{margin:.8rem 0}.pair-workshop summary{cursor:pointer}
 @media(max-width:530px){.pair-panels{grid-template-columns:1fr}.pair-toolbar{display:grid;grid-template-columns:minmax(0,1fr)}.pair-chart th,.pair-chart td{font-size:.88em}}
+
+.pair-toolbar [hidden]{display:none}
