@@ -1,6 +1,6 @@
 # Universes
 
-The observatory lets you ask a late cosmologist about the age, sky and gravity seen by observers on six sphere levels, and compare a two-slit experiment with physical measurements. Each comparison identifies the calibrated apparatus, the records delivered and the assumptions behind the inference. [Ask the cosmologist](https://universes.floatingpragma.ai/#cosmologist-interview) · [Try the double slit](https://universes.floatingpragma.ai/#quantum)
+Visit a miniature universe with an imaginary young astronomer. Play Will it fit?, borrow an Earth second, ask about the sky and gravity on six sphere levels, and compare a two-slit experiment with physical measurements. Each comparison identifies the calibrated apparatus, the records delivered and the assumptions behind the inference. [Ask the cosmologist](https://universes.floatingpragma.ai/#cosmologist-interview) · [Try the double slit](https://universes.floatingpragma.ai/#quantum)
 
 ## Janus observer spectra
 

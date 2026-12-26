@@ -26,12 +26,17 @@
       if (play.getAttribute("aria-pressed") === "true") play.click();
     }
     for (const panel of panels) panel.hidden = panel !== next;
+    if (followLink && target) {
+      for (let node = target; node && node !== next; node = node.parentElement) {
+        if (node.tagName === "DETAILS") node.open = true;
+      }
+    }
     for (const tab of tabs) {
       const selected = tab.getAttribute("aria-controls") === next.id;
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
     }
-    rail.hidden = ["sketch", "laboratory", "quantum"].includes(next.id);
+    rail.hidden = ["sketch", "laboratory", "quantum", "constants"].includes(next.id);
     document.title = !anchor || anchor === "top" ? "Universes · The observer’s universe" : tabs.find(t => t.getAttribute("aria-controls") === next.id).textContent +
       " · Universes";
     window.dispatchEvent(new CustomEvent("oph:tab", {detail:{panel:next.id}}));

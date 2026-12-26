@@ -6,6 +6,31 @@
   const level = el("quantum-level"), setting = el("quantum-setting");
   const phase = el("quantum-phase"), policy = el("quantum-policy");
   const prefix = el("quantum-prefix");
+  const play = el("quantum-play");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let player = null;
+  function stopPlayback() {
+    if (player !== null) { clearInterval(player); player = null; }
+    play.setAttribute("aria-pressed","false");
+    play.textContent = "Play click by click";
+    el("quantum").dataset.clickPlay="off";
+    el("quantum-totals").setAttribute("aria-live","polite");
+  }
+  function playClicks() {
+    if (player !== null) { stopPlayback(); return; }
+    if (Number(prefix.value) >= Number(prefix.max)) prefix.value = "0";
+    play.setAttribute("aria-pressed","true");
+    play.textContent="Pause clicks";
+    el("quantum").dataset.clickPlay="on";
+    el("quantum-totals").setAttribute("aria-live","off");
+    showPrefix();
+    player=setInterval(()=>{
+      if (document.hidden || el("quantum").hidden) { stopPlayback(); return; }
+      prefix.value=String(Math.min(Number(prefix.max),Number(prefix.value)+1));
+      showPrefix();
+      if (Number(prefix.value) === Number(prefix.max)) stopPlayback();
+    }, reducedMotion.matches ? 260 : 110);
+  }
   const pct = share => (100 * share).toFixed(1) + "%";
   const campaigns = Object.values(experiment.byLevel).flatMap(book => Object.values(book.policies));
   const acrossCampaigns = Math.min(1, campaigns.length * Math.min(...campaigns.map(book=>book.bornFit.pValue)));
@@ -112,6 +137,8 @@
     const measuredVisibility = pair ? ((observed[bright] - observed[dark]) / pair).toFixed(2) : "undefined with zero clicks in this pair";
     const forecastVisibility = expectedPair ? ((row.probabilities[bright] - row.probabilities[dark]) / expectedPair).toFixed(2) : "undefined for a closed screen";
     el("quantum-visibility").textContent = "Fringe visibility on the preselected " + experiment.screenAngles[bright] + "° and " + experiment.screenAngles[dark] + "° bins is " + measuredVisibility + ". The Born forecast is " + forecastVisibility + ". Finite samples can fluctuate.";
+    const last = n ? Number(row.encodedClicks[n-1]) : null;
+    el("quantum-last-click").textContent = last === null ? "The detector book is ready for its first launch." : last === 6 ? "The latest launch stopped at the mask." : "The latest click landed in the " + experiment.screenAngles[last] + "° bin.";
     el("quantum-current").textContent=setting.selectedOptions[0].text + " · " + phase.value + "°";
     el("quantum-explanation").textContent=description[row.setting];
     const reserved = row.phase === 60;
@@ -125,15 +152,20 @@
   }
 
   function resetExposure() {
+    stopPlayback();
     const {row} = visibleRow();
     prefix.max=String(row.trials);prefix.value=String(row.trials);
     showPrefix();
   }
   for(const control of [setting,phase,policy])control.addEventListener("change",resetExposure);
-  prefix.addEventListener("input",showPrefix);
-  el("quantum-first").addEventListener("click",()=>{prefix.value="1";showPrefix();});
-  el("quantum-next").addEventListener("click",()=>{prefix.value=String(Math.min(Number(prefix.max),Number(prefix.value)+1));showPrefix();});
-  el("quantum-all").addEventListener("click",()=>{prefix.value=prefix.max;showPrefix();});
+  prefix.addEventListener("input",()=>{stopPlayback();showPrefix();});
+  play.addEventListener("click",playClicks);
+  window.addEventListener("oph:tab", e=>{if(e.detail.panel!=="quantum")stopPlayback();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopPlayback();});
+  reducedMotion.addEventListener("change",stopPlayback);
+  el("quantum-first").addEventListener("click",()=>{stopPlayback();prefix.value="1";showPrefix();});
+  el("quantum-next").addEventListener("click",()=>{stopPlayback();prefix.value=String(Math.min(Number(prefix.max),Number(prefix.value)+1));showPrefix();});
+  el("quantum-all").addEventListener("click",()=>{stopPlayback();prefix.value=prefix.max;showPrefix();});
   level.addEventListener("change",()=>{
     const n=Number(level.value);
     if(n === 202)resetExposure();

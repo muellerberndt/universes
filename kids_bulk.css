@@ -1,0 +1,19 @@
+.echo-space {margin:18px 0 30px;padding:clamp(15px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:#f7faf8}
+.echo-space h3 {margin:0 0 4px;font-size:clamp(1.35rem,3vw,2rem)}
+.echo-space p {max-width:70ch;line-height:1.5}
+.echo-steps,.echo-surveys {display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.echo-space button {padding:7px 12px;border:1px solid #8eaaa3;border-radius:20px;background:white;color:#1d4b43;font:inherit;font-size:.88rem;cursor:pointer}
+.echo-space button[aria-pressed="true"] {background:#15594b;border-color:#15594b;color:white}
+.echo-space button:focus-visible {outline:3px solid #bc7721;outline-offset:3px}
+.echo-layout {display:grid;grid-template-columns:minmax(220px,.9fr) minmax(270px,1.1fr);align-items:center;gap:clamp(16px,4vw,44px)}
+.echo-layout figure {margin:0}
+.echo-layout svg {display:block;width:100%;height:auto;max-height:265px}
+.echo-layout figcaption,.echo-footer {font-size:.82rem;color:#435a54}
+.echo-layout figcaption {text-align:center;padding:0 4px}
+.echo-status h4 {margin:8px 0;font-size:1.12rem}
+.echo-status p {margin:6px 0}
+.echo-result {padding:8px 0;color:#15594b;font-weight:650}
+.echo-layout svg text {font:600 14px system-ui,sans-serif;fill:#193d35;paint-order:stroke;stroke:#f7faf8;stroke-width:4px}
+.echo-footer {margin-bottom:0}
+.echo-surveys[hidden] {display:none}
+@media(max-width:620px){.echo-layout{grid-template-columns:1fr;gap:8px}.echo-layout figure{max-width:360px;width:100%;margin-inline:auto}.echo-space button{padding:6px 10px}}
