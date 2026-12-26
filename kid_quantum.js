@@ -38,13 +38,15 @@
     const NAME = {Z: "upright", X: "slanted", "tilt+": "leaning right", "tilt-": "leaning left"};
     const DEG = B.dialAnglesDegrees;
     const IDEAL = [80, 80, 90, 90];
+    const books = window.OPH_OPTICAL_APPOINTMENTS.pairs;
+    const levels = Object.keys(books).map(Number).sort((a, b) => a - b);
     let level = 202;
     const sheet = {Z: 1, X: 1, "tilt+": 1, "tilt-": 1};
 
     // One digit per round: the dial pair (settingOrder) and the two signs
     // (signOrder: Cleo's sign first, Dan's second).
     function tally(n) {
-      const rec = B.byLevel[n], S = rec.settings, O = rec.outcomes;
+      const rec = books[n].syntheticRepeatedPreparations, S = rec.settings, O = rec.outcomes;
       const cells = [0, 1, 2, 3].map(() => ({n: 0, same: 0}));
       const cleo = {right: [0, 0], left: [0, 0]}, dan = {upright: [0, 0], slanted: [0, 0]};
       let fits = 0;
@@ -60,20 +62,20 @@
       }
       return {cells, cleo, dan, fits, total: S.length};
     }
-    const runs = {7: tally(7), 202: tally(202)};
-    for (const n of [7, 202]) if (runs[n].fits !== B.byLevel[n].wins) console.warn("pair recount differs at Level " + n);
+    const runs = Object.fromEntries(levels.map(n => [n, tally(n)]));
+    for (const n of levels) if (runs[n].fits !== books[n].syntheticRepeatedPreparations.wins) console.warn("pair recount differs at Level " + n);
 
     host.innerHTML = `
       <h3 class="kid-h" id="q-pair">Spooky action at a distance?</h3>
       <p class="kid-lead">This is the experiment behind the most famous complaint about quantum mechanics. A source prepares particles of light two at a time. One flies to Cleo and its partner to Dan, in laboratories far apart. Each has a filter with a dial. For every pair, a coin in each laboratory picks one of two dial positions, too late for news of it to reach the other laboratory before its own click. Each detector writes + in its notebook when the particle passes the filter and − when it does not.</p>
       <div class="kid-fig" data-fig="setup"></div>
-      <div class="kd-jumps kq-level" role="group" aria-label="Choose a universe"><span>Notebooks from</span><button type="button" data-kq-level="7" aria-pressed="false">Level 7</button><button type="button" data-kq-level="202" aria-pressed="true">Level 202 OPH Universe</button></div>
+      <div class="kd-jumps kq-level" role="group" aria-label="Choose a universe"><span>Notebooks from</span>${levels.map(n => `<button type="button" data-kq-level="${n}" aria-pressed="${n === level}">Level ${n}${n === 202 ? " OPH Universe" : ""}</button>`).join("")}</div>
       <div class="kq-steps">
         <section><h4><b>1</b>One notebook alone: coin flips</h4><div data-part="coins"></div></section>
         <section><h4><b>2</b>Two notebooks side by side: a pattern</h4><div data-part="grid"></div></section>
         <section><h4><b>3</b>Did each particle carry an answer sheet?</h4><div data-part="sheet"></div></section>
         <section><h4><b>4</b>What the notebooks say</h4><div class="kid-fig" data-fig="ruler"></div>
-          <p class="kq-take">Level 7 fits the pattern in ${nice(runs[7].fits)} of ${nice(runs[7].total)} rounds and the Level 202 OPH Universe in ${nice(runs[202].fits)} of ${nice(runs[202].total)}. The whiskers show how far luck moves such a count. Both sit about ten points above anything an answer sheet can do, at the 85% the quantum rules forecast for these dial positions. Laboratories on Earth find the same. A <a href="https://arxiv.org/abs/1508.05949">2015 experiment in Delft</a> with laboratories 1.3 km apart came out near 80%. A <a href="https://arxiv.org/abs/quant-ph/9810080">1998 experiment in Innsbruck</a> came out near 84%. The <a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">2022 Nobel Prize in Physics</a> went to experiments of this kind. No sheet of answers written beforehand can do that. The answers were written when the detectors clicked.</p></section>
+          <p class="kq-take">Level 7 fits the pattern in ${nice(runs[7].fits)} of ${nice(runs[7].total)} rounds and the Level 202 OPH Universe in ${nice(runs[202].fits)} of ${nice(runs[202].total)}. The whiskers show how far luck moves such a count. Both sit about ten points above anything an answer sheet can do, at the 85% mean the quantum rules forecast for these dial positions. Earth experiments used different apparatus and also beat the local answer-sheet limit. A <a href="https://arxiv.org/abs/1508.05949">2015 experiment in Delft</a> with laboratories 1.3 km apart came out near 80%. A <a href="https://arxiv.org/abs/quant-ph/9810080">1998 experiment in Innsbruck</a> came out near 84%. The <a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">2022 Nobel Prize in Physics</a> went to experiments of this kind. No sheet of answers written beforehand can do that. The answers were written when the detectors clicked.</p></section>
       </div>
       <h4 class="kq-h">So does something travel faster than light?</h4>
       <div class="kq-tell">
@@ -86,13 +88,13 @@
           <p><b>No line, no answer.</b> A question nobody asked has no line in any notebook. So there never was an answer sheet, and the 75% limit has nothing to bite on.</p></article>
       </div>
       <p class="kf-p">Would the scientists who live on the screen find the pattern spooky? Very likely. Their notes add up to a picture of particles, laboratories and distances, and inside that picture the pattern looks as uncanny to them as it did to Einstein. On the screen itself nothing uncanny happened. Every line was written in one home, and every comparison waited for the notes to arrive.</p>
-      <p class="kid-note">What we typed in: the source of pairs and their storage, the coin-picked dials, the far-apart appointment and the square rule for clicks. The sharing rule carried both lists to Ada. The archive holds this experiment for Level 7 and the Level 202 OPH Universe. OPH proves that one laboratory’s choice never changes the other’s odds, and that no pair fits the pattern in more than 85.4% of the rounds. <a href="#q-proofs">What is proved and what is typed in</a> · <a href="data/bell_pairs.js">All 2,048 recorded rounds ↗</a></p>`;
+      <p class="kid-note">What we typed in: the source of pairs and their storage, the coin-picked dials, the far-apart appointment and the square rule for clicks. The sharing rule carried both lists to Ada. Each of the six screens supplies 1,024 paired entries. These are repeated preparations at the same two local appointments. OPH proves that one laboratory’s choice never changes the other’s odds, and that the highest possible <em>average</em> success across many trials with fair dial choices is about 85.4%. A finite notebook can score higher by chance. <a href="#q-proofs">What is proved and what is typed in</a> · <a href="data/optical-appointments.js">All 6,144 recorded rounds ↗</a></p>`;
     const part = key => host.querySelector(`[data-part="${key}"]`), fig = key => host.querySelector(`[data-fig="${key}"]`);
 
     // The two laboratories, the source and the home where the lists meet.
     figure(fig("setup"), w => {
       const narrow = w < 600, h = narrow ? 268 : 244, xc = w / 2, xl = narrow ? 44 : w * .16, xr = w - xl, y = 50, r = narrow ? 26 : 32;
-      const pages = B.byLevel[level].firstPageAtComparer;
+      const pages = books[level].nativePublication.firstAtHome0ByAuthor;
       const dial = (cx, a1, a2, tone) => {
         const end = (deg, k) => [cx + k * r * Math.sin(deg * Math.PI / 180), y - k * r * Math.cos(deg * Math.PI / 180)];
         const line = (deg, dash) => { const p = end(deg, .82), q = end(deg, -.82); return seg(p[0], p[1], q[0], q[1], {stroke: tone, width: 4, cap: true, dash}); };
@@ -135,8 +137,11 @@
       const narrow = w < 600, left = narrow ? 18 : 214, right = 46, top = 46, gap = narrow ? 46 : 34;
       const sd = 100 * Math.sqrt(.85 * .15 / 1024);
       const rows = [
-        {label: "Level 7", sub: nice(runs[7].fits) + " of " + nice(runs[7].total) + " rounds", p: 100 * runs[7].fits / runs[7].total, e: 2 * sd, c: TEAL},
-        {label: "Level 202 OPH Universe", sub: nice(runs[202].fits) + " of " + nice(runs[202].total) + " rounds", p: 100 * runs[202].fits / runs[202].total, e: 2 * sd, c: PURPLE},
+        ...levels.map(n => ({
+          label: n === 202 ? "Level 202 OPH Universe" : "Level " + n,
+          sub: nice(runs[n].fits) + " of " + nice(runs[n].total) + " rounds",
+          p: 100 * runs[n].fits / runs[n].total, e: 2 * sd, c: n === 202 ? PURPLE : TEAL
+        })),
         {label: "Our universe · Delft 2015", sub: "245 rounds", p: 50 + 100 * 2.42 / 8, e: 100 * .20 / 8, c: EARTH},
         {label: "Our universe · Innsbruck 1998", sub: "", p: 50 + 100 * 2.73 / 8, e: 100 * .02 / 8, c: EARTH}];
       const bottom = top + gap * rows.length + (narrow ? 10 : 6), h = bottom + 44;
@@ -147,7 +152,7 @@
       for (let p = 50; p <= 100; p += 10) s += seg(x(p), bottom, x(p), bottom + 5, {stroke: "#8ea1b1"}) + txt(x(p), bottom + 19, p + "%", {anchor: "middle", size: 11.5});
       s += seg(x(50), bottom, x(100), bottom, {stroke: "#8ea1b1"}) + txt((x(50) + x(100)) / 2, bottom + 38, "Share of rounds that fit the pattern", {anchor: "middle", size: 12, fill: INK});
       s += seg(x(75), top - 16, x(75), bottom, {stroke: INK, width: 2}) + txt(x(75) - 6, top - 22, narrow ? "sheets stop at 75%" : "answer sheets stop at 75%", {anchor: "end", size: 12, weight: 650, fill: INK});
-      s += seg(x(ceiling), top - 16, x(ceiling), bottom, {stroke: PURPLE, width: 2, dash: "5 4"}) + txt(Math.min(x(ceiling) + 6, w - 2), top - (narrow ? 36 : 22), narrow ? "quantum rules stop at 85.4%" : "the quantum rules stop at 85.4%", {anchor: narrow ? "end" : "start", size: 12, weight: 650, fill: PURPLE});
+      s += seg(x(ceiling), top - 16, x(ceiling), bottom, {stroke: PURPLE, width: 2, dash: "5 4"}) + txt(Math.min(x(ceiling) + 6, w - 2), top - (narrow ? 36 : 22), narrow ? "quantum mean ≤ 85.4%" : "the quantum mean ≤ 85.4%", {anchor: narrow ? "end" : "start", size: 12, weight: 650, fill: PURPLE});
       rows.forEach((row, i) => {
         const y = top + gap * i + (narrow ? 22 : 12);
         if (narrow) s += txt(left, y - 11, row.label + (row.sub ? " · " + row.sub : ""), {size: 11.5, fill: INK, halo: true});
@@ -156,7 +161,7 @@
         const clash = x(row.p + row.e) < x(ceiling) && x(row.p + row.e) + 52 > x(ceiling);
         s += txt(clash ? x(row.p - row.e) - 8 : x(row.p + row.e) + 8, y + 4, row.p.toFixed(1) + "%", {anchor: clash ? "end" : "start", size: 12, weight: 650, fill: row.c, halo: true});
       });
-      return frame(w, h, s, "Share of rounds that fit the pattern. Answer sheets reach at most 75 percent. Level 7 reaches " + rows[0].p.toFixed(1) + " percent, Level 202 " + rows[1].p.toFixed(1) + " percent, the Delft experiment about 80 percent and the Innsbruck experiment about 84 percent. The quantum rules allow at most 85.4 percent.");
+      return frame(w, h, s, "Share of rounds that fit the pattern. " + rows.map(row => row.label + " " + row.p.toFixed(1) + " percent").join(", ") + ". The long-run ceiling is 75 percent for local answer sheets and about 85.4 percent for quantum pairs.");
     });
 
     const coin = (label, c) => `<div><span>${label}</span><i class="kq-half"><s style="width:${(100 * c[0] / c[1]).toFixed(1)}%"></s></i><b>${pct(c[0], c[1])}</b><small>${c[0]} of ${c[1]} rounds</small></div>`;

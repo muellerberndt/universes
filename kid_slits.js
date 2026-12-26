@@ -37,21 +37,20 @@
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
   }
-  // 6,235 landing places with a fixed seed. Most follow the rule. The share PLATE.even
-  // lands anywhere on the plate, as it does in the photograph.
+  // One little-endian coordinate pair per dated hit, in exposure order.
   function electrons() {
-    const next = generator(SEED), total = STAGES[STAGES.length - 1], out = new Float32Array(2 * total), top = 1 + CONTRAST;
-    for (let i = 0; i < total; i++) {
-      let x, y;
-      if (next() < PLATE.even) { x = next() * PLATE.width; y = 3 + next() * (PLATE.height - 6); }
-      else {
-        do x = next() * PLATE.width; while (next() * top > rule((x - PLATE.centre) / PLATE.spacing));
-        do y = PLATE.rowMiddle + PLATE.rowSpread * Math.sqrt(-2 * Math.log(1 - next())) * Math.cos(2 * Math.PI * next());
-        while (y < 3 || y > PLATE.height - 3);
-      }
-      out[2 * i] = x; out[2 * i + 1] = y;
+    const plate = window.OPH_OPTICAL_APPOINTMENTS.finePlates["two-open"];
+    const rows = plate.rows.filter(row => row.exposure).sort((a, b) => a.exposure - b.exposure);
+    const hits = new Float32Array(2 * STAGES[STAGES.length - 1]);
+    let index = 0;
+    for (const row of rows) {
+      const bytes = Uint8Array.from(atob(row.xyFloat32LE), ch => ch.charCodeAt(0));
+      const view = new DataView(bytes.buffer);
+      for (let j = 0; j < bytes.length; j += 4) hits[index++] = view.getFloat32(j, true);
+      if (index !== 2 * row.exposure) throw Error("Incomplete camera exposure");
     }
-    return out;
+    if (index !== hits.length) throw Error("Missing camera exposure");
+    return hits;
   }
   const bank = (n, setting, phase = 0) => {
     const row = A.byLevel[n].policies.equal.rows.find(r => r.setting === setting && r.phase === phase), cells = Array(7).fill(0);
@@ -67,7 +66,7 @@
     let count = total, timer = 0, started = 0;
     host.innerHTML = `
       <nav class="kf-jump" aria-label="On this page"><span>On this page</span><a href="#s-plate">The plate</a><a href="#s-six">Six pixels</a><a href="#s-why">Why stripes?</a><a href="#s-which">Which slit?</a><a href="#s-later">A later choice</a><a href="#s-rule">Which rule?</a></nav>
-      <h3 class="kid-h" id="s-plate">The same plate in two universes</h3>
+      <h3 class="kid-h" id="s-plate">Two plates, 6,235 electrons each</h3>
       <p class="kid-lead">In 2013 Roger Bach and colleagues fired electrons one at a time at a wall with two slits, each 62 nanometres wide. A camera behind the wall recorded where every electron landed. The astronomers of the Level 202 OPH Universe build the same gun, the same slits and the same camera. Press play and watch both plates fill.</p>
       <div class="ksl-plates">
         <figure class="ksl-big"><h4>Level 202 OPH Universe</h4><div class="ksl-frame"><canvas class="kid-canvas" width="960" height="434" role="img"></canvas></div><figcaption data-out="big"></figcaption></figure>
@@ -75,16 +74,16 @@
       </div>
       <div class="anim-controls ksl-controls"><button type="button" data-ksl="play" aria-pressed="false">Play</button>
         <div class="kd-jumps" role="group" aria-label="Number of electrons">${STAGES.map((n, i) => `<button type="button" data-ksl-stage="${i}" aria-pressed="false">${nice(n)}</button>`).join("")}</div><span>electrons</span></div>
-      <p class="kid-note">Our universe: five photographs from the experiment, after 2, 7, 209, 1,004 and 6,235 electrons. Level 202 OPH Universe: where the rule in the kit puts the same number of electrons. Each electron arrives as one dot. No single dot shows a stripe. The stripes are a property of the heap.</p>
+      <p class="kid-note">Our universe: five photographs from the experiment, after 2, 7, 209, 1,004 and 6,235 electrons. Level 202 OPH Universe: five exposures copied from the camera at home 12 to observers at homes 0 and 3. Each electron arrives as one dot. No single dot shows a stripe. The stripes are a property of the heap.</p>
       <h4 class="kq-h">Count the dots, column by column</h4>
       <p class="kf-p">Eyes are easy to fool, so count. Cut both plates into 96 narrow columns and add up what landed in each.</p>
       <figure class="kid-fig"><div data-fig="profile"></div>
         <div class="kid-keys"><span><i class="big" style="border-radius:2px"></i>Level 202 OPH Universe, 6,235 dots</span><span><i class="earth" style="width:18px;height:3px;border-radius:2px"></i>our universe, brightness of the photograph</span><span><i class="rule"></i>the forecast: add two arrows, then square, seen through the real camera</span></div></figure>
       <p class="kq-take">Five and a half stripes at the same spacing, with the same washed-out contrast and the same sprinkle of stray dots between them. The purple columns scatter around the dashed forecast because 6,235 electrons are a finite sample. The photograph scatters a little more and leans to one side, as real beams and cameras do.</p>
       <aside class="kid-box"><h3>What is drawn here and what is in the archive</h3>
-        <p>The Level 202 plate is drawn in your browser. The rule in the kit says where a dot is likely: add the two arrows, then square. We typed in the laboratory of the real experiment: slits 62 nanometres wide and 272 apart, and a camera with the flaws of the real one. The experimenters published one flaw: their stripes are blurred to a contrast of 48%. We measured three more things on their last photograph: how many pixels one stripe covers, how far the beam spreads from top to bottom, and that about ${Math.round(100 * PLATE.even)} dots in 100 land anywhere on the plate. A fixed random seed picks the landing places, so the plate looks the same on every visit.</p>
-        <p>The rule supplies the rest: stripes at equal distances, their heights under one broad hump, and a plate that fills one dot at a time. Which electron lands where is luck. The two plates share their statistics and differ dot by dot.</p>
-        <p>The OPH archive holds a coarser version of this experiment, recorded on all six screens and passed from notebook to notebook by the sharing rule. It comes next. <a href="https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018">Bach, Pope, Liou and Batelaan, “Controlled double-slit electron diffraction” ↗</a> · photographs from their figure 3, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cropped and resized.</p></aside>`;
+        <p>The animation reads each dot from the Level 202 camera notebook. The rule in the kit says where a dot is likely: add the two arrows, then square. We typed in the laboratory of the real experiment: slits 62 nanometres wide and 272 apart, and a camera with the flaws of the real one. The experimenters published one flaw: their stripes are blurred to a contrast of 48%. We measured three more things on their last photograph: how many pixels one stripe covers, how far the beam spreads from top to bottom, and that about ${Math.round(100 * PLATE.even)} dots in 100 land anywhere on the plate. A fixed random seed made the simulated launches reproducible. Two observers received identical copies of the five exposures.</p>
+        <p>The rule supplies the rest: stripes at equal distances, their heights under one broad hump, and a plate that fills one dot at a time. Which electron lands where is luck. There is a measurable difference. From the middle, count two stripe spacings to either side. The sketch predicts half the dots on the left and records 2,578 left and 2,567 right. The Earth photograph puts 55.5% of its brightness on the left. A more uniform background or a different stripe contrast still leaves the sketch symmetric. The photograph measures light on the camera. Turning its brightness into an electron count needs a further calibration.</p>
+        <p><a href="data/optical-appointments.js">Read both copies of the camera notebook</a> or <a href="data/fine-camera.png">compare the stripe profiles with interference switched off</a>. The OPH archive also holds a coarser version of this experiment, recorded on all six screens and passed from notebook to notebook by the sharing rule. It comes next. <a href="https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018">Bach, Pope, Liou and Batelaan, “Controlled double-slit electron diffraction” ↗</a> · photographs from their figure 3, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cropped and resized.</p></aside>`;
     const canvas = host.querySelector("canvas"), ctx = canvas.getContext("2d"), photo = host.querySelector(".ksl-earth img"), hint = host.querySelector(".ksl-earth span");
     const out = key => host.querySelector(`[data-out="${key}"]`), play = host.querySelector('[data-ksl="play"]');
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -106,7 +105,7 @@
       for (let i = 0; i < count; i++) { ctx.globalAlpha = bright[i]; ctx.drawImage(blob, shots[2 * i] * k - 6, shots[2 * i + 1] * k - 6); }
       ctx.globalAlpha = 1;
       canvas.setAttribute("aria-label", `Simulated detector plate of the Level 202 OPH Universe after ${nice(count)} electrons.` + (count > 900 ? " The dots gather in vertical stripes." : ""));
-      out("big").textContent = nice(count) + (count === 1 ? " electron" : " electrons") + " · drawn from the rule in the kit";
+      out("big").textContent = nice(count) + (count === 1 ? " electron" : " electrons") + " · read from the Level 202 notebook";
       const stage = STAGES.reduce((last, n, i) => n <= count ? i : last, -1);
       if (stage !== shownPhoto) {
         shownPhoto = stage;
