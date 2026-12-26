@@ -1262,6 +1262,128 @@ window.OPH_PARALLAX_HISTORY = {
       "oneScaleDof": 12
     }
   },
+  "transverseDistanceBounds202": {
+    "level": 202,
+    "echoBaselineLowerMpc": 1.3866569109610387,
+    "fixedDragRulerMpc": 147.07824051343806,
+    "rows": [
+      {
+        "z": 0.51,
+        "earth": 13.58758434,
+        "sigma": 0.16836678472905517,
+        "sourceTags": [
+          "L202/parallax/lamp-4/emission",
+          "L202/parallax/lamp-5/emission"
+        ],
+        "increasingDistance": {
+          "lowerDistanceMpc": 1952.28787834289,
+          "lowerSignedMarginalSigma": -1.863665574736576,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 141.92314734480735
+        },
+        "concaveDistance": {
+          "lowerDistanceMpc": 1983.3554962704172,
+          "lowerSignedMarginalSigma": -0.6090718486768856,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 144.18163297374193
+        }
+      },
+      {
+        "z": 0.706,
+        "earth": 17.35069094,
+        "sigma": 0.17993122074837373,
+        "sourceTags": [
+          "L202/parallax/lamp-5/emission",
+          "L202/parallax/lamp-6/emission"
+        ],
+        "increasingDistance": {
+          "lowerDistanceMpc": 2584.299868245406,
+          "lowerSignedMarginalSigma": 1.2239575667463967,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 147.41632353652207
+        },
+        "concaveDistance": {
+          "lowerDistanceMpc": 2600.5188914595296,
+          "lowerSignedMarginalSigma": 1.8368295142065938,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 148.3415059439348
+        }
+      },
+      {
+        "z": 0.934,
+        "earth": 21.57563956,
+        "sigma": 0.1617815860968114,
+        "sourceTags": [
+          "L202/parallax/lamp-5/emission",
+          "L202/parallax/lamp-6/emission"
+        ],
+        "increasingDistance": {
+          "lowerDistanceMpc": 2584.299868245406,
+          "lowerSignedMarginalSigma": -24.7538705577695,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 118.88714171181455
+        },
+        "concaveDistance": {
+          "lowerDistanceMpc": 3194.971529210684,
+          "lowerSignedMarginalSigma": 0.9104784009541252,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 146.98024700066023
+        }
+      },
+      {
+        "z": 1.321,
+        "earth": 27.60085612,
+        "sigma": 0.32455587500459765,
+        "sourceTags": [
+          "L202/parallax/lamp-6/emission",
+          "L202/parallax/lamp-7/emission"
+        ],
+        "increasingDistance": {
+          "lowerDistanceMpc": 3757.6373570483306,
+          "lowerSignedMarginalSigma": -6.32339626823824,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 134.55978224136894
+        },
+        "concaveDistance": {
+          "lowerDistanceMpc": 4089.9308361451303,
+          "lowerSignedMarginalSigma": 0.6378006301090754,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 146.4591045917873
+        }
+      },
+      {
+        "z": 1.484,
+        "earth": 30.51190063,
+        "sigma": 0.763557644844186,
+        "sourceTags": [
+          "L202/parallax/lamp-6/emission",
+          "L202/parallax/lamp-7/emission"
+        ],
+        "increasingDistance": {
+          "lowerDistanceMpc": 3757.6373570483306,
+          "lowerSignedMarginalSigma": -6.5002818743982385,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 120.14651628848277
+        },
+        "concaveDistance": {
+          "lowerDistanceMpc": 4406.323714604934,
+          "lowerSignedMarginalSigma": -0.7240514605895464,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 140.88758271366646
+        }
+      },
+      {
+        "z": 2.33,
+        "earth": 38.988973961958784,
+        "sigma": 0.5316820280957407,
+        "sourceTags": [
+          "L202/parallax/lamp-7/emission",
+          "L202/parallax/lamp-8/emission"
+        ],
+        "increasingDistance": {
+          "lowerDistanceMpc": 4920.081871205139,
+          "lowerSignedMarginalSigma": -10.413807153342743,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 124.49393229817062
+        },
+        "concaveDistance": {
+          "lowerDistanceMpc": 5707.306130926479,
+          "lowerSignedMarginalSigma": -0.3468536471266539,
+          "minimumRulerAtEarthUpperOneSigmaMpc": 144.4132438581672
+        }
+      }
+    ],
+    "interpretation": "Deterministic lower bounds compared to individual Earth error bars. Concavity additionally requires nondecreasing H(z)."
+  },
   "changedMatter": {
     "7": {
       "preparedMatter": 0.28,
