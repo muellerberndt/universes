@@ -746,5 +746,200 @@
         }
       }
     }
+  },
+  "oneSeedReadout": {
+    "scope": "Learn a four-reading filter with one seed at corner 4. A single seed at corner 0 creates the held source reading; another, separately, at corner 1 calibrates the held dial. No opposite source needed. Linear form, target first/last signs, funding, tickets and copying supplied. Only positive-depth limit exactly equals the ideal pure-qubit adjacent overlap.",
+    "booksByMount": {
+      "1": [
+        {
+          "home": "0",
+          "endCredit": 941,
+          "yes": 995,
+          "tickets": 1375
+        },
+        {
+          "home": "1",
+          "endCredit": 1102,
+          "yes": 995,
+          "tickets": 1375
+        }
+      ],
+      "202": [
+        {
+          "home": "0",
+          "endCredit": 5289,
+          "yes": 995,
+          "tickets": 1375
+        },
+        {
+          "home": "3",
+          "endCredit": 5283,
+          "yes": 995,
+          "tickets": 1375
+        }
+      ]
+    }
+  },
+  "twoEqualOppositeMixtures": {
+    "scope": "Two 3,940-ticket blocks share the same qubit density I/2. Compare the same selected ticket, uniformly weighted, in either complete paid observer book. Initial records and ordinary incoming credits matched. These are miniature instruments, distinct from the Ryu lab.",
+    "oldFlagsHD_HA_VD_VA": {
+      "horizontalPair": [
+        985,
+        985,
+        985,
+        985
+      ],
+      "tiltedPair": [
+        1393,
+        577,
+        577,
+        1393
+      ]
+    },
+    "singleDialYesEitherSource": [
+      1970,
+      3940
+    ],
+    "chosenCaseScope": "Separate single-interrogation experiment on H,D,middle,V. Station 0 selects H/V or D/A before emission. With preset source weights, a fixed teller, a gated port and a fixed local release time, every pair of sources compatible with the chosen sign has identical distributions of the complete single-interrogation book at station 0. This does not assert matching probabilities of the sign across all four pure sources, untested axes or unrestricted clocks.",
+    "chosenConditionalMaxTVByMountModeAxisSign": {
+      "1": {
+        "edge": {
+          "D/A": [
+            "1",
+            "1"
+          ],
+          "H/V": [
+            "841/985",
+            "1/2"
+          ]
+        },
+        "immediate": {
+          "D/A": [
+            "1",
+            "1"
+          ],
+          "H/V": [
+            "841/985",
+            "1/2"
+          ]
+        },
+        "matched": {
+          "D/A": [
+            "0",
+            "0"
+          ],
+          "H/V": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "202": {
+        "edge": {
+          "D/A": [
+            "1",
+            "1"
+          ],
+          "H/V": [
+            "841/985",
+            "1/2"
+          ]
+        },
+        "immediate": {
+          "D/A": [
+            "1",
+            "1"
+          ],
+          "H/V": [
+            "0",
+            "1/2"
+          ]
+        },
+        "matched": {
+          "D/A": [
+            "0",
+            "0"
+          ],
+          "H/V": [
+            "0",
+            "0"
+          ]
+        }
+      }
+    },
+    "oldMixtureByReader": {
+      "1": {
+        "0": {
+          "tickets": 3940,
+          "credits": [
+            4253,
+            7853
+          ],
+          "sameOrdinaryIncoming": 3600,
+          "totalVariation": {
+            "h": "0",
+            "d": "0",
+            "flags": "204/985",
+            "edge": "204/985",
+            "arrival": "841/985",
+            "issueReceipt": "204/985",
+            "sourceStrippedFullTicket": "841/985"
+          }
+        },
+        "1": {
+          "tickets": 3940,
+          "credits": [
+            4414,
+            8014
+          ],
+          "sameOrdinaryIncoming": 3600,
+          "totalVariation": {
+            "h": "0",
+            "d": "0",
+            "flags": "204/985",
+            "edge": "204/985",
+            "arrival": "841/985",
+            "issueReceipt": "204/985",
+            "sourceStrippedFullTicket": "841/985"
+          }
+        }
+      },
+      "202": {
+        "0": {
+          "tickets": 3940,
+          "credits": [
+            8598,
+            12198
+          ],
+          "sameOrdinaryIncoming": 3600,
+          "totalVariation": {
+            "h": "0",
+            "d": "0",
+            "flags": "204/985",
+            "edge": "204/985",
+            "arrival": "841/985",
+            "issueReceipt": "204/985",
+            "sourceStrippedFullTicket": "841/985"
+          }
+        },
+        "3": {
+          "tickets": 3940,
+          "credits": [
+            8592,
+            12192
+          ],
+          "sameOrdinaryIncoming": 3600,
+          "totalVariation": {
+            "h": "0",
+            "d": "0",
+            "flags": "204/985",
+            "edge": "204/985",
+            "arrival": "841/985",
+            "issueReceipt": "204/985",
+            "sourceStrippedFullTicket": "841/985"
+          }
+        }
+      }
+    }
   }
 }

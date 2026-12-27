@@ -64,5 +64,22 @@
       4
     ]
   },
-  "control": "Suppress copying: same payments, clocks and entrance stamps; no tagged remote receipt pages come home. Fixed target half-credit persists in all 61 pairs; local clock ticks came from the probe. Reporter count admits a traffic explanation; spatial sampling density and independent clock calibration remain open."
+  "control": "Suppress copying: same payments, clocks and entrance stamps; no tagged remote receipt pages come home. Fixed target half-credit persists in all 61 pairs; local clock ticks came from the probe. Reporter count admits a traffic explanation; spatial sampling density and independent clock calibration remain open.",
+  "separateBeacon": {
+    "scope": "Bounded Level 202 trial 820, same fixed 12 to 8 to 12 reflector journey. Two independently funded stations rotate their hands and deliver numbered pulses. Count actual received beacons between launch and marked return to observer 12; separate from distinct reporter count and passive observer. Eligible turns per number of mobile cohorts is a supplied interleaving, not physical seconds.",
+    "pulseCountBlankLoadedByCohortsPerBeaconTurn": {
+      "1": [
+        176,
+        32
+      ],
+      "4": [
+        44,
+        8
+      ],
+      "4096": [
+        0,
+        0
+      ]
+    }
+  }
 }
