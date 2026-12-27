@@ -213,5 +213,24 @@
       }
     ],
     "countsSHA256": "1ca8317e040a02defebc98e48e9dcd5ee3d52de02d34db9798bbd576a261e83d"
+  },
+  "consecutiveHeraldTriples": {
+    "coverage": "Later time halves of six Bristol recordings, overlapping windows of three consecutive electronic heralds; all three must have exactly one output arm hit.",
+    "opportunities": 7003488,
+    "exclusiveWindows": 259,
+    "exclusiveWords": {
+      "BBB": 60,
+      "BBD": 32,
+      "BDB": 49,
+      "BDD": 26,
+      "DBB": 23,
+      "DBD": 17,
+      "DDB": 35,
+      "DDD": 17
+    },
+    "comparison": "The recurrent tilted source has one rare code and an ordered code pair appears once per 16 steps. The rare triple is absent for any starting phase. One source advance per herald and faithful fixed arm labels are assumed in applying the comparison.",
+    "idealIndependentQuarterDraws": "1/64",
+    "source": "https://doi.org/10.5523/bris.250jeya5avudl2pdsgf6tmq7cj",
+    "analysisSHA256": "a63bbdcef39c09fedc4cf0c20421953c51a14677676d48167330bcfe915dc748"
   }
 }
