@@ -2475,6 +2475,75 @@
       "turnsInLearnedComparison": 3,
       "alternativeMask": "A fourth station tests a fixed 1/32 patch entirely inside the third-wall region for the enrolled disk. It exchanges those third-wall outcomes for F, while the original bright E wall remains in both settings. Reversing context never alters an individual E result. Deliberately misplacing the patch changes E on 800 rays per preparation; withholding its seal suppresses the result.",
       "scope": "Optical slopes, uniform inlet, source cycle, illumination, hardware and private access are supplied. A three-turn notebook on this repeating source is different from an independently and randomly prepared photon. The Earth apparatus has its own loss and preparation calibration."
+    },
+    "threeAnalyzerMenus": {
+      "menus": [
+        "AB",
+        "BC",
+        "CA"
+      ],
+      "observation": "A named analyzer and its plus or minus sign. The uncertainty checked here is which of the two analyzers is named.",
+      "conditionalImplication": "For the same supported observer history, assume the selection probability for each named analyzer agrees across both menus containing it and one member must be selected. Then a+b=b+c=c+a=1, forcing a=b=c=1/2 and one bit of conditional entropy. The theorem does not fix the selected member’s sign.",
+      "completeLevel1AndBounded202": {
+        "1": {
+          "earlyAndLateAdaThenBeaCredits": {
+            "0": [
+              4327,
+              4476
+            ],
+            "1": [
+              4330,
+              4479
+            ]
+          },
+          "switchStation": 4,
+          "priorABthenBC_bitsByReader": {
+            "fresh": {
+              "Ada": "1",
+              "Bea": "1",
+              "pair": "1"
+            },
+            "reuse": {
+              "Ada": "0",
+              "Bea": "0",
+              "pair": "0"
+            }
+          },
+          "noResultWhenReplyWithheld": true
+        },
+        "202": {
+          "earlyAndLateAdaThenBeaCredits": {
+            "0": [
+              8656,
+              8644
+            ],
+            "1": [
+              8659,
+              8647
+            ]
+          },
+          "switchStation": 8,
+          "priorABthenBC_bitsByReader": {
+            "fresh": {
+              "Ada": "1",
+              "Bea": "1",
+              "pair": "1"
+            },
+            "reuse": {
+              "Ada": "0",
+              "Bea": "0",
+              "pair": "0"
+            }
+          },
+          "noResultWhenReplyWithheld": true
+        }
+      },
+      "firstBeamPlusGivenNamedOutOf25600": {
+        "A": 11520,
+        "B": 12000,
+        "C": 320
+      },
+      "scope": "The mount supplies the privately enrolled fair bit and directed reporting. A fresh independent switch kept both next members possible after the first result. Reusing its bit made the next member certain. An intrinsic fresh source and the general Born rule have not been derived here."
     }
   }
 }
