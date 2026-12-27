@@ -1708,5 +1708,80 @@
         ]
       }
     }
+  },
+  "sharedSixSealReadout": {
+    "where": "Bounded Level 202, original paid two-reader experiment. The two openings have equal prior weight independent of the 1,970 enrolled slots per source.",
+    "localEventOrder": [
+      "Ada receives sign on home 0 clock",
+      "Bea receives copy on home 3 clock",
+      "Ada receives acknowledgement on home 0 clock"
+    ],
+    "observed": {
+      "complete": {
+        "eventsByOpening": [
+          [
+            8630,
+            8626,
+            8638
+          ],
+          [
+            8633,
+            8629,
+            8641
+          ]
+        ],
+        "maxPairedFullBookTVGivenSettingAndSign": "0"
+      },
+      "delay": {
+        "eventsByOpening": [
+          [
+            8723,
+            8719,
+            8731
+          ],
+          [
+            8726,
+            8722,
+            8734
+          ]
+        ],
+        "maxPairedFullBookTVGivenSettingAndSign": "0"
+      },
+      "missing": {
+        "lastInspectedCreditsByOpening": [
+          [
+            8781,
+            8775
+          ],
+          [
+            8784,
+            8778
+          ]
+        ],
+        "signCopyOrAcknowledgement": false
+      }
+    },
+    "exposuresPerMode": 31520,
+    "control": "One station never issued its sixth seal. Each reader was observed through 180 more local credits after opening. The clerk requires all six seals before publishing.",
+    "supplied": "Six-edge sources, private routes, equal funding and exposure, copied signed reports, and the rule to send on first paid contact after every report and seal arrive."
+  },
+  "twelveDialQuantumFits": {
+    "scope": "Each chosen yes/no dial of the twelve-corner instrument, counted on the two prepared mounts. Origin tags and arrival times require their own tests.",
+    "checkedDepths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "orderedSourceDialPairsPerDepth": 144,
+    "probabilityTableRankAtPositiveFiniteDepth": 7,
+    "singleQubitMaximumRank": 4,
+    "minimumComplexDimensionBounds": [
+      3,
+      4
+    ],
+    "exactFiniteConstruction": "A four-level model reproduces the separately chosen dials. Whether three levels suffice remains open.",
+    "limit": "The probability table approaches the ideal single-qubit table as the number of rounds tends to infinity."
   }
 }
