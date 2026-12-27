@@ -9,7 +9,9 @@
   <meta name="description" content="Follow one signed ticket across two notebooks. See which events the observers can order, and what it would take for them to measure gravity.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="shared-reality.css">
+  <link rel="stylesheet" href="shared-more.css">
   <script defer src="shared-reality.js"></script>
+  <script defer src="shared-more.js"></script>
   <script defer src="long-echo.js"></script>
 </head>
 <body>
@@ -20,6 +22,29 @@
       <p class="kicker">Inside an observer’s notebook</p>
       <h1 id="title">Two notebooks, one shared history.</h1>
       <p class="lede">Bea signs a ticket. Ada gets a copy. How many times did Bea sign? Once. How many events can they describe? At least two. Ada can even tell you how long she waited by her own clock.</p>
+      <p class="kid-box"><b>Short answer.</b> Each observer keeps her own notebook, with her own clock and her own map. When two of them compare notebooks, one part comes out the same for both: which events happened, what was written down at each, and which event had news of which. That shared web of before and after is the world they have in common. No ready-made room with a wall clock holds Ada and Bea. Space and time are the meaning they give to their shared history.</p>
+      <p class="jump-row"><a href="#group-chat">Group chat</a><a href="#notebooks">Bea’s signature</a><a href="#web">The whole web</a><a href="#same-or-own">Shared or yours?</a><a href="#pulse-books">Clocks</a><a href="#two-maps">Two maps</a><a href="#gravity">Gravity</a><a href="#neighbours">Who else?</a></p>
+    </section>
+
+    <section class="feature" id="group-chat" aria-labelledby="chat-title">
+      <div class="section-head"><div>
+        <p class="kicker">Warm-up with four phones</p>
+        <h2 id="chat-title">One group chat, four phones. Whose order is right?</h2>
+      </div></div>
+      <p class="kid-box"><b>Short answer.</b> All four. The phones list some messages in different orders, and no phone is broken. Every phone agrees on one thing: what each writer had read before hitting send. Those links form a web, and the web is the same on every phone.</p>
+      <p><span class="cartoon-tag">Cartoon</span>Ada, Bea and Cal plan dinner over terrible reception. Dee only reads along. Each phone lists the messages in the order they arrived there. Tap any two messages.</p>
+      <div class="phones" id="phones"></div>
+      <noscript><p>Ada’s phone lists: Pizza tonight? · Look, a frog! · Cal, why a frog? · Yes! Pizza. · It sat on my pizza box. · Bring the frog. Bea’s phone lists: Pizza tonight? · Yes! Pizza. · Look, a frog! · Cal, why a frog? · Bring the frog. · It sat on my pizza box. Cal’s phone lists: Look, a frog! · Pizza tonight? · Yes! Pizza. · It sat on my pizza box. · Cal, why a frog? · Bring the frog.</p></noscript>
+      <div class="tools"><button type="button" id="shake">Shake Dee’s phone</button><button type="button" id="chat-reset">Start over</button></div>
+      <p class="verdict" id="chat-verdict" role="status" aria-live="polite">Tap two messages. Do all four phones show them in the same order?</p>
+      <div class="chat-grid">
+        <svg id="chat-web" viewBox="0 0 500 345" role="img" aria-label="The web of replies in the group chat"></svg>
+        <div>
+          <h3>The web that every phone agrees on</h3>
+          <p>An arrow runs from a message to a reply whose writer had read it. Of the fifteen pairs of messages, ten are joined by arrows, directly or through a chain. The other five have no order at all, and the phones show them either way round.</p>
+          <p>Physicists call such a web of events a <em>causal set</em>. The phones stand for the observers’ notebooks. The next section does the same with a real run.</p>
+        </div>
+      </div>
     </section>
 
     <section class="feature" id="notebooks" aria-labelledby="notebook-title">
@@ -64,6 +89,29 @@
       </div>
       <p id="ticket-reading" class="callout" role="status" aria-live="polite">On whole Level 4, Ada got Bea’s reply at her mark 7 and Cal’s at 8. Both signed at their own mark 7.</p>
       <noscript><p>On whole Level 5 the same two replies arrived in the same order. On the bounded Level 202 run, Ada got Cal’s at 7 and Bea’s at 8. The five-event example and all marked pages are available below.</p></noscript>
+      <details class="plain" id="one-delivery"><summary>Why did Cal’s reply come first on the Level 202 patch?</summary>
+        <p>Ada has three doors. At her mark 6 she pays through all three, and the three answers come back as her marks 7, 8 and 9. Call that one delivery. Bea and Cal each sent the signed ticket back at their own mark 9, so both replies sit in the same delivery.</p>
+        <div class="letters">
+          <p class="letter-row"><b>Whole Levels 4 and 5</b><span class="letter"><span class="stamp">Ada’s mark 7</span><b>from Bea</b><small>station 7</small></span><span class="letter"><span class="stamp">Ada’s mark 8</span><b>from Cal</b><small>station 513 or 2,049</small></span><span class="letter"><span class="stamp">Ada’s mark 9</span><b>from Dee</b><small>station 1,025 or 4,097</small></span></p>
+          <p class="letter-row"><b>Level 202 patch</b><span class="letter"><span class="stamp">Ada’s mark 7</span><b>from Cal</b><small>station 3</small></span><span class="letter"><span class="stamp">Ada’s mark 8</span><b>from Bea</b><small>station 5</small></span><span class="letter"><span class="stamp">Ada’s mark 9</span><b>from Dee</b><small>station 7</small></span></p>
+        </div>
+        <p>Which letter of one delivery gets the first stamp? In this sketch the simulator hands them to Ada by station number, lowest first. When we let it serve the stations in a shuffled order, the same three letters are stamped in yet another order: Bea, Dee, Cal on whole Level 4.</p>
+        <p>So “7 before 8” inside one delivery is a trace of our simulator, like the order in which a postman pulls three letters from one bag. What every run shares is the larger fact: both replies came back in the delivery after Ada asked. <a href="data/twelve-echoes.json">Read the first round under both serving orders</a></p>
+        <figure class="visit-view">
+          <svg viewBox="0 0 400 200" role="img" aria-label="The same events counted delivery by delivery. Ada asks at the end of her second delivery. Bea and Cal sign in their third deliveries, with no order between the two. Both replies arrive in Ada’s third delivery.">
+            <defs><marker id="visit-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006e65"/></marker></defs>
+            <g fill="none" stroke="#006e65" stroke-width="1.8" marker-end="url(#visit-arrow)"><path d="M170 50 L104 76"/><path d="M230 50 L296 76"/><path d="M104 122 L170 148"/><path d="M296 122 L230 148"/></g>
+            <g font-family="system-ui,sans-serif" font-size="12.5" fill="#16333c" text-anchor="middle">
+              <rect x="120" y="6" width="160" height="44" rx="8" fill="#dcebf7" stroke="#7f9a8f"/><text x="200" y="24" font-weight="700">Ada’s delivery 2</text><text x="200" y="41">marks 4 to 6 · she asks</text>
+              <rect x="10" y="78" width="160" height="44" rx="8" fill="#fbe6d2" stroke="#7f9a8f"/><text x="90" y="96" font-weight="700">Bea’s delivery 3</text><text x="90" y="113">marks 7 to 9 · she signs</text>
+              <rect x="230" y="78" width="160" height="44" rx="8" fill="#e0f0d6" stroke="#7f9a8f"/><text x="310" y="96" font-weight="700">Cal’s delivery 3</text><text x="310" y="113">marks 7 to 9 · signs too</text>
+              <rect x="120" y="150" width="160" height="44" rx="8" fill="#dcebf7" stroke="#7f9a8f"/><text x="200" y="168" font-weight="700">Ada’s delivery 3</text><text x="200" y="185">marks 7 to 9 · both replies</text>
+              <text x="200" y="104" font-size="11" fill="#4f666c">no order</text>
+            </g>
+          </svg>
+          <figcaption>Counted delivery by delivery, whole Level 4, whole Level 5 and the Level 202 patch give this one picture. The five-dot drawing above counts single payments.</figcaption>
+        </figure>
+      </details>
       <p class="source"><a href="data/shared-event-example.json" download>Download the five events and clock records</a></p>
       <p class="source">In a separate six-lamp run, Bea can read a page before Ada offers her a copy. <a href="data/six-lamp-bea-credits.json" download>Compare Bea’s first reading, her outgoing acknowledgement and Ada’s receipt for all 155 pages.</a></p>
     </section>
@@ -76,6 +124,51 @@
       </div>
       <p class="caption">No chain of these payments carries a signature back to its own past. Once the events are matched and the arrows are known, following all their chains gives the unique smallest order containing those arrows. A cycle would send a record back to its own past and invalidate the proposed matching or dependencies. A reader with only part of the history can be missing arrows. Observers need agree only on comparisons they can actually make. The least order can be drawn in many equivalent ways.</p>
       <aside class="callout"><strong>Could the arrows tell you the colour of a lamp?</strong> In a separate run we swapped the two prepared lamp settings. On the second sample, at Ada’s mark 20 and Bea’s mark 50, the two observers shared a reading of +30,212 with one connection and +32,767 with the other. The payments followed the same route. Bea’s red-line verdict reversed. A history needs the contents of the pages as well as their order. <a href="hydrogen-lines.html#retained-payment">See the crossed-lamp control</a> or <a href="data/shared-readings.json">check the two signed readings</a>.</aside>
+    </section>
+
+    <section class="feature" id="web" aria-labelledby="web-title">
+      <div class="section-head"><div>
+        <p class="kicker">A real run of the sketch law</p>
+        <h2 id="web-title">The whole web: every page two readers confirmed</h2>
+      </div></div>
+      <p class="kid-box"><b>Short answer.</b> Sort the pages any way you like: by the arrows, by the stamps of the stations that wrote them, by Ada’s clock or by Bea’s. The dots move up and down. No arrow ever changes. The arrows are the shared part, and every height is somebody’s clock.</p>
+      <p><span class="data-tag">Data</span>Six lamps flash, and every payment passes on the news its sender has heard. A station seals a page when a new list of lamps reaches it, such as “I’ve heard from lamps 2, 3 and 5.” Each dot is one page that Ada and Bea both confirmed. An arrow runs from a page to every page whose writer had its news in time.</p>
+      <div class="tools">
+        <label>Holographic screen <select id="web-level"><option value="4" selected>Whole Level 4</option><option value="5">Whole Level 5</option><option value="202">Bounded Level 202</option></select></label>
+        <div class="seg" role="group" aria-label="Arrange the pages">
+          <button type="button" data-arr="links" aria-pressed="true">By the arrows</button>
+          <button type="button" data-arr="writer" aria-pressed="false">By each writer’s stamp</button>
+          <button type="button" data-arr="ada" aria-pressed="false">By Ada’s clock</button>
+          <button type="button" data-arr="bea" aria-pressed="false" hidden>By Bea’s clock</button>
+        </div>
+        <label>Page <select id="web-page"><option value="">none</option></select></label>
+      </div>
+      <svg id="pages-plot" viewBox="0 0 720 440" role="img" aria-label="Confirmed pages and the arrows between them"></svg>
+      <p class="legend"><span><i class="sel"></i>the page you chose</span><span><i class="past"></i>its past</span><span><i class="future"></i>its future</span><span><i></i>no order with it</span><span><i class="back"></i>an arrow pointing up</span></p>
+      <p class="verdict" id="web-verdict" role="status" aria-live="polite">Loading the confirmed pages…</p>
+      <p class="caption" id="web-pick" role="status" aria-live="polite"></p>
+      <div class="counts" id="web-counts"></div>
+      <p class="source"><a href="data/six-lamp-pages.json" download>Download the pages, their arrows and both maps</a></p>
+    </section>
+
+    <section class="explain" id="same-or-own" aria-labelledby="same-title">
+      <div class="section-head"><p class="kicker">Sorting the notebook</p><h2 id="same-title">What is the same for everyone, and what is yours alone?</h2></div>
+      <p class="kid-box"><b>Short answer.</b> The matched pages, the words on them and the arrows between them come out the same in every notebook that holds them. That is the world the observers share. Everything with a “when”, a “where”, a “how long” or a “how far” in it belongs to the observer who measured it.</p>
+      <div class="lists">
+        <article class="same"><h3>The same in every notebook</h3><ul>
+          <li><b>Which shared pages exist.</b> Bea’s signature counts once, however many copies travel.</li>
+          <li><b>What each page says.</b> “Ticket 1, signed by Bea at Bea’s mark 7.” A lamp reading that both wrote down belongs here too.</li>
+          <li><b>Which page had news of which.</b> The arrows, and with them every pair that has no order.</li>
+        </ul></article>
+        <article class="own"><h3>Each observer’s own</h3><ul>
+          <li><b>When she heard of it.</b> Her own mark at the moment the copy arrived.</li>
+          <li><b>Which of two unlinked events she lists first.</b> Remember the phones.</li>
+          <li><b>How long and how far.</b> The length of a mark, the distance to a friend, the direction she calls up.</li>
+          <li><b>The picture of space she draws.</b> Her map, with herself in the middle.</li>
+        </ul></article>
+        <article class="sim"><h3>Belongs to nobody: our simulator’s bookkeeping</h3><p>The order in which we happen to serve the stations, and which of three letters in one delivery gets the first stamp. A fair experiment has to give the same shared history when this bookkeeping changes.</p></article>
+      </div>
+      <p>Is the web of arrows the only thing all observers share? It is the skeleton. The words on the matched pages are shared too, and the crossed-lamp control above shows why they matter: same arrows, different reading. This shared part is what OPH calls objective reality. It is what is left of the notebooks once every observer’s private point of view has been taken out.</p>
     </section>
 
     <section id="pulse-books" class="explain" aria-labelledby="pulse-title">
@@ -98,11 +191,37 @@
       </div>
       <p class="caption">Illustrated coordinate frames. The dots give example positions. The ticket experiment measures no map coordinates.</p>
       <p>An observer can build an inside-out map by measuring a bearing and a range, then repeating that survey in different directions over time. In a 3+1-dimensional view, three numbers locate something in space, and a clock reading places the observation in its history. Two observers can choose different origins and still predict exactly the same round trip.</p>
-      <p>In the sketch, each observer’s fundamental clock comes from modular flow in its own algebra. The link between that mathematical flow and a physical instrument needs calibration. Where their records overlap, the observers can try to fit their maps together into a virtual spacetime. A unique fit would require enough measurements to distinguish it from every competing fit. The simulator settles a screen. The universe its observers experience is the history they can record and compare. There is no global clock or pre-existing expanding container in this construction.</p>
+      <p>In the sketch, each observer’s fundamental clock comes from modular flow in its own algebra. The link between that mathematical flow and a physical instrument needs calibration. Where their records overlap, the observers can try to fit their maps together into a virtual spacetime. A unique fit would require enough measurements to distinguish it from every competing fit. The simulator settles a holographic screen. The universe its observers experience is the history they can record and compare. There is no global clock or pre-existing expanding container in this construction.</p>
+      <details class="plain"><summary>What is “modular flow”?</summary>
+        <p>Take everything one observer can measure, together with the odds of each result. Mathematicians found that such a list already contains a built-in way of stepping forward, and it needs no outside clock. They call it modular flow. OPH takes it as that observer’s own time. The notebooks on this page count incoming payments. Tying those counts to the flow, and to the tick of a real wristwatch, takes a calibration.</p>
+      </details>
+    </section>
+
+    <section class="feature" id="two-maps" aria-labelledby="two-maps-title">
+      <div class="section-head"><div>
+        <p class="kicker">A real run · bounded Level 202</p>
+        <h2 id="two-maps-title">One history, two maps. Which one is the real space?</h2>
+      </div></div>
+      <p class="kid-box"><b>Short answer.</b> The notebooks cannot say. A flat sheet and a room with depth both pass all 841 checks of “could this page have informed that one?” The two maps even disagree about which page came first for 54 pairs that no arrow connects. A map is a drawing of the mail, and the mail is the fact.</p>
+      <p><span class="data-tag">Data</span>Each dot is one of the 29 confirmed pages of the Level 202 patch. A map gives every page a place and a time. It passes a check when light could travel from one page to another in the map exactly when the notebooks say that the first page’s news reached the second. Colour shows the map’s own time<span class="shade" aria-hidden="true"></span>from early to late.</p>
+      <div class="maps2">
+        <figure><figcaption>A flat sheet: two directions of space</figcaption><svg id="map-sheet" class="map-plot" viewBox="0 0 340 250" role="img" aria-label="The 29 pages on a flat sheet"></svg><p class="score" id="score-sheet"></p></figure>
+        <figure><figcaption>A room: three directions of space</figcaption><svg id="map-room" class="map-plot" viewBox="0 0 340 250" role="img" aria-label="The same 29 pages in a room with depth"></svg><p class="score" id="score-room"></p></figure>
+      </div>
+      <div class="tools">
+        <label>Fly past at <output id="speed-out" for="speed">0</output>% of light speed <input type="range" id="speed" min="-60" max="60" step="5" value="0"></label>
+        <label>Squash or stretch space to <output id="gain-out" for="gain">100</output>% <input type="range" id="gain" min="60" max="125" step="5" value="100"></label>
+        <label>Turn the room <input type="range" id="yaw" min="0" max="360" step="5" value="35"></label>
+        <label>Page <select id="map-page"></select></label>
+        <button type="button" id="maps-reset">Reset</button>
+      </div>
+      <p class="verdict" id="maps-verdict" role="status" aria-live="polite">Loading the two maps…</p>
+      <p>Make both maps twice as large, times included, and every check still passes: the arrows hold no metres and no seconds. Squash space alone and checks fail, so a map cannot be drawn at will. Let someone fly past and her map passes every check again, with other answers to “which came first?” for pages that no arrow connects. Einstein called this the relativity of “at the same time”.</p>
+      <aside class="callout"><strong>So where is the real room?</strong> Ask a mini-astronomer to draw her universe and she draws a big room with a clock on the wall. Everything sits somewhere in the room, and the wall clock says when. It is a fine drawing, and every map she ever fitted looked like a piece of such a room. Nobody has ever seen the wall clock. What she holds is her notebook: her own marks, and the pages she has compared with her friends. The room is the meaning she gives to them.</aside>
     </section>
 
     <section class="feature" id="gravity" aria-labelledby="gravity-title">
-      <div class="section-head"><h2 id="gravity-title">Can the notebooks tell when space curves?</h2></div><p>A flat map and a map with a gravitational wave describe physically different possibilities. A gravitational tide changes the relative motion of freely falling objects. Changing the origin of a map cannot make that effect disappear.</p>
+      <div class="section-head"><h2 id="gravity-title">Can the notebooks tell when space curves?</h2></div><p class="kid-box"><b>Short answer.</b> From the arrows alone, no. Arrows say who could have told whom, and they hold no seconds and no metres. Curved space shows up in seconds and metres, so Ada needs clocks and rulers she has checked and things that fall freely. To predict the curving, OPH needs one more ingredient: a balance between what an observer cannot know about a region and the size of that region’s boundary. In this sketch that ingredient comes from the kit.</p><p>A flat map and a map with a gravitational wave describe physically different possibilities. A gravitational tide changes the relative motion of freely falling objects. Changing the origin of a map cannot make that effect disappear.</p>
       <div class="worlds">
         <article><h3>Whole Levels 4 and 5</h3><strong>36 Ada marks, twice</strong><p>Ada sent twelve tickets to Dee and waited for each reply. She repeated the series later. Recalibrating the other stations on early readings gave a flat map that also predicted the later order in which Ada paid her three neighbours.</p></article>
         <article><h3>Bounded Level 202</h3><strong>36 Ada marks, twice</strong><p>Through the first 150 marks, a flat map and a weak gravitational wave both fit the tested records. In the tested wave, the endpoints would have to spend about <strong>0.024 of an Ada mark less</strong> waiting across the twelve later trips, given the fitted arm and clock rates. In the flat map their total wait would stay the same. Ada’s whole-mark counter cannot resolve that small difference within these two short series. She can keep sending tickets.</p></article>
@@ -139,6 +258,15 @@
         <p>Entropy measures uncertainty about possible readings. One OPH route asks observers to vary a preparation while holding the surveyed volume fixed. They must measure the same source in each comparison and establish how the calibrated boundary area and uncertainty respond at equilibrium. The five tickets establish none of those quantities.</p>
         <p>If the measured response meets every premise of a finite theorem connecting that source to a change in clock or range readings, the theorem predicts what another observer would record, even below the first detector’s resolution. A target for a late Level 202 observer is the actual kind of comparison people make with calibrated light, clocks and freely moving objects.</p>
       </details>
+    </section>
+    <section class="explain" id="neighbours" aria-labelledby="neighbours-title">
+      <div class="section-head"><p class="kicker">Neighbouring ideas</p><h2 id="neighbours-title">Who else thinks about “before and after”?</h2></div>
+      <p class="kid-box"><b>Short answer.</b> Computer scientists, Einstein, and a group of physicists who suspect that the arrows are all there is. OPH adds the observers: the web is what their notebooks agree on, and each of them brings a clock.</p>
+      <div class="related">
+        <article><h3>Computers on a network</h3><p>Leslie Lamport met the same puzzle in 1978. Computers that only talk by messages cannot say which of two far-apart events came first. He ordered events by who could have told whom. In his notes on the paper he points to relativity: different observers can disagree about which of two events happened first, and all can agree on which event could have affected which.</p><p><a href="https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/">Lamport’s paper and his notes on it</a></p></article>
+        <article><h3>Einstein’s relativity</h3><p>Two events that happen at the same time for one observer happen one after the other for an observer who moves past. Clocks are just as personal. The clocks on GPS satellites run ahead of clocks on the ground by about 38 millionths of a second per day, and the system corrects for it.</p><p><a href="https://www.einstein-online.info/en/relativity_space_time/">Einstein Online on space and time</a> · <a href="https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html">GPS and relativity</a></p></article>
+        <article><h3>Causal sets</h3><p>Rafael Sorkin and colleagues proposed in 1987 that spacetime is a web of events joined by before and after. A theorem by Stephen Hawking and colleagues from 1976, extended by David Malament in 1977, says that the web of “can influence” fixes the shape of spacetime up to its local scale. Counting events can supply the scale.</p><p><a href="https://plus.maths.org/cosmic-family-tree">A cosmic family tree</a> · <a href="https://arxiv.org/abs/1903.11544">A review for the brave</a> · <a href="index.html#related">More neighbours of OPH</a></p></article>
+      </div>
     </section>
     <section class="explain" id="late-observer"><p class="kicker">The Level 202 target</p><h2>What would a late observer actually read?</h2>
       <p>For each proposed law, pick a preparation, a detector and a question before the answer arrives. Can the observer predict the next reading as well as our calibrated Earth measurements require? On one prepared Level 202 lamp, Ada and Bea can reconstruct a four-line pattern. An atom and its coupling to Ada’s clock are still supplied. The echo test asks a different question about gravity. Matching these records is a step toward the full target. <a href="hydrogen-lines.html#closed-lamp">Read both lamp clocks.</a></p>
