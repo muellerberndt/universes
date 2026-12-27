@@ -81,5 +81,38 @@
         0
       ]
     }
+  },
+  "reflectorInletReceipts": {
+    "where": "Bounded Level 202 paired return trial 820, 12 to 8 to 12. Loaded arm releases one more mobile unit at 16.",
+    "whoReads": 12,
+    "physicalInletsByArm": [
+      [
+        21,
+        3,
+        19
+      ],
+      [
+        3
+      ]
+    ],
+    "home12CreditsByArm": [
+      8,
+      4
+    ],
+    "identifiedClockHardwareCredits": [
+      6,
+      2
+    ],
+    "remainingOriginalCredits": [
+      2,
+      2
+    ],
+    "order": "A tagged pilot awaits paid acknowledgement before releasing the probe. Each count identifies an actual contact at home 8.",
+    "held60FewerSameMore": [
+      6,
+      54,
+      0
+    ],
+    "scope": "Range needs an independent clock, signal speed and response-delay calibration. These contacts alone establish no length or contraction."
   }
 }

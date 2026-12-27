@@ -1872,5 +1872,119 @@
       "flagsAloneMaximum": "1/2",
       "physicalStatus": "The half-strength test used paid selections and shared readings. The stronger mathematical optimum has no mounted three-way detector in this run."
     }
+  },
+  "sixStationFiveNinths": {
+    "where": "Original six private optical stations, bounded Level 202. A single chosen three-outcome measurement and authenticated copy on each exposure.",
+    "sources": [
+      "H",
+      "D",
+      "middle",
+      "V"
+    ],
+    "EFremainder": [
+      [
+        "5/9",
+        "5/18",
+        "1/6"
+      ],
+      [
+        "5/18",
+        "5/9",
+        "1/6"
+      ],
+      [
+        "841/1773",
+        "1681/3546",
+        "61/1182"
+      ],
+      [
+        "0",
+        "5/18",
+        "13/18"
+      ]
+    ],
+    "phaseCount": 6237,
+    "phaseSupply": "Two private local timing receipts have 81 by 77 independently weighted positions. Source slot and phase are supplied independently. The gate widths were calibrated."
+  },
+  "thirteenStationRim": {
+    "where": [
+      "Whole Level 1",
+      "Bounded Level 202"
+    ],
+    "calibratedHeadings": [
+      "H",
+      "D",
+      "M",
+      "V",
+      "A",
+      "minusM"
+    ],
+    "outcomes": "E and F are the two positive colours, R is the remaining colour. A completed miss is an observed fourth disposition on the held beams.",
+    "offeredPerHeading": 31520,
+    "counts": {
+      "A": {
+        "E": 8865,
+        "R": 22655
+      },
+      "D": {
+        "E": 8865,
+        "F": 17730,
+        "R": 4925
+      },
+      "H": {
+        "E": 17730,
+        "F": 8865,
+        "R": 4925
+      },
+      "M": {
+        "E": 15138,
+        "F": 15129,
+        "R": 1253
+      },
+      "V": {
+        "F": 8865,
+        "R": 22655
+      },
+      "held": {
+        "E": 14374,
+        "F": 15747,
+        "R": 1392,
+        "miss": 7
+      },
+      "heldOpposite": {
+        "E": 3736,
+        "F": 1773,
+        "R": 26004,
+        "miss": 7
+      },
+      "minusM": {
+        "E": 2592,
+        "F": 2601,
+        "R": 26327
+      }
+    },
+    "heldHeading": [
+      3,
+      4,
+      5
+    ],
+    "heldIdealE": 14184,
+    "source": "Uniform transverse ruler, collimated ray and engineered segmented rim. Each child uses two private paid sightings, its own local crossing test and its report.",
+    "conditions": "One specimen per fork. All thirteen reports and seals before release. Both readers obtain the same colour with authenticated payment chain on both mounts. The two tested openings have equal weight.",
+    "reverseRayOrder": "Each individual ray keeps its outcome when service order is reversed.",
+    "withholdNeutralSeal": "No subscriber receives an outcome, including a miss.",
+    "earlierBounded202Credits": {
+      "AdaSign": 8630,
+      "AdaAcknowledgement": 8638
+    },
+    "separateTicketOrderControl": {
+      "where": "Separate 1,024-admission-prefix meter on original six stations.",
+      "DsourceSecondYesUsual": "9/16",
+      "DsourceSecondYesReversed": "139140827/316114080",
+      "originalLocalReceipts": {
+        "0": 8596,
+        "4": 8588
+      }
+    }
   }
 }
