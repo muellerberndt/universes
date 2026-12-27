@@ -395,7 +395,7 @@
           ["Who keeps time", "nobody. Only cause and effect count"],
           ["The world is", "the network. It is space itself, and it keeps growing"]])}
         ${world("screen", "An OPH holographic screen", "this site", true, [
-          ["Made of", "triangles on a sphere, each with a notebook"],
+          ["Made of", "cells on the triangles of a ball. Each cell has a notebook, a clock and twelve ports"],
           ["The rule", "copy what is new from the last page of your three neighbours. A gold flash is a home writing a page. The greener a home, the more homes it has heard from"],
           ["Who keeps time", "every observer has a clock of its own. The computer picks one home at a time, so homes can be on different pages. The number on a triangle says how many pages it has written"],
           ["The world is", "what the observers inside can record and agree on"]])}

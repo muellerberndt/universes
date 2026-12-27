@@ -758,7 +758,7 @@
   function jumps() {
     const first = $("quick-view");
     if (!first || document.querySelector("#sketch .kf-jump")) return;
-    const stops = [["why-small", "What is a level?"], ["level-202", "Which level is ours?"], ["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-patches", "Patch notes"], ["kid-rules", "Like the Game of Life?"],
+    const stops = [["inside-a-home", "Inside a home"], ["why-small", "What is a level?"], ["level-202", "Which level is ours?"], ["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-patches", "Patch notes"], ["kid-rules", "Like the Game of Life?"],
       ["kid-score", "The score card"], ["kit", "What we handed over"], ["kit-swaps", "What has come out"], ["tiny-press-office", "Ada’s press office"]].filter(([id]) => $(id));
     // The row follows the story, so the sections on sizes and levels come right after it.
     const story = $("kid-story"), words = first.previousElementSibling;
@@ -774,14 +774,15 @@
     const blink = .1 / K.TICK;
     const list = [
       ["OPH", "Observer Patch Holography, the theory this site explores. In OPH a universe is the history its observers piece together from shared notes."],
-      ["Holographic screen", "A sphere of triangular homes that swap notes. Like a hologram it is a surface, and the observers on it read depth out of their notes: a map with three dimensions. This site tests how well that map fits."],
-      ["Home", "One triangle of the holographic screen: the smallest spot where something can be written down. It has a notebook, a clock and three doors, one to each neighbouring triangle, and it swaps pages through them. A home never moves."],
+      ["Holographic screen", "A ball covered in triangles, with one cell on each. The cells swap notes. Like a hologram it is a surface, and the observers on it read depth out of their notes: a map with three dimensions. This site tests how well that map fits."],
+      ["Home", "One triangle of the holographic screen together with the cell that sits on it: the smallest spot where something can be written down. The triangle is the address, and its three sides lead to the three neighbours. The cell keeps the notebook and the clock and swaps pages through three doors. A home never moves."],
       ["Page", "A home’s notebook after one more swap with its three neighbours. Page 7 holds every note that could travel seven homes. Page numbers count swaps. They are no clock."],
       ["The sharing rule", "Each home swaps pages with its three neighbours and keeps every original note once. This repair rule makes copies of the same original agree."],
-      ["Cell", "The processing unit of a holographic screen. A cell has twelve ports, follows one fixed rule and sits on one triangle of the ball. In our story a cell is called a home."],
+      ["Cell", "The machine at a home, the processing unit of a holographic screen. OPH calls it an echosahedron. It keeps a notebook and a clock, has twelve ports and follows one fixed rule. It cannot think."],
+      ["Port and gateway", "A cell has twelve ports, arranged like the corners of an icosahedron. A push on a port turns the inside of the cell. Three ports are gateways, the doors of a home: each faces one side of the triangle, and notes cross to a neighbour there."],
       ["Level", "How often the triangles of a holographic screen have been split into four, starting from 20. Level n has 20 × 4<sup>n</sup> cells, and no size in between exists. One level up means four times as many cells of the same size, so a holographic screen with twice the radius."],
       ["Bit and nat", "Two units for an amount of information. A bit is one yes or no. Physicists often count in nats: one bit is 0.693 nats."],
-      ["Observer", "Anyone who keeps a notebook and compares notes with others. Every home is one."],
+      ["Observer", "Anyone who keeps a notebook and compares notes with others. Every cell is one, and OPH calls a single cell a native observer. Ada is one too."],
       ["Scientist", "Ada and her friends Bea, Cal and Dee. They measure, compare notes and invent theories. We follow Ada at home 0, who has a telescope, a clock and the rest of the kit. Human-like means one thing here: measuring and reasoning the way a human scientist would. Each of them is a computation that runs on the holographic screen, and a holographic projection of the history recorded on its surface. In the baby universes one home plays one scientist. On the Level 202 holographic screen a scientist would be a pattern spread over a huge number of homes."],
       ["Companion and partner", "Two more homes with instruments. The companion at home 1 holds a stopwatch for the scientist. The partner at home 3 measures angles to the same flashes and sends the scientist’s light signal back. In the stories the partner is called Bea. Bea learns what Ada saw only when Ada’s note reaches her."],
       ["Beacon", "A marker that floats freely in Ada’s map. On the holographic screen it is a home: homes 1, 6, 7 and 12, and home 1 doubles as the companion. The beacons flash light at one another and time the echoes. Four beacons give six echo times. Ada turns them into six distances, and three surveys of them into her story of a growing space."],
@@ -802,7 +803,7 @@
       ["Sound ruler", "Measured: galaxies bunch slightly at one favourite spacing. Concluded: sound waves in a hot early gas travelled that far before the gas cleared, and the spacing is about 480 million light-years today. Scientists use it as a ruler."],
       ["DESI", "A telescope in Arizona that maps millions of galaxies."],
       ["Dark matter", "Matter that nobody has seen. Scientists add it to their model because galaxies turn faster, and bend light more, than the matter they can see allows. On the holographic screen there is none."],
-      ["Dark energy", "An energy of empty space. Scientists add it to their model because far exploding stars look fainter than the model allows without it. They write it Λ. On the holographic screen there is none: the size of the screen plays its part."],
+      ["Dark energy", "An energy of empty space. Scientists add it to their model because far exploding stars look fainter than the model allows without it. They write it Λ. On the holographic screen there is none: its size plays that part."],
       ["ΛCDM", "The scientists’ standard model of the universe: a space that grows by Einstein’s equations and holds ordinary matter, cold dark matter (CDM), light and a cosmological constant (Λ)."],
       ["Standard Model", "The rule book of particle physics: which particles exist and how likely each outcome in a detector is."],
       ["Born rule", "The rule that turns a quantum wave into odds: take the height of the wave and square it."],

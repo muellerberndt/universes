@@ -475,3 +475,26 @@ aside.kst-thread>p b{margin-right:10px;font:700 .68rem/1.4 var(--sans);letter-sp
   .kl-table td.kl-quiet{grid-column:1/-1;max-width:none;padding:4px 0 0}
   .kl-table td.kl-quiet::before{content:none}
 }
+
+/* Start: inside a home (the address, the cell and its ports); Sphere lab: the selected address */
+.kc-fig{display:grid;grid-template-columns:minmax(0,330px) minmax(0,330px) minmax(0,1fr);gap:10px 36px;align-items:start;margin:16px 0 4px}
+.kc-fig figure{margin:0;min-width:0}
+.kc-fig .kf-verdict{margin:0;align-self:center}
+@media(max-width:1020px){.kc-fig{grid-template-columns:repeat(2,minmax(0,330px))}.kc-fig .kf-verdict{grid-column:1/-1}}
+@media(max-width:640px){.kc-fig{grid-template-columns:minmax(0,1fr)}.kc-fig figure{max-width:330px}}
+.kc-fig svg,.kc-lab-fig svg{display:block;width:100%;height:auto}
+.kc-fig svg text,.kc-lab-fig svg text{font-family:var(--sans)}
+.kc-fig figcaption{margin-top:2px;font:.88rem/1.45 var(--sans);color:var(--muted)}
+.kc-fig figcaption b{color:var(--ink)}
+.kc-port,.kc-nb{cursor:pointer;outline:none}
+.kc-port:hover .kc-dot{stroke-width:2.6}
+.kc-port:focus-visible .kc-dot{stroke:#c75a13;stroke-width:3}
+.kc-nb:hover path,.kc-nb:focus-visible path{fill:#c9e9e3;stroke:#0f766e}
+.kc-sub{font:680 1.17rem/1.25 var(--sans);letter-spacing:-.025em;color:var(--ink);margin:28px 0 8px}
+#inside-a-home .kid-cards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#inside-a-home .kid-steps{margin:12px 0 14px}
+#cell-twelve{margin-top:22px}
+.kc-lab{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;margin:16px 0 10px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.kc-lab-fig{flex:0 0 200px;max-width:100%}
+.kc-lab>div:last-child{flex:1 1 300px;min-width:0}
+.kc-lab .kc-sub{margin-top:0}

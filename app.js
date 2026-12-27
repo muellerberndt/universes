@@ -295,7 +295,7 @@ function setMode(mode){
   if(mode==="reconstruction"&&state.cover){state.cover=false;showCoverage();}
   state.mode=mode;state.hover=null;byId("surface-mode").setAttribute("aria-pressed",mode==="screen");
   byId("space-mode").setAttribute("aria-pressed",mode==="reconstruction");
-  byId("scene-title").textContent=mode==="screen"?"Holographic screen: one triangle per home":"Reconstruction: homes placed by their echoes";
+  byId("scene-title").textContent=mode==="screen"?"Holographic screen: one cell on every triangle":"Reconstruction: homes placed by their echoes";
   canvas.setAttribute("aria-label",mode==="screen"?"Rotatable OPH holographic screen, one triangle per home.":"Rotatable positions reconstructed from light returns.");
   resetView();
 }
