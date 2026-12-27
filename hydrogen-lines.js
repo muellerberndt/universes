@@ -133,7 +133,8 @@ function renderBlindReader() {
   const findings = {
     original: 'All four agree with the separate colour counters to within one frequency bin. The page also contains weaker patterns. Four peaks alone cannot tell Bea how many channels are inside the lamp.',
     gammaShutter: 'The original Hγ rhythm drops out of the strongest four. A different peak takes its place even though only three lamp channels are open.',
-    softCore: 'The red rhythm stays fixed. All three other strong rhythms move when the central force changes, just as the separate counters record.'
+    softCore: 'The red rhythm stays fixed. All three other strong rhythms move when the central force changes, just as the separate counters record.',
+    variableClock: 'All four peaks still match the separate counters. The old red-only trial could no longer tell Bea which peak was red. She ran a fresh red-only lamp with the same change of pace. Its 237 flashes in 1,024 contacts picked out the red peak, letting her compare the other three.'
   };
   byId('blind-result').textContent = findings[arm];
 }

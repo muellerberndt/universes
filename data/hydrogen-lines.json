@@ -1831,6 +1831,158 @@
           },
           "extras": []
         }
+      },
+      "variableClock": {
+        "first48": "001111111111111011110110111011111011011011111101",
+        "yes": 102000,
+        "intervals": 131072,
+        "ratios": [
+          1.0,
+          1.3499884644540392,
+          1.5119804884479746,
+          1.5999802247783528
+        ],
+        "aboveShuffles": 177,
+        "selection": {
+          "intervals": 131072,
+          "yes": 102000,
+          "pilotFrequency": 0.2314453125,
+          "identifiedRedBin": 30341,
+          "shuffleMaximumAmplitude": 0.011072828340172532,
+          "peaksAboveShuffle": 177,
+          "peaks": [
+            {
+              "bin": 48545,
+              "frequency": 0.37036895751953125,
+              "amplitude": 0.16963876639236888
+            },
+            {
+              "bin": 45875,
+              "frequency": 0.34999847412109375,
+              "amplitude": 0.15787567658807528
+            },
+            {
+              "bin": 40960,
+              "frequency": 0.3125,
+              "amplitude": 0.152487340099345
+            },
+            {
+              "bin": 30341,
+              "frequency": 0.23148345947265625,
+              "amplitude": 0.11573184857883025
+            },
+            {
+              "bin": 39321,
+              "frequency": 0.29999542236328125,
+              "amplitude": 0.08496886317745107
+            },
+            {
+              "bin": 49151,
+              "frequency": 0.37499237060546875,
+              "amplitude": 0.08478838333942307
+            },
+            {
+              "bin": 2670,
+              "frequency": 0.0203704833984375,
+              "amplitude": 0.08473014756161266
+            },
+            {
+              "bin": 36651,
+              "frequency": 0.27962493896484375,
+              "amplitude": 0.08275318971479194
+            }
+          ],
+          "ratiosToRed": [
+            1.5999802247783528,
+            1.5119804884479746,
+            1.3499884644540392,
+            1.0
+          ]
+        },
+        "oldPilotSelection": {
+          "intervals": 131072,
+          "yes": 102000,
+          "pilotFrequency": 0.2080078125,
+          "identifiedRedBin": null,
+          "shuffleMaximumAmplitude": 0.011072828340172532,
+          "peaksAboveShuffle": 177,
+          "peaks": [
+            {
+              "bin": 48545,
+              "frequency": 0.37036895751953125,
+              "amplitude": 0.16963876639236888
+            },
+            {
+              "bin": 45875,
+              "frequency": 0.34999847412109375,
+              "amplitude": 0.15787567658807528
+            },
+            {
+              "bin": 40960,
+              "frequency": 0.3125,
+              "amplitude": 0.152487340099345
+            },
+            {
+              "bin": 30341,
+              "frequency": 0.23148345947265625,
+              "amplitude": 0.11573184857883025
+            },
+            {
+              "bin": 39321,
+              "frequency": 0.29999542236328125,
+              "amplitude": 0.08496886317745107
+            },
+            {
+              "bin": 49151,
+              "frequency": 0.37499237060546875,
+              "amplitude": 0.08478838333942307
+            },
+            {
+              "bin": 2670,
+              "frequency": 0.0203704833984375,
+              "amplitude": 0.08473014756161266
+            },
+            {
+              "bin": 36651,
+              "frequency": 0.27962493896484375,
+              "amplitude": 0.08275318971479194
+            }
+          ],
+          "ratiosToRed": null
+        },
+        "scoredAgainstSealedChannelBook": {
+          "colouredCounts": [
+            30341,
+            40960,
+            45875,
+            48545
+          ],
+          "matched": {
+            "alpha": {
+              "bin": 30341,
+              "differenceBins": 0,
+              "ratioToRed": 1.0
+            },
+            "beta": {
+              "bin": 40960,
+              "differenceBins": 0,
+              "ratioToRed": 1.3499884644540392
+            },
+            "gamma": {
+              "bin": 45875,
+              "differenceBins": 0,
+              "ratioToRed": 1.5119804884479746
+            },
+            "delta": {
+              "bin": 48545,
+              "differenceBins": 0,
+              "ratioToRed": 1.5999802247783528
+            }
+          },
+          "extras": []
+        },
+        "sourceSHA256": "c6c9eedf9e87ec8394a42a666ad9f91c24d76b1e3e6f29cd9ab9a415f599b5dc",
+        "protocolSHA256": "57d9c624ad910abae6452fdb9b3ee77deb2383395c148f851484a7addf350181"
       }
     }
   }
