@@ -54,11 +54,11 @@
       ", whose reading arrives at edition " + band.heldAccessEdition + ".";
     el("history-sky-check").textContent = "The Level " + n + " camera predicts " +
       camera.heldOut.predictedPPM.toFixed(5) + " ppm at the seventh direction and reads " +
-      camera.heldOut.observedPPM.toFixed(5) + " ppm. At this level the contrast is " +
-      value(camera.angularContrastK) + " K. Home " + camera.copyReader + " can compare all seven original beam addresses at edition 2.";
-    el("history-field-check").textContent = "The selected observer fits " + value(t.fit.TfitK) +
-      " K at a band tuned to its own sky. A 20% high-band distortion fails the two-band comparison. " +
-      "The separately registered 2.5 × 10⁴⁰ Hz detector uses a common physical frequency across all five levels.";
+      camera.heldOut.observedPPM.toFixed(5) + " ppm. At this level that difference is " +
+      value(camera.angularContrastK) + " K. Home " + camera.copyReader + " holds all seven original readings by page 2.";
+    el("history-field-check").textContent = "The astronomer reads " + value(t.fit.TfitK) +
+      " K in a band tuned to her own sky. If we bend the high band by 20%, the two bands stop agreeing, so the test can fail. " +
+      "A separate detector at 2.5 × 10⁴⁰ Hz listens at the same colour on all five levels.";
     el("age-metrics").replaceChildren(metric("Lookback from the original fine optical clock", value(age.estimateSeconds) + " s"),
       metric("Late Hubble radius", value(run.epoch.lateHubbleRadiusM) + " m"),
       metric("Volume between the four measured beacons", value(run.volume.samples.at(-1).volumeM3) + " m³"));

@@ -73,13 +73,13 @@
     const [sender, mirror] = echo.endpoints;
     measured.textContent = "Homes " + sender + " and " + mirror + " use an earlier reciprocal echo to predict " +
       echo.halfRoundTripPhase + " pilot cycles per leg. On the withheld echo they measure " +
-      echo.heldOutForwardPhase + " outward and " + echo.heldOutBackwardPhase + " inward. Adding " +
-      echo.controlShift + " of a cycle to one leg and subtracting it from the other preserves the round-trip sum " +
-      "and exceeds the " + echo.discrepancyBudget + "-cycle allowance on each leg.";
+      echo.heldOutForwardPhase + " outward and " + echo.heldOutBackwardPhase + " inward. Moving " +
+      echo.controlShift + " of a cycle from one leg to the other leaves the round trip unchanged " +
+      "but puts each leg outside the " + echo.discrepancyBudget + "-cycle allowance, so the one-way readings catch the shift.";
     bound.textContent = "On the same level, " + fan.firstReports.length +
-      " first reports cross between neighbours through home 0. They reach the other neighbour on page " +
-      fan.firstReports[0].firstEdition + ". All " + fan.timelikeInConstructedChart +
-      " paths are timelike in the tested chart. A report of a detection can arrive after the light that produced it.";
+      " first reports go from one neighbour of home 0 to another, through home 0. They arrive on page " +
+      fan.firstReports[0].firstEdition + ". On the tested map all " + fan.timelikeInConstructedChart +
+      " travel slower than light. A report of a detection can arrive after the light that produced it.";
     const rival = fan.sameOrderDifferentNullPairs;
     if (rival) {
       bound.textContent += " Shortening its chart distances by 1% preserves all " + rival.pairs +

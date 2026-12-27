@@ -17,7 +17,8 @@
   let step = 0;
   let survey = 2;
 
-  host.innerHTML = `<h3>Build space from echoes</h3>
+  host.innerHTML = `<h3>Build a map of space from echoes</h3>
+    <p class="kid-box"><b>Short answer.</b> Six timed echoes give Ada a pyramid. Turning its size into cubic metres takes a ruler, and the ruler comes from the fixed triangle area that we chose.</p>
     <p>Four beacons on Level 7 trade flashes. The astronomer at home 0 reads their replies and works out how much space fits between them.</p>
     <div class="echo-steps" role="group" aria-label="Build the four-beacon survey"></div>
     <div class="echo-layout"><figure><svg viewBox="0 0 380 225" role="img" aria-labelledby="echo-title echo-description"></svg><figcaption></figcaption></figure>
@@ -163,7 +164,7 @@
     <p>This box is set at home 4, the worker’s home. Next door we filled a bank with 2,700 spare counters. Each time the bank has paid through its three doors in turn, one counter has come through the worker’s clock door, and the worker counts a tick. Two friends, at homes 264 and 7, have clocks of the same kind. They send messages back and forth to compare them.</p>
     <div class="ring-grid">
       <section><h4>Level 4 · full sphere</h4>
-        <p><strong>Home 264 reads 11.</strong> From two earlier messages the worker forecasts 11 on the friend’s clock for the third. The friend reads exactly 11. Each echo takes four of the worker’s ticks. Of twelve ways to place the clocks, this is the one that works.</p>
+        <p><strong>Home 264 reads 11.</strong> From two earlier messages the worker forecasts 11 on the friend’s clock for the third. The friend reads exactly 11. Each echo to home 264 takes four of the worker’s ticks. Of twelve ways to place the clocks, this is the one that works.</p>
         <p><strong>Home 7 waits four ticks.</strong> Its clock counts four between getting a message and answering. The worker’s clock counts none for the whole round trip. A wait cannot be longer than the trip it sits in, so no steady rate turns the ticks of one clock into the ticks of the other.</p></section>
       <section><h4>Level 202 OPH Universe · two patches</h4>
         <p><strong>Too few messages.</strong> On one patch each friend got a single round trip. On the other, one message went out and the travelling counter came to rest before any answer. Neither book can forecast a later tick.</p></section>

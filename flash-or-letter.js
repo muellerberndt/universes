@@ -39,7 +39,7 @@
                    mute2:"We switched B’s lamp off. The lamp mark stays away and the letter still comes. That checks the program too."};
     put("flash-native-summary",words[mode]);
     if (world==="held") {
-      track("flash-prediction-line",[["At least "+data.leadAda+" of Ada’s ticks before the page","B’s light must already have reached the listener."],
+      track("flash-prediction-line",[["At least "+data.leadAda+" of Ada’s ticks before she writes the page","B’s light must already have reached the listener."],
                                      ["When she writes","Her page has no B."]]);
       put("flash-map-summary",mode==="mute2"?
          "The lamp is off and the clash stays. It is between the map and her page.":

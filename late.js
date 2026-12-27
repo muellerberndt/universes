@@ -57,17 +57,17 @@
     el("sky202-redshift").textContent = numeric(thermal.redshift);
     el("sky202-occupation").textContent = occupationFormat(band.localOccupation);
     el("sky202-temperature").textContent = band.measuredTemperatureK.toFixed(5) + " K";
-    el("sky202-evidence").textContent = "A neighbouring home’s independent 160 GHz reading arrives at edition " +
-      extra.nativeNeighbour.firstSeenEdition + ". At edition " + band.sourceForecastEdition +
-      ", the emitter’s thermometer and the matched line predict the brightness at home " + band.reserved.home +
-      ". Its reserved reading arrives at edition " + band.heldAccessEdition +
-      " and agrees within the detector’s half-code uncertainty.";
-    el("sky202-limit").textContent = "At the 2.5 × 10⁴⁰ Hz setting used on the five small spheres, the Level 202 detector reports code zero. " +
-      "Positive occupation below " + numeric(extra.highFrequency.occupationInterval[1]) + " remains unresolved.";
-    el("age202-provenance").textContent = "Home 0 receives " + endpoint.publication.originalCount +
-      " primary originals from the complete network region needed for its eighth edition (" + endpoint.publication.coneHomes +
-      " homes). A proper interval on companion home " + age.companionClockStamps[0].home +
-      " sets the timescale of the supplied flat Einstein history. A second interval checks it.";
+    el("sky202-evidence").textContent = "A neighbour’s own 160 GHz reading reaches Ada on page " +
+      extra.nativeNeighbour.firstSeenEdition + ". On page " + band.sourceForecastEdition +
+      ", from the source’s thermometer and its labelled light, she predicts what home " + band.reserved.home +
+      " will read. That reading, held back until then, arrives on page " + band.heldAccessEdition +
+      " and agrees to within half a step of the detector’s display.";
+    el("sky202-limit").textContent = "Tuned to 2.5 × 10⁴⁰ Hz, the colour used on the five small spheres, the Level 202 detector reads zero. " +
+      "Anything fainter than " + numeric(extra.highFrequency.occupationInterval[1]) + " light particles per channel is too faint for it to see.";
+    el("age202-provenance").textContent = "By her eighth page Ada, at home 0, holds " + endpoint.publication.originalCount +
+      " original notes from the " + endpoint.publication.coneHomes +
+      " homes that can reach her by then. One wait timed on the companion’s clock at home " + age.companionClockStamps[0].home +
+      " sets the pace of the growth curve we supplied. A second wait checks it.";
     el("age202-age").textContent = (age.estimateSeconds / 3.15576e16).toFixed(4) + " billion years";
     el("age202-volume").textContent = numeric(endpoint.volume.samples.at(-1).volumeM3) + " m³";
     el("age202-expansion").textContent = ladder.H0KmPerSecondPerMpc.toFixed(3) + " km/s/Mpc";
@@ -137,26 +137,26 @@
     el("history-position").textContent = (step + 1) + " / " + rows.length;
     slider.setAttribute("aria-valuetext", "Reconstructed redshift " + numeric(epoch.z));
     const available = scale.continuumPhotonsInRadiusBall < 10
-      ? " The continuum estimate gives only " + numeric(scale.continuumPhotonsInRadiusBall) +
-        " thermal photons in a fiducial horizon-radius ball. A sky camera here is a supplied ideal instrument."
+      ? " A ball as wide as the horizon would hold only about " + numeric(scale.continuumPhotonsInRadiusBall) +
+        " particles of glow. The sky camera here is a perfect instrument we supplied."
       : "";
     const standing = n === 202 || runs[n] ?
       "This archived survey uses the fixed OPH triangle and an earlier matter calibration. Home 0 received six edge measurements at each of three appointments. Other frames interpolate or extrapolate within its supplied expansion history." :
       "This level projects the archived history with the same fixed OPH triangle area. A composite observer and a settled book at this level are still assumptions.";
     el("history-scope").textContent = standing +
-      " At the late gate, the calibration band corresponds to " +
+      " Today, the detector’s band sits at " +
       numeric(receiver.thermal.training.frequencyHz * scale.temperatureK / receiver.thermal.TlateK / 1e9) + " GHz." + available;
     drawBeacons(Number(epoch.a));
     const earth = physical.frames[step];
     el("earth-history-frame").textContent = "At the same redshift z = " + numeric(earth.redshift) +
       ", a late human observer infers an age of " + ageReading(earth.ageSeconds) +
       " and a thermal background of " + numeric(earth.temperatureK) +
-      " K. A fixed comoving region occupies " + numeric(earth.volumeRatio) +
-      " times its present proper volume. Its separation is increasing " +
-      (earth.accelerating ? "faster." : "more slowly.");
-    el("earth-history-size").textContent = "If a human survey used the same dimensionless tetrahedron in this cosmology, its proper volume would be " +
+      " K. In their model a region carried along by the growth then has " + numeric(earth.volumeRatio) +
+      " times its present volume, and its points are drifting apart " +
+      (earth.accelerating ? "faster and faster." : "ever more slowly.");
+    el("earth-history-size").textContent = "If humans drew a pyramid of the same shape on their textbook curve, it would hold " +
       numeric(lateVolume * physical.vacuumRadiusM**3 * earth.volumeRatio) +
-      " m³ at this epoch. This is a matched geometric example. Human observers have no measurements from these four named OPH beacons.";
+      " m³ at this moment of the curve. This is only a worked example. Human observers have no measurements from these four named OPH beacons.";
   }
   function stop() {
     if (timer !== null) clearInterval(timer);
@@ -189,12 +189,12 @@
     const surveys = receiver.volume.samples.filter(survey => survey.publicationEdition <= edition).length;
     const line = edition >= receiver.thermal.sourceForecastEdition;
     const band = edition >= receiver.thermal.heldAccessEdition;
-    el("late-edition-label").textContent = "L" + receiver.observer.level + " · edition " + edition;
-    el("late-access").textContent = visible + " addressed originals are available. " +
-      surveys + " of the three complete beacon surveys can be checked. " +
-      (line ? "The emitter’s thermometer and the frequency ratio now forecast the reserved band. " :
-        "The local thermometer can issue a spectral forecast. The emitter’s matching records are still in transit. ") +
-      (band ? "Home " + receiver.thermal.reserved.home + "’s detector reading closes the comparison." : "The reserved detector reading is still pending.");
+    el("late-edition-label").textContent = "L" + receiver.observer.level + " · page " + edition;
+    el("late-access").textContent = "Ada holds " + visible + " original notes. " +
+      surveys + " of the three beacon surveys can be checked. " +
+      (line ? "The source’s thermometer and the frequency ratio now forecast the held-back colour reading. " :
+        "Her own thermometer can already forecast the glow’s colours. The source’s notes are still on their way. ") +
+      (band ? "The detector reading from home " + receiver.thermal.reserved.home + " completes the comparison." : "The held-back detector reading has not arrived yet.");
   }
   editionSlider.addEventListener("input", showEdition);
   function selectLevel(n) {

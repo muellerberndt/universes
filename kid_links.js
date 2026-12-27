@@ -577,7 +577,7 @@
   // 3. How much fits inside a ball: every smallest cube, or its surface?
   function surfaceDemo(host) {
     const LP = 1.616255e-35, screen = M ? M.byLevel[202].radiusM : 1.66e26;
-    const things = [["a proton", 8.4e-16, "a proton"], ["an apple", .04, "an apple"], ["the Earth", 6.371e6, "the Earth"], ["the Sun", 6.957e8, "the Sun"], ["our cosmic horizon", screen, "everything inside our cosmic horizon"]];
+    const things = [["a proton", 8.4e-16, "a proton"], ["an apple", .04, "an apple"], ["the Earth", 6.371e6, "the Earth"], ["the Sun", 6.957e8, "the Sun"], ["the horizon astronomers infer", screen, "everything inside the horizon astronomers infer"]];
     let sel = 1;
     host.innerHTML = `<div class="kd-jumps kr-buttons" role="group" aria-label="Choose a ball">${things.map((t, i) => `<button type="button" data-ball="${i}" aria-pressed="${i === sel}">${t[0]}</button>`).join("")}</div>
       <div class="kr-fig" data-fig></div><p class="kf-verdict" data-out aria-live="polite"></p>`;
@@ -714,7 +714,7 @@
       icon: icon('<circle cx="13" cy="13" r="9.500"/><path d="M3.500 13h19M13 3.500c-5.500 3-5.500 16 0 19M13 3.500c5.500 3 5.500 16 0 19"/>'),
       what: `A black hole can hold only as much information as fits on its surface. Gerard ’t Hooft and Leonard Susskind proposed in the 1990s that this is true of every region: all that happens inside can be written on its boundary. In 1997 Juan Maldacena found an exact example, known as AdS/CFT. It became one of the most cited results in physics.`,
       meets: "OPH takes the idea literally. The universe is written on a spherical screen, and the three-dimensional world is the observers’ reading of it. In Maldacena’s example the inside turned out to be protected like a message in an error-correcting code, the trick that lets a scratched QR code still scan. That is close to what repair does.",
-      differs: `Maldacena’s universe is shaped like a tin can with the screen on its wall. In the fitted late accelerating history, each observer has a ${tip("horizon", "horizon")} around it. Holography for such a universe is an open problem. OPH puts the screen at that horizon.`},
+      differs: `Maldacena’s universe is shaped like a tin can with the screen on its wall. In the history astronomers fit to our sky, the expansion speeds up late on, and each observer then has a ${tip("horizon", "horizon")} around it. Holography for such a universe is an open problem. OPH puts the screen at that horizon.`},
     "heat-gravity": {
       title: "Gravity from heat", tag: "Einstein’s equations as a summary",
       icon: icon('<path d="M13 3c3 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.500 2.500-5 .5 2 1.500 3 2.500 3 0-3-1-5 1-9z"/>'),
@@ -737,7 +737,7 @@
       title: "Complexity", tag: "when there is no shortcut",
       icon: icon('<path d="M3 22h5v-5h5v-5h5V7h5"/>'),
       what: `Complexity theory asks how much work a computation needs as the problem grows. Some problems have clever shortcuts. For others nobody has found one. Stephen Wolfram noticed that even tiny rules can be like that and called it ${tip("irreducible", "computational irreducibility")}.`,
-      meets: "It explains the plan of this site. The size of a universe follows a shortcut: one level up doubles every length. Which note reaches which home has to be run, and the Level 202 screen has more triangles than the visible universe has atoms. So we run the babies and use shortcuts for the giant.",
+      meets: "It explains the plan of this site. The size of a screen follows a shortcut: one level up doubles every length. Which note reaches which home has to be run, and the Level 202 screen has more triangles than the visible universe has atoms. So we run the babies and use shortcuts for the giant.",
       differs: "A law of physics is a shortcut. A universe without any would leave its scientists nothing to find."},
     "it-from-bit": {
       title: "Digital physics", tag: "it from bit",
@@ -748,12 +748,12 @@
   };
   const GROUPS = [
     {id: "record", n: "1", step: "Record", short: "A home writes down a reading.", title: "What is a fact, and what came first?",
-      lead: "OPH starts from records: who noted what, and in which order the notes could have met. These fields start in the same place.",
+      lead: "<b>Short answer.</b> A fact is a note that others can check against their own notes. What came first is set by which notes could have reached which. OPH starts from records: who noted what, and in which order the notes could have met. These fields start in the same place.",
       demo: ["order", "Try it: a universe made of before and after", "Sixty events. Time runs upwards. Nothing travels faster than light, and in this picture that means a signal’s path is never flatter than a diagonal. A thin line joins two events when one could have signalled the other with no event in between. A causal set forgets where the events sit and keeps only those lines. Point at an event."],
       cards: ["causal-sets", "bit-strings", "quantum-memory"]},
     {id: "repair", n: "2", step: "Repair", short: "Neighbours copy what they were missing.", title: "One small rule, used everywhere",
       lead: "On a screen, neighbours compare notes and copy what they were missing. Small local rules that build large, orderly worlds have a long history.",
-      demo: ["sand", "Try it: does the order matter?", "Both boards get the same grains. A square with four grains topples and hands one to each of its four neighbours. Grains that leave the board are gone. Board A topples row by row. Board B picks at random."],
+      demo: ["sand", "Try it: does the order matter?", "<b>Short answer.</b> No. Both boards end with the same pile, whatever the order of the topples. Both boards get the same grains. A square with four grains topples and hands one to each of its four neighbours. Grains that leave the board are gone. Board A topples row by row. Board B picks at random."],
       cards: ["automata", "wolfram", "sandpiles", "settling"]},
     {id: "reconstruct", n: "3", step: "Reconstruct", short: "Observers work out a world.", title: "From a surface to a world with gravity",
       lead: "The notes sit on a two-dimensional screen. The astronomers describe a three-dimensional universe with gravity. These fields study that step.",
@@ -815,22 +815,26 @@
     const SHOPS = [
       ["gravity", ["weigh-a-counter", "ruler-test", "counter-pull", "counter-rings", "gravity-arrow-memory", "compass-rim", "source-bearing", "reciprocal-range", "bulk-witness", "observer-doors"],
         "Einstein’s gravity, the clocks and the distance scales",
-        "Can counters that homes pass to their neighbours stand in for light times, areas and, one day, gravity?"],
+        "Can counters that homes pass to their neighbours stand in for light times, areas and, one day, gravity?",
+        "Not yet for gravity. Counters can count deliveries, point at a sender and settle an order, and Ada’s payment book reads like a flat sheet. No box below gets a pull or a distance in metres out of them, and each box says which piece is still handed over."],
       ["particles", ["two-turns", "three-reflections", "gauge-loops"], "the particle types and their detectors",
-        "What could Ada learn by taking two different routes and comparing what comes back?"],
+        "What could Ada learn by taking two different routes and comparing what comes back?",
+        "Not yet. Every box below still hands over part of the job, and each one says which part."],
       ["bulk", ["fifth-echo", "light-books", "five-source-dimension", "free-survey", "radar-cells", "received-rate"], "the distance and volume calibrations",
-        "Can the homes survey their own sky, and can anything they do by themselves check a map that we handed over?"],
+        "Can the homes survey their own sky, and can anything they do by themselves check a map that we handed over?",
+        "Not yet. The homes count, relay and settle by themselves, but no box below lets them check a map that we handed over."],
       ["hilbert", ["nine-lamps", "paired-notebooks", "three-gap-clock", "paid-choices", "detector-memory", "face-clock", "stopwatch-letters"],
         "the square rule and the detector’s dice",
-        "Where could a detector’s dice come from, and how would Ada catch a detector that cheats?"]
+        "Where could a detector’s dice come from, and how would Ada catch a detector that cheats?",
+        "Partly. The homes carry the notes, and in some detectors their own hands count the trials. The square rule and the detector’s dice are still handed over, and the boxes below try to take them away."]
     ];
-    for (const [panelId, ids, handed, question] of SHOPS) {
+    for (const [panelId, ids, handed, question, short] of SHOPS) {
       const panel = $(panelId), boxes = ids.map($).filter(Boolean);
       if (!panel || !boxes.length) continue;
       const shop = document.createElement("section");
       shop.className = "kid-workshop";
       shop.id = panelId + "-workshop";
-      shop.innerHTML = `<h2 class="kid-h">The workshop: can the homes do it themselves?</h2><p class="kid-lead">Everything above uses the sketch as we built it, with ${handed} handed over. Down here we try to take such pieces away, one at a time, and let the homes do the job with a simple rule of their own. ${question}</p><p class="kid-note">This is the newest and hardest material on the page. Each box starts with a short answer and says what is still handed over.</p>`;
+      shop.innerHTML = `<h2 class="kid-h">The workshop: can the homes do it themselves?</h2>${short ? `<p class="kid-box"><b>Short answer.</b> ${short}</p>` : ""}<p class="kid-lead">Everything above uses the sketch as we built it, with ${handed} handed over. Down here we try to take such pieces away, one at a time, and let the homes do the job with a simple rule of their own. ${question}</p><p class="kid-note">This is the newest and hardest material on the page. Each box starts with a short answer and says what is still handed over.</p>`;
       for (const box of boxes) shop.appendChild(box);
       const next = panel.querySelector(":scope > .kid-next");
       if (next) panel.insertBefore(shop, next); else panel.appendChild(shop);

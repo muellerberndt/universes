@@ -42,6 +42,7 @@
     }
     const scale=el("p","ts-scale","Temperature dots use the same scale in all three columns. From left to right: 1 to 10³¹ kelvins, increasing by powers of ten.");
     const details=el("details","ts-details");details.append(el("summary","","What went into these pictures?"));
+    const shortAnswer=el("p","kid-box");shortAnswer.append(el("b","","Short answer.")," Seven pointings at Level 7, three colour bands at Level 202 and NASA’s map for our sky. The source of the glow and the sky’s pattern come from us.");details.append(shortAnswer);
     const evidence=el("div","ts-evidence");details.append(evidence);
     host.replaceChildren(heading,intro,grid,scale,details);
     function thermo(card,t,label){
@@ -121,8 +122,8 @@
       const book=levels[n],t=book.thermal.fit.TfitK,t202=slice.fixedBand.measuredTemperatureK;
       cards.n.title.textContent="Level "+n;
       thermo(cards.n,t,scientific(t));thermo(cards.slice,t202,t202.toFixed(5));thermo(cards.earth,earth.temperatureK,earth.temperatureK.toFixed(5));
-      cards.n.labelText.textContent="Fixed-area model fit";
-      cards.slice.labelText.textContent="Earth-calibrated source";
+      cards.n.labelText.textContent="Smooth fit to six pointings";
+      cards.slice.labelText.textContent="Source set to our sky’s temperature";
       cards.earth.labelText.textContent="Measured background";
       cards.n.caption.textContent="Six pointings fit this smooth pattern. A seventh, the diamond, checks it.";
       cards.slice.caption.textContent="Three frequency bands (GHz). This first survey took no angular map at Level 202.";
@@ -133,7 +134,7 @@
       first.append("For Level "+n+", dots mark the six measured directions used for the fit. Darker teal is warmer. The independent seventh reading was "+current.heldOut.observedPPM.toFixed(3)+" parts per million relative to the mean. The fixed-area model supplies the thermal source and angular pattern. ",
         link("Directional records","data/sky_levels.js"));
       const second=el("p","");
-      second.append("Level 202 has temperature and frequency records. Bar height is the average number of photons per mode. The two calibrated band readings and the fixed 160 GHz exposure give "+bands.map(b=>b.occ.toPrecision(3)).join(", ")+" in left-to-right order. ",
+      second.append("Level 202 has temperature and frequency records. Bar height is the average number of light particles (photons) in one detector channel. From left to right the three bands read "+bands.map(b=>b.occ.toPrecision(3)).join(", ")+". One of them is the fixed reading at 160 GHz. ",
         link("Observer 0’s Level 202 readings","data/late_202_slice.js"));
       const third=el("p","");
       third.append("Our sky’s mean temperature is "+earth.temperatureK.toFixed(5)+" ± "+earth.temperatureErrorK.toFixed(5)+" K. The map comes from NASA’s WMAP team and uses its own temperature colours. ",

@@ -74,9 +74,9 @@
       lead:"I place my Big Bang about", value:scientific(fit.ageSeconds), unit:"seconds ago.",
       body:"That’s about " + Math.round(fit.ageSeconds / clocks.reference.planckSeconds) + " ticks at my companion’s clock rate. I wasn’t there. My companion timed two changes in a beacon’s signal. The first gap sets the scale of my flat ΛCDM history. The second checks it. I turn the calendar back until its scale factor hits zero. Bea asked for a photograph of my first birthday. All I could show her was the calendar.",
       evidence:[
-        "Home 1 recorded gaps of " + first + " and " + second + " modular ticks at three appointments, beginning with " + address(fit.sourceClockStamps[0]) + ". The second gap " + (fit.checkAccepted ? "passed" : "failed") + " the reserved check.",
+        "My companion at home 1 timed two waits of " + first + " and " + second + " ticks between three agreed readings. The second wait " + (fit.checkAccepted ? "matched" : "missed") + " what the first predicted.",
         "Assigning " + scientific(clocks.reference.planckSeconds, 6) + " s per tick puts the fit at about " + (fit.ageSeconds / clocks.reference.planckSeconds).toFixed(1) + " ticks before my late gate. The conditional age interval is " + scientific(interval[0], 3) + " to " + scientific(interval[1], 3) + " s, including the stated clock and unit allowances.",
-        "A different expansion before the earliest registered emission adds " + scientific(control.addedAgeSeconds, 2) + " s while preserving every tested reading. Those original readings therefore leave my extrapolated birthday model-dependent.",
+        "A different early growth, before the first signal I know of, adds " + scientific(control.addedAgeSeconds, 2) + " s and changes none of my readings. So my birthday depends on the model I pick.",
       ], source:clockBook,
     };
   }

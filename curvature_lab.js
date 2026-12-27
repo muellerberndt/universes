@@ -13,7 +13,7 @@
     <button class="curve-open" type="button" aria-expanded="false">Reveal the last light count</button>
     <div data-view="answer" aria-live="polite" aria-atomic="true"></div>
     <details><summary>What did the astronomer assume?</summary>
-    <p>Each explanation uses Einstein’s equations for a universe that expands the same way in every direction. We keep the measured amounts of ordinary matter, radiation and dark energy, the clock and the calibrated light counter. We allow the overall clock rate and the bend in space to change.</p>
+    <p>Each explanation uses Einstein’s equations for a universe that expands the same way in every direction. We keep the ordinary matter and leftover light she measured, the amount of dark energy in her model, the clock and the light counter. We allow the overall clock rate and the bend in space to change.</p>
     <p data-view="curvature"></p><p>The astronomer’s companion made all three light counts, and the astronomer had them on page 3 of its notebook. This game covers the last count while the two explanations make their predictions from the saved notes.</p>
     <a href="data/curvature_lab.js">See the saved readings and error bounds ↗</a></details>
     <aside class="curve-earth"><b>OUR UNIVERSE</b><p>The Planck satellite’s map of the microwave sky, its map of how gravity bends that light and the patterns in galaxy surveys give a bend of +0.0007 ± 0.0019. Zero, which is flat space, fits. Earth’s instruments made different measurements from the light counter here. <a href="${report.earth.sourceUrl}">The Planck satellite’s curvature comparison ↗</a></p></aside>`;

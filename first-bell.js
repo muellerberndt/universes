@@ -120,7 +120,7 @@
       "Six hands have 377 steps. Here the kit takes the address at each step without first asking whether it will ring. " +
         data.quiet + " addresses stayed quiet and 107 steps pointed beyond the 270 addresses. The bars count the trials that rang." :
       reset ? "Each hand has three doors, so five hands have 243 starting arrangements. Try each one once and some steps of the dial turn up more often than others, which shifts the shares. Compare B here with the five hands that keep turning." :
-      "The five hands step through a round of 144 and then repeat. The kit reads the step and takes a ready gate from a list sorted A, B, C. Over a full round every ready gate goes first equally often, and the bells come in blocks, all the A first. As odds for Ada’s next bell these shares hold only if she starts at a step she could not have picked.";
+      "The five hands step through a round of 144 and then repeat. The kit reads the step and takes a ready gate from a list sorted A, B, C. Over a full round every ready gate goes first equally often, and the bells come in blocks, all the A first. These shares work as odds for Ada’s next bell only if she does not know which step the hands are on.";
   }
 
   mode.addEventListener("change", () => { launch = 0; renderHands(); });

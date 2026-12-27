@@ -8,7 +8,7 @@
   const level = get('#radar-level');
   const depth = get('#radar-depth');
   const tagged = get('#radar-tagged');
-  const names = ['Centre', '⅛ of the radius', '¼ of the radius', '½ of the radius', '¾ of the radius', '⅞ of the radius'];
+  const names = ['Centre', '⅛ of the horizon radius', '¼ of the horizon radius', '½ of the horizon radius', '¾ of the horizon radius', '⅞ of the horizon radius'];
   const counts = new Intl.NumberFormat('en-US');
   const percent = new Intl.NumberFormat('en-US', {style:'percent', maximumSignificantDigits:3});
   const superscript = '⁰¹²³⁴⁵⁶⁷⁸⁹';

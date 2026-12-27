@@ -26,10 +26,10 @@
       ", my model assigns " + atEpoch.darkOfMatterPercent.toFixed(1) + "% of its matter budget to the dark component " +
       (inverseScale === 1 ? "at the late gate." : "at z = " + (inverseScale-1) + ", just as at my late gate.") +
       " The two matter densities are each " + matterFactor.toLocaleString("en-US") + " times their late values." :
-      "With my original book I can carry a constant fraction backwards, but its value can be anywhere from 0% to 100% at every epoch. A clock measures the expansion. I need a separate ordinary-matter measurement to find the fraction.";
-    document.getElementById("matter-epoch-basis").textContent = "A conserved amount in a comoving region is divided by that region’s proper volume. Both matter densities carry the same 1/a³ factor, which cancels in their ratio. " +
+      "With my original book I can carry a constant fraction backwards, but its value can be anywhere from 0% to 100% at every epoch. A clock times the waits that my model reads as expansion. I need a separate ordinary-matter measurement to find the fraction.";
+    document.getElementById("matter-epoch-basis").textContent = "In this model, when distances double, each kind of matter spreads through eight times the room, so their ratio stays the same. " +
       (atEpoch ? "The model assigns " + atEpoch.darkOfTotalEnergyPercent.toFixed(1) + "% of its entire energy budget to this residual. " : "") +
-      "Radiation carries 1/a⁴ and the vacuum density stays constant.";
+      "Leftover light thins out sixteen times when distances double, and the energy of empty space does not thin out at all.";
     document.getElementById("dark-transfer-question").textContent = "Would changing the size make Level " + n + " look darker?";
     document.getElementById("dark-transfer-fixed").textContent =
       "Holding the ordinary share of all matter fixed gives " + earth.darkOfMatterPercent.toFixed(1) +
@@ -40,11 +40,11 @@
       (100-baryonPct).toFixed(1) + "% of the matter";
     document.getElementById("dark-transfer-photons").textContent =
       "Holding baryons per thermal photon fixed instead gives " + fraction + " in the dark budget, or " +
-      (100*result.darkShareOfTotal).toFixed(1) + "% of total cosmic energy. The ratio of this radius to Level 202 is " +
+      (100*result.darkShareOfTotal).toFixed(1) + "% of all the energy in the model’s budget. The ratio of this radius to Level 202 is " +
       Number(result.radiusRatio.toPrecision(4)) + ".";
     document.getElementById("dark-transfer-scope").textContent = result.continuumPhotons < 10 ?
       "At this radius the continuum estimate contains only " + Number(result.continuumPhotons.toPrecision(3)) +
-      " thermal photons in a radius-sized ball. The ordinary cold-baryon census is physically unsupported. Its percentage here is a formal extrapolation." :
+      " thermal photons in a radius-sized ball. With so few particles of light, a count of ordinary atoms has no physical footing here. The percentage just pushes the formula past where it means anything." :
       "This is a competing forecast for a new ordinary-matter measurement. The original clock and sky records give no measured level law for the baryon-to-photon ratio.";
     document.getElementById("dark-transfer-reason").textContent =
       "At the same late density gate the model assigns total matter density proportional to 1/R². Blackbody photon number density scales as T³ with T proportional to 1/√R. If the baryon-to-photon ratio and mean energy per cold baryon are common, the ordinary share becomes " +

@@ -40,7 +40,7 @@
   for (const prep of experiment.settings) option(setting, prep.id, prep.label);
   for (const angle of experiment.phases) option(phase, angle, angle + "°" + (angle === 60 ? " · reserved" : ""));
   const description = {
-    coherent:"With both paths open, their amplitudes add before squaring. The relative phase moves the bright fringe across the detector.",
+    coherent:"With both paths open, their arrows add before squaring. The relative phase moves the bright fringe across the detector.",
     tagged:"Orthogonal path tags distinguish the two alternatives. The prepared detector sums their intensities and the interference contrast vanishes.",
     screened:"Partly distinguishable routes retain some interference. A separate marker comparison calibrates the overlap of their tags.",
     oneA:"Only path A is open. The six screen bins have the same forecast, and the blocked route contributes stopped launches.",
@@ -83,21 +83,22 @@
     const t = exposure.tests.quartic;
     const head = t.reject ? "This run rejects the specified fourth-power rule." : "This run leaves the specified fourth-power rule compatible at the chosen cutoff.";
     const fit = exposure.bornFit;
-    const fitFinding = fit.reject ? " A separate all-bin check also flags the supplied Born law in this particular sample (adjusted p = " + fit.pValue.toFixed(5) + ")." : " The all-bin check does not flag the supplied Born law in this sample.";
+    const fitFinding = fit.reject ? " The stricter check over every bin of all six held-back settings in this batch rang against the square rule we supplied (adjusted p = " + fit.pValue.toFixed(5) + "). The bin it rang on is named below." : " The stricter check over every bin of all six held-back settings stays quiet in this batch.";
     el("quantum-verdict-text").textContent = head + fitFinding + " The complete reserved 60° run with both paths open recorded " +
       t.observed.toLocaleString("en-US") + " of " + t.n.toLocaleString("en-US") + " launches in the preselected 300° bin. Born predicts " + pct(t.born) + " there, the normalized fourth-power rule " + pct(t.rival) + "." +
       (row.setting !== "coherent" || row.phase !== 60 ? " The displayed preparation is a separate control or training run." : "");
-    el("quantum-statistics").textContent = "The one-sided binomial test rejects the fourth-power rule for " + t.criticalMax + " or fewer clicks in the reserved bin. Its p-value on this full exposure is " +
-      testP(t.pValue) + " at a cutoff of " + t.alpha.toFixed(2) + ". If the Born probability holds, the chance of rejecting this rival with the registered sample size is " + pct(t.power) +
-      ". Born squares the amplitude. The rival squares each resulting screen intensity and renormalizes all six bins to the same transmitted fraction. The forward experiment supplies the amplitudes, the marker, fair draws and the Born sampler. Native settling gives both readers identical addressed outcomes.";
-    const marginal = fit.bin === 6 ? "stopped launches" : "screen phase " + experiment.screenAngles[fit.bin] + "°";
+    el("quantum-statistics").textContent = "The fourth-power rule is ruled out if the bin chosen in advance gets " + t.criticalMax + " clicks or fewer. Under that rule, a count as low as this one would turn up by luck with a chance of " +
+      testP(t.pValue) + ", and the cutoff is " + t.alpha.toFixed(2) + ". If the square rule is right, a run of this size rules the rival out with a chance of " + pct(t.power) +
+      ". The square rule squares the arrow. The rival squares each bin’s brightness once more and then rescales the six bins so that the same share of launches gets through. We supply the arrows, the marker, fair dice and the square rule that picks each click. The homes’ sharing rule gives Ada and Bea identical copies of every click.";
+    const marginal = fit.bin === 6 ? "the stopped launches" : "the " + experiment.screenAngles[fit.bin] + "° bin";
+    const fitLabel = (experiment.settings.find(prep => prep.id === fit.setting) || {label: fit.setting}).label;
     const marginalRow = exposure.rows.find(candidate => candidate.phase === 60 && candidate.setting === fit.setting);
     const marginalCount = fit.bin === 6 ? marginalRow.stopped : marginalRow.counts[fit.bin];
     const marginalChance = fit.bin === 6 ? marginalRow.stopProbability : marginalRow.probabilities[fit.bin];
-    el("quantum-born-fit").textContent = "Across the six reserved preparations, " + fit.checks + " exact two-sided marginal count tests include the stopped outcomes. The smallest p-value is " + testP(fit.minimumMarginalP) + " for " + fit.setting + " at " + marginal + ", with " + marginalCount + " observed and " + (marginalChance * marginalRow.trials).toFixed(1) + " expected. The Bonferroni-adjusted p-value is " + testP(fit.pValue) + " at the " + pct(fit.alpha) + " campaign threshold. Scanning the twelve level/exposure campaigns requires another comparison correction. A Bonferroni check across all twelve gives " + testP(acrossCampaigns) + ".";
+    el("quantum-born-fit").textContent = "Across the six held-back settings, " + fit.checks + " checks compare the count in each bin, stopped launches included, with the square rule. The worst is " + marginal + " of the setting “" + fitLabel + "”, with " + marginalCount + " counted where " + (marginalChance * marginalRow.trials).toFixed(1) + " were expected. Luck alone gives a bin this far off with a chance of " + testP(fit.minimumMarginalP) + ". Allowing for all " + fit.checks + " checks, the chance is " + testP(fit.pValue) + ", against a threshold of " + pct(fit.alpha) + ". Allowing for all twelve batches of levels and budgets as well, it is " + testP(acrossCampaigns) + ".";
     const marker = exposure.marker;
     const mixture = exposure.tests.mixture;
-    el("quantum-marker").textContent = "With partial path marking the separate comparator recorded " + marker.bright + "/" + marker.trials + " bright results. It estimated route overlap " + marker.estimatedOverlap.toFixed(3) + " (95% interval " + marker.overlapInterval.map(x=>x.toFixed(3)).join(" to ") + ") and forecast " + pct(marker.predictedPeak) + " at the reserved peak. The screen recorded " + marker.peakCount + "/" + marker.trials + " and " + (marker.compatible ? "passed" : "missed") + " the stated tolerance." + " A separate test of an incoherent 1/6 mixture on the coherent, reserved run gives p = " + testP(mixture.pValue) + ".";
+    el("quantum-marker").textContent = "With a partial path mark, a separate comparison recorded " + marker.bright + "/" + marker.trials + " bright results. From that, the two routes still overlap by " + marker.estimatedOverlap.toFixed(3) + " (with 95% confidence between " + marker.overlapInterval.map(x=>x.toFixed(3)).join(" and ") + "), which forecasts " + pct(marker.predictedPeak) + " of the clicks in the peak bin of the held-back run. The screen recorded " + marker.peakCount + "/" + marker.trials + " and " + (marker.compatible ? "passed" : "missed") + " the stated tolerance." + " A separate test: if the held-back run with both paths open were a heap without stripes, one sixth in every bin, counts this uneven would turn up with a chance of " + testP(mixture.pValue) + ".";
   }
 
   function showPrefix() {
@@ -112,7 +113,7 @@
     el("quantum-next").disabled = n === row.trials;
     el("quantum-all").disabled = n === row.trials;
     el("quantum-first").disabled = n === 1;
-    el("quantum-scale").textContent = "Vertical scale 0–" + pct(scale) + " of all launches. Horizontal positions are calibrated screen phases.";
+    el("quantum-scale").textContent = "Vertical scale 0–" + pct(scale) + " of all launches. Each bin is labelled by its place along the stripe, given as an angle.";
     const table = el("quantum-cells");
     table.replaceChildren();
     function addRow(label, count, prediction, alternative) {
@@ -143,11 +144,11 @@
     el("quantum-explanation").textContent=description[row.setting];
     const reserved = row.phase === 60;
     el("quantum-provenance").textContent = reserved
-      ? "Home 3 authored the reserved sequence. Observer 0 fixed its forecast at edition 1 and received these original clicks at edition 2."
-      : "Observer 0 acquired this training sequence locally. It fixes the phase comparison before receiving home 3’s reserved sequence.";
-    el("quantum-provenance").textContent += " The slider follows the author’s acquisition order. No elapsed seconds are assigned to its steps.";
+      ? "Bea at home 3 recorded these clicks, held back for the test. Ada at home 0 sealed her forecast on page 1 and received the original clicks on page 2."
+      : "Ada at home 0 recorded these practice clicks herself. She uses them to set her forecast before Bea’s held-back clicks arrive.";
+    el("quantum-provenance").textContent += " The slider plays the clicks in the order they were recorded. Its steps have no length in seconds.";
     el("quantum-address").textContent = row.address + " · author " + row.home + " · local acquisitions " + row.firstTrial + "–" + row.lastTrial;
-    el("quantum-budget-note").textContent = "This run allowed " + exposure.shotsPerSetting + " launches per setting. " + (policy.value === "equal" ? "The equal budget gives all sphere levels the same nominal precision. Different realized counts are expected." : "The level-dependent exposure is a stipulated resource budget. A different budget changes detection power even with the same probability law.") + " The Level 202 entry samples the same finite local receiver cone. No physical detector length or free electron is inferred here.";
+    el("quantum-budget-note").textContent = "This run allowed " + exposure.shotsPerSetting + " launches per setting. " + (policy.value === "equal" ? "The equal budget gives every level the same planned precision. The counts that actually come out still differ." : "The budget that changes with the level is our choice. A different budget changes how sharply a rival can be ruled out, even with the same rule for the odds.") + " The Level 202 entry uses the same small region around the receivers. Nothing here gives the detector a length in metres or claims a free electron.";
     showStat(exposure,row);
   }
 

@@ -25,14 +25,15 @@
       with uniform integer tickets under the supplied law. The charge ticket chooses an electron or positron
       cartridge. For the hadronic ticket, the illustration grants two accepted channels, equal acceptance
       and a pointlike Born muon reference intensity. These assumptions give 2233/3233 for a hadronic tag and
-      1000/3233 for a muon-pair tag. This separate follow-up adds no records to the 83 thermal receipts.</p>
+      1000/3233 for a muon-pair tag. This separate follow-up adds nothing to the 83 survey readings.</p>
       <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>CMS lets different analysts retrieve one collision by its run, luminosity section and event number. A saved OPH ticket, the transfer from page 1 to page 2 and the count of 83 survey readings belong to this simulation. Detector trials supply sample counts, charged tracks and background estimates. <a href="https://opendata.cern.ch/visualise/events/CMS">CMS public event records ↗</a></p></div>
     </details>
     <details class="more"><summary>How the gauge groups label these sectors</summary>
-      <p>The assumed Standard Model uses SU(3) color, SU(2) weak isospin and U(1) hypercharge.
+      <p class="kid-box"><b>Short answer.</b> Each particle carries one label for each of three force families, and its electric charge follows from two of them: Q = T₃ + Y.</p>
+      <p>The assumed Standard Model uses SU(3) colour, SU(2) weak isospin and U(1) hypercharge.
       The broken-phase electric charge satisfies Q = T₃ + Y. The photon is the electromagnetic
       combination of the weak W³ and hypercharge B fields. Each generation uses the representations below.</p>
-      <table><thead><tr><th>Field</th><th>SU(3) color</th><th>SU(2) weak</th><th>Y</th><th class="comparison-label">OUR UNIVERSE · electric charge Q/e</th></tr></thead>
+      <table><thead><tr><th>Field</th><th>SU(3) colour</th><th>SU(2) weak</th><th>Y</th><th class="comparison-label">OUR UNIVERSE · electric charge Q/e</th></tr></thead>
       <tbody id="particle-gauge-rows"></tbody></table>
       <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>The final column applies Q = T₃ + Y to each multiplet. Gauge representations and the W³–B mixing description organize measurements. For example, LEP and SLD inferred sin²θ<sub>eff</sub><sup>lept</sup> = 0.23153 ± 0.00016 from Z-pole data. SLD also measured parity asymmetries using tagged charm and bottom final states and polarized beams. A detector records rates and directions; it does not read out a bare hypercharge or an isolated color triplet. <a href="https://arxiv.org/abs/hep-ex/0509008">LEP/SLD electroweak measurements ↗</a> · <a href="https://arxiv.org/abs/hep-ex/0410042">SLD quark response ↗</a> · <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-standard-model.pdf">PDG gauge conventions ↗</a></p></div>
       <div class="our-universe"><span class="comparison-label">OUR UNIVERSE · particle mass and lifetime references</span><p>The charged-lepton labels are electron, muon and tau. The three charged-lepton reference
@@ -49,15 +50,16 @@
       <p id="particle-sources"></p></div>
     </details>
     <details class="more"><summary>Calibration and persistence between epochs</summary>
+      <p class="kid-box"><b>Short answer.</b> Each epoch gets a fresh preparation and the same detector rules, which we supplied. Nobody has followed one particle from one epoch to the next.</p>
       <ul id="particle-calibrations"></ul>
-      <p>Every epoch has a fresh preparation and a local measurement address. Equality of the
-      stipulated response at three epochs leaves continuity between them as an assumption.
+      <p>Every epoch has a fresh preparation and a local measurement address. We gave the
+      detector the same rules at all three epochs, so it is only an assumption that a particle lasts from one epoch to the next.
       Following one particular photon or lepton from the emitting epoch to late reception
       would require successive detections that identify that same excitation. The menu assigns
       no ambient particle abundance or individual survival history.</p>
       <p>The table registers conditional response addresses. The separate late example shows a
       particular copy history under those responses.</p>
-      <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>ESPRESSO compared quasar absorption lines at redshift 1.1508 with laboratory standards, finding Δα/α = 1.3 ± 1.3 (statistical) ± 0.4 (systematic) parts per million. This checks one electromagnetic parameter at an earlier epoch. Uniform particle response throughout all three displayed epochs is a model input. <a href="https://www.aanda.org/articles/aa/pdf/2022/02/aa42257-21.pdf">ESPRESSO spectroscopy ↗</a></p></div>
+      <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>ESPRESSO compared quasar absorption lines at redshift 1.1508 with laboratory standards, finding Δα/α = 1.3 ± 1.3 (statistical) ± 0.4 (systematic) parts per million. This checks one electromagnetic number in light that astronomers date to an earlier epoch. Uniform particle response throughout all three displayed epochs is a model input. <a href="https://www.aanda.org/articles/aa/pdf/2022/02/aa42257-21.pdf">ESPRESSO spectroscopy ↗</a></p></div>
       <a href="data/particle_history.js">Inspect the effective response dictionary ↗</a>
     </details>`;
 
@@ -128,7 +130,7 @@
       maximumSignificantDigits: 4, notation: row.ambientK > 1e6 ? "scientific" : "standard",
     });
     document.getElementById("particle-status").textContent =
-      `Home 0 · Level ${level} · ${label}. The same calibrated Standard Model menu applies by assumption at this gate.`;
+      `Home 0 · Level ${level} · ${label}. We assume that the same Standard Model detector rules hold here too.`;
     const observedTemperature = 2.72548;
     const scale = data.epochs.find(item => item.id === row.epoch).scale;
     const terrestrialEpoch = row.epoch === "late"
@@ -137,14 +139,14 @@
         Number((observedTemperature / scale).toPrecision(5)).toLocaleString("en") + " K from today’s measured mean. This earlier value is a reconstruction.";
     document.getElementById("particle-earth-epoch").textContent = terrestrialEpoch;
     document.getElementById("particle-lab").textContent = row.ordinaryLabFits
-      ? `Ordinary laboratory feasibility. The macroscopic size and assigned ambient ${temperature} K allow the stipulated insulated laboratory in this comparison. Its construction by the repair law remains open.`
-      : `Ordinary laboratory feasibility. The fiducial vacuum radius is smaller than the specified kilometre-scale apparatus. The formal ambient temperature of ${temperature} K also exceeds the electroweak crossover. A cold terrestrial detector is physically unestablished here. The stipulated subjective responses shown above still apply in the ideal description.`;
+      ? `Could an ordinary lab fit? The macroscopic size and assigned ambient ${temperature} K allow the stipulated insulated laboratory in this comparison. Its construction by the repair law remains open.`
+      : `Could an ordinary lab fit? On the vacuum map we fitted, this sphere’s radius is smaller than the kilometre-long apparatus. The same map gives a formal temperature of ${temperature} K, hotter than the point where the weak and electromagnetic forces merge. So nothing shows that a cold Earth-style detector could work here. The detector answers above hold only in the ideal description.`;
     const sample = data.lateSamples.find(item => item.level === level);
     const book = document.getElementById("particle-book");
     book.hidden = row.epoch !== "late";
     if (!book.hidden) {
       document.getElementById("particle-book-route").textContent =
-        `Home ${sample.author} seals three detector originals at its local late gate, page 1. Home 0 first receives the complete unchanged seal across side ${sample.receiverSide} on page 2. Page numbers count the swaps in home 0’s notebook. The effective detector outputs are supplied; the side-copy rule transports their exact contents.`;
+        `Home ${sample.author} seals three example detector results on its page 1. They reach home 0 unchanged on page 2, across side ${sample.receiverSide} of its triangle. Page numbers count the swaps in home 0’s notebook. The effective detector outputs are supplied; the side-copy rule transports their exact contents.`;
       const copies = document.getElementById("particle-copies");
       copies.replaceChildren();
       sample.receiverCopies.forEach(record => {

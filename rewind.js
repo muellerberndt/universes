@@ -89,7 +89,7 @@
     const row=data.byLevel[n];
     const [digits,power]=row.ageFitSeconds.toExponential(2).split("e");
     const age=n==="202" ? (row.ageFitSeconds/(365.25*86400*1e9)).toFixed(2)+" billion years" : digits+" × 10<sup>"+power.replace("-","−")+"</sup> seconds";
-    get("age").innerHTML="Level "+n+" · The Hot Big Bang film makes this universe "+age+" old on Ada’s clock. That is about 1% more than in the tables, because this film was made with OPH’s own triangle size. <a href=\"#level-202\">The two sizes</a>. In both films the pyramid between her beacons grows eightfold in volume from her first survey to her last.";
+    get("age").innerHTML="Level "+n+" · In the Hot Big Bang film this universe is "+age+" old, counted on Ada’s clock. In both films the pyramid between her beacons grows eightfold in volume from her first survey to her last.";
   }
   get("level").onchange=changeLevel;
   get("post").onclick=() => {

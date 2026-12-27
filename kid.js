@@ -65,8 +65,8 @@
 
   const rowNote = {
     small: n => trianglesShort(n) + " triangles",
-    big: () => 'the fixed reference screen · <a class="kid-what" href="#level-202">compare levels</a>',
-    earth: () => "what humans measure and infer"
+    big: () => 'the screen OPH says is ours · <a class="kid-what" href="#level-202">why 202?</a>',
+    earth: () => "what humans measure and conclude"
   };
 
   function cellHtml(cell) {
@@ -96,7 +96,7 @@
     const tabs = '<div class="kb-tabs" role="group" aria-label="Choose what to compare">' + spec.columns.map((c, i) =>
       `<button type="button" data-kb-tab="${i}" aria-pressed="${i === show}">${c.short || c.label}</button>`).join("") + "</div>";
     const head = spec.columns.map((c, i) =>
-      `<th scope="col" data-c="${i}">${c.label}${c.hint ? `<small>${c.hint}</small>` : ""}</th>`).join("");
+      `<th scope="col" data-c="${i}">${c.kind ? `<em class="kb-kind ${c.kind}">${c.kind}</em>` : ""}${c.label}${c.hint ? `<small>${c.hint}</small>` : ""}</th>`).join("");
     const row = n => {
       const k = kind(n);
       const cells = spec.columns.map((c, i) => `<td data-c="${i}">${cellHtml(c.cell(n))}</td>`).join("");
@@ -109,7 +109,7 @@
       .map((t, i) => `<div><dt>${t}</dt><dd>${spec.who[i]}</dd></div>`).join("") + "</dl>" : "";
     host.innerHTML = tabs + `<div class="kid-board-wrap"><table class="kid-board" data-show="${show}">
       <thead><tr><th scope="col">Universe</th>${head}</tr></thead>
-      <tbody class="kb-small"><tr class="kb-group"><th colspan="${span}" scope="colgroup">Baby universes · the sharing rule runs on every triangle</th></tr>
+      <tbody class="kb-small"><tr class="kb-group"><th colspan="${span}" scope="colgroup">Baby universes · every triangle run, starter kit included</th></tr>
         ${SMALL.map(row).join("")}</tbody>
       <tbody><tr class="kb-gap"><td colspan="${span}">${spec.gap || "194 doublings separate Level 8 from Level 202"}</td></tr></tbody>
       <tbody class="kb-stars">${row(202)}${row("earth")}</tbody></table></div>` + who +

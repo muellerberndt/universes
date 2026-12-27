@@ -49,8 +49,8 @@
     }
     get("spin-explain").textContent = tagged ?
       "With the clerk, every exit gets six whatever Ada asks. Shutter and clerk send the same number of ready signals, so the first answer cannot tell them apart." :
-      n === "5" ? "The ring chosen in the box above has five homes. Each of the five relays on it flips a sign, so the signal reaches the second shutter the other way round. With the quantum shutter, a new question gives new counts." :
-      "The ring chosen in the box above has six homes. Six flips cancel. The first mixer then sends all 18 clicks to exit 0, and every other question gives six each. It is the same apparatus on a different ring.";
+      n === "5" ? "Ada’s ring, chosen in the neutron box above, has five homes. Each of the five relays on it flips a sign, so the signal reaches the second shutter the other way round. With the quantum shutter, a new question gives new counts." :
+      "Ada’s ring, chosen in the neutron box above, has six homes. Six flips cancel. The first mixer then sends all 18 clicks to exit 0, and every other question gives six each. It is the same apparatus on a different ring.";
   }
   function renderSlits() {
     const mask = ["a","b","c"].map(letter => get("slit-"+letter).checked ? "1" : "0").join("");

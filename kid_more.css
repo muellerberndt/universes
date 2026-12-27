@@ -390,3 +390,10 @@
 .gravity-clues dd i {display:block;height:.4rem;width:var(--reading);background:#738195;border-radius:.15rem}
 .gravity-clues dd:last-child i {background:#087b77}
 .gravity-clues dd b {font-size:1.02rem}
+
+/* A column or a line that is a reading, or a conclusion drawn with a model. */
+.kb-kind{display:inline-block;margin:0 6px 2px 0;padding:0 7px;border-radius:9px;font:700 .62rem/1.75 var(--sans);letter-spacing:.07em;text-transform:uppercase;font-style:normal;vertical-align:1px}
+.kb-kind.measured{background:#e6f4f1;color:#075f58}.kb-kind.concluded{background:#f6ecd9;color:#7a4a12}
+.kid-conclude th small,.kid-three dd small{display:block;font:.76rem/1.3 var(--sans);font-weight:400;color:var(--muted)}
+.kid-conclude td{font:640 1rem/1.3 var(--sans);color:var(--ink)}
+.kp-note dt small{font:600 .68rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:5px}

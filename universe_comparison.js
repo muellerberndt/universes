@@ -42,7 +42,7 @@
     "2.72548 ± 0.00057 K gives a 160 GHz occupation of " + fmt(earth.occupation160, 7) +
     " (temperature-only range " + fmt(earth.occupation160Interval[0],5) + "–" +
     fmt(earth.occupation160Interval[1],5) + "). At 2.5 × 10⁴⁰ Hz the blackbody extrapolation is unresolved. "+
-    "The Earth data give a fitted last-scattering redshift of 1089.92 ± 0.25. The sketch measures a prepared line ratio.";
+    "From their data, human astronomers work out a redshift of 1089.92 ± 0.25 for the glow. The sketch instead measures the ratio of two frequencies of a light we prepared.";
   const footer = el("earth-age-row").insertRow();
   const title = document.createElement("th");
   title.scope = "row";
@@ -57,10 +57,10 @@
   const now = matched.byLevel[202];
   const area = matched.calibration.areaPerHomePlanckSquared;
   const rate = matched.calibration.h0KmPerSecondPerMpc;
-  el("age202-summary").textContent = "One fixed triangle gives an age of " + now.ageGyr.toFixed(4) +
-    " billion years in this growth model. Earth’s Planck fit gives " + earth.ageGyr + " ± " + earth.ageUncertaintyGyr +
+  el("age202-summary").innerHTML = "<b>Short answer.</b> Close, and the gap has a known cause. With the two OPH numbers fixed and the matter share copied from our textbooks, Ada’s growth model gives an age of " + now.ageGyr.toFixed(4) +
+    " billion years. Earth’s Planck fit gives " + earth.ageGyr + " ± " + earth.ageUncertaintyGyr +
     " billion years. The difference is " + matched.comparison.ageResidualGyr.toFixed(3) +
-    " billion years, about " + matched.comparison.ageResidualInQuotedErrors.toFixed(1) + " of Planck’s quoted age errors.";
+    " billion years, about " + matched.comparison.ageResidualInQuotedErrors.toFixed(1) + " of Planck’s quoted age errors. The copied share is the cause: when Ada fits the matter to her own sky, her age lands within one error bar. <a href=\"#level-202\">See both versions side by side</a>";
   const calibration = clocks.age202;
   el("clock202-branches").textContent = "The current comparison uses " + Number(area).toFixed(10) + " Planck areas per triangle and predicts H₀ = " + rate.toFixed(3) + " km/s/Mpc. In an earlier fixed-area experiment with a different matter fraction, the patch inferred " + fmt(calibration.prior.ageGyr,7) +
     " Gyr. Two archived tuning tests illustrate what fitting a dial can do. One took the Planck fit’s H₀ = 67.36 km/s/Mpc and matter fraction 0.3153. " +
@@ -70,13 +70,13 @@
     fmt(calibration.exactTargetFit.cellAreaPlanckSquared,7) + " Planck areas. A second modular-clock interval checked each archived preparation.";
   el("clock202-earth").textContent = "The human CMB fit gives 13.797 ± 0.023 Gyr and H₀ = 67.36 ± 0.54 km/s/Mpc. "+
     "Those two estimates use the same Planck observations. The independent local distance ladder gives 73.04 ± 1.04 km/s/Mpc. "+
-    "The fixed-area result lies below that ladder value. A human observer infers a Hubble radius of about "+
-    fmt(earth.hubbleRadiusM) + " m from the Planck rate. The age table uses a flat matter, radiation and vacuum continuation for the horizon scales.";
+    "The fixed-area result lies below that ladder value. From Planck’s expansion rate, human astronomers work out a Hubble radius (the speed of light divided by the expansion rate) of about "+
+    fmt(earth.hubbleRadiusM) + " m. The horizon sizes in the age table come from the textbook curve with matter, light and dark energy.";
   el("earth-survey").textContent = "Planck’s late fit gives a matter-to-vacuum ratio of about " +
-    fmt(earth.omegaM/earth.omegaLambda) + ". For a conserved comoving region from a = ½ to a = 1, a human using FLRW likewise infers 8-fold proper-volume growth.";
-  el("earth-vacuum").textContent = "A flat ΛCDM interpretation of the Planck data gives a late vacuum horizon scale of " +
-    fmt(earth.vacuumRadiusM) + " m and ΛℓP² ≈ " + fmt(earth.curvaturePlanckSquared) +
-    ". A human laboratory has no measured count of OPH homes. Physical age and growth on a specified comoving interval are the comparable quantities.";
+    fmt(earth.omegaM/earth.omegaLambda) + ". A human using the textbook model also works out that a region grows 8-fold in volume while its distances double.";
+  el("earth-vacuum").textContent = "Read with the textbook model (flat ΛCDM), Planck’s data give a horizon of " +
+    fmt(earth.vacuumRadiusM) + " m and a cosmological constant of about " + fmt(earth.curvaturePlanckSquared) +
+    " in Planck units. No human lab has counted the homes of any screen. Physical age and growth on a specified comoving interval are the comparable quantities.";
 
   const resolution = el("hand-resolution");
   let level = window.ophTestedLevel;

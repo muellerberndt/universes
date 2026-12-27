@@ -47,7 +47,7 @@
     const foot=el("div","bl-earth");
     foot.append(el("b","","OUR UNIVERSE"),el("p","","In a real photon experiment, Grangier and colleagues put detectors on both sides of a beam splitter. They measured far fewer double clicks than independent detector readings would predict. The measured coincidence ratio was 0.18 ± 0.06, where independent readings give 1."));
     const earthSource=el("p","bl-source");
-    earthSource.append(document.createTextNode("Our model supplies the switches and the packets. Whether those packets can describe actual photons needs more measurements. "),
+    earthSource.append(document.createTextNode("The switches and the packets are ours. Whether real photons behave like these packets is a job for more experiments. "),
       link("Read the photon experiment",data.earth.doi));
     foot.append(earthSource);
     host.replaceChildren(top,controls,board,books,foot);
@@ -109,7 +109,7 @@
         "The broken or linked wiring was tested on the eight switch-card preparations." :
         "A different trial used "+model.freshN+" fresh random launches at Level "+lv.value+". The detectors counted "+
         ends().map(p=>p+" "+model.fresh[s.scheme][p]).join(", ")+".");
-      const principle=el("p","", "When every switch has two equally likely exits, one fork passes half the packets down each branch. A second passes a quarter to each new tip. Separate wave probes measure a factor of 1/√2 in amplitude per fork. Squaring that amplitude gives the predicted click fraction on this tree.");
+      const principle=el("p","", "When every switch has two equally likely exits, one fork passes half the packets down each branch. A second passes a quarter to each new tip. A separate test of the arrows finds that each fork shrinks an arrow to 1/√2 of its length. Squared, that is one half per fork. On a tree whose paths never meet again, fair coins give the same halves and quarters.");
       const readings=el("div","bl-trace");
       if(revealed){
         readings.append(el("h3","","Packet "+selected().id+" on observer 0’s pages"));

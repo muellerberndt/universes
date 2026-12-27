@@ -44,7 +44,7 @@
     });
     get(id).replaceChildren(el("p",source), el("strong",age.toFixed(2),"shell-age"),
       el("span","billion years: Ada’s age for her own neighbourhood"), ageRuler,
-      el("p","Extra room inside the ring, reading by reading"), bars,
+      el("p","Extra room Einstein’s equations put inside the ring, reading by reading"), bars,
       el("b","+"+growth+"% room" + (control ? "" :
         " (+" + ((plain.volume[step] - 1) * 100).toFixed(2) + "% with no extra counter)")),
       el("p","By the last reading, Einstein’s equations have stretched the light from this ring by " +
@@ -62,8 +62,8 @@
     " megaparsecs, the length the nearby candles ask for. With it she forecast " + ladder.heldCurves +
     " farther light curves before looking. Their average brightness came out " +
     Math.abs(ladder.magnitudeResidual).toFixed(3) + " ± " + ladder.residualError.toFixed(3) +
-    " magnitudes from her forecast. A smooth universe with no extra counter did just as well. The shorter ruler makes her neighbourhood " +
-    ladder.calibratedAgeGyr.estimate.toFixed(2) + " billion years old (" +
+    " magnitudes from her forecast. A smooth universe with no extra counter did just as well. With the shorter ruler her model gives her neighbourhood an age of " +
+    ladder.calibratedAgeGyr.estimate.toFixed(2) + " billion years (" +
     ladder.calibratedAgeGyr["95Percent"].map(x => x.toFixed(2)).join(" to ") +
     " if only the ruler’s own error is counted). The star cluster needs at least 11.00. It fits with nothing to spare.";
   time.addEventListener("input", paint);

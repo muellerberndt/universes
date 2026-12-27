@@ -16,7 +16,7 @@
         <p><a href="https://www.esa.int/Science_Exploration/Space_Science/Test_cubes_floating_freely_inside_LISA_Pathfinder">See ESA’s two cubes ↗</a></p>
       </section>
     </div>
-    <p><b>How the cases were chosen.</b> We tried 32 pairs of probes, each with and without the extra counter. In 15 pairs both runs passed our checks, and in 8 of those the extra counter changed the gap. Two showed the pattern here, the same start followed by opposite drifts. We picked them after seeing their first three readings. Both use starting arrangement A. With two other starting arrangements, the Level 4 release homes gave <strong>512, 512, 512</strong> on a Level 202 patch, with or without the extra counter.</p>
+    <p><b>How the cases were chosen.</b> We tried 32 pairs of probes, each with and without the extra counter. In 15 pairs both runs passed our checks, and in 8 of those the extra counter changed the gap. Two showed the pattern here, the same start followed by opposite drifts. We picked them after seeing their first three readings. Both use starting arrangement A. On a Level 202 patch with two other starting arrangements, probes released from the same homes as at Level 4 read <strong>512, 512, 512</strong>, with or without the extra counter.</p>
     <details><summary>Can a rule from gravity predict the fourth reading?</summary>
       <p class="kid-box"><b>Short answer.</b> No. All four forecasts missed by more than the rounding of the clock.</p>
       <p>Ada tries one idea from gravity. Two bodies that fall freely side by side drift together or apart at a rate that grows in step with the gap between them. If the probes did that, the first three readings would fix the fourth. She wrote down all four forecasts before looking.</p>

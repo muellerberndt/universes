@@ -47,7 +47,7 @@
     const ratioPhrase=age<1
       ? "One second could hold about <strong>"+scientific(1/age)+" of these inferred ages</strong> end to end."
       : "You would need about <strong>"+scientific(age)+" one-second waits</strong> to reach this inferred age.";
-    byId("second-result").innerHTML="Level "+n+" gives an age of <strong>"+scientific(age)+" seconds.</strong> "+ratioPhrase;
+    byId("second-result").innerHTML="Reading her clock in whole ticks, the astronomer at Level "+n+" works out an age of <strong>"+scientific(age)+" seconds.</strong> "+ratioPhrase;
     byId("second-evidence").textContent="The companion at home 1 counted "+(n===202 ? Number(book.clockGapTicks[0]).toExponential(2) : book.clockGapTicks[0])+" local ticks between two redshift readings. The fitted expansion model extends back to zero scale. The cartoon stopwatch measures one second for the website visitor.";
     ladder.replaceChildren();
     drawRow("One modular tick",clock.localCalibration.planckSeconds,false);

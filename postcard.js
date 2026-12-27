@@ -14,7 +14,7 @@
     <canvas id="postcard-earth" role="img"></canvas></div><figcaption id="postcard-earth-label"></figcaption></figure></div>
     <div class="postcard-print"><div role="group" aria-label="Choose the print scale"><button type="button" data-paper="own">Fit each map to its card</button><button type="button" data-paper="earth">Print both at NASA scale</button></div>
     <p id="postcard-result" aria-live="polite" aria-atomic="true"></p></div>
-    <details><summary>Whose ruler did the printer use?</summary><p id="postcard-evidence"></p>
+    <details><summary>Whose ruler did the printer use?</summary><p class="kid-box"><b>Short answer.</b> Ours. The echo times are Ada’s readings. Turning them into metres uses the triangle size and the flat space we supplied, and a different ruler would print a different size.</p><p id="postcard-evidence"></p>
     <p>NASA’s MMS mission supplies one real snapshot. The four positions share a time and coordinate system. Subtract one spacecraft’s position from the other three to get the three edges that determine the volume. Both maps rotate their longest edge to face you. <a href="https://www.nasa.gov/missions/mms/nasas-mms-achieves-closest-ever-flying-formation/">Meet the MMS spacecraft</a></p><p id="postcard-sources">Positions in kilometres · </p></details>`;
   const level = host.querySelector("#postcard-level");
   const epoch = host.querySelector("#postcard-epoch");
@@ -120,7 +120,7 @@
       : `At NASA’s scale the longest Level ${level.value} edge prints <strong>${power(printerRatio * paper)} metres</strong> long. ${printerRatio < 1 ? "Our printer would lose the entire map inside a single dot." : "You would need a much bigger piece of paper."}`;
     host.querySelector("#postcard-result").innerHTML = text;
     const receipt = level.value === "202" ? "late_202_slice" : "late_levels";
-    host.querySelector("#postcard-evidence").innerHTML = `Home 0 receives ${row.stamps} phase stamps for six echo routes. The fixed-area ruler and flat surveyed slice convert the inferred edges to metres. The echo precision gives a volume between ${power(row.boundsM3[0],6)} and ${power(row.boundsM3[1],6)} m³ on that calibration. A different ruler rescales the printed map. It covers only the region these four beacons surveyed. <a href="data/${receipt}.js">Read the survey</a>. The Earth card uses the MMS ephemerides at noon UTC on 15 October 2016.`;
+    host.querySelector("#postcard-evidence").innerHTML = `Ada, at home 0, receives ${row.stamps} clock readings for six echo routes. Our fixed triangle size and the assumption of flat space turn the edges she works out into metres. The echo precision gives a volume between ${power(row.boundsM3[0],6)} and ${power(row.boundsM3[1],6)} m³ on that calibration. A different ruler rescales the printed map. It covers only the region these four beacons surveyed. <a href="data/${receipt}.js">Read the survey</a>. The Earth card uses the MMS ephemerides at noon UTC on 15 October 2016.`;
   }
   function stop() {
     clearInterval(timer);

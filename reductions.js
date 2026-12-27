@@ -24,8 +24,8 @@ function showForecast(id, steps, reading, check) {
 
 campaignSelector("optical-campaign", window.OPH_OPTICS.campaigns, run => run.name, run => {
   const length = value => Number(value).toFixed(8);
-  const steps = "v" + run.readyPage + " · " + run.fitCount + " returns available   →   v" +
-    run.decisionPage + " · forecast   →   v" + run.returnPage + " · echo received";
+  const steps = "page " + run.readyPage + " · " + run.fitCount + " returns in hand   →   page " +
+    run.decisionPage + " · forecast   →   page " + run.returnPage + " · echo back";
   const reading = "0 → " + run.reserved + "   ·   " + length(run.predicted) +
     " forecast   /   " + length(run.measured) + " measured";
   const budget = run.boundedForecast;
@@ -40,8 +40,8 @@ campaignSelector("optical-campaign", window.OPH_OPTICS.campaigns, run => run.nam
 
 const phaseCampaign = window.OPH_PHASE_REDUCTION;
 campaignSelector("phase-campaign", [phaseCampaign.main, phaseCampaign.alternative], run => "Dial " + run.dial, run => {
-  const steps = "v" + run.versions.fitConfirmed + " · common record   →   v" +
-    run.versions.forecastCommitted + " · forecast   →   v" + run.versions.heldOutConfirmed + " · confirmed";
+  const steps = "page " + run.versions.fitConfirmed + " · common record   →   page " +
+    run.versions.forecastCommitted + " · forecast   →   page " + run.versions.heldOutConfirmed + " · confirmed";
   const reading = "M–Q   ·   " + run.forecast + " forecast   /   " + run.bright +
     " of " + run.total + " bright";
   const check = "Reader " + phaseCampaign.reader + " and detector " + phaseCampaign.peer +
