@@ -274,5 +274,216 @@
       ],
       "sourceSHA256": "f53b3bb5d7fca2638d782238a44cd25068148c50e2baaa5408cb852a3c6473d9"
     }
+  },
+  "collectingApertureDelivery": {
+    "preparation": "Bounded Level 202, absorbing exterior and no standing interior drains. A complete batch grants one counter at each exterior working door. Copying begins after eleven measured survey batches, keeping all hands, stocks, debits and credits.",
+    "supplied": "Inlet roster, labels, carried lengths, funding and unbounded page copying. Each collector payout ends at the last working payer.",
+    "boundaryPorts": 356,
+    "boundaryAuthors": 252,
+    "continuedFunding": {
+      "batches": 6,
+      "grants": 2136,
+      "transfers": 116136,
+      "finalHandsSha256": "aa4311f36df85b0f22562bc919a4ba224dbbed2debe2f1844e11a816bf809976"
+    },
+    "originalTerminalTapeSHA256": "eed6a552eeb5c921ea56cb2d4218a96b4dd66bb708132d879a5d756938f05a87",
+    "readings": {
+      "complete-home0": {
+        "physicalFace": 0,
+        "lane": 0,
+        "earliestLocalCertificate": {
+          "localCredit": 32,
+          "batch": 11,
+          "repeatedLength": 19356,
+          "reachableRegisters": 6452,
+          "triangles": 3226
+        },
+        "deliveredLastWorkingDebits": 3916,
+        "receiptsMissingPerBatch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "localBookSHA256": "5de7e1e338b0c0396b700b41ac79f5dd061cbd06561de26977a4844a4b83d128"
+      },
+      "one-page-withheld-home0": {
+        "physicalFace": 0,
+        "lane": 0,
+        "earliestLocalCertificate": null,
+        "deliveredLastWorkingDebits": 3905,
+        "receiptsMissingPerBatch": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "localBookSHA256": "cf798d0ddd323c4d967084086e72cdaf5fb97c686ed8c173e03ef363aa9d7f1a"
+      },
+      "complete-home3": {
+        "physicalFace": 3,
+        "lane": 0,
+        "earliestLocalCertificate": {
+          "localCredit": 33,
+          "batch": 11,
+          "repeatedLength": 19356,
+          "reachableRegisters": 6452,
+          "triangles": 3226
+        },
+        "deliveredLastWorkingDebits": 3916,
+        "receiptsMissingPerBatch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "localBookSHA256": "548550dc68402d8067764e2fef560d2a4219e3a6b560c457e3ef8cbce3ec586a"
+      },
+      "one-page-withheld-home3": {
+        "physicalFace": 3,
+        "lane": 0,
+        "earliestLocalCertificate": null,
+        "deliveredLastWorkingDebits": 3905,
+        "receiptsMissingPerBatch": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "localBookSHA256": "2fc41b04f59d799fd89bd8f8cfa74c6aa16a99057705b77210d5230480079e68"
+      }
+    },
+    "batchLengthsInBothCompleteBooks": [
+      2360,
+      5832,
+      9346,
+      12576,
+      15572,
+      17460,
+      18632,
+      19160,
+      19322,
+      19356,
+      19356
+    ],
+    "comparison": "Both received all reported local receipts. With one terminal page withheld and payment paths fixed, neither certified. Counts refer only to the mounted patch."
+  },
+  "oneInletBoundaryDiscovery": {
+    "preparation": "A distinct paid survey starts at one inlet. The comparison group enrolls newly reported terminal doors in the next batch. A receipt is required for each issued grant.",
+    "seedDoor": 18601,
+    "issuedGrants": 6906,
+    "lastNewDoorInBatch": 51,
+    "finalDoors": 356,
+    "finalCompleteBatches": [
+      52,
+      53
+    ],
+    "lengths": [
+      19356,
+      19356
+    ],
+    "reachableRegisters": 6452,
+    "twoLaneTriangles": 3226,
+    "primaryTapeSHA256": "d08837d871413536966c0d50caa2966e3a71813f5a501399f8165a9719c0b638",
+    "localCheck": {
+      "scope": "Two separate retrospective reductions of a cooperative adaptive run, from original working hands and retained local counters. The initial seed is available to each reader. Both independently reconstruct subsequent enrollment from the receipts that actually reached them.",
+      "authors": 252,
+      "opening": {
+        "hands": "37fdac5f98d77f1134fd538ea20254ceec335e54a44bcd2c1db2cf345bce5b9a",
+        "receivers": {
+          "0": {
+            "register": 0,
+            "credit": 67,
+            "debit": 67
+          },
+          "3": {
+            "register": 4,
+            "credit": 71,
+            "debit": 71
+          }
+        }
+      },
+      "furtherFunding": {
+        "batches": 5,
+        "grants": 1780,
+        "transfers": 96780,
+        "finalHandsSha256": "37fdac5f98d77f1134fd538ea20254ceec335e54a44bcd2c1db2cf345bce5b9a"
+      },
+      "readings": {
+        "complete-home0": {
+          "certificate": {
+            "batch": 53,
+            "localCredit": 80,
+            "length": 19356,
+            "registers": 6452,
+            "triangles": 3226
+          },
+          "firstBlockedBatch": null,
+          "missingDeclaredInlets": null,
+          "earnedPorts": 356,
+          "bookSHA256": "4545ce13e76d8b22451fa870d0c1cd53f336ce1a7f3230894a385d4ca530b019"
+        },
+        "withheld-home0": {
+          "certificate": null,
+          "firstBlockedBatch": 1,
+          "missingDeclaredInlets": [
+            18601
+          ],
+          "earnedPorts": 1,
+          "bookSHA256": "ea7eeaaabc100f6676a91baeca25bc42d238746c751933ba71e3a5c03ea386af"
+        },
+        "complete-home3": {
+          "certificate": {
+            "batch": 53,
+            "localCredit": 84,
+            "length": 19356,
+            "registers": 6452,
+            "triangles": 3226
+          },
+          "firstBlockedBatch": null,
+          "missingDeclaredInlets": null,
+          "earnedPorts": 356,
+          "bookSHA256": "8078e7ff05aee42b8124b423e70d425637d0e6aef829e4dd04dbab96b8ec79f2"
+        },
+        "withheld-home3": {
+          "certificate": null,
+          "firstBlockedBatch": 1,
+          "missingDeclaredInlets": [
+            18601
+          ],
+          "earnedPorts": 1,
+          "bookSHA256": "36daae37a31c5d2c8899cd9e6d3a53b94f2fb86f637c4b2009cb5674c9dee66f"
+        }
+      },
+      "sourceSHA256": "a54afe946cfe93c1dc8e1d50052d0f89b3e2b9ff308e9381cc0710beb45cfbb0"
+    }
   }
 }

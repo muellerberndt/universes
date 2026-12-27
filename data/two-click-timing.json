@@ -386,5 +386,42 @@
       "tripleOpportunities": 7003488
     },
     "sourceSHA256": "1e5f0dca379e380f3fbf21a59a4f4e1ce5524b74feaa835b4a72c7c5e81ac05e"
+  },
+  "bristolDonorTransfer": {
+    "scope": "Retrospective comparison of earliest donor two-sign frequencies with later three consecutive Bristol heralds having exactly one recorded arm each. A fixed assignment maps B or D to the donor reference sign. No equal optical preparation or identical trial probabilities assumed.",
+    "denominators": {
+      "eligibleFirstTwoReadable": 7904,
+      "thirdAlsoReadable": 259
+    },
+    "Brier": "Mean squared error for predicting output B; lower is better. The Earth baseline uses each recording’s own early exclusive output fraction.",
+    "scores": {
+      "bristolEarlyTapeMarginal": {
+        "Brier": 0.23105626978416197,
+        "logLossNats": 0.6548803714840162,
+        "scored": 259
+      },
+      "donor0_RareArmB_two": {
+        "Brier": 0.4200780660482468,
+        "logLossNats": 1.2031198176160018,
+        "scored": 259
+      },
+      "donor0_RareArmD_two": {
+        "Brier": 0.2726955949185398,
+        "logLossNats": 0.786436602189309,
+        "scored": 259
+      },
+      "donor1_RareArmB_two": {
+        "Brier": 0.39716182825507473,
+        "logLossNats": 1.0465512951794558,
+        "scored": 259
+      },
+      "donor1_RareArmD_two": {
+        "Brier": 0.2569225764209751,
+        "logLossNats": 0.73119514052446,
+        "scored": 259
+      }
+    },
+    "sourceDOI": "10.5523/bris.250jeya5avudl2pdsgf6tmq7cj",
+    "scoringArchiveSHA256": "cf145808484252e04db594296e9a9adabc9907666be343f2627814a6e1e4fff9"
   }
 }

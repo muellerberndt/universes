@@ -193,5 +193,44 @@
       "4": "5c38cbdd3801558aba4fc1128288aa394322bf728d0623d327bec8227404e730",
       "202": "1860f6f7102e80e5c3d1b5271293bc44f077cc7c797d34f7e0b4e459fc4d136b"
     }
+  },
+  "settledApertureAfterTrial820": {
+    "source": 16,
+    "trip": [
+      12,
+      8,
+      12
+    ],
+    "passive": 0,
+    "arms": {
+      "blank": {
+        "inFlightHome0Credits": [
+          3351803,
+          3351804
+        ],
+        "postSettlingCompleteBatchLengths": [
+          19278,
+          19278
+        ],
+        "workingTriangles": 3213,
+        "firstGrantSteps": 244
+      },
+      "loaded": {
+        "inFlightHome0Credits": [
+          3351803,
+          3351805
+        ],
+        "postSettlingCompleteBatchLengths": [
+          19278,
+          19278
+        ],
+        "workingTriangles": 3213,
+        "firstGrantSteps": 1161
+      }
+    },
+    "standingDrainFaces": 13,
+    "timing": "Survey conducted only after both mobile units cleared in the loaded case and the marked probe cleared in the blank.",
+    "scope": "The same working door set was surveyed in both arms. No range or small-ball area was recorded during flight. The distinct rim-only census uses 3,226 working triangles.",
+    "surveyTapeSHA256": "c47d77009fdde1709d28b3ffc34a539ddcb95f21b52195869d8280dc763291f7"
   }
 }
