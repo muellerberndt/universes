@@ -67,5 +67,20 @@
     "sameLaunchChangedAtLeastOneClock": 269,
     "sameLaunchBothClocksUnchanged": 43,
     "selectionSHA256": "6b4834081c3d3d557c5867c95727eb2b5953c716d13d47f7866a98af59cd228a"
+  },
+  "pairedShutter": {
+    "scope": "Bounded 202, one 8-to-12-to-8 probe per arm from each of 4,096 matched starting checkpoints. Conditioning grant from 16; passive clock at 0.",
+    "directOpenReturns": 893,
+    "directShutReturnsWithSameTrail": 8,
+    "bothReturnedAfterEarlierShutter": 461,
+    "changedPassiveIntervals": 164,
+    "noEarlierPaymentsAt8_12_0": {
+      "both": 237,
+      "passiveIntervalChanged": 0,
+      "returnPayerChanged": 0,
+      "launcherIntervalChanged": 0
+    },
+    "countsSHA256": "c557871c29c7e5df1b99ecedacbcf5ed0175d78b58958988016a5fa0a2aea0b2",
+    "passiveSHA256": "d46f1ce7f5810c1e28fc170ebe3b75a67c27eb817e49898547ef9317ba537acc"
   }
 }

@@ -1,0 +1,46 @@
+{
+  "scope": "Bounded Level 202, named homes use their own incoming-payment credits. The reporting and copying are supplied.",
+  "exposure": "432 recorded comparisons in the enrolled register. Some share earlier records.",
+  "sourceOrders": {
+    "continuous": {
+      "88": 0,
+      "90": 12,
+      "incomparable": 132
+    },
+    "restarted": {
+      "88": 0,
+      "90": 3,
+      "incomparable": 285
+    }
+  },
+  "example": {
+    "markOrEarliestReportAtHome": {
+      "88": {
+        "88": 34640,
+        "90": 35210
+      },
+      "90": {
+        "88": 26166,
+        "90": 25374
+      },
+      "63": {
+        "88": 35546,
+        "90": 35280
+      },
+      "158": {
+        "88": 18727,
+        "90": 18987
+      }
+    },
+    "directArrivalAt63": {
+      "88": 35546,
+      "90": 35280
+    },
+    "signedStoriesReachedBob": {
+      "63": 111101,
+      "158": 112854
+    }
+  },
+  "receiptSHA256": "0c74c3a96695f26d5db12e733d8faefc47cbb07fa6fb4aa94aa12aa6a17817b2",
+  "orderSHA256": "7cd525c5dabe42a56bff8bb9fadde60b47211146084e37e39b1d08252146f3a6"
+}

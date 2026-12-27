@@ -157,5 +157,61 @@
     "enrolledPerDial": 16,
     "restartedTiltedChangesOutOf16": 12,
     "receiptSHA256": "4cc0a8debe54ad938aadbb5e3577c4dfb9e4fa7b1c22d5116ce91b4211f75a74"
+  },
+  "fourBankContinuing": {
+    "scope": "Separate four-bank source; one bank per last code, funded routes, prepared openings, feedback and registered optical response.",
+    "cases": [
+      {
+        "start": 0,
+        "dial": 0,
+        "warmup": 11,
+        "successivePairs": 32,
+        "pairCounts": {
+          "0,0": 32
+        },
+        "eachOf16CodePairs": 2,
+        "distinctNextSignsAfterEachTwoCodeWord": 1
+      },
+      {
+        "start": 0,
+        "dial": 2,
+        "warmup": 11,
+        "successivePairs": 32,
+        "pairCounts": {
+          "0,0": 2,
+          "0,1": 6,
+          "1,0": 6,
+          "1,1": 18
+        },
+        "eachOf16CodePairs": 2,
+        "distinctNextSignsAfterEachTwoCodeWord": 1
+      },
+      {
+        "start": 1,
+        "dial": 0,
+        "warmup": 11,
+        "successivePairs": 32,
+        "pairCounts": {
+          "0,0": 32
+        },
+        "eachOf16CodePairs": 2,
+        "distinctNextSignsAfterEachTwoCodeWord": 1
+      },
+      {
+        "start": 1,
+        "dial": 2,
+        "warmup": 11,
+        "successivePairs": 32,
+        "pairCounts": {
+          "0,0": 2,
+          "0,1": 6,
+          "1,0": 6,
+          "1,1": 18
+        },
+        "eachOf16CodePairs": 2,
+        "distinctNextSignsAfterEachTwoCodeWord": 1
+      }
+    ],
+    "countsSHA256": "1ca8317e040a02defebc98e48e9dcd5ee3d52de02d34db9798bbd576a261e83d"
   }
 }
