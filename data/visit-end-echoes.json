@@ -1,0 +1,1344 @@
+[
+  {
+    "strongestExactWithReciprocalWitness": {
+      "negative": {
+        "adaEnds": [
+          3324,
+          3325,
+          3326
+        ],
+        "adaGroupIDs": [
+          1371,
+          1372,
+          1373
+        ],
+        "deeEnd": 3322,
+        "deeGroupID": 1391,
+        "sharedByAdaAndDee": true
+      },
+      "exactLaterTicket": {
+        "ticket": 1127,
+        "original": [
+          3402,
+          3401,
+          3403
+        ],
+        "intakeEnds": [
+          3402,
+          3401,
+          3403
+        ],
+        "groupIDs": [
+          1443,
+          1459,
+          1444
+        ],
+        "followingTicketReturnedAtAdaCredit": 3406,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "adaWitnessGroupEnd": 3403,
+      "deeWitnessGroupEnd": 3403,
+      "adaHadDeeWitnessByGroupEnd": 3406,
+      "deeHadAdaWitnessByGroupEnd": 3403
+    },
+    "level": 4,
+    "schedule": "parity",
+    "earlyAdaGroupOf7And8": [
+      9,
+      7,
+      3
+    ],
+    "earlyDeeGroupOf7": [
+      9,
+      7,
+      3
+    ],
+    "earlyThrough150": {
+      "adaClosed": 50,
+      "deeClosed": 50,
+      "pairsCompared": 2500,
+      "incomparablePairs": 0,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 0,
+      "deeEndsWithTwoOrMore": 0,
+      "firstSuchTriple": null
+    },
+    "allClosedEnds": {
+      "adaClosed": 1469,
+      "deeClosed": 1485,
+      "pairsCompared": 2181465,
+      "incomparablePairs": 610,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 3,
+      "deeEndsWithTwoOrMore": 103,
+      "firstSuchTriple": {
+        "adaEnds": [
+          2509,
+          2511
+        ],
+        "adaGroupIDs": [
+          837,
+          838
+        ],
+        "deeEnd": 2510,
+        "deeGroupID": 838,
+        "sharedByAdaAndDee": true
+      }
+    },
+    "oneGroupEchoes": {
+      "brackets": 917,
+      "bothAdaMarksAtActualEnds": 915,
+      "allThreeMarksAtActualEnds": 5,
+      "firstBracket": {
+        "ticket": 1,
+        "original": [
+          6,
+          7,
+          9
+        ],
+        "intakeEnds": [
+          6,
+          9,
+          9
+        ],
+        "groupIDs": [
+          2,
+          3,
+          3
+        ],
+        "followingTicketReturnedAtAdaCredit": 12,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 1047,
+        "original": [
+          3161,
+          3160,
+          3164
+        ],
+        "intakeEnds": [
+          3161,
+          3160,
+          3164
+        ],
+        "groupIDs": [
+          1221,
+          1230,
+          1222
+        ],
+        "followingTicketReturnedAtAdaCredit": 3167,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 917
+    },
+    "lateOneGroupEchoes": {
+      "brackets": 868,
+      "bothAdaMarksAtActualEnds": 866,
+      "allThreeMarksAtActualEnds": 5,
+      "firstBracket": {
+        "ticket": 50,
+        "original": [
+          153,
+          154,
+          156
+        ],
+        "intakeEnds": [
+          153,
+          156,
+          156
+        ],
+        "groupIDs": [
+          51,
+          52,
+          52
+        ],
+        "followingTicketReturnedAtAdaCredit": 159,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 1047,
+        "original": [
+          3161,
+          3160,
+          3164
+        ],
+        "intakeEnds": [
+          3161,
+          3160,
+          3164
+        ],
+        "groupIDs": [
+          1221,
+          1230,
+          1222
+        ],
+        "followingTicketReturnedAtAdaCredit": 3167,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 868
+    },
+    "restoredEndpointOnlyWithLaterReturn": {
+      "incomparable": {
+        "adaEnds": [
+          2509,
+          2511
+        ],
+        "adaGroupIDs": [
+          837,
+          838
+        ],
+        "deeEnd": 2510,
+        "deeGroupID": 838,
+        "sharedByAdaAndDee": true
+      },
+      "laterBracket": {
+        "ticket": 837,
+        "original": [
+          2514,
+          2514,
+          2517
+        ],
+        "intakeEnds": [
+          2514,
+          2516,
+          2517
+        ],
+        "groupIDs": [
+          839,
+          840,
+          840
+        ],
+        "followingTicketReturnedAtAdaCredit": 2520,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      }
+    }
+  },
+  {
+    "strongestExactWithReciprocalWitness": {
+      "negative": {
+        "adaEnds": [
+          2889,
+          2890,
+          2891
+        ],
+        "adaGroupIDs": [
+          849,
+          850,
+          851
+        ],
+        "deeEnd": 2888,
+        "deeGroupID": 855,
+        "sharedByAdaAndDee": true
+      },
+      "exactLaterTicket": {
+        "ticket": 804,
+        "original": [
+          3164,
+          3163,
+          3166
+        ],
+        "intakeEnds": [
+          3164,
+          3163,
+          3166
+        ],
+        "groupIDs": [
+          1068,
+          1070,
+          1069
+        ],
+        "followingTicketReturnedAtAdaCredit": 3170,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "adaWitnessGroupEnd": 3166,
+      "deeWitnessGroupEnd": 3166,
+      "adaHadDeeWitnessByGroupEnd": 3170,
+      "deeHadAdaWitnessByGroupEnd": 3166
+    },
+    "level": 4,
+    "schedule": "fifo",
+    "earlyAdaGroupOf7And8": [
+      9,
+      7,
+      3
+    ],
+    "earlyDeeGroupOf7": [
+      9,
+      7,
+      3
+    ],
+    "earlyThrough150": {
+      "adaClosed": 50,
+      "deeClosed": 50,
+      "pairsCompared": 2500,
+      "incomparablePairs": 0,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 0,
+      "deeEndsWithTwoOrMore": 0,
+      "firstSuchTriple": null
+    },
+    "allClosedEnds": {
+      "adaClosed": 1317,
+      "deeClosed": 1318,
+      "pairsCompared": 1735806,
+      "incomparablePairs": 740,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 3,
+      "deeEndsWithTwoOrMore": 144,
+      "firstSuchTriple": {
+        "adaEnds": [
+          2221,
+          2223
+        ],
+        "adaGroupIDs": [
+          518,
+          519
+        ],
+        "deeEnd": 2222,
+        "deeGroupID": 519,
+        "sharedByAdaAndDee": true
+      }
+    },
+    "oneGroupEchoes": {
+      "brackets": 631,
+      "bothAdaMarksAtActualEnds": 153,
+      "allThreeMarksAtActualEnds": 15,
+      "firstBracket": {
+        "ticket": 1,
+        "original": [
+          6,
+          7,
+          9
+        ],
+        "intakeEnds": [
+          6,
+          9,
+          9
+        ],
+        "groupIDs": [
+          2,
+          3,
+          3
+        ],
+        "followingTicketReturnedAtAdaCredit": 12,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 95,
+        "original": [
+          288,
+          289,
+          292
+        ],
+        "intakeEnds": [
+          288,
+          289,
+          292
+        ],
+        "groupIDs": [
+          96,
+          97,
+          97
+        ],
+        "followingTicketReturnedAtAdaCredit": 295,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 631
+    },
+    "lateOneGroupEchoes": {
+      "brackets": 582,
+      "bothAdaMarksAtActualEnds": 104,
+      "allThreeMarksAtActualEnds": 15,
+      "firstBracket": {
+        "ticket": 50,
+        "original": [
+          153,
+          154,
+          156
+        ],
+        "intakeEnds": [
+          153,
+          156,
+          156
+        ],
+        "groupIDs": [
+          51,
+          52,
+          52
+        ],
+        "followingTicketReturnedAtAdaCredit": 159,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 95,
+        "original": [
+          288,
+          289,
+          292
+        ],
+        "intakeEnds": [
+          288,
+          289,
+          292
+        ],
+        "groupIDs": [
+          96,
+          97,
+          97
+        ],
+        "followingTicketReturnedAtAdaCredit": 295,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 582
+    },
+    "restoredEndpointOnlyWithLaterReturn": {
+      "incomparable": {
+        "adaEnds": [
+          2221,
+          2223
+        ],
+        "adaGroupIDs": [
+          518,
+          519
+        ],
+        "deeEnd": 2222,
+        "deeGroupID": 519,
+        "sharedByAdaAndDee": true
+      },
+      "laterBracket": {
+        "ticket": 518,
+        "original": [
+          2225,
+          2226,
+          2228
+        ],
+        "intakeEnds": [
+          2225,
+          2228,
+          2228
+        ],
+        "groupIDs": [
+          520,
+          521,
+          521
+        ],
+        "followingTicketReturnedAtAdaCredit": 2231,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      }
+    }
+  },
+  {
+    "strongestExactWithReciprocalWitness": {
+      "negative": {
+        "adaEnds": [
+          1996,
+          1998
+        ],
+        "adaGroupIDs": [
+          680,
+          681
+        ],
+        "deeEnd": 1988,
+        "deeGroupID": 681,
+        "sharedByAdaAndDee": true
+      },
+      "exactLaterTicket": {
+        "ticket": 672,
+        "original": [
+          2055,
+          2045,
+          2058
+        ],
+        "intakeEnds": [
+          2055,
+          2045,
+          2058
+        ],
+        "groupIDs": [
+          710,
+          709,
+          711
+        ],
+        "followingTicketReturnedAtAdaCredit": 2061,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "adaWitnessGroupEnd": 2058,
+      "deeWitnessGroupEnd": 2048,
+      "adaHadDeeWitnessByGroupEnd": 2061,
+      "deeHadAdaWitnessByGroupEnd": 2048
+    },
+    "level": 5,
+    "schedule": "parity",
+    "earlyAdaGroupOf7And8": [
+      9,
+      7,
+      3
+    ],
+    "earlyDeeGroupOf7": [
+      9,
+      7,
+      3
+    ],
+    "earlyThrough150": {
+      "adaClosed": 50,
+      "deeClosed": 50,
+      "pairsCompared": 2500,
+      "incomparablePairs": 0,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 0,
+      "deeEndsWithTwoOrMore": 0,
+      "firstSuchTriple": null
+    },
+    "allClosedEnds": {
+      "adaClosed": 1146,
+      "deeClosed": 1156,
+      "pairsCompared": 1324776,
+      "incomparablePairs": 396,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 3,
+      "deeEndsWithTwoOrMore": 87,
+      "firstSuchTriple": {
+        "adaEnds": [
+          1996,
+          1998
+        ],
+        "adaGroupIDs": [
+          680,
+          681
+        ],
+        "deeEnd": 1988,
+        "deeGroupID": 681,
+        "sharedByAdaAndDee": true
+      }
+    },
+    "oneGroupEchoes": {
+      "brackets": 667,
+      "bothAdaMarksAtActualEnds": 667,
+      "allThreeMarksAtActualEnds": 20,
+      "firstBracket": {
+        "ticket": 1,
+        "original": [
+          6,
+          7,
+          9
+        ],
+        "intakeEnds": [
+          6,
+          9,
+          9
+        ],
+        "groupIDs": [
+          2,
+          3,
+          3
+        ],
+        "followingTicketReturnedAtAdaCredit": 12,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 672,
+        "original": [
+          2055,
+          2045,
+          2058
+        ],
+        "intakeEnds": [
+          2055,
+          2045,
+          2058
+        ],
+        "groupIDs": [
+          710,
+          709,
+          711
+        ],
+        "followingTicketReturnedAtAdaCredit": 2061,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 667
+    },
+    "lateOneGroupEchoes": {
+      "brackets": 618,
+      "bothAdaMarksAtActualEnds": 618,
+      "allThreeMarksAtActualEnds": 20,
+      "firstBracket": {
+        "ticket": 50,
+        "original": [
+          153,
+          154,
+          156
+        ],
+        "intakeEnds": [
+          153,
+          156,
+          156
+        ],
+        "groupIDs": [
+          51,
+          52,
+          52
+        ],
+        "followingTicketReturnedAtAdaCredit": 159,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 672,
+        "original": [
+          2055,
+          2045,
+          2058
+        ],
+        "intakeEnds": [
+          2055,
+          2045,
+          2058
+        ],
+        "groupIDs": [
+          710,
+          709,
+          711
+        ],
+        "followingTicketReturnedAtAdaCredit": 2061,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 618
+    },
+    "restoredEndpointOnlyWithLaterReturn": {
+      "incomparable": {
+        "adaEnds": [
+          1996,
+          1998
+        ],
+        "adaGroupIDs": [
+          680,
+          681
+        ],
+        "deeEnd": 1988,
+        "deeGroupID": 681,
+        "sharedByAdaAndDee": true
+      },
+      "laterBracket": {
+        "ticket": 654,
+        "original": [
+          2000,
+          1991,
+          2002
+        ],
+        "intakeEnds": [
+          2000,
+          1993,
+          2002
+        ],
+        "groupIDs": [
+          682,
+          683,
+          683
+        ],
+        "followingTicketReturnedAtAdaCredit": 2006,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      }
+    }
+  },
+  {
+    "strongestExactWithReciprocalWitness": {
+      "negative": {
+        "adaEnds": [
+          2029,
+          2031,
+          2032
+        ],
+        "adaGroupIDs": [
+          606,
+          607,
+          608
+        ],
+        "deeEnd": 2020,
+        "deeGroupID": 612,
+        "sharedByAdaAndDee": true
+      },
+      "exactLaterTicket": {
+        "ticket": 587,
+        "original": [
+          2196,
+          2186,
+          2197
+        ],
+        "intakeEnds": [
+          2196,
+          2186,
+          2197
+        ],
+        "groupIDs": [
+          695,
+          714,
+          696
+        ],
+        "followingTicketReturnedAtAdaCredit": 2200,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "adaWitnessGroupEnd": 2197,
+      "deeWitnessGroupEnd": 2188,
+      "adaHadDeeWitnessByGroupEnd": 2200,
+      "deeHadAdaWitnessByGroupEnd": 2188
+    },
+    "level": 5,
+    "schedule": "fifo",
+    "earlyAdaGroupOf7And8": [
+      9,
+      7,
+      3
+    ],
+    "earlyDeeGroupOf7": [
+      9,
+      7,
+      3
+    ],
+    "earlyThrough150": {
+      "adaClosed": 50,
+      "deeClosed": 50,
+      "pairsCompared": 2500,
+      "incomparablePairs": 0,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 0,
+      "deeEndsWithTwoOrMore": 0,
+      "firstSuchTriple": null
+    },
+    "allClosedEnds": {
+      "adaClosed": 1068,
+      "deeClosed": 1082,
+      "pairsCompared": 1155576,
+      "incomparablePairs": 454,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 3,
+      "deeEndsWithTwoOrMore": 91,
+      "firstSuchTriple": {
+        "adaEnds": [
+          1927,
+          1929
+        ],
+        "adaGroupIDs": [
+          555,
+          556
+        ],
+        "deeEnd": 1918,
+        "deeGroupID": 556,
+        "sharedByAdaAndDee": true
+      }
+    },
+    "oneGroupEchoes": {
+      "brackets": 508,
+      "bothAdaMarksAtActualEnds": 243,
+      "allThreeMarksAtActualEnds": 8,
+      "firstBracket": {
+        "ticket": 1,
+        "original": [
+          6,
+          7,
+          9
+        ],
+        "intakeEnds": [
+          6,
+          9,
+          9
+        ],
+        "groupIDs": [
+          2,
+          3,
+          3
+        ],
+        "followingTicketReturnedAtAdaCredit": 12,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 175,
+        "original": [
+          528,
+          529,
+          532
+        ],
+        "intakeEnds": [
+          528,
+          529,
+          532
+        ],
+        "groupIDs": [
+          176,
+          177,
+          177
+        ],
+        "followingTicketReturnedAtAdaCredit": 535,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 508
+    },
+    "lateOneGroupEchoes": {
+      "brackets": 459,
+      "bothAdaMarksAtActualEnds": 194,
+      "allThreeMarksAtActualEnds": 8,
+      "firstBracket": {
+        "ticket": 50,
+        "original": [
+          153,
+          154,
+          156
+        ],
+        "intakeEnds": [
+          153,
+          156,
+          156
+        ],
+        "groupIDs": [
+          51,
+          52,
+          52
+        ],
+        "followingTicketReturnedAtAdaCredit": 159,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 175,
+        "original": [
+          528,
+          529,
+          532
+        ],
+        "intakeEnds": [
+          528,
+          529,
+          532
+        ],
+        "groupIDs": [
+          176,
+          177,
+          177
+        ],
+        "followingTicketReturnedAtAdaCredit": 535,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 459
+    },
+    "restoredEndpointOnlyWithLaterReturn": {
+      "incomparable": {
+        "adaEnds": [
+          1927,
+          1929
+        ],
+        "adaGroupIDs": [
+          555,
+          556
+        ],
+        "deeEnd": 1918,
+        "deeGroupID": 556,
+        "sharedByAdaAndDee": true
+      },
+      "laterBracket": {
+        "ticket": 506,
+        "original": [
+          1930,
+          1923,
+          1932
+        ],
+        "intakeEnds": [
+          1931,
+          1923,
+          1933
+        ],
+        "groupIDs": [
+          557,
+          558,
+          558
+        ],
+        "followingTicketReturnedAtAdaCredit": 1937,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": false,
+        "closedComponentPagesReachBothReaders": true
+      }
+    }
+  },
+  {
+    "strongestExactWithReciprocalWitness": {
+      "negative": {
+        "adaEnds": [
+          1663,
+          1664,
+          1665
+        ],
+        "adaGroupIDs": [
+          649,
+          650,
+          651
+        ],
+        "deeEnd": 1661,
+        "deeGroupID": 644,
+        "sharedByAdaAndDee": true
+      },
+      "exactLaterTicket": {
+        "ticket": 602,
+        "original": [
+          1895,
+          1892,
+          1896
+        ],
+        "intakeEnds": [
+          1895,
+          1892,
+          1896
+        ],
+        "groupIDs": [
+          859,
+          836,
+          860
+        ],
+        "followingTicketReturnedAtAdaCredit": 1898,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "adaWitnessGroupEnd": 1896,
+      "deeWitnessGroupEnd": 1894,
+      "adaHadDeeWitnessByGroupEnd": 1898,
+      "deeHadAdaWitnessByGroupEnd": 1894
+    },
+    "level": 202,
+    "schedule": "parity",
+    "earlyAdaGroupOf7And8": [
+      9,
+      7,
+      3
+    ],
+    "earlyDeeGroupOf7": [
+      9,
+      7,
+      3
+    ],
+    "earlyThrough150": {
+      "adaClosed": 50,
+      "deeClosed": 50,
+      "pairsCompared": 2500,
+      "incomparablePairs": 0,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 0,
+      "deeEndsWithTwoOrMore": 0,
+      "firstSuchTriple": null
+    },
+    "allClosedEnds": {
+      "adaClosed": 877,
+      "deeClosed": 854,
+      "pairsCompared": 748958,
+      "incomparablePairs": 372,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 3,
+      "deeEndsWithTwoOrMore": 104,
+      "firstSuchTriple": {
+        "adaEnds": [
+          1051,
+          1053
+        ],
+        "adaGroupIDs": [
+          353,
+          354
+        ],
+        "deeEnd": 1053,
+        "deeGroupID": 354,
+        "sharedByAdaAndDee": true
+      }
+    },
+    "oneGroupEchoes": {
+      "brackets": 427,
+      "bothAdaMarksAtActualEnds": 426,
+      "allThreeMarksAtActualEnds": 11,
+      "firstBracket": {
+        "ticket": 1,
+        "original": [
+          6,
+          7,
+          9
+        ],
+        "intakeEnds": [
+          6,
+          9,
+          9
+        ],
+        "groupIDs": [
+          2,
+          3,
+          3
+        ],
+        "followingTicketReturnedAtAdaCredit": 12,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 457,
+        "original": [
+          1435,
+          1433,
+          1438
+        ],
+        "intakeEnds": [
+          1435,
+          1433,
+          1438
+        ],
+        "groupIDs": [
+          510,
+          512,
+          511
+        ],
+        "followingTicketReturnedAtAdaCredit": 1441,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 427
+    },
+    "lateOneGroupEchoes": {
+      "brackets": 378,
+      "bothAdaMarksAtActualEnds": 377,
+      "allThreeMarksAtActualEnds": 11,
+      "firstBracket": {
+        "ticket": 50,
+        "original": [
+          153,
+          154,
+          156
+        ],
+        "intakeEnds": [
+          153,
+          156,
+          156
+        ],
+        "groupIDs": [
+          51,
+          52,
+          52
+        ],
+        "followingTicketReturnedAtAdaCredit": 159,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 457,
+        "original": [
+          1435,
+          1433,
+          1438
+        ],
+        "intakeEnds": [
+          1435,
+          1433,
+          1438
+        ],
+        "groupIDs": [
+          510,
+          512,
+          511
+        ],
+        "followingTicketReturnedAtAdaCredit": 1441,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 378
+    },
+    "restoredEndpointOnlyWithLaterReturn": {
+      "incomparable": {
+        "adaEnds": [
+          1051,
+          1053
+        ],
+        "adaGroupIDs": [
+          353,
+          354
+        ],
+        "deeEnd": 1053,
+        "deeGroupID": 354,
+        "sharedByAdaAndDee": true
+      },
+      "laterBracket": {
+        "ticket": 351,
+        "original": [
+          1056,
+          1057,
+          1059
+        ],
+        "intakeEnds": [
+          1056,
+          1059,
+          1059
+        ],
+        "groupIDs": [
+          355,
+          356,
+          356
+        ],
+        "followingTicketReturnedAtAdaCredit": 1062,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      }
+    }
+  },
+  {
+    "strongestExactWithReciprocalWitness": {
+      "negative": {
+        "adaEnds": [
+          1707,
+          1708,
+          1709
+        ],
+        "adaGroupIDs": [
+          616,
+          617,
+          618
+        ],
+        "deeEnd": 1704,
+        "deeGroupID": 639,
+        "sharedByAdaAndDee": true
+      },
+      "exactLaterTicket": {
+        "ticket": 571,
+        "original": [
+          1895,
+          1892,
+          1896
+        ],
+        "intakeEnds": [
+          1895,
+          1892,
+          1896
+        ],
+        "groupIDs": [
+          803,
+          805,
+          804
+        ],
+        "followingTicketReturnedAtAdaCredit": 1898,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "adaWitnessGroupEnd": 1896,
+      "deeWitnessGroupEnd": 1894,
+      "adaHadDeeWitnessByGroupEnd": 1898,
+      "deeHadAdaWitnessByGroupEnd": 1894
+    },
+    "level": 202,
+    "schedule": "fifo",
+    "earlyAdaGroupOf7And8": [
+      9,
+      7,
+      3
+    ],
+    "earlyDeeGroupOf7": [
+      9,
+      7,
+      3
+    ],
+    "earlyThrough150": {
+      "adaClosed": 50,
+      "deeClosed": 50,
+      "pairsCompared": 2500,
+      "incomparablePairs": 0,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 0,
+      "deeEndsWithTwoOrMore": 0,
+      "firstSuchTriple": null
+    },
+    "allClosedEnds": {
+      "adaClosed": 821,
+      "deeClosed": 823,
+      "pairsCompared": 675683,
+      "incomparablePairs": 443,
+      "maxAdaEndsIncomparableWithOneDeeEnd": 3,
+      "deeEndsWithTwoOrMore": 115,
+      "firstSuchTriple": {
+        "adaEnds": [
+          1159,
+          1161
+        ],
+        "adaGroupIDs": [
+          331,
+          332
+        ],
+        "deeEnd": 1158,
+        "deeGroupID": 332,
+        "sharedByAdaAndDee": true
+      }
+    },
+    "oneGroupEchoes": {
+      "brackets": 418,
+      "bothAdaMarksAtActualEnds": 228,
+      "allThreeMarksAtActualEnds": 13,
+      "firstBracket": {
+        "ticket": 1,
+        "original": [
+          6,
+          7,
+          9
+        ],
+        "intakeEnds": [
+          6,
+          9,
+          9
+        ],
+        "groupIDs": [
+          2,
+          3,
+          3
+        ],
+        "followingTicketReturnedAtAdaCredit": 12,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 365,
+        "original": [
+          1268,
+          1267,
+          1271
+        ],
+        "intakeEnds": [
+          1268,
+          1267,
+          1271
+        ],
+        "groupIDs": [
+          371,
+          372,
+          372
+        ],
+        "followingTicketReturnedAtAdaCredit": 1272,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 418
+    },
+    "lateOneGroupEchoes": {
+      "brackets": 369,
+      "bothAdaMarksAtActualEnds": 179,
+      "allThreeMarksAtActualEnds": 13,
+      "firstBracket": {
+        "ticket": 50,
+        "original": [
+          153,
+          154,
+          156
+        ],
+        "intakeEnds": [
+          153,
+          156,
+          156
+        ],
+        "groupIDs": [
+          51,
+          52,
+          52
+        ],
+        "followingTicketReturnedAtAdaCredit": 159,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "firstExact": {
+        "ticket": 365,
+        "original": [
+          1268,
+          1267,
+          1271
+        ],
+        "intakeEnds": [
+          1268,
+          1267,
+          1271
+        ],
+        "groupIDs": [
+          371,
+          372,
+          372
+        ],
+        "followingTicketReturnedAtAdaCredit": 1272,
+        "allThreeOriginalsAtEnds": true,
+        "bothAdaOriginalsAtEnds": true,
+        "closedComponentPagesReachBothReaders": true
+      },
+      "bracketsWhoseClosuresReachBoth": 369
+    },
+    "restoredEndpointOnlyWithLaterReturn": {
+      "incomparable": {
+        "adaEnds": [
+          1159,
+          1161
+        ],
+        "adaGroupIDs": [
+          331,
+          332
+        ],
+        "deeEnd": 1158,
+        "deeGroupID": 332,
+        "sharedByAdaAndDee": true
+      },
+      "laterBracket": {
+        "ticket": 330,
+        "original": [
+          1162,
+          1163,
+          1167
+        ],
+        "intakeEnds": [
+          1164,
+          1163,
+          1167
+        ],
+        "groupIDs": [
+          333,
+          334,
+          334
+        ],
+        "followingTicketReturnedAtAdaCredit": 1168,
+        "allThreeOriginalsAtEnds": false,
+        "bothAdaOriginalsAtEnds": false,
+        "closedComponentPagesReachBothReaders": true
+      }
+    }
+  }
+]

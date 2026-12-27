@@ -1,0 +1,1288 @@
+{
+  "sourceReceiptSHA256": "ae240d6a51ec18a6cdf1f46fc4f865fc01d37c9d85cd537207f48df9c63c560b",
+  "clock": "Each credit counts incoming native payments at that observer. Sending spends a debit.",
+  "runs": [
+    {
+      "level": 4,
+      "placement": 1,
+      "registers": [
+        0,
+        7
+      ],
+      "cutoffLocalCredits": [
+        200,
+        201
+      ],
+      "pages": {
+        "1": {
+          "beaFirstSealedPageCredit": 104,
+          "beaFirstAdaOfferCredit": 106,
+          "beaOfferLeadingToAckCredit": 106,
+          "beaAckSendCredit": 108,
+          "beaAckSendDebit": 108,
+          "adaAckReceiveCredit": 106
+        },
+        "2": {
+          "beaFirstSealedPageCredit": 40,
+          "beaFirstAdaOfferCredit": 40,
+          "beaOfferLeadingToAckCredit": 40,
+          "beaAckSendCredit": 42,
+          "beaAckSendDebit": 42,
+          "adaAckReceiveCredit": 40
+        },
+        "3": {
+          "beaFirstSealedPageCredit": 104,
+          "beaFirstAdaOfferCredit": 106,
+          "beaOfferLeadingToAckCredit": 106,
+          "beaAckSendCredit": 108,
+          "beaAckSendDebit": 108,
+          "adaAckReceiveCredit": 106
+        },
+        "4": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "5": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "6": {
+          "beaFirstSealedPageCredit": 157,
+          "beaFirstAdaOfferCredit": 157,
+          "beaOfferLeadingToAckCredit": 157,
+          "beaAckSendCredit": 159,
+          "beaAckSendDebit": 159,
+          "adaAckReceiveCredit": 157
+        },
+        "7": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "8": {
+          "beaFirstSealedPageCredit": 33,
+          "beaFirstAdaOfferCredit": 34,
+          "beaOfferLeadingToAckCredit": 34,
+          "beaAckSendCredit": 36,
+          "beaAckSendDebit": 36,
+          "adaAckReceiveCredit": 34
+        },
+        "9": {
+          "beaFirstSealedPageCredit": 104,
+          "beaFirstAdaOfferCredit": 106,
+          "beaOfferLeadingToAckCredit": 106,
+          "beaAckSendCredit": 108,
+          "beaAckSendDebit": 108,
+          "adaAckReceiveCredit": 106
+        },
+        "10": {
+          "beaFirstSealedPageCredit": 81,
+          "beaFirstAdaOfferCredit": 82,
+          "beaOfferLeadingToAckCredit": 82,
+          "beaAckSendCredit": 84,
+          "beaAckSendDebit": 84,
+          "adaAckReceiveCredit": 82
+        },
+        "11": {
+          "beaFirstSealedPageCredit": 104,
+          "beaFirstAdaOfferCredit": 106,
+          "beaOfferLeadingToAckCredit": 106,
+          "beaAckSendCredit": 108,
+          "beaAckSendDebit": 108,
+          "adaAckReceiveCredit": 106
+        },
+        "12": {
+          "beaFirstSealedPageCredit": 137,
+          "beaFirstAdaOfferCredit": 139,
+          "beaOfferLeadingToAckCredit": 139,
+          "beaAckSendCredit": 141,
+          "beaAckSendDebit": 141,
+          "adaAckReceiveCredit": 139
+        },
+        "13": {
+          "beaFirstSealedPageCredit": 137,
+          "beaFirstAdaOfferCredit": 139,
+          "beaOfferLeadingToAckCredit": 139,
+          "beaAckSendCredit": 141,
+          "beaAckSendDebit": 141,
+          "adaAckReceiveCredit": 139
+        },
+        "14": {
+          "beaFirstSealedPageCredit": 137,
+          "beaFirstAdaOfferCredit": 139,
+          "beaOfferLeadingToAckCredit": 139,
+          "beaAckSendCredit": 141,
+          "beaAckSendDebit": 141,
+          "adaAckReceiveCredit": 139
+        },
+        "15": {
+          "beaFirstSealedPageCredit": 133,
+          "beaFirstAdaOfferCredit": 133,
+          "beaOfferLeadingToAckCredit": 133,
+          "beaAckSendCredit": 135,
+          "beaAckSendDebit": 135,
+          "adaAckReceiveCredit": 133
+        },
+        "16": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "17": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "18": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "19": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "20": {
+          "beaFirstSealedPageCredit": 145,
+          "beaFirstAdaOfferCredit": 145,
+          "beaOfferLeadingToAckCredit": 145,
+          "beaAckSendCredit": 147,
+          "beaAckSendDebit": 147,
+          "adaAckReceiveCredit": 145
+        },
+        "21": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "22": {
+          "beaFirstSealedPageCredit": 181,
+          "beaFirstAdaOfferCredit": 181,
+          "beaOfferLeadingToAckCredit": 181,
+          "beaAckSendCredit": 183,
+          "beaAckSendDebit": 183,
+          "adaAckReceiveCredit": 181
+        },
+        "23": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "24": {
+          "beaFirstSealedPageCredit": 116,
+          "beaFirstAdaOfferCredit": 118,
+          "beaOfferLeadingToAckCredit": 118,
+          "beaAckSendCredit": 120,
+          "beaAckSendDebit": 120,
+          "adaAckReceiveCredit": 118
+        },
+        "25": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "26": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "27": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "28": {
+          "beaFirstSealedPageCredit": 171,
+          "beaFirstAdaOfferCredit": 172,
+          "beaOfferLeadingToAckCredit": 172,
+          "beaAckSendCredit": 174,
+          "beaAckSendDebit": 174,
+          "adaAckReceiveCredit": 172
+        },
+        "29": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "30": {
+          "beaFirstSealedPageCredit": 159,
+          "beaFirstAdaOfferCredit": 160,
+          "beaOfferLeadingToAckCredit": 160,
+          "beaAckSendCredit": 162,
+          "beaAckSendDebit": 162,
+          "adaAckReceiveCredit": 160
+        },
+        "31": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "32": {
+          "beaFirstSealedPageCredit": 22,
+          "beaFirstAdaOfferCredit": 22,
+          "beaOfferLeadingToAckCredit": 22,
+          "beaAckSendCredit": 24,
+          "beaAckSendDebit": 24,
+          "adaAckReceiveCredit": 22
+        },
+        "33": {
+          "beaFirstSealedPageCredit": 104,
+          "beaFirstAdaOfferCredit": 106,
+          "beaOfferLeadingToAckCredit": 106,
+          "beaAckSendCredit": 108,
+          "beaAckSendDebit": 108,
+          "adaAckReceiveCredit": 106
+        },
+        "34": {
+          "beaFirstSealedPageCredit": 40,
+          "beaFirstAdaOfferCredit": 40,
+          "beaOfferLeadingToAckCredit": 40,
+          "beaAckSendCredit": 42,
+          "beaAckSendDebit": 42,
+          "adaAckReceiveCredit": 40
+        },
+        "35": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "36": {
+          "beaFirstSealedPageCredit": 133,
+          "beaFirstAdaOfferCredit": 133,
+          "beaOfferLeadingToAckCredit": 133,
+          "beaAckSendCredit": 135,
+          "beaAckSendDebit": 135,
+          "adaAckReceiveCredit": 133
+        },
+        "37": {
+          "beaFirstSealedPageCredit": 133,
+          "beaFirstAdaOfferCredit": 133,
+          "beaOfferLeadingToAckCredit": 133,
+          "beaAckSendCredit": 135,
+          "beaAckSendDebit": 135,
+          "adaAckReceiveCredit": 133
+        },
+        "38": {
+          "beaFirstSealedPageCredit": 151,
+          "beaFirstAdaOfferCredit": 151,
+          "beaOfferLeadingToAckCredit": 151,
+          "beaAckSendCredit": 153,
+          "beaAckSendDebit": 153,
+          "adaAckReceiveCredit": 151
+        },
+        "39": {
+          "beaFirstSealedPageCredit": 157,
+          "beaFirstAdaOfferCredit": 157,
+          "beaOfferLeadingToAckCredit": 157,
+          "beaAckSendCredit": 159,
+          "beaAckSendDebit": 159,
+          "adaAckReceiveCredit": 157
+        },
+        "40": {
+          "beaFirstSealedPageCredit": 34,
+          "beaFirstAdaOfferCredit": 34,
+          "beaOfferLeadingToAckCredit": 34,
+          "beaAckSendCredit": 36,
+          "beaAckSendDebit": 36,
+          "adaAckReceiveCredit": 34
+        },
+        "41": {
+          "beaFirstSealedPageCredit": 104,
+          "beaFirstAdaOfferCredit": 106,
+          "beaOfferLeadingToAckCredit": 106,
+          "beaAckSendCredit": 108,
+          "beaAckSendDebit": 108,
+          "adaAckReceiveCredit": 106
+        },
+        "42": {
+          "beaFirstSealedPageCredit": 40,
+          "beaFirstAdaOfferCredit": 40,
+          "beaOfferLeadingToAckCredit": 40,
+          "beaAckSendCredit": 42,
+          "beaAckSendDebit": 42,
+          "adaAckReceiveCredit": 40
+        },
+        "43": {
+          "beaFirstSealedPageCredit": 106,
+          "beaFirstAdaOfferCredit": 106,
+          "beaOfferLeadingToAckCredit": 106,
+          "beaAckSendCredit": 108,
+          "beaAckSendDebit": 108,
+          "adaAckReceiveCredit": 106
+        },
+        "44": {
+          "beaFirstSealedPageCredit": 151,
+          "beaFirstAdaOfferCredit": 151,
+          "beaOfferLeadingToAckCredit": 151,
+          "beaAckSendCredit": 153,
+          "beaAckSendDebit": 153,
+          "adaAckReceiveCredit": 151
+        },
+        "45": {
+          "beaFirstSealedPageCredit": 169,
+          "beaFirstAdaOfferCredit": 169,
+          "beaOfferLeadingToAckCredit": 169,
+          "beaAckSendCredit": 171,
+          "beaAckSendDebit": 171,
+          "adaAckReceiveCredit": 169
+        },
+        "46": {
+          "beaFirstSealedPageCredit": 133,
+          "beaFirstAdaOfferCredit": 133,
+          "beaOfferLeadingToAckCredit": 133,
+          "beaAckSendCredit": 135,
+          "beaAckSendDebit": 135,
+          "adaAckReceiveCredit": 133
+        },
+        "47": {
+          "beaFirstSealedPageCredit": 133,
+          "beaFirstAdaOfferCredit": 133,
+          "beaOfferLeadingToAckCredit": 133,
+          "beaAckSendCredit": 135,
+          "beaAckSendDebit": 135,
+          "adaAckReceiveCredit": 133
+        },
+        "48": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "49": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "50": {
+          "beaFirstSealedPageCredit": 113,
+          "beaFirstAdaOfferCredit": 115,
+          "beaOfferLeadingToAckCredit": 115,
+          "beaAckSendCredit": 117,
+          "beaAckSendDebit": 117,
+          "adaAckReceiveCredit": 115
+        },
+        "51": {
+          "beaFirstSealedPageCredit": 119,
+          "beaFirstAdaOfferCredit": 121,
+          "beaOfferLeadingToAckCredit": 121,
+          "beaAckSendCredit": 123,
+          "beaAckSendDebit": 123,
+          "adaAckReceiveCredit": 121
+        },
+        "52": {
+          "beaFirstSealedPageCredit": 145,
+          "beaFirstAdaOfferCredit": 145,
+          "beaOfferLeadingToAckCredit": 145,
+          "beaAckSendCredit": 147,
+          "beaAckSendDebit": 147,
+          "adaAckReceiveCredit": 145
+        },
+        "53": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "54": {
+          "beaFirstSealedPageCredit": 151,
+          "beaFirstAdaOfferCredit": 151,
+          "beaOfferLeadingToAckCredit": 151,
+          "beaAckSendCredit": 153,
+          "beaAckSendDebit": 153,
+          "adaAckReceiveCredit": 151
+        },
+        "55": {
+          "beaFirstSealedPageCredit": 128,
+          "beaFirstAdaOfferCredit": 130,
+          "beaOfferLeadingToAckCredit": 130,
+          "beaAckSendCredit": 132,
+          "beaAckSendDebit": 132,
+          "adaAckReceiveCredit": 130
+        },
+        "56": {
+          "beaFirstSealedPageCredit": 145,
+          "beaFirstAdaOfferCredit": 145,
+          "beaOfferLeadingToAckCredit": 145,
+          "beaAckSendCredit": 147,
+          "beaAckSendDebit": 147,
+          "adaAckReceiveCredit": 145
+        },
+        "57": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "58": {
+          "beaFirstSealedPageCredit": 110,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "59": {
+          "beaFirstSealedPageCredit": 112,
+          "beaFirstAdaOfferCredit": 112,
+          "beaOfferLeadingToAckCredit": 112,
+          "beaAckSendCredit": 114,
+          "beaAckSendDebit": 114,
+          "adaAckReceiveCredit": 112
+        },
+        "60": {
+          "beaFirstSealedPageCredit": 145,
+          "beaFirstAdaOfferCredit": 145,
+          "beaOfferLeadingToAckCredit": 145,
+          "beaAckSendCredit": 147,
+          "beaAckSendDebit": 147,
+          "adaAckReceiveCredit": 145
+        },
+        "61": {
+          "beaFirstSealedPageCredit": 125,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        },
+        "62": {
+          "beaFirstSealedPageCredit": 145,
+          "beaFirstAdaOfferCredit": 145,
+          "beaOfferLeadingToAckCredit": 145,
+          "beaAckSendCredit": 147,
+          "beaAckSendDebit": 147,
+          "adaAckReceiveCredit": 145
+        },
+        "63": {
+          "beaFirstSealedPageCredit": 127,
+          "beaFirstAdaOfferCredit": 127,
+          "beaOfferLeadingToAckCredit": 127,
+          "beaAckSendCredit": 129,
+          "beaAckSendDebit": 129,
+          "adaAckReceiveCredit": 127
+        }
+      }
+    },
+    {
+      "level": 5,
+      "placement": 3,
+      "registers": [
+        0,
+        7
+      ],
+      "cutoffLocalCredits": [
+        400,
+        402
+      ],
+      "pages": {
+        "1": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "2": {
+          "beaFirstSealedPageCredit": 79,
+          "beaFirstAdaOfferCredit": 79,
+          "beaOfferLeadingToAckCredit": 79,
+          "beaAckSendCredit": 81,
+          "beaAckSendDebit": 81,
+          "adaAckReceiveCredit": 79
+        },
+        "3": {
+          "beaFirstSealedPageCredit": 281,
+          "beaFirstAdaOfferCredit": 283,
+          "beaOfferLeadingToAckCredit": 283,
+          "beaAckSendCredit": 285,
+          "beaAckSendDebit": 285,
+          "adaAckReceiveCredit": 283
+        },
+        "4": {
+          "beaFirstSealedPageCredit": 248,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "5": {
+          "beaFirstSealedPageCredit": 284,
+          "beaFirstAdaOfferCredit": 286,
+          "beaOfferLeadingToAckCredit": 286,
+          "beaAckSendCredit": 288,
+          "beaAckSendDebit": 288,
+          "adaAckReceiveCredit": 286
+        },
+        "6": {
+          "beaFirstSealedPageCredit": 248,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "7": {
+          "beaFirstSealedPageCredit": 288,
+          "beaFirstAdaOfferCredit": 289,
+          "beaOfferLeadingToAckCredit": 289,
+          "beaAckSendCredit": 291,
+          "beaAckSendDebit": 291,
+          "adaAckReceiveCredit": 289
+        },
+        "8": {
+          "beaFirstSealedPageCredit": 63,
+          "beaFirstAdaOfferCredit": 64,
+          "beaOfferLeadingToAckCredit": 64,
+          "beaAckSendCredit": 66,
+          "beaAckSendDebit": 66,
+          "adaAckReceiveCredit": 64
+        },
+        "9": {
+          "beaFirstSealedPageCredit": 284,
+          "beaFirstAdaOfferCredit": 286,
+          "beaOfferLeadingToAckCredit": 286,
+          "beaAckSendCredit": 288,
+          "beaAckSendDebit": 288,
+          "adaAckReceiveCredit": 286
+        },
+        "10": {
+          "beaFirstSealedPageCredit": 142,
+          "beaFirstAdaOfferCredit": 142,
+          "beaOfferLeadingToAckCredit": 142,
+          "beaAckSendCredit": 144,
+          "beaAckSendDebit": 144,
+          "adaAckReceiveCredit": 142
+        },
+        "11": {
+          "beaFirstSealedPageCredit": 283,
+          "beaFirstAdaOfferCredit": 283,
+          "beaOfferLeadingToAckCredit": 283,
+          "beaAckSendCredit": 285,
+          "beaAckSendDebit": 285,
+          "adaAckReceiveCredit": 283
+        },
+        "12": {
+          "beaFirstSealedPageCredit": 248,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "13": {
+          "beaFirstSealedPageCredit": 284,
+          "beaFirstAdaOfferCredit": 286,
+          "beaOfferLeadingToAckCredit": 286,
+          "beaAckSendCredit": 288,
+          "beaAckSendDebit": 288,
+          "adaAckReceiveCredit": 286
+        },
+        "14": {
+          "beaFirstSealedPageCredit": 248,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "15": {
+          "beaFirstSealedPageCredit": 284,
+          "beaFirstAdaOfferCredit": 286,
+          "beaOfferLeadingToAckCredit": 286,
+          "beaAckSendCredit": 288,
+          "beaAckSendDebit": 288,
+          "adaAckReceiveCredit": 286
+        },
+        "16": {
+          "beaFirstSealedPageCredit": 223,
+          "beaFirstAdaOfferCredit": 223,
+          "beaOfferLeadingToAckCredit": 223,
+          "beaAckSendCredit": 225,
+          "beaAckSendDebit": 225,
+          "adaAckReceiveCredit": 223
+        },
+        "17": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "18": {
+          "beaFirstSealedPageCredit": 226,
+          "beaFirstAdaOfferCredit": 226,
+          "beaOfferLeadingToAckCredit": 226,
+          "beaAckSendCredit": 228,
+          "beaAckSendDebit": 228,
+          "adaAckReceiveCredit": 226
+        },
+        "19": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "20": {
+          "beaFirstSealedPageCredit": 248,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "21": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "22": {
+          "beaFirstSealedPageCredit": 248,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "23": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "24": {
+          "beaFirstSealedPageCredit": 236,
+          "beaFirstAdaOfferCredit": 238,
+          "beaOfferLeadingToAckCredit": 238,
+          "beaAckSendCredit": 240,
+          "beaAckSendDebit": 240,
+          "adaAckReceiveCredit": 238
+        },
+        "25": {
+          "beaFirstSealedPageCredit": 302,
+          "beaFirstAdaOfferCredit": 304,
+          "beaOfferLeadingToAckCredit": 304,
+          "beaAckSendCredit": 306,
+          "beaAckSendDebit": 306,
+          "adaAckReceiveCredit": 304
+        },
+        "26": {
+          "beaFirstSealedPageCredit": 236,
+          "beaFirstAdaOfferCredit": 238,
+          "beaOfferLeadingToAckCredit": 238,
+          "beaAckSendCredit": 240,
+          "beaAckSendDebit": 240,
+          "adaAckReceiveCredit": 238
+        },
+        "27": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "28": {
+          "beaFirstSealedPageCredit": 257,
+          "beaFirstAdaOfferCredit": 259,
+          "beaOfferLeadingToAckCredit": 259,
+          "beaAckSendCredit": 261,
+          "beaAckSendDebit": 261,
+          "adaAckReceiveCredit": 259
+        },
+        "29": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "30": {
+          "beaFirstSealedPageCredit": 248,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "31": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "32": {
+          "beaFirstSealedPageCredit": 34,
+          "beaFirstAdaOfferCredit": 34,
+          "beaOfferLeadingToAckCredit": 34,
+          "beaAckSendCredit": 36,
+          "beaAckSendDebit": 36,
+          "adaAckReceiveCredit": 34
+        },
+        "33": {
+          "beaFirstSealedPageCredit": 292,
+          "beaFirstAdaOfferCredit": 292,
+          "beaOfferLeadingToAckCredit": 292,
+          "beaAckSendCredit": 294,
+          "beaAckSendDebit": 294,
+          "adaAckReceiveCredit": 292
+        },
+        "34": {
+          "beaFirstSealedPageCredit": 79,
+          "beaFirstAdaOfferCredit": 79,
+          "beaOfferLeadingToAckCredit": 79,
+          "beaAckSendCredit": 81,
+          "beaAckSendDebit": 81,
+          "adaAckReceiveCredit": 79
+        },
+        "35": {
+          "beaFirstSealedPageCredit": 292,
+          "beaFirstAdaOfferCredit": 292,
+          "beaOfferLeadingToAckCredit": 292,
+          "beaAckSendCredit": 294,
+          "beaAckSendDebit": 294,
+          "adaAckReceiveCredit": 292
+        },
+        "36": {
+          "beaFirstSealedPageCredit": 257,
+          "beaFirstAdaOfferCredit": 259,
+          "beaOfferLeadingToAckCredit": 259,
+          "beaAckSendCredit": 261,
+          "beaAckSendDebit": 261,
+          "adaAckReceiveCredit": 259
+        },
+        "37": {
+          "beaFirstSealedPageCredit": 301,
+          "beaFirstAdaOfferCredit": 301,
+          "beaOfferLeadingToAckCredit": 301,
+          "beaAckSendCredit": 303,
+          "beaAckSendDebit": 303,
+          "adaAckReceiveCredit": 301
+        },
+        "38": {
+          "beaFirstSealedPageCredit": 262,
+          "beaFirstAdaOfferCredit": 262,
+          "beaOfferLeadingToAckCredit": 262,
+          "beaAckSendCredit": 264,
+          "beaAckSendDebit": 264,
+          "adaAckReceiveCredit": 262
+        },
+        "39": {
+          "beaFirstSealedPageCredit": 325,
+          "beaFirstAdaOfferCredit": 325,
+          "beaOfferLeadingToAckCredit": 325,
+          "beaAckSendCredit": 327,
+          "beaAckSendDebit": 327,
+          "adaAckReceiveCredit": 325
+        },
+        "40": {
+          "beaFirstSealedPageCredit": 64,
+          "beaFirstAdaOfferCredit": 64,
+          "beaOfferLeadingToAckCredit": 64,
+          "beaAckSendCredit": 66,
+          "beaAckSendDebit": 66,
+          "adaAckReceiveCredit": 64
+        },
+        "41": {
+          "beaFirstSealedPageCredit": 292,
+          "beaFirstAdaOfferCredit": 292,
+          "beaOfferLeadingToAckCredit": 292,
+          "beaAckSendCredit": 294,
+          "beaAckSendDebit": 294,
+          "adaAckReceiveCredit": 292
+        },
+        "42": {
+          "beaFirstSealedPageCredit": 79,
+          "beaFirstAdaOfferCredit": 79,
+          "beaOfferLeadingToAckCredit": 79,
+          "beaAckSendCredit": 81,
+          "beaAckSendDebit": 81,
+          "adaAckReceiveCredit": 79
+        },
+        "43": {
+          "beaFirstSealedPageCredit": 283,
+          "beaFirstAdaOfferCredit": 283,
+          "beaOfferLeadingToAckCredit": 283,
+          "beaAckSendCredit": 285,
+          "beaAckSendDebit": 285,
+          "adaAckReceiveCredit": 283
+        },
+        "44": {
+          "beaFirstSealedPageCredit": 298,
+          "beaFirstAdaOfferCredit": 298,
+          "beaOfferLeadingToAckCredit": 298,
+          "beaAckSendCredit": 300,
+          "beaAckSendDebit": 300,
+          "adaAckReceiveCredit": 298
+        },
+        "45": {
+          "beaFirstSealedPageCredit": 301,
+          "beaFirstAdaOfferCredit": 301,
+          "beaOfferLeadingToAckCredit": 301,
+          "beaAckSendCredit": 303,
+          "beaAckSendDebit": 303,
+          "adaAckReceiveCredit": 301
+        },
+        "46": {
+          "beaFirstSealedPageCredit": 248,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "47": {
+          "beaFirstSealedPageCredit": 284,
+          "beaFirstAdaOfferCredit": 286,
+          "beaOfferLeadingToAckCredit": 286,
+          "beaAckSendCredit": 288,
+          "beaAckSendDebit": 288,
+          "adaAckReceiveCredit": 286
+        },
+        "48": {
+          "beaFirstSealedPageCredit": 223,
+          "beaFirstAdaOfferCredit": 223,
+          "beaOfferLeadingToAckCredit": 223,
+          "beaAckSendCredit": 225,
+          "beaAckSendDebit": 225,
+          "adaAckReceiveCredit": 223
+        },
+        "49": {
+          "beaFirstSealedPageCredit": 280,
+          "beaFirstAdaOfferCredit": 280,
+          "beaOfferLeadingToAckCredit": 280,
+          "beaAckSendCredit": 282,
+          "beaAckSendDebit": 282,
+          "adaAckReceiveCredit": 280
+        },
+        "50": {
+          "beaFirstSealedPageCredit": 226,
+          "beaFirstAdaOfferCredit": 226,
+          "beaOfferLeadingToAckCredit": 226,
+          "beaAckSendCredit": 228,
+          "beaAckSendDebit": 228,
+          "adaAckReceiveCredit": 226
+        },
+        "51": {
+          "beaFirstSealedPageCredit": 280,
+          "beaFirstAdaOfferCredit": 280,
+          "beaOfferLeadingToAckCredit": 280,
+          "beaAckSendCredit": 282,
+          "beaAckSendDebit": 282,
+          "adaAckReceiveCredit": 280
+        },
+        "52": {
+          "beaFirstSealedPageCredit": 256,
+          "beaFirstAdaOfferCredit": 256,
+          "beaOfferLeadingToAckCredit": 256,
+          "beaAckSendCredit": 258,
+          "beaAckSendDebit": 258,
+          "adaAckReceiveCredit": 256
+        },
+        "53": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "54": {
+          "beaFirstSealedPageCredit": 254,
+          "beaFirstAdaOfferCredit": 256,
+          "beaOfferLeadingToAckCredit": 256,
+          "beaAckSendCredit": 258,
+          "beaAckSendDebit": 258,
+          "adaAckReceiveCredit": 256
+        },
+        "55": {
+          "beaFirstSealedPageCredit": 280,
+          "beaFirstAdaOfferCredit": 280,
+          "beaOfferLeadingToAckCredit": 280,
+          "beaAckSendCredit": 282,
+          "beaAckSendDebit": 282,
+          "adaAckReceiveCredit": 280
+        },
+        "56": {
+          "beaFirstSealedPageCredit": 223,
+          "beaFirstAdaOfferCredit": 223,
+          "beaOfferLeadingToAckCredit": 223,
+          "beaAckSendCredit": 225,
+          "beaAckSendDebit": 225,
+          "adaAckReceiveCredit": 223
+        },
+        "57": {
+          "beaFirstSealedPageCredit": 280,
+          "beaFirstAdaOfferCredit": 280,
+          "beaOfferLeadingToAckCredit": 280,
+          "beaAckSendCredit": 282,
+          "beaAckSendDebit": 282,
+          "adaAckReceiveCredit": 280
+        },
+        "58": {
+          "beaFirstSealedPageCredit": 223,
+          "beaFirstAdaOfferCredit": 223,
+          "beaOfferLeadingToAckCredit": 223,
+          "beaAckSendCredit": 225,
+          "beaAckSendDebit": 225,
+          "adaAckReceiveCredit": 223
+        },
+        "59": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "60": {
+          "beaFirstSealedPageCredit": 257,
+          "beaFirstAdaOfferCredit": 259,
+          "beaOfferLeadingToAckCredit": 259,
+          "beaAckSendCredit": 261,
+          "beaAckSendDebit": 261,
+          "adaAckReceiveCredit": 259
+        },
+        "61": {
+          "beaFirstSealedPageCredit": 275,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        },
+        "62": {
+          "beaFirstSealedPageCredit": 250,
+          "beaFirstAdaOfferCredit": 250,
+          "beaOfferLeadingToAckCredit": 250,
+          "beaAckSendCredit": 252,
+          "beaAckSendDebit": 252,
+          "adaAckReceiveCredit": 250
+        },
+        "63": {
+          "beaFirstSealedPageCredit": 277,
+          "beaFirstAdaOfferCredit": 277,
+          "beaOfferLeadingToAckCredit": 277,
+          "beaAckSendCredit": 279,
+          "beaAckSendDebit": 279,
+          "adaAckReceiveCredit": 277
+        }
+      }
+    },
+    {
+      "level": 202,
+      "placement": 1,
+      "registers": [
+        0,
+        5
+      ],
+      "cutoffLocalCredits": [
+        200,
+        201
+      ],
+      "pages": {
+        "1": {
+          "beaFirstSealedPageCredit": 70,
+          "beaFirstAdaOfferCredit": 70,
+          "beaOfferLeadingToAckCredit": 70,
+          "beaAckSendCredit": 72,
+          "beaAckSendDebit": 70,
+          "adaAckReceiveCredit": 71
+        },
+        "2": {
+          "beaFirstSealedPageCredit": 19,
+          "beaFirstAdaOfferCredit": 19,
+          "beaOfferLeadingToAckCredit": 19,
+          "beaAckSendCredit": 21,
+          "beaAckSendDebit": 19,
+          "adaAckReceiveCredit": 20
+        },
+        "3": {
+          "beaFirstSealedPageCredit": 70,
+          "beaFirstAdaOfferCredit": 70,
+          "beaOfferLeadingToAckCredit": 70,
+          "beaAckSendCredit": 72,
+          "beaAckSendDebit": 70,
+          "adaAckReceiveCredit": 71
+        },
+        "4": {
+          "beaFirstSealedPageCredit": 66,
+          "beaFirstAdaOfferCredit": 67,
+          "beaOfferLeadingToAckCredit": 67,
+          "beaAckSendCredit": 69,
+          "beaAckSendDebit": 67,
+          "adaAckReceiveCredit": 68
+        },
+        "6": {
+          "beaFirstSealedPageCredit": 66,
+          "beaFirstAdaOfferCredit": 67,
+          "beaOfferLeadingToAckCredit": 67,
+          "beaAckSendCredit": 69,
+          "beaAckSendDebit": 67,
+          "adaAckReceiveCredit": 68
+        },
+        "7": {
+          "beaFirstSealedPageCredit": 139,
+          "beaFirstAdaOfferCredit": 139,
+          "beaOfferLeadingToAckCredit": 139,
+          "beaAckSendCredit": 141,
+          "beaAckSendDebit": 139,
+          "adaAckReceiveCredit": 140
+        },
+        "8": {
+          "beaFirstSealedPageCredit": 28,
+          "beaFirstAdaOfferCredit": 28,
+          "beaOfferLeadingToAckCredit": 28,
+          "beaAckSendCredit": 30,
+          "beaAckSendDebit": 28,
+          "adaAckReceiveCredit": 29
+        },
+        "9": {
+          "beaFirstSealedPageCredit": 124,
+          "beaFirstAdaOfferCredit": 124,
+          "beaOfferLeadingToAckCredit": 124,
+          "beaAckSendCredit": 126,
+          "beaAckSendDebit": 124,
+          "adaAckReceiveCredit": 125
+        },
+        "10": {
+          "beaFirstSealedPageCredit": 28,
+          "beaFirstAdaOfferCredit": 28,
+          "beaOfferLeadingToAckCredit": 28,
+          "beaAckSendCredit": 30,
+          "beaAckSendDebit": 28,
+          "adaAckReceiveCredit": 29
+        },
+        "11": {
+          "beaFirstSealedPageCredit": 70,
+          "beaFirstAdaOfferCredit": 70,
+          "beaOfferLeadingToAckCredit": 70,
+          "beaAckSendCredit": 72,
+          "beaAckSendDebit": 70,
+          "adaAckReceiveCredit": 71
+        },
+        "14": {
+          "beaFirstSealedPageCredit": 67,
+          "beaFirstAdaOfferCredit": 67,
+          "beaOfferLeadingToAckCredit": 67,
+          "beaAckSendCredit": 69,
+          "beaAckSendDebit": 67,
+          "adaAckReceiveCredit": 68
+        },
+        "15": {
+          "beaFirstSealedPageCredit": 130,
+          "beaFirstAdaOfferCredit": 130,
+          "beaOfferLeadingToAckCredit": 130,
+          "beaAckSendCredit": 132,
+          "beaAckSendDebit": 130,
+          "adaAckReceiveCredit": 131
+        },
+        "16": {
+          "beaFirstSealedPageCredit": 71,
+          "beaFirstAdaOfferCredit": 73,
+          "beaOfferLeadingToAckCredit": 73,
+          "beaAckSendCredit": 75,
+          "beaAckSendDebit": 73,
+          "adaAckReceiveCredit": 74
+        },
+        "32": {
+          "beaFirstSealedPageCredit": 29,
+          "beaFirstAdaOfferCredit": 31,
+          "beaOfferLeadingToAckCredit": 31,
+          "beaAckSendCredit": 33,
+          "beaAckSendDebit": 31,
+          "adaAckReceiveCredit": 32
+        },
+        "34": {
+          "beaFirstSealedPageCredit": 31,
+          "beaFirstAdaOfferCredit": 31,
+          "beaOfferLeadingToAckCredit": 31,
+          "beaAckSendCredit": 33,
+          "beaAckSendDebit": 31,
+          "adaAckReceiveCredit": 32
+        },
+        "36": {
+          "beaFirstSealedPageCredit": 95,
+          "beaFirstAdaOfferCredit": 97,
+          "beaOfferLeadingToAckCredit": 97,
+          "beaAckSendCredit": 99,
+          "beaAckSendDebit": 97,
+          "adaAckReceiveCredit": 98
+        },
+        "38": {
+          "beaFirstSealedPageCredit": 66,
+          "beaFirstAdaOfferCredit": 67,
+          "beaOfferLeadingToAckCredit": 67,
+          "beaAckSendCredit": 69,
+          "beaAckSendDebit": 67,
+          "adaAckReceiveCredit": 68
+        },
+        "42": {
+          "beaFirstSealedPageCredit": 31,
+          "beaFirstAdaOfferCredit": 31,
+          "beaOfferLeadingToAckCredit": 31,
+          "beaAckSendCredit": 33,
+          "beaAckSendDebit": 31,
+          "adaAckReceiveCredit": 32
+        },
+        "43": {
+          "beaFirstSealedPageCredit": 70,
+          "beaFirstAdaOfferCredit": 70,
+          "beaOfferLeadingToAckCredit": 70,
+          "beaAckSendCredit": 72,
+          "beaAckSendDebit": 70,
+          "adaAckReceiveCredit": 71
+        },
+        "46": {
+          "beaFirstSealedPageCredit": 67,
+          "beaFirstAdaOfferCredit": 67,
+          "beaOfferLeadingToAckCredit": 67,
+          "beaAckSendCredit": 69,
+          "beaAckSendDebit": 67,
+          "adaAckReceiveCredit": 68
+        },
+        "47": {
+          "beaFirstSealedPageCredit": 70,
+          "beaFirstAdaOfferCredit": 70,
+          "beaOfferLeadingToAckCredit": 70,
+          "beaAckSendCredit": 72,
+          "beaAckSendDebit": 70,
+          "adaAckReceiveCredit": 71
+        },
+        "48": {
+          "beaFirstSealedPageCredit": 71,
+          "beaFirstAdaOfferCredit": 73,
+          "beaOfferLeadingToAckCredit": 73,
+          "beaAckSendCredit": 75,
+          "beaAckSendDebit": 73,
+          "adaAckReceiveCredit": 74
+        },
+        "50": {
+          "beaFirstSealedPageCredit": 71,
+          "beaFirstAdaOfferCredit": 73,
+          "beaOfferLeadingToAckCredit": 73,
+          "beaAckSendCredit": 75,
+          "beaAckSendDebit": 73,
+          "adaAckReceiveCredit": 74
+        },
+        "52": {
+          "beaFirstSealedPageCredit": 137,
+          "beaFirstAdaOfferCredit": 139,
+          "beaOfferLeadingToAckCredit": 139,
+          "beaAckSendCredit": 141,
+          "beaAckSendDebit": 139,
+          "adaAckReceiveCredit": 140
+        },
+        "54": {
+          "beaFirstSealedPageCredit": 83,
+          "beaFirstAdaOfferCredit": 85,
+          "beaOfferLeadingToAckCredit": 85,
+          "beaAckSendCredit": 87,
+          "beaAckSendDebit": 85,
+          "adaAckReceiveCredit": 86
+        },
+        "58": {
+          "beaFirstSealedPageCredit": 73,
+          "beaFirstAdaOfferCredit": 73,
+          "beaOfferLeadingToAckCredit": 73,
+          "beaAckSendCredit": 75,
+          "beaAckSendDebit": 73,
+          "adaAckReceiveCredit": 74
+        },
+        "59": {
+          "beaFirstSealedPageCredit": 85,
+          "beaFirstAdaOfferCredit": 85,
+          "beaOfferLeadingToAckCredit": 85,
+          "beaAckSendCredit": 87,
+          "beaAckSendDebit": 85,
+          "adaAckReceiveCredit": 86
+        },
+        "62": {
+          "beaFirstSealedPageCredit": 73,
+          "beaFirstAdaOfferCredit": 73,
+          "beaOfferLeadingToAckCredit": 73,
+          "beaAckSendCredit": 75,
+          "beaAckSendDebit": 73,
+          "adaAckReceiveCredit": 74
+        },
+        "63": {
+          "beaFirstSealedPageCredit": 73,
+          "beaFirstAdaOfferCredit": 73,
+          "beaOfferLeadingToAckCredit": 73,
+          "beaAckSendCredit": 75,
+          "beaAckSendDebit": 73,
+          "adaAckReceiveCredit": 74
+        }
+      }
+    }
+  ]
+}
