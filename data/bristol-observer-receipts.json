@@ -1,0 +1,230 @@
+{
+  "prompt": {
+    "armPageBytes": [
+      133814,
+      96554
+    ],
+    "armPageSha256": [
+      "5f62750e54abc4b96aa4434b43960a3fff169f561e0d0b9b14dfb99fb5a3a01b",
+      "e63643d2612ecec93d9eea1f64213d7d75cb8ab6a8e48c1c384a89c4e60268e3"
+    ],
+    "byLevel": [
+      {
+        "level": 4,
+        "armHomes": [
+          "3",
+          "256"
+        ],
+        "comparisonHome": 12,
+        "edition3": {
+          "all": {
+            "b": 78819,
+            "d": 52770,
+            "gates": 3781022,
+            "joint": 179
+          },
+          "early": {
+            "b": 39343,
+            "d": 26235,
+            "gates": 1889157,
+            "joint": 97
+          },
+          "firstJoint": {
+            "heldHeraldOrdinal": 1904042
+          },
+          "held": {
+            "b": 39476,
+            "d": 26535,
+            "gates": 1891864,
+            "joint": 82
+          }
+        },
+        "edition4Agreement": {
+          "all": true,
+          "held": true
+        },
+        "changedDRegistrationEdition3": {
+          "all": {
+            "b": 78819,
+            "d": 52770,
+            "gates": 3781022,
+            "joint": 662
+          },
+          "early": {
+            "b": 39343,
+            "d": 26235,
+            "gates": 1889157,
+            "joint": 97
+          },
+          "firstJoint": {
+            "heldHeraldOrdinal": 1889333
+          },
+          "held": {
+            "b": 39476,
+            "d": 26535,
+            "gates": 1891864,
+            "joint": 565
+          }
+        },
+        "changedDRegistrationEdition4Agreement": {
+          "all": false,
+          "held": false
+        },
+        "changedLateReferenceLeavesEdition3Identical": true
+      },
+      {
+        "level": 202,
+        "armHomes": [
+          "3",
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016"
+        ],
+        "comparisonHome": 12,
+        "edition3": {
+          "all": {
+            "b": 78819,
+            "d": 52770,
+            "gates": 3781022,
+            "joint": 179
+          },
+          "early": {
+            "b": 39343,
+            "d": 26235,
+            "gates": 1889157,
+            "joint": 97
+          },
+          "firstJoint": {
+            "heldHeraldOrdinal": 1904042
+          },
+          "held": {
+            "b": 39476,
+            "d": 26535,
+            "gates": 1891864,
+            "joint": 82
+          }
+        },
+        "edition4Agreement": {
+          "all": true,
+          "held": true
+        },
+        "changedDRegistrationEdition3": {
+          "all": {
+            "b": 78819,
+            "d": 52770,
+            "gates": 3781022,
+            "joint": 662
+          },
+          "early": {
+            "b": 39343,
+            "d": 26235,
+            "gates": 1889157,
+            "joint": 97
+          },
+          "firstJoint": {
+            "heldHeraldOrdinal": 1889333
+          },
+          "held": {
+            "b": 39476,
+            "d": 26535,
+            "gates": 1891864,
+            "joint": 565
+          }
+        },
+        "changedDRegistrationEdition4Agreement": {
+          "all": false,
+          "held": false
+        },
+        "changedLateReferenceLeavesEdition3Identical": true
+      }
+    ]
+  },
+  "side": {
+    "armPageBytes": [
+      629501,
+      546925
+    ],
+    "armPageSha256": [
+      "b89d45fdb65dceb9c3c8ca3800f127b2954e270c5f3d4f56b774d2044aa1132a",
+      "e0e59a465997ab70980c4fc397b55927e6868ebd3150799e08fabb16541638f5"
+    ],
+    "byLevel": [
+      {
+        "level": 4,
+        "armHomes": [
+          "3",
+          "256"
+        ],
+        "comparisonHome": 12,
+        "edition3": {
+          "all": {
+            "b": 109116,
+            "d": 73623,
+            "gates": 117442200,
+            "joint": 125
+          },
+          "firstJoint": {
+            "isolatedHeraldOrdinal": 1899,
+            "pulseOffset": -22
+          }
+        },
+        "edition4Agreement": {
+          "all": true
+        },
+        "changedDRegistrationEdition3": {
+          "all": {
+            "b": 109116,
+            "d": 73623,
+            "gates": 117442200,
+            "joint": 64
+          },
+          "firstJoint": {
+            "isolatedHeraldOrdinal": 55291,
+            "pulseOffset": -16
+          }
+        },
+        "changedDRegistrationEdition4Agreement": {
+          "all": false
+        },
+        "changedLateReferenceLeavesEdition3Identical": true
+      },
+      {
+        "level": 202,
+        "armHomes": [
+          "3",
+          "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016"
+        ],
+        "comparisonHome": 12,
+        "edition3": {
+          "all": {
+            "b": 109116,
+            "d": 73623,
+            "gates": 117442200,
+            "joint": 125
+          },
+          "firstJoint": {
+            "isolatedHeraldOrdinal": 1899,
+            "pulseOffset": -22
+          }
+        },
+        "edition4Agreement": {
+          "all": true
+        },
+        "changedDRegistrationEdition3": {
+          "all": {
+            "b": 109116,
+            "d": 73623,
+            "gates": 117442200,
+            "joint": 64
+          },
+          "firstJoint": {
+            "isolatedHeraldOrdinal": 55291,
+            "pulseOffset": -16
+          }
+        },
+        "changedDRegistrationEdition4Agreement": {
+          "all": false
+        },
+        "changedLateReferenceLeavesEdition3Identical": true
+      }
+    ]
+  }
+}
