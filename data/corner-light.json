@@ -526,6 +526,136 @@
           }
         ]
       }
+    },
+    "independentDetectorChecks": {
+      "source": "Zhao et al., DOI 10.1103/PhysRevA.91.042101, four-port Tables IV–V, discrimination Tables VIII–IX",
+      "fourPort": {
+        "calibratedScore": {
+          "maxAbsoluteError": 0.025166666667,
+          "meanAbsoluteError": 0.0074
+        },
+        "idealScore": {
+          "maxAbsoluteError": 0.026733333333,
+          "meanAbsoluteError": 0.007804166667
+        },
+        "outcomes": {
+          "H": {
+            "alignedHProbabilityFromFourPort": "4749/5000",
+            "alignedHProbabilityFromTrine": "4953/5000",
+            "axialScores": {
+              "maxAbsoluteError": 0.025166666667,
+              "meanAbsoluteError": 0.012608333333
+            },
+            "finiteGainIfOnlyPort6Changes": "7989401/8669401",
+            "idealScores": {
+              "maxAbsoluteError": 0.026733333333,
+              "meanAbsoluteError": 0.013391666667
+            },
+            "observedPrintedTotal": "9999/10000",
+            "rows": [
+              {
+                "estimatedMinusObserved": "61/30000",
+                "observed": "831/5000",
+                "port": 0,
+                "predicted": "5047/30000",
+                "requiredErrorWidth": "473/606"
+              },
+              {
+                "estimatedMinusObserved": "17/6000",
+                "observed": "827/5000",
+                "port": 2,
+                "predicted": "5047/30000",
+                "requiredErrorWidth": "665/606"
+              },
+              {
+                "estimatedMinusObserved": "-151/6000",
+                "observed": "967/5000",
+                "port": 4,
+                "predicted": "5047/30000",
+                "requiredErrorWidth": "1205/126"
+              },
+              {
+                "estimatedMinusObserved": "51/2500",
+                "observed": "4749/10000",
+                "port": 6,
+                "predicted": "4953/10000",
+                "requiredErrorWidth": "1625/358"
+              }
+            ]
+          },
+          "V": {
+            "alignedHProbabilityFromFourPort": "3/5000",
+            "alignedHProbabilityFromTrine": "3/4000",
+            "axialScores": {
+              "maxAbsoluteError": 0.004308333333,
+              "meanAbsoluteError": 0.002191666667
+            },
+            "finiteGainIfOnlyPort6Changes": "7997/9997",
+            "idealScores": {
+              "maxAbsoluteError": 0.004433333333,
+              "meanAbsoluteError": 0.002216666667
+            },
+            "observedPrintedTotal": "1",
+            "rows": [
+              {
+                "estimatedMinusObserved": "-107/120000",
+                "observed": "3341/10000",
+                "port": 0,
+                "predicted": "7997/24000",
+                "requiredErrorWidth": "199/582"
+              },
+              {
+                "estimatedMinusObserved": "-419/120000",
+                "observed": "3367/10000",
+                "port": 2,
+                "predicted": "7997/24000",
+                "requiredErrorWidth": "823/606"
+              },
+              {
+                "estimatedMinusObserved": "517/120000",
+                "observed": "3289/10000",
+                "port": 4,
+                "predicted": "7997/24000",
+                "requiredErrorWidth": "1019/582"
+              },
+              {
+                "estimatedMinusObserved": "3/40000",
+                "observed": "3/10000",
+                "port": 6,
+                "predicted": "3/8000",
+                "requiredErrorWidth": "0"
+              }
+            ]
+          }
+        },
+        "positions": [
+          0,
+          2,
+          4,
+          6
+        ]
+      },
+      "discrimination": {
+        "availableAnglesDegrees": [
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63,
+          72,
+          81,
+          90
+        ],
+        "signedInputExchangeHeldScores": {
+          "maxAbsoluteError": 0.0082,
+          "meanAbsoluteError": 0.00432
+        },
+        "unmeasuredRegisteredAngleDegrees": 0
+      },
+      "condition": "Separately acquired runs compare matching nominal H/V directions. Position 6 has half the ideal horizontal response, while the earlier trine’s aligned outlet has two thirds. The transfer presumes that normalized effects and the preparation carry over. Absolute throughput and per-row lost heralds are unavailable.",
+      "registration": "Four-port forecast written before opening either four-output table; all four exits for H and V in the score. The sign-exchange test was specified before either discrimination table was used."
     }
   },
   "signedFirstClickCommission": {
@@ -2778,7 +2908,203 @@
         },
         "comparison": "The complete local records before each result support the same success probabilities for Ada, Bea and their pooled record. Ada chooses her next menu after each preceding report. One privately selected earlier receipt sets the initial offset and the donor advances on its local working credits.",
         "scope": "The initial uniform enrollment, mounted cyclic source, fixed optical specimen and consistent reporting schedule are supplied. Each length-three cyclic word appears once, so three selected members with their menus reveal the phase. There are no further fresh choices of the initial index."
+      },
+      "measuredPrivateStartingChances": {
+        "mounts": {
+          "1": {
+            "all16": {
+              "N": 16,
+              "originCounts": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "heldRead": 6,
+              "calForecastCredit": 4947,
+              "calHeldCredit": 4998,
+              "chosenMemberOptimalFromPreviousMembers": [
+                "1/2",
+                "1/2",
+                "1/2",
+                "1"
+              ]
+            },
+            "differentPayer": {
+              "N": 26,
+              "originCounts": [
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "heldRead": 9,
+              "calForecastCredit": 4947,
+              "calHeldCredit": 4998,
+              "chosenMemberOptimalFromPreviousMembers": [
+                "7/13",
+                "1/2",
+                "7/13",
+                "1"
+              ]
+            },
+            "registeredParity": {
+              "N": 16,
+              "originCounts": [
+                3,
+                1,
+                1,
+                1,
+                3,
+                1,
+                3,
+                3
+              ],
+              "heldRead": 7,
+              "calForecastCredit": 4947,
+              "calHeldCredit": 4998,
+              "chosenMemberOptimalFromPreviousMembers": [
+                "1/2",
+                "1/2",
+                "3/4",
+                "1"
+              ]
+            }
+          },
+          "202": {
+            "all16": {
+              "N": 16,
+              "originCounts": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "heldRead": 6,
+              "calForecastCredit": 8994,
+              "calHeldCredit": 9042,
+              "chosenMemberOptimalFromPreviousMembers": [
+                "1/2",
+                "1/2",
+                "1/2",
+                "1"
+              ]
+            },
+            "differentPayer": {
+              "N": 26,
+              "originCounts": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                4
+              ],
+              "heldRead": 10,
+              "calForecastCredit": 8994,
+              "calHeldCredit": 9042,
+              "chosenMemberOptimalFromPreviousMembers": [
+                "1/2",
+                "7/13",
+                "7/13",
+                "1"
+              ]
+            },
+            "registeredParity": {
+              "N": 16,
+              "originCounts": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                3,
+                1
+              ],
+              "heldRead": 5,
+              "calForecastCredit": 8994,
+              "calHeldCredit": 9042,
+              "chosenMemberOptimalFromPreviousMembers": [
+                "1/2",
+                "1/2",
+                "3/4",
+                "1"
+              ]
+            }
+          }
+        },
+        "whatCalSees": "Aggregate counts through calibrated three-position gates. Cal reconstructs eight weights, signs a reserved gate count and four-report histograms before Ada chooses, and compares them with the actual later reports.",
+        "scope": "Enrolled source selection, gate geometry, protected donor reads and stable optical response are supplied. Two planted populations have identical distributions through the second report. Their third optimal member forecasts are 1/2 and 3/4. No measurement of naturally selected initial weights is claimed."
       }
+    },
+    "twoWallDetections": {
+      "mounts": {
+        "1": {
+          "E,wall,K": {
+            "E": 6480,
+            "F": 3240,
+            "R": 1800
+          },
+          "E,old-ray,K": {
+            "E": 11520,
+            "F": 0,
+            "R": 0
+          },
+          "E,turned,K": {
+            "E": 3243,
+            "F": 6478,
+            "R": 1799
+          },
+          "E,withheld,K": {}
+        },
+        "202": {
+          "E,wall,K": {
+            "E": 6480,
+            "F": 3240,
+            "R": 1800
+          },
+          "E,old-ray,K": {
+            "E": 11520,
+            "F": 0,
+            "R": 0
+          },
+          "E,turned,K": {
+            "E": 3243,
+            "F": 6478,
+            "R": 1799
+          },
+          "E,withheld,K": {}
+        }
+      },
+      "firstBeamFirstE": 11520,
+      "secondSetting": "K, same wall arrangement",
+      "relay": "Take the hit coordinates on the first station’s actual wall and form the new incident position and direction using the mounted optical relay. This follows a shared first record and commissions another paid detection.",
+      "supplied": "Uniform illumination, wall-to-inlet map, optical collimation, enrollment and reporting. The native rule alone does not choose these optical settings.",
+      "originalGrid": 160,
+      "largestConditionalDiscrepancy": {
+        "fraction": "7/360",
+        "case": "opposite first beam, first F, second K, remainder outlet",
+        "observed": "253/1440",
+        "area": "5/32"
+      },
+      "alignedEnumeratedGrid": 5120,
+      "raysEnumeratedPerInput": 26214400,
+      "repeatsAfterEOrFAmongEligible": "9/16"
     }
   }
 }

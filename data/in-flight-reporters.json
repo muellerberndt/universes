@@ -273,6 +273,56 @@
         64
       ],
       "deduction": "Eight ordered flights run from the issue through 28, 15, 10, 1, 4, 17 and 18 back to 31 before the closing receipt. Positive waits make the infimum unattainable."
+    },
+    "twoTimedArms": {
+      "nativeReceipts": {
+        "31To28": {
+          "31Launches": [
+            88,
+            91
+          ],
+          "31Return": 95,
+          "28Receives": [
+            88,
+            91
+          ],
+          "28Replies": 94
+        },
+        "31To18": {
+          "31Launches": [
+            91,
+            93
+          ],
+          "31Return": 94,
+          "18Receives": [
+            114,
+            116
+          ],
+          "18Replies": 118
+        }
+      },
+      "interpretation": "On the 18 arm, constant forward transit for the two launches and positive outward and return transit require the elapsed echo span at 31 to exceed the remote handling span. Converting the raw intake counts at both stations to elapsed durations with fixed rates would contradict that ordering.",
+      "conditionalExampleWithSharedCentralAnd28Times": {
+        "feasible": true,
+        "excludedByLower": false,
+        "centralPair": "112953091/500000",
+        "centralEcho": "37616213/1000000",
+        "q18": {
+          "equalContact": [
+            "35616213/225906182",
+            "35616213/225906182"
+          ],
+          "euclidean": [
+            "34163477/225906182",
+            "34163479/225906182"
+          ],
+          "terminalGram": [
+            "35204731/225906182",
+            "35204733/225906182"
+          ]
+        }
+      },
+      "futureReading": "At 18, measure elapsed handling divided by the elapsed separation of the two receptions, with independently justified relative clock durations. Equal native intake counts on these two intervals do not calibrate their elapsed-time ratio."
     }
   }
 }
