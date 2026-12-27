@@ -97,12 +97,12 @@ function render() {
   else finding = 'Hδ keeps us honest. Bea counted this channel, but the galaxy pixels give too little evidence to locate a line here.';
   byId('take').textContent = finding;
   const armCopy = {
-    oneSided: 'Fresh credit enters at one home. Compare how many marks arrive on each screen during the same number of direct contacts.',
+    oneSided: 'Fresh credit enters at one home. Compare how many marks arrive on each holographic screen during the same number of direct contacts.',
     balanced: 'Fresh credit alternates between two homes. Bea records the same pulse totals in a shorter stretch of her own clock, so she infers the same wavelength ratio.',
     loss: 'The receiver misses every other Hγ mark. Select Hγ above to see where the broken detector would send a line hunter. The galaxy exposure is the same.'
   };
   byId('arm-description').textContent = armCopy[armKey];
-  byId('table-caption').textContent = 'Recorded during 131,072 direct intervals on each screen';
+  byId('table-caption').textContent = 'Recorded during 131,072 direct intervals on each holographic screen';
   byId('table-channel').textContent = line.symbol + ' marks';
   const rows = forecast.cases.map(item => {
     const row = document.createElement('tr'), arm = item.arms[armKey];

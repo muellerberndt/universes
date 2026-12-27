@@ -32,9 +32,9 @@
   const cards = [
     {
       id:"speed", title:"c · Speed of light", colour:"#087c72",
-      sentence:"The sharing rule moves a note at most one home per page, so news on the screen has a top speed. A page is one swap of notes between neighbours. Whether that top speed is the speed of light is open. In the lab the speed of light comes from the kit, and observers measure it by timing a flash to a mirror and back across a measured distance.",
+      sentence:"The sharing rule moves a note at most one home per page, so news on the holographic screen has a top speed. A page is one swap of notes between neighbours. Whether that top speed is the speed of light is open. In the lab the speed of light comes from the kit, and observers measure it by timing a flash to a mirror and back across a measured distance.",
       summary:"What sets the speed?",
-      short:"On the screen, the sharing rule: a note moves at most one home per page. In the lab, the speed of light is typed into the kit. Whether the two top speeds are the same is open.",
+      short:"On the holographic screen, the sharing rule: a note moves at most one home per page. In the lab, the speed of light is typed into the kit. Whether the two top speeds are the same is open.",
       detail:"The sharing rule puts a limit on how fast news can spread from neighbour to neighbour. Turning that limit into a speed takes a clock and a ruler. In the model’s lab, a separate rod gives the distance and a calibrated clock gives the round-trip time. The SI definition assigns vacuum light exactly 299,792,458 metres per second. Showing that every observer and every kind of signal shares the same limiting speed remains open."
     },
     {

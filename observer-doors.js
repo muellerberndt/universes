@@ -51,8 +51,8 @@
     get("door-reset").disabled = cursor === 0;
     get("door-status").textContent = cursor >= end
       ? "The full Level " + level.value + " run took " + number.format(small.transfers) +
-        " payments between homes. The patch run released 3 counters and took 889 payments. Each board shows only the crossings at its own doors. The two screens started with different stocks of counters, so their totals cannot be compared."
-      : "Each press shows the next line in each book that still has one. A press is no unit of time: the two screens keep separate books.";
+        " payments between homes. The patch run released 3 counters and took 889 payments. Each board shows only the crossings at its own doors. The two holographic screens started with different stocks of counters, so their totals cannot be compared."
+      : "Each press shows the next line in each book that still has one. A press is no unit of time: the two holographic screens keep separate books.";
   }
   level.addEventListener("change", () => { cursor = 0; paintDoors(); });
   get("door-next").addEventListener("click", () => { cursor += 1; paintDoors(); });
@@ -125,14 +125,14 @@
   bright.id = "bright-switch";
   bright.innerHTML = `
     <summary>Can one lamp show whether a switch lets paths interfere?</summary>
-    <p class="kid-box"><b>Short answer.</b> It could. The switch we mounted is an ordinary one made of two dials, and its lamp lit in 9 of 9 settings. A switch that lets paths interfere would light it in 5 of 9. No screen has produced that second switch. Its numbers here are calculated.</p>
+    <p class="kid-box"><b>Short answer.</b> It could. The switch we mounted is an ordinary one made of two dials, and its lamp lit in 9 of 9 settings. A switch that lets paths interfere would light it in 5 of 9. No holographic screen has produced that second switch. Its numbers here are calculated.</p>
     <p>Two switches pass the same simple test. Send a signal down one path at a time, and both steer it to the right exit. Does a switch also keep paths together, so that they can add up or cancel? Bea sends three paths into it at once and watches a lamp where they meet.</p>
     <button id="bright-page" type="button" aria-expanded="false" aria-controls="bright-questions">Open Bea’s bright-lamp record</button>
     <div id="bright-questions" hidden>
       <p><b>The lamp lit.</b> Bea seals that entry. Only now does she choose how the second detector will mix its paths. One of three exits lights, and Ada gets a copy of the answer. Choose Bea’s question.</p>
       <label class="orbit-radius">Bea’s question <select id="bright-choice"></select></label>
       <div class="ring-grid">
-        <section><h4>Level 4 and Level 202 OPH Universe</h4><p>We mounted a switch that steers signals with two ordinary dials. On both screens the lamp lit for all nine settings of the dials. The bars count which exit lit.</p><div id="bright-mounted"></div></section>
+        <section><h4>Level 4 and Level 202 OPH Universe</h4><p>We mounted a switch that steers signals with two ordinary dials. On both holographic screens the lamp lit for all nine settings of the dials. The bars count which exit lit.</p><div id="bright-mounted"></div></section>
         <section><h4>An interfering switch (calculated)</h4><p>This is the part that would let Ada build more quantum clocks. With it the lamp should light 5 times in 9. The bars give the calculated chances among those bright entries. No home has made such a switch.</p><div id="bright-coherent"></div></section>
         <section class="clock-earth"><h4>Our universe</h4><p>In a laboratory, one particle of light controlled a swap between two others. The researchers checked where each input went and then tested whether a mix of paths kept its quantum pattern. They had two choices for each particle. Bea has three.</p><p><a href="https://www.nature.com/articles/srep45353">Read the experiment by Ono and colleagues</a></p></section>
       </div>

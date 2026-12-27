@@ -295,8 +295,8 @@ function setMode(mode){
   if(mode==="reconstruction"&&state.cover){state.cover=false;showCoverage();}
   state.mode=mode;state.hover=null;byId("surface-mode").setAttribute("aria-pressed",mode==="screen");
   byId("space-mode").setAttribute("aria-pressed",mode==="reconstruction");
-  byId("scene-title").textContent=mode==="screen"?"Screen: one triangle per home":"Reconstruction: homes placed by their echoes";
-  canvas.setAttribute("aria-label",mode==="screen"?"Rotatable OPH screen, one triangle per home.":"Rotatable positions reconstructed from light returns.");
+  byId("scene-title").textContent=mode==="screen"?"Holographic screen: one triangle per home":"Reconstruction: homes placed by their echoes";
+  canvas.setAttribute("aria-label",mode==="screen"?"Rotatable OPH holographic screen, one triangle per home.":"Rotatable positions reconstructed from light returns.");
   resetView();
 }
 byId("surface-mode").onclick=()=>setMode("screen");byId("space-mode").onclick=()=>setMode("reconstruction");
@@ -311,7 +311,7 @@ function init(data){
   const s=data.summary;
   byId("method-clock").textContent="Subtract send from return on the source clock and arrival from reply on the reflector clock. These two durations give the emission-epoch range in the calibrated reciprocal de Sitter model. Each clock may choose its own zero.";
   byId("method-check").textContent=s.fitCount.toLocaleString("en-US")+" fit echoes replace the opening distance survey. Four beacon ranges locate each ordinary home. "+s.heldOutCount.toLocaleString("en-US")+" held-out returns test its distance to a fifth beacon, with a tolerance of "+Number(s.tolerance).toExponential(0)+" length units.";
-  byId("method-scope").textContent="Level "+data.level+" supplies the triangular screen. The recovered positions describe an ideal comoving array with direct optical links, calibrated clocks and a supplied de Sitter background.";
+  byId("method-scope").textContent="Level "+data.level+" supplies the triangular holographic screen. The recovered positions describe an ideal comoving array with direct optical links, calibrated clocks and a supplied de Sitter background.";
   chooseHome(0);
 }
 async function start(){

@@ -116,7 +116,7 @@
     function updateDetail() {
       const row = settings();
       const o = objects.get(selected);
-      const first = node("p", "", "The object’s length comes from a laboratory measurement or the stated standard. The comparison length is a radius the astronomer infers by treating the whole fixed-area screen as a round horizon.");
+      const first = node("p", "", "The object’s length comes from a laboratory measurement or the stated standard. The comparison length is a radius the astronomer infers by treating the whole fixed-area holographic screen as a round horizon.");
       const scale = node("p", "", "One more level gives four times as many triangles of the same area, and twice the horizon radius in this model. At Level " + level.value + " the inferred diameter is " + metres(row.diameterM) + ".");
       const evidence = node("p", "", "The time shown uses the fitted history in the same observer book.");
       const refs = node("p","fit-links");

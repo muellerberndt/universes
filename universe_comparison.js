@@ -76,7 +76,7 @@
     fmt(earth.omegaM/earth.omegaLambda) + ". A human using the textbook model also works out that a region grows 8-fold in volume while its distances double.";
   el("earth-vacuum").textContent = "Read with the textbook model (flat ΛCDM), Planck’s data give a horizon of " +
     fmt(earth.vacuumRadiusM) + " m and a cosmological constant of about " + fmt(earth.curvaturePlanckSquared) +
-    " in Planck units. No human lab has counted the homes of any screen. Physical age and growth on a specified comoving interval are the comparable quantities.";
+    " in Planck units. No human lab has counted the homes of any holographic screen. Physical age and growth on a specified comoving interval are the comparable quantities.";
 
   const resolution = el("hand-resolution");
   let level = window.ophTestedLevel;

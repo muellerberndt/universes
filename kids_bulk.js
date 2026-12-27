@@ -182,7 +182,7 @@
       </div>
       <p aria-live="polite" aria-atomic="true" data-fork-reading></p>
     </details>
-    <p><a href="data/fork-clocks.json">Open the clock readings from both screen sizes.</a></p>`;
+    <p><a href="data/fork-clocks.json">Open the clock readings from both sizes of holographic screen.</a></p>`;
   workshop.append(section);
   const buttons = [...section.querySelectorAll("button")];
   const output = section.querySelector("[data-fork-reading]");

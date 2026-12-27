@@ -4,18 +4,12 @@
   const tabs = Array.from(document.querySelectorAll(".topic-nav [role=tab]"));
   const panels = Array.from(document.querySelectorAll(".topic-panel"));
   const chooser = document.getElementById("section-chooser");
-  const rail = document.getElementById("tested-rail");
-  const buttons = Array.from(rail.querySelectorAll("button"));
+  // The baby universe shown in the single-level exhibits. A row of a comparison
+  // board, or an exhibit's own chooser, selects it.
   window.ophTestedLevel = 7;
-
-  function level(n) {
-    if (!Number.isInteger(n) || n < 4 || n > 8) return;
-    window.ophTestedLevel = n;
-    for (const b of buttons) b.setAttribute("aria-pressed", String(Number(b.dataset.testedLevel) === n));
-  }
-  window.addEventListener("oph:level", e => level(Number(e.detail.level)));
-  for (const b of buttons) b.addEventListener("click", () => {
-    window.dispatchEvent(new CustomEvent("oph:level", {detail:{level:Number(b.dataset.testedLevel)}}));
+  window.addEventListener("oph:level", e => {
+    const n = Number(e.detail.level);
+    if (Number.isInteger(n) && n >= 4 && n <= 8) window.ophTestedLevel = n;
   });
 
   function activate(anchor, followLink) {
@@ -38,7 +32,6 @@
       tab.tabIndex = selected ? 0 : -1;
     }
     chooser.value = next.id;
-    rail.hidden = ["sketch", "quantum", "laboratory", "bulk", "related"].includes(next.id);
     document.title = tabs.find(t => t.getAttribute("aria-controls") === next.id).textContent +
       " · Universes";
     window.dispatchEvent(new CustomEvent("oph:tab", {detail:{panel:next.id}}));
