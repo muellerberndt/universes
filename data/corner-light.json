@@ -3589,6 +3589,171 @@
             "r_eigenrays/L1.json.gz": "5635dde8245cb4ff7370a4c09a4cfd054645e93567726c23786b939cbebcf14d",
             "r_eigenrays/L202.json.gz": "5654006e9333b3a033d5e316f0d1e344b9bf26d8085d2ec9a73cf6aa3a8e86fd"
           }
+        },
+        "exactHitPosition": {
+          "changed": "The same two paid sights now send the actual chart position within the tile to the private receiving marker. The four supplied headings, illumination, first aperture, gain and remaining detector are unchanged. There is no fresh source draw.",
+          "census": "Exact counts of the two shifted input lattices via triangular preimages, checked against direct enumeration at small sizes. Rows include original admissions; last E/F/R bins condition on reaching first R. The census and paid single-ray examples have distinct denominators.",
+          "populationSide": 4034560,
+          "countsBySource": {
+            "x": {
+              "total": 16277674393600,
+              "firstR": 2543386624000,
+              "finalEFR": [
+                846300389032,
+                12092453109,
+                1684993781859
+              ],
+              "returnGivenR": "1684993781859/2543386624000"
+            },
+            "y": {
+              "total": 16277674393600,
+              "firstR": 2543386624000,
+              "finalEFR": [
+                12092453109,
+                846300389032,
+                1684993781859
+              ],
+              "returnGivenR": "1684993781859/2543386624000"
+            },
+            "h": {
+              "total": 16277674393600,
+              "firstR": 647078871040,
+              "finalEFR": [
+                311100714183,
+                310253802302,
+                25724354555
+              ],
+              "returnGivenR": "5144870911/129415774208"
+            },
+            "-h": {
+              "total": 16277674393600,
+              "firstR": 13595886223360,
+              "finalEFR": [
+                1119554260876,
+                1120401174652,
+                11355930787832
+              ],
+              "returnGivenR": "1419491348479/1699485777920"
+            }
+          },
+          "RRMixtureDifferencePerAdmission": {
+            "earlierSigned": "-76627671/143875637248",
+            "newSigned": "49961491/5668700107571200",
+            "newSignedInPercentagePoints": 8.813571021912183e-07,
+            "absoluteFoldReduction": 60429.14606771844
+          },
+          "squaredBlochLengthMinusOne": {
+            "x": "2898782009381/102338683017678028800000",
+            "y": "2898782009381/102338683017678028800000",
+            "h": "1431712941493/33120699504939918950400",
+            "-h": "-259450593919/91386095569351622000640"
+          },
+          "finiteScope": "For these enrolled inputs and a private exact-hit relay. The RR mixture discrepancy remains nonzero, and a common exact qubit instrument still fails this prepared finite grid.",
+          "paidExamples": {
+            "1": {
+              "numberOfMatchedExamples": 19,
+              "matchedSightWithheldControls": 4,
+              "oneRearGainAndLoss": [
+                {
+                  "input": "low",
+                  "entrance": [
+                    3905743,
+                    128408,
+                    1
+                  ],
+                  "tile": "RR",
+                  "exactPosition": "RF",
+                  "observerCredits": [
+                    [
+                      4324,
+                      4414
+                    ],
+                    [
+                      4473,
+                      4563
+                    ]
+                  ],
+                  "firstWallTileID": 1015
+                },
+                {
+                  "input": "low",
+                  "entrance": [
+                    3948717,
+                    85573,
+                    1
+                  ],
+                  "tile": "RF",
+                  "exactPosition": "RR",
+                  "observerCredits": [
+                    [
+                      4324,
+                      4414
+                    ],
+                    [
+                      4473,
+                      4563
+                    ]
+                  ],
+                  "firstWallTileID": 762
+                }
+              ]
+            },
+            "202": {
+              "numberOfMatchedExamples": 19,
+              "matchedSightWithheldControls": 4,
+              "oneRearGainAndLoss": [
+                {
+                  "input": "low",
+                  "entrance": [
+                    3905743,
+                    128408,
+                    1
+                  ],
+                  "tile": "RR",
+                  "exactPosition": "RF",
+                  "observerCredits": [
+                    [
+                      8650,
+                      8737
+                    ],
+                    [
+                      8638,
+                      8725
+                    ]
+                  ],
+                  "firstWallTileID": 1015
+                },
+                {
+                  "input": "low",
+                  "entrance": [
+                    3948717,
+                    85573,
+                    1
+                  ],
+                  "tile": "RF",
+                  "exactPosition": "RR",
+                  "observerCredits": [
+                    [
+                      8650,
+                      8737
+                    ],
+                    [
+                      8638,
+                      8725
+                    ]
+                  ],
+                  "firstWallTileID": 762
+                }
+              ]
+            }
+          },
+          "evidenceSha256": {
+            "counts.json": "042a962054f2caa46d1d49bff4fd6a42a275d511e1fd3d9a8f84165f41731b7a",
+            "checked.json": "c9732339e1dd48096dfd4fafed6cae7e121a809e933db819a70edf5cc29361a3",
+            "paid/checked.json": "9830ade47da08be8b05fd50ca59facff3f1f5ee8a9e5d2fc044d65f5549be13e",
+            "paid/L1.json.gz": "9bc246fabf20b7e20b4c125596129206d9536f247f6682954dd13c869d1ae2f2",
+            "paid/L202.json.gz": "91eea359a8f5129cbd187231b14a42875f82908eb79e8026a6a01212ac86a7cf"
+          }
         }
       }
     }
