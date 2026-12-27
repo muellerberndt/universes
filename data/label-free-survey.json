@@ -1,0 +1,268 @@
+{
+ "what": "Ten listening pairs from five ordinary first payments, with no flash marks. For each pair of the five chosen notebooks, count the receipts whose paid past holds exactly those two first payments and that lie in the paid past of both closing notebooks.",
+ "rule": "The repair rule with two notebooks built in: two notebooks per home, four units in every notebook at the start, settled to the end. Notebook numbers are register numbers; Ada is notebook 0.",
+ "choice": "Ada's notebook first, then four more, each as far as possible in working contacts from those already chosen; smaller numbers break ties. Each one's first paid issue is the flash.",
+ "flatChart": "On whole Level 1 a flat map needs three directions of space to hold all ten pairs, if a missing paid path means that no light could pass. The two-notebook wiring, a surface with five handles, holds the ten pairs as well.",
+ "source": {
+  "note": "Survey of 27 December 2026 on the settled archives of the rule",
+  "surveySha256": "5eedbb23fbb58200b9b2a11f59227d4fcb9bbbcb93dfba7f0440db2b833aa8d2"
+ },
+ "settlements": [
+  {
+   "screen": "Whole Level 1",
+   "payments": 77492,
+   "historyFingerprint": "0bbd0a12e356702b140516fdab211fbdaa819a04e49470f061b447adc34cecdf",
+   "chosenNotebooks": [
+    0,
+    156,
+    3,
+    91,
+    107
+   ],
+   "pairsFound": 10,
+   "receiptsPerPair": {
+    "01": 6,
+    "02": 103,
+    "03": 26,
+    "04": 50,
+    "12": 10,
+    "13": 36,
+    "14": 47,
+    "23": 1,
+    "24": 1,
+    "34": 8
+   },
+   "firstWitness": {
+    "01": {
+     "notebook": 102,
+     "credit": 8
+    },
+    "02": {
+     "notebook": 56,
+     "credit": 5
+    },
+    "03": {
+     "notebook": 50,
+     "credit": 6
+    },
+    "04": {
+     "notebook": 64,
+     "credit": 5
+    },
+    "12": {
+     "notebook": 53,
+     "credit": 9
+    },
+    "13": {
+     "notebook": 152,
+     "credit": 4
+    },
+    "14": {
+     "notebook": 124,
+     "credit": 5
+    },
+    "23": {
+     "notebook": 59,
+     "credit": 8
+    },
+    "24": {
+     "notebook": 75,
+     "credit": 8
+    },
+    "34": {
+     "notebook": 131,
+     "credit": 8
+    }
+   },
+   "controls": {
+    "fiveInstalledStationsWithMarksErased": 10,
+    "fiveFirstPaymentsOfAdaAlone": 1
+   }
+  },
+  {
+   "screen": "Whole Level 2",
+   "payments": 1630122,
+   "historyFingerprint": "77eb707e073ee3ba04910515f73ff23d8bfc1a23ac19638023fed297644937ae",
+   "chosenNotebooks": [
+    0,
+    624,
+    190,
+    542,
+    206
+   ],
+   "pairsFound": 9,
+   "receiptsPerPair": {
+    "01": 0,
+    "02": 395,
+    "03": 202,
+    "04": 239,
+    "12": 442,
+    "13": 706,
+    "14": 101,
+    "23": 2,
+    "24": 92,
+    "34": 110
+   },
+   "firstWitness": {
+    "02": {
+     "notebook": 3,
+     "credit": 11
+    },
+    "03": {
+     "notebook": 151,
+     "credit": 11
+    },
+    "04": {
+     "notebook": 34,
+     "credit": 8
+    },
+    "12": {
+     "notebook": 487,
+     "credit": 11
+    },
+    "13": {
+     "notebook": 553,
+     "credit": 11
+    },
+    "14": {
+     "notebook": 547,
+     "credit": 11
+    },
+    "23": {
+     "notebook": 440,
+     "credit": 18
+    },
+    "24": {
+     "notebook": 48,
+     "credit": 8
+    },
+    "34": {
+     "notebook": 344,
+     "credit": 8
+    }
+   },
+   "controls": {
+    "fiveInstalledStationsWithMarksErased": 10,
+    "fiveFirstPaymentsOfAdaAlone": 1
+   }
+  },
+  {
+   "screen": "Level 202 OPH Universe · one patch",
+   "payments": 6643230,
+   "historyFingerprint": "56171ebac86e7a99bd7ad1d63d3214215b310cddb545c73f982a0af6a6a02d3a",
+   "chosenNotebooks": [
+    0,
+    6301,
+    6249,
+    6353,
+    6178
+   ],
+   "pairsFound": 7,
+   "receiptsPerPair": {
+    "01": 5550,
+    "02": 41484,
+    "03": 6671,
+    "04": 52819,
+    "12": 1563,
+    "13": 3560,
+    "14": 0,
+    "23": 0,
+    "24": 0,
+    "34": 858
+   },
+   "firstWitness": {
+    "01": {
+     "notebook": 6335,
+     "credit": 30
+    },
+    "02": {
+     "notebook": 6295,
+     "credit": 11
+    },
+    "03": {
+     "notebook": 6353,
+     "credit": 15
+    },
+    "04": {
+     "notebook": 6294,
+     "credit": 13
+    },
+    "12": {
+     "notebook": 6273,
+     "credit": 12
+    },
+    "13": {
+     "notebook": 6383,
+     "credit": 10
+    },
+    "34": {
+     "notebook": 6449,
+     "credit": 11
+    }
+   },
+   "controls": {
+    "fiveInstalledStationsWithMarksErased": 6,
+    "fiveFirstPaymentsOfAdaAlone": 1
+   }
+  },
+  {
+   "screen": "Level 202 patch · fifth source muted",
+   "payments": 6643230,
+   "historyFingerprint": "20f49d997d0fb609e2e3d8e41b62bca01b5a4d998574234615f443ee9678689a",
+   "chosenNotebooks": [
+    0,
+    6301,
+    6249,
+    6353,
+    6178
+   ],
+   "pairsFound": 7,
+   "receiptsPerPair": {
+    "01": 5550,
+    "02": 41484,
+    "03": 6671,
+    "04": 52819,
+    "12": 1563,
+    "13": 3560,
+    "14": 0,
+    "23": 0,
+    "24": 0,
+    "34": 858
+   },
+   "firstWitness": {
+    "01": {
+     "notebook": 6335,
+     "credit": 30
+    },
+    "02": {
+     "notebook": 6295,
+     "credit": 11
+    },
+    "03": {
+     "notebook": 6353,
+     "credit": 15
+    },
+    "04": {
+     "notebook": 6294,
+     "credit": 13
+    },
+    "12": {
+     "notebook": 6273,
+     "credit": 12
+    },
+    "13": {
+     "notebook": 6383,
+     "credit": 10
+    },
+    "34": {
+     "notebook": 6449,
+     "credit": 11
+    }
+   },
+   "controls": {
+    "fiveInstalledStationsWithMarksErased": 6,
+    "fiveFirstPaymentsOfAdaAlone": 1
+   }
+  }
+ ]
+}
