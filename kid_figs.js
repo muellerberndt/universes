@@ -666,13 +666,23 @@
       ["A galaxy map that wraps around", "The far edge was joined to the near edge.", "A map with an open far edge. Extending it leaves every older note as it was.", "#kid-slice", "See behind the edge of the map"],
       ["Our matter recipe inside the forecast", "Needed to predict the next reading.", "The forecast is learned from the readings in the scientist’s own notebook.", "#kid-forecast", "See the promise"]
     ];
+    const gravity = [
+      ["The all-clear before a probe", "Ada was told when the travelling counter had left the bench.", "The home whose door sends the counter out signs for it. The slip reaches Ada by ordinary payments, and she sends her probe after reading it.", "#bet-bench", "See the bench"],
+      ["The word that the bench had settled", "We declared the 58 homes settled before the experiment began.", "Ada collects 58 opening slips and 90 exit slips and works out herself that every home holds exactly one counter.", "#bet-open", "See what is handed over"],
+      ["A timing table for every dial setting", "How long the echo takes was listed for each dial setting and each catch.", "Two test echoes and the measured share of catches forecast every average, sealed before the echo is sent.", "#bet-bench", "See Cal’s forecasts"],
+      ["A fixed route and a table of distances", "A question travelled along eight assigned homes, and a table gave the distances.", "Every home passes the question on with its ordinary payments. Timed echoes give the ranges, and Ada’s list of residents grows on her own clock.", "#heard-from", "See the list grow"],
+      ["The promise that a ball kept its volume", "In a model laboratory we promised that a ball held the same volume in every run.", "The inside is surveyed with light, and Ada picks the radius that holds the original volume. A set-up with hidden extra room is caught on the patch of Level 202.", "#bend-test", "See the rehearsal"]
+    ];
     const cardOf = ([what, before, after, link, word]) => `<article><h4>${what}</h4><p class="was"><span>Old way</span>${before}</p><p class="is"><span>New way</span>${after}</p><a href="${link}">${word} →</a></article>`;
     host.innerHTML = `<h2 class="kid-h">What has come out of the kit so far</h2>
-      <p class="kid-lead">The plan is to take kit pieces away. Wherever a scientist used to look a number up in the kit, we give it an instrument and let it measure the number. Each card is one such swap, tested on one instrument. The first four come from the light benches. The fold holds the swaps in the model behind the beacons and the sky.</p>
+      <p class="kid-lead">The plan is to take kit pieces away. Wherever a scientist used to look a number up in the kit, we give it an instrument and let it measure the number. Each card is one such swap, tested on one instrument. The first rows come from the gravity benches and the light benches. The fold holds the swaps in the model behind the beacons and the sky.</p>
       <p class="kid-lead">For each instrument below, the test is whether the supplied preparation produces informative readings. A second preparation or an inaccurate forecast can make the comparison fail.</p>
+      <h3 class="kf-swap-h">From the gravity benches</h3>
+      <div class="kf-swaps">${gravity.map(cardOf).join("")}</div>
+      <h3 class="kf-swap-h">From the light benches</h3>
       <div class="kf-swaps">${items.slice(0, 4).map(cardOf).join("")}</div>
       <details class="dive" data-current><summary>More swaps</summary><div class="dive-body"><div class="kf-swaps">${items.slice(4).map(cardOf).join("")}</div></div></details>
-      <p class="kid-note">Every swap leans on other pieces of the kit: flat expanding space, light that travels in straight lines, calibrated meters and clocks. How much the oldest light got stretched is computed from a recipe for how atoms form, and that recipe is in the kit too. The bench swaps lean on signals that carry a plus or a minus sign, on the detector that we mounted and on our list of the signals that count.</p>`;
+      <p class="kid-note">Every swap leans on other pieces of the kit: flat expanding space, light that travels in straight lines, calibrated meters and clocks. How much the oldest light got stretched is computed from a recipe for how atoms form, and that recipe is in the kit too. The bench swaps lean on signals that carry a plus or a minus sign, on the detector that we mounted and on our list of the signals that count. The gravity bench leans on its lamp, its shutter, the couriers’ fares and the time slots for the probe.</p>`;
   }
 
   // ---- 9 · Start: Level 202 against our universe ------------------------------

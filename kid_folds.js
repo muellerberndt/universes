@@ -122,7 +122,8 @@
     particles: ["box", "home", "page", "kit", "counter", "exposure", "positron"],
     constants: ["box", "home", "kit", "baby", "l202", "digits", "ohm"],
     bulk: ["box", "home", "page", "tick", "kit", "counter", "receipt"],
-    laboratory: ["home", "page", "kit", "echo", "unit"]
+    laboratory: ["home", "page", "kit", "echo", "unit"],
+    bet: ["home", "counter", "receipt", "tick", "echo", "kit", "l202"]
   };
   function words() {
     Object.entries(WORDS).forEach(([id, keys]) => {

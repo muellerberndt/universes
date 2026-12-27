@@ -569,3 +569,52 @@ aside.kst-thread>p b{margin-right:10px;font:700 .68rem/1.4 var(--sans);letter-sp
 .kid-quip b{display:block;font:700 .7rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#9a6a12}
 .kid-quip p{margin:5px 0 0;font-size:1rem;line-height:1.55;color:#3d3222}
 #pair-reader{margin-top:8px}
+
+/* Gravity bet: score cards, two rulers, echoes against the forecast */
+.kv-score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:14px;margin:22px 0 6px}
+.kv-card{min-width:0;border:1px solid var(--line);border-top:4px solid #087c72;border-radius:0 0 14px 14px;padding:14px 16px 15px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.kv-card.kv-measured{border-top-color:#2f6fb3}
+.kv-card.kv-open{border-top-color:#d9a441;background:#fffaf0}
+.kv-tag{font:700 .7rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#087c72}
+.kv-measured .kv-tag{color:#2f6fb3}
+.kv-open .kv-tag{color:#9a6a12}
+.kv-card h3{margin:0;font:680 1.08rem/1.28 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.kv-card p,.kv-card li{margin:0;font-size:.94rem;line-height:1.5;color:#3e586a}
+.kv-card ol{margin:0;padding-left:1.15rem;display:grid;gap:5px}
+.kv-card a{margin-top:auto;padding-top:4px;font:650 .88rem/1.4 var(--sans);color:var(--sea);text-decoration:none}
+.kv-card a:hover{text-decoration:underline}
+.kv-card p.kv-big{font:720 1.7rem/1.1 var(--sans);color:var(--ink);letter-spacing:-.03em}
+.kv-big small{display:block;margin-top:4px;font:500 .84rem/1.4 var(--sans);letter-spacing:0;color:var(--muted)}
+.kv-lab{max-width:760px}
+.kv-sliders{display:grid;gap:4px 0;margin-bottom:8px}
+.kv-sliders label{font:600 .92rem/1.4 var(--sans);color:var(--ink);margin-top:6px}
+.kv-sliders output{font-variant-numeric:tabular-nums;color:var(--sea)}
+.kv-sliders input{width:100%;max-width:420px;accent-color:#087c72}
+.kv-fig svg{display:block;width:100%;max-width:440px;height:auto;margin:4px auto 0}
+.kv-t{font:600 12px var(--sans);fill:#35505f}
+.kv-t.kv-ada{fill:#087c72}
+.kv-t.kv-cal{fill:#7157bf}
+.kv-t.kv-ref{fill:#8496a3;font-weight:500}
+.kv-steps{max-width:74ch;margin:12px 0 16px;padding-left:1.3rem;display:grid;gap:7px;color:var(--muted);font-size:1rem;line-height:1.55}
+.kv-steps b{color:var(--ink)}
+.kv-cols{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;padding-top:8px;margin:6px 0 4px}
+.kv-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
+.kv-col b{font:700 .9rem/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.kv-col i{display:block;width:100%;max-width:44px;border-radius:5px 5px 0 0;background:#c5d3dc}
+.kv-col.kv-travel i{background:#087c72}
+.kv-col span{font:600 .76rem/1.2 var(--sans);color:var(--muted);height:.92rem}
+.kv-line{position:absolute;left:0;right:0;bottom:calc(var(--kv-call) + .92rem + 3px);border-top:2px dashed #b7791f;pointer-events:none}
+.kv-heard{grid-template-columns:repeat(7,minmax(0,1fr));padding-top:4px}
+.kv-list{max-width:76ch;margin:10px 0;padding-left:1.2rem;display:grid;gap:8px;line-height:1.55;color:var(--muted)}
+.kv-list b{color:var(--ink)}
+.kv-openbox{border-left-color:#d9a441;background:#fffaf0}
+.kv-openbox ol{margin:6px 0 8px;padding-left:1.3rem;display:grid;gap:4px;font-size:.97rem;line-height:1.5;color:#3e586a}
+#bet .kid-h{margin-top:34px}
+#bet header.brief .kw-words{margin-bottom:18px}
+.kf-swap-h{margin:20px 0 0;font:700 .74rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#7b8c9a}
+.kv-tablewrap{overflow-x:auto;margin:10px 0 4px}
+.kv-table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:270px}
+.kv-table th,.kv-table td{padding:6px 22px 6px 0;text-align:left;border-top:1px solid #edf1f4;font:600 .95rem/1.3 var(--sans);color:var(--ink)}
+.kv-table thead th{border-top:0;font:700 .74rem/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#7b8c9a}
+.kv-table small{margin-left:8px;font:500 .78rem/1.3 var(--sans);color:var(--muted)}
+.dive-body ol.kv-recipes{max-width:76ch;margin:10px 0;padding-left:1.3rem;display:grid;gap:9px;line-height:1.55}
