@@ -82,5 +82,116 @@
     },
     "countsSHA256": "c557871c29c7e5df1b99ecedacbcf5ed0175d78b58958988016a5fa0a2aea0b2",
     "passiveSHA256": "d46f1ce7f5810c1e28fc170ebe3b75a67c27eb817e49898547ef9317ba537acc"
+  },
+  "overlappingTrips": {
+    "selection": "All probe ports open in both forks. Both probes returned. A companion remained active at collection, never arrived directly at the launcher, far home or 0 through the return, and never shared a working site with the probe in the same service.",
+    "clock": "Count incoming payments on the named home’s clock. At 0 both marked legs must arrive in both forks.",
+    "rows": [
+      {
+        "level": 4,
+        "senderFarSource": [
+          1536,
+          2,
+          1030
+        ],
+        "launchesPerArm": 4096,
+        "matchedUnderSelection": {
+          "cases": 268,
+          "blankReturn": 268,
+          "loadedReturn": 268,
+          "launcherShorter": 1,
+          "launcherLonger": 1,
+          "bothPassiveAnchors": 66,
+          "passiveShorter": 0,
+          "passiveLonger": 0
+        }
+      },
+      {
+        "level": 4,
+        "senderFarSource": [
+          2,
+          1536,
+          1030
+        ],
+        "launchesPerArm": 4096,
+        "matchedUnderSelection": {
+          "cases": 202,
+          "blankReturn": 202,
+          "loadedReturn": 202,
+          "launcherShorter": 0,
+          "launcherLonger": 7,
+          "bothPassiveAnchors": 67,
+          "passiveShorter": 0,
+          "passiveLonger": 5
+        }
+      },
+      {
+        "level": 202,
+        "senderFarSource": [
+          8,
+          12,
+          16
+        ],
+        "launchesPerArm": 4096,
+        "matchedUnderSelection": {
+          "cases": 228,
+          "blankReturn": 228,
+          "loadedReturn": 228,
+          "launcherShorter": 1,
+          "launcherLonger": 0,
+          "bothPassiveAnchors": 49,
+          "passiveShorter": 0,
+          "passiveLonger": 0
+        }
+      },
+      {
+        "level": 202,
+        "senderFarSource": [
+          12,
+          8,
+          16
+        ],
+        "launchesPerArm": 4096,
+        "matchedUnderSelection": {
+          "cases": 164,
+          "blankReturn": 164,
+          "loadedReturn": 164,
+          "launcherShorter": 0,
+          "launcherLonger": 5,
+          "bothPassiveAnchors": 61,
+          "passiveShorter": 0,
+          "passiveLonger": 9
+        }
+      }
+    ],
+    "example": {
+      "level": 202,
+      "trial": 820,
+      "sourceHome": 16,
+      "launcher": 12,
+      "launcherStart": 3108943,
+      "launcherReturnBlankActive": [
+        3108945,
+        3108945
+      ],
+      "home0AnchorsBlank": [
+        3351803,
+        3351804
+      ],
+      "home0AnchorsActive": [
+        3351803,
+        3351805
+      ],
+      "firstDifferentProbeDeparture": 22,
+      "relay": 29,
+      "doorWithoutCompanion": 1,
+      "doorWithCompanion": 2,
+      "laterCreditWhen0ReceivesCompanion": 3351806
+    },
+    "scope": "Earlier spending at a relay turns its pointer for a later arrival. Inferring a gravitational distance change needs a calibrated physical range and a source-to-range implication.",
+    "sourceSHA256": {
+      "4": "5c38cbdd3801558aba4fc1128288aa394322bf728d0623d327bec8227404e730",
+      "202": "1860f6f7102e80e5c3d1b5271293bc44f077cc7c797d34f7e0b4e459fc4d136b"
+    }
   }
 }

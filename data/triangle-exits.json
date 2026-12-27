@@ -1,0 +1,304 @@
+{
+  "scope": "One prepared connected sheet at address 0 on the whole Level 4 graph and on the bounded Level 202 patch. Units are transfers through the exit.",
+  "oneCorner": {
+    "enteredCorner": 0,
+    "sides": [
+      0,
+      1,
+      2
+    ],
+    "oneTriangleOutOf18": [
+      6,
+      6,
+      6
+    ],
+    "fourTrianglesOutOf18": [
+      8,
+      2,
+      8
+    ],
+    "denominator": 18
+  },
+  "balancedSurvey": [
+    {
+      "level": 4,
+      "depths": [
+        {
+          "depth": 0,
+          "oneGrantPerDoor": 3,
+          "paidStepsThroughExit": 3,
+          "triangles": 1
+        },
+        {
+          "depth": 1,
+          "oneGrantPerDoor": 6,
+          "paidStepsThroughExit": 12,
+          "triangles": 4
+        },
+        {
+          "depth": 2,
+          "oneGrantPerDoor": 12,
+          "paidStepsThroughExit": 48,
+          "triangles": 16
+        },
+        {
+          "depth": 3,
+          "oneGrantPerDoor": 24,
+          "paidStepsThroughExit": 192,
+          "triangles": 64
+        },
+        {
+          "depth": 4,
+          "oneGrantPerDoor": 48,
+          "paidStepsThroughExit": 768,
+          "triangles": 256
+        }
+      ]
+    },
+    {
+      "level": 202,
+      "depths": [
+        {
+          "depth": 0,
+          "oneGrantPerDoor": 3,
+          "paidStepsThroughExit": 3,
+          "triangles": 1
+        },
+        {
+          "depth": 1,
+          "oneGrantPerDoor": 6,
+          "paidStepsThroughExit": 12,
+          "triangles": 4
+        },
+        {
+          "depth": 2,
+          "oneGrantPerDoor": 12,
+          "paidStepsThroughExit": 48,
+          "triangles": 16
+        },
+        {
+          "depth": 3,
+          "oneGrantPerDoor": 24,
+          "paidStepsThroughExit": 192,
+          "triangles": 64
+        },
+        {
+          "depth": 4,
+          "oneGrantPerDoor": 48,
+          "paidStepsThroughExit": 768,
+          "triangles": 256
+        }
+      ]
+    }
+  ],
+  "condition": "One grant per exterior door and the previous exit arrows lead out from every child. The apparatus supplies the grants, capture boundary and step counter.",
+  "outsideIdentification": {
+    "possibleRootedClasses": 54,
+    "inputCorners": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "heldInputCorners": [
+      2,
+      0,
+      2,
+      1,
+      0,
+      1,
+      2,
+      1,
+      2,
+      2,
+      0,
+      0
+    ],
+    "actualMounts": [
+      {
+        "level": 4,
+        "parent": 0,
+        "calibration": [
+          0,
+          1,
+          2,
+          0,
+          2,
+          0,
+          0,
+          2,
+          1,
+          2
+        ],
+        "heldPredicted": [
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2
+        ],
+        "heldRead": [
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "level": 4,
+        "parent": 1,
+        "calibration": [
+          2,
+          2,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        "heldPredicted": [
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          2,
+          0
+        ],
+        "heldRead": [
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "level": 202,
+        "parent": 0,
+        "calibration": [
+          0,
+          1,
+          2,
+          0,
+          2,
+          0,
+          0,
+          2,
+          1,
+          2
+        ],
+        "heldPredicted": [
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2
+        ],
+        "heldRead": [
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "level": 202,
+        "parent": 1,
+        "calibration": [
+          2,
+          2,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        "heldPredicted": [
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          2,
+          0
+        ],
+        "heldRead": [
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  "registeredJournalsSHA256": "b6aaed3224f3216d12df4025a495ed5463842506be8c915f428ab1daf63eccf2",
+  "decodedSHA256": "a521112e3073cdd6b9f905bb241a70a185569a8ad0dc214ac01052a6bea95bf0"
+}

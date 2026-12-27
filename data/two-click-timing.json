@@ -1,5 +1,5 @@
 {
-  "scope": "Two separate simulated detector preparations on bounded Level 202 and an Earth measurement with a heralded splitter.",
+  "scope": "Separate funded instruments on a bounded Level 202 patch and Earth recordings from a heralded splitter. Each comparison has its own preparation and clock.",
   "olderInstrument": {
     "targetChangeFraction": "3/4",
     "minimumMeanAbsoluteGapAtLaterWait": "5/32",
@@ -270,5 +270,121 @@
     "interpretation": "Controlled preparations. No natural exposure or implied outcome probability.",
     "countsSHA256": "4444f2918c15e3f0c7d6bc3462583ec5b2a33e25253fba0730c6692cd41907d9",
     "branchesSHA256": "5d9100cd6c39834968fe1528d32a345509ee9c48554adde32af78712c9e35b73"
+  },
+  "donorStockPreparation": {
+    "mount": "Bounded Level 202. On receiving the next request the donor spends its initial surplus through its normal doors, then the enrolled grant is funded. Mail funding and optical calibration are supplied.",
+    "observedTriple": {
+      "opening": 0,
+      "observer": 58,
+      "ticketNumbers": [
+        176,
+        177,
+        178
+      ],
+      "localReceivingCredits": [
+        603,
+        621,
+        623
+      ],
+      "codes": [
+        2,
+        2,
+        2
+      ]
+    },
+    "forecast": "Learn the most frequent next full code after each pair of previous codes in the first 128 tickets. Score the next 128. Ties go to the lowest code.",
+    "held": [
+      {
+        "opening": 0,
+        "referenceSigns": 48,
+        "codeTotals": [
+          50,
+          17,
+          48,
+          13
+        ],
+        "fullCodesCorrect": 73,
+        "tickets": 128
+      },
+      {
+        "opening": 1,
+        "referenceSigns": 23,
+        "codeTotals": [
+          34,
+          27,
+          23,
+          44
+        ],
+        "fullCodesCorrect": 56,
+        "tickets": 128
+      }
+    ],
+    "expectedCorrectForIndependentUniformCodes": 32,
+    "rawSourceSHA256": "4e99f2c74553db838c2f9211797e9d34e1db2674a00e583f060c9d1f8812311e"
+  },
+  "retainedTicketQuestions": {
+    "observer": 58,
+    "keeper": 56,
+    "tickets": 32,
+    "columns": [
+      "code",
+      "aligned plus (1=yes)",
+      "tilted plus (1=yes)",
+      "held tickets"
+    ],
+    "response": [
+      [
+        0,
+        1,
+        0,
+        8
+      ],
+      [
+        1,
+        1,
+        0,
+        8
+      ],
+      [
+        2,
+        1,
+        1,
+        8
+      ],
+      [
+        3,
+        1,
+        0,
+        8
+      ]
+    ],
+    "meaning": "Each fork asks a different first question about the same saved code. Both responses are fixed by supplied sheets. This apparatus cannot identify aligned plus across all four codes with the same sharp polarization ray.",
+    "sourceSHA256": "3bf9289050f4e9ad9b4f64322bfe6361c742ec1327451b48fb7424791997eb5f"
+  },
+  "twoObserverBristolReadout": {
+    "preparation": "The arm bits for each herald and the six held intervals were supplied. Each observer totals its own delivered pages.",
+    "homes": [
+      0,
+      3
+    ],
+    "bothRecords": {
+      "BBB": 60,
+      "DDD": 17,
+      "lag16Exclusive": 7805,
+      "lag16Opportunities": 7003404,
+      "lag16Opposite": 3764,
+      "tripleExclusive": 259,
+      "tripleOpportunities": 7003488
+    },
+    "bothAfterOneBIsBlanked": {
+      "BBB": 59,
+      "DDD": 17,
+      "lag16Exclusive": 7805,
+      "lag16Opportunities": 7003404,
+      "lag16Opposite": 3764,
+      "tripleExclusive": 258,
+      "tripleOpportunities": 7003488
+    },
+    "sourceSHA256": "1e5f0dca379e380f3fbf21a59a4f4e1ce5524b74feaa835b4a72c7c5e81ac05e"
   }
 }
