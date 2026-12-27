@@ -643,12 +643,13 @@
   function swaps() {
     const host = $("kit-swaps");
     if (!host) return;
-    // The first four cards stay open. The rest sit in a fold.
+    // The cards of the benches stay open. The rest sit in a fold.
     const items = [
       ["The two numbers of the wave rule", "How a signal spreads from home to home was typed in as two numbers.", "Each door of a home offers to send back what came in, and doors that disagree even out. The numbers 2 and −1 follow.", "#s-less", "Try nine doors"],
       ["The reset after a click", "After the first filter the bench set the light afresh by hand, as the textbook says.", "The exit that caught the light passes it on to the next filter.", "#q-two-filters", "See two filters in a row"],
       ["A table of detector yields", "How many catches each of 36 signals gives was listed entry by entry.", "A referee says only “same” or “different”. Those answers and one measured count pin down all 36 yields.", "#squares-from-yes-no", "See four forecasts"],
       ["A brightness curve for a turning filter", "How bright each of six filter settings is was typed in.", "Two measured differences forecast the next ones, on the bench and on count rates from a laboratory on Earth.", "#two-readings", "See the forecasts"],
+      ["Four typed-in odds for two clicks", "How often each pair of Bob’s two clicks turns up was typed in as four numbers.", "We give each setting of four hidden knobs one turn. The rule then gives 1, 3, 3 and 9 pairs in 16, the odds that quantum physics gives for two fresh trials.", "#bobs-next-ticket", "See Bob’s tickets"],
       ["The positron’s charge", "Typed in as one plus unit.", "Worked out from two measurements: an antihydrogen atom has no net charge, and the charge of its antiproton is known.", "#positron-charge", "See the sum"],
       ["Matter share in a flat expansion fit", "The original four-flash forecast supplied the matter share of the total cosmic density.", "The scientist and a partner measure the angles to four flashes and compare their colours.", "#kid-weigh", "See the four flashes"],
       ["Lamps of equal brightness", "Needed to judge a distance by how faint a lamp looks.", "A triangle gives the distance, whatever the brightness of the flash.", "#kid-weigh", "See the triangles"],
@@ -671,7 +672,9 @@
       ["The word that the bench had settled", "We declared the 58 homes settled before the experiment began.", "Ada collects 58 opening slips and 90 exit slips and works out herself that every home holds exactly one counter.", "#bet-open", "See what is handed over"],
       ["A timing table for every dial setting", "How long the echo takes was listed for each dial setting and each catch.", "Two test echoes and the measured share of catches forecast every average, sealed before the echo is sent.", "#bet-bench", "See Cal’s forecasts"],
       ["A fixed route and a table of distances", "A question travelled along eight assigned homes, and a table gave the distances.", "Every home passes the question on with its ordinary payments. Timed echoes give the ranges, and Ada’s list of residents grows on her own clock.", "#heard-from", "See the list grow"],
-      ["The promise that a ball kept its volume", "In a model laboratory we promised that a ball held the same volume in every run.", "The inside is surveyed with light, and Ada picks the radius that holds the original volume. A set-up with hidden extra room is caught on the patch of Level 202.", "#bend-test", "See the rehearsal"]
+      ["The promise that a ball kept its volume", "In a model laboratory we promised that a ball held the same volume in every run.", "The inside is surveyed with light, and Ada picks the radius that holds the original volume. A set-up with hidden extra room is caught on the patch of Level 202.", "#bend-test", "See the rehearsal"],
+      ["A practice run with the boxes open", "Before the payment ruler could forecast a distance, the surveyors ran it once with all three boxes open and learned its numbers.", "Each box finds its three neighbours from their payments. What the neighbours send while the boxes catch forecasts all 28 distances in three settings, on both screens.", "#closed-gate-forecast", "See the forecasts"],
+      ["A courier route for a signal", "A signal travelled with extra grants along a route that we picked.", "The sender gets one extra unit, and ordinary payments do the rest. The order of the first two receipts tells the receiver which of two homes sent it.", "#one-payment-signal", "Follow the unit"]
     ];
     const cardOf = ([what, before, after, link, word]) => `<article><h4>${what}</h4><p class="was"><span>Old way</span>${before}</p><p class="is"><span>New way</span>${after}</p><a href="${link}">${word} →</a></article>`;
     host.innerHTML = `<h2 class="kid-h">What has come out of the kit so far</h2>
@@ -680,8 +683,8 @@
       <h3 class="kf-swap-h">From the gravity benches</h3>
       <div class="kf-swaps">${gravity.map(cardOf).join("")}</div>
       <h3 class="kf-swap-h">From the light benches</h3>
-      <div class="kf-swaps">${items.slice(0, 4).map(cardOf).join("")}</div>
-      <details class="dive" data-current><summary>More swaps</summary><div class="dive-body"><div class="kf-swaps">${items.slice(4).map(cardOf).join("")}</div></div></details>
+      <div class="kf-swaps">${items.slice(0, 5).map(cardOf).join("")}</div>
+      <details class="dive" data-current><summary>More swaps</summary><div class="dive-body"><div class="kf-swaps">${items.slice(5).map(cardOf).join("")}</div></div></details>
       <p class="kid-note">Every swap leans on other pieces of the kit: flat expanding space, light that travels in straight lines, calibrated meters and clocks. How much the oldest light got stretched is computed from a recipe for how atoms form, and that recipe is in the kit too. The bench swaps lean on signals that carry a plus or a minus sign, on the detector that we mounted and on our list of the signals that count. The gravity bench leans on its lamp, its shutter, the couriers’ fares and the time slots for the probe.</p>`;
   }
 
