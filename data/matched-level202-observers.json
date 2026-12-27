@@ -1,0 +1,169 @@
+{
+  "arm": "L202/2026-12-27/matched-CHW-priors/retrospective-01",
+  "commonBookSha256": "3d5d25883e49c882904732781d3158561d2f3e5fcb506fa4321a9d68ee3e458f",
+  "comparedPaperBranch": "primary",
+  "dateBangkok": "2026-12-27",
+  "desiCommit": "bb0c1c9009dc76d1391300e169e8df38fd1096db",
+  "desiURL": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/",
+  "individualScoresAgree": true,
+  "inputMembers": {
+    "desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+    "desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "planck_plik_lite_v22/_mdb": "1809ef0dd82f6c47cf97bad20822fef1453b65d1b0ba8154e0677c8403d11a8a",
+    "planck_plik_lite_v22/blmax.dat": "c28ade0fa5270c7e87ba07bdcb68aef8783b132b352bfaa36c04d17694ab4014",
+    "planck_plik_lite_v22/blmin.dat": "325b351cbf8f694556bb13e98f285344e8d66811bb8eef18bcdcf1626518719d",
+    "planck_plik_lite_v22/bweight.dat": "8afcbd8bad769e2de96bacd80177e6543f96b2b406e6c2da1fd0d26718c9e415",
+    "planck_plik_lite_v22/c_matrix_plik_v22.dat": "ad90378c50bd67841764179c90ae6711fa4317c649966ab2b0712143b31e0a32",
+    "planck_plik_lite_v22/check_param": "6f1a480375631e0643b9717e458b1fa3055a65589348d8cb88d2f39fd8af4400",
+    "planck_plik_lite_v22/cl_cmb_plik_v22.dat": "dac0d9d493213e77c940a10a968cf0da3c5730bae60e1356c4cd8bcff96377ff"
+  },
+  "officialPlikSelfTest": {
+    "release_log_likelihood": -292.2863113,
+    "replayed_log_likelihood": -292.2863112961379
+  },
+  "oldSkyPacketSha256": "c35b6135e3197ec195542101f261dd44baf12d5312f3e6d4b779006f457545c6",
+  "packetIDs": {
+    "L202/2026-12-27/matched-CHW-priors/retrospective-01/forecast": "03894d9e1a5a65a50d7fc2a5df9d69057ff12809ad6605414f0b6441b9108d13",
+    "L202/2026-12-27/matched-CHW-priors/retrospective-01/forecast-ack": "d8a2c2704ab3fa10f7e3be2e4a2501f74f3feeb339a88d79550b03e910d814c2",
+    "L202/2026-12-27/matched-CHW-priors/retrospective-01/open": "c1da2c0d101a8697bd6e7c043bc70887c3ac4870699e9bab6f9028810a72cb80",
+    "L202/2026-12-27/matched-CHW-priors/retrospective-01/priors": "7d55c40b002d5fc396b66d8ce76b1bf468da8f95205e95f5bde9ad7371cca923",
+    "L202/2026-12-27/matched-CHW-priors/retrospective-01/released-observations": "215e6582a0f02995ef24a5512d6460465abccdd7a96e88079a5104e36f7bfcea"
+  },
+  "paperReceiptBytesSha256": "412ec3e6fbf2b3a0623caee6cf5e7fb1c952d2b6b1cc17d4014f408dc2f88a2b",
+  "planckArchive": "https://pla.esac.esa.int/pla/aio/product-action?COSMOLOGY.FILE_ID=COM_Likelihood_Data-baseline_R3.00.tar.gz",
+  "planckDirectory": "baseline/plc_3.0/hi_l/plik_lite/plik_lite_v22_TTTEEE.clik/clik/",
+  "priorReference": "https://arxiv.org/html/1808.05724#S2",
+  "priorTable": "https://arxiv.org/html/1808.05724#S2.T1",
+  "sourcePrograms": {
+    "discrete_spherical_refinement.py": "0d2647c7614ffd88dc4b6eb29e287cfa3f5db2e6362e10c72704a5ad317eca78",
+    "sky_fitted_screen.py": "02258a898dcfc59776612a0aa0b9ebfbaba71a719ce0eb65505142c03f3b042a"
+  },
+  "subscribers": {
+    "0": {
+      "clock": "local journal edition",
+      "copy": "3d5d25883e49c882904732781d3158561d2f3e5fcb506fa4321a9d68ee3e458f",
+      "editions": {
+        "forecast": 2,
+        "forecast-ack": 4,
+        "open": 4,
+        "priors": 2,
+        "released-observations": 6
+      },
+      "scores": {
+        "fixed_screen": {
+          "bands": {
+            "bands": 613,
+            "chi_squared": 585.3009015233752,
+            "largest_pull": 3.2767190542486726,
+            "successive_contributions": {
+              "EE_given_TT_TE": 195.93213726116556,
+              "TE_given_TT": 182.19092725705517,
+              "TT": 207.1778370051543
+            },
+            "within_one_marginal_sigma": 425,
+            "within_two_marginal_sigma": 591
+          },
+          "desi": {
+            "dmOverRdragAt0934": {
+              "forecast": 22.069912143091063,
+              "marginalError": 0.1617815860968114,
+              "observed": 21.57563956
+            },
+            "pointChi2": 40.41041048625305,
+            "pointTail13": 0.00011870114260920534,
+            "predictiveChi2": 39.45904458118822,
+            "predictiveTail13": 0.0001688472131864196
+          }
+        },
+        "free_horizon": {
+          "bands": {
+            "bands": 613,
+            "chi_squared": 584.73187357151,
+            "largest_pull": 3.2040786240103487,
+            "successive_contributions": {
+              "EE_given_TT_TE": 195.94822132613024,
+              "TE_given_TT": 181.8782155552382,
+              "TT": 206.9054366901417
+            },
+            "within_one_marginal_sigma": 425,
+            "within_two_marginal_sigma": 591
+          },
+          "desi": {
+            "dmOverRdragAt0934": {
+              "forecast": 22.01591577916867,
+              "marginalError": 0.1617815860968114,
+              "observed": 21.57563956
+            },
+            "pointChi2": 32.69008878692468,
+            "pointTail13": 0.0018962503684966374,
+            "predictiveChi2": 15.435027465787922,
+            "predictiveTail13": 0.2809872819056105
+          }
+        }
+      }
+    },
+    "3": {
+      "clock": "local journal edition",
+      "copy": "3d5d25883e49c882904732781d3158561d2f3e5fcb506fa4321a9d68ee3e458f",
+      "editions": {
+        "forecast": 3,
+        "forecast-ack": 3,
+        "open": 5,
+        "priors": 1,
+        "released-observations": 5
+      },
+      "scores": {
+        "fixed_screen": {
+          "bands": {
+            "bands": 613,
+            "chi_squared": 585.3009015233752,
+            "largest_pull": 3.2767190542486726,
+            "successive_contributions": {
+              "EE_given_TT_TE": 195.93213726116556,
+              "TE_given_TT": 182.19092725705517,
+              "TT": 207.1778370051543
+            },
+            "within_one_marginal_sigma": 425,
+            "within_two_marginal_sigma": 591
+          },
+          "desi": {
+            "dmOverRdragAt0934": {
+              "forecast": 22.069912143091063,
+              "marginalError": 0.1617815860968114,
+              "observed": 21.57563956
+            },
+            "pointChi2": 40.41041048625305,
+            "pointTail13": 0.00011870114260920534,
+            "predictiveChi2": 39.45904458118822,
+            "predictiveTail13": 0.0001688472131864196
+          }
+        },
+        "free_horizon": {
+          "bands": {
+            "bands": 613,
+            "chi_squared": 584.73187357151,
+            "largest_pull": 3.2040786240103487,
+            "successive_contributions": {
+              "EE_given_TT_TE": 195.94822132613024,
+              "TE_given_TT": 181.8782155552382,
+              "TT": 206.9054366901417
+            },
+            "within_one_marginal_sigma": 425,
+            "within_two_marginal_sigma": 591
+          },
+          "desi": {
+            "dmOverRdragAt0934": {
+              "forecast": 22.01591577916867,
+              "marginalError": 0.1617815860968114,
+              "observed": 21.57563956
+            },
+            "pointChi2": 32.69008878692468,
+            "pointTail13": 0.0018962503684966374,
+            "predictiveChi2": 15.435027465787922,
+            "predictiveTail13": 0.2809872819056105
+          }
+        }
+      }
+    }
+  }
+}

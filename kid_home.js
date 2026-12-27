@@ -198,80 +198,64 @@
   const why = get("level-202");
   function showReferenceLevels() {
     if (!why) return;
-    const n = cal.referenceLevel ?? 202, planck = window.OPH_PARALLAX_HISTORY.earth;
-    // One measured Planck temperature band is shown on each card. All three models
-    // were fitted only to the compressed sky. Full precision is in neighbouring-screen-sky.json.
-    const peakForecast = {[n - 1]: 1.1265, [n]: 0.7272, [n + 1]: 0.5896};
-    // What the Level 202 astronomer concludes when her sky looks like ours and she fits her own
-    // matter with the screen's cosmological constant held fixed: data/area-transfer.json,
-    // variant massiveNeutrino, entry ophArea (and freeArea for the textbook fit).
-    // Scores: sky = chi-squared on the three sky summaries; bands = all 613 measured
-    // bands of the Planck sky; galaxies = thirteen DESI distances at the best fit, and "Wide" with the
-    // leeway of the sky fit counted in (tools/fixed_screen_check.py, part 8).
-    const FIT = {h0: 67.07, matter: 32.1, age: 13.78, sky: 0.41, bands: 602, bandsFree: 598,
-      galaxies: 39.4, galaxiesFree: 28.0, galaxiesWide: 38.5, galaxiesFreeWide: 14.3};
-    const card = (level, title) => {
-      const f = step(level);
-      return `<article${level === n ? ' class="yes"' : ""}><h4>Level ${level}</h4><span class="verdict">${title}</span>
-        <dl><div><dt>Forecast for Earth’s hot-and-cold patches</dt><dd>${peakForecast[level].toFixed(4)} <small>μK² at the first peak</small></dd></div>
-        <div><dt>Sky temperature in the kit</dt><dd>${skyAt(level).toFixed(level === n ? 5 : 2)} K</dd></div>
-        <div><dt>Age she infers in the kit</dt><dd>${(ageAt(level) / Kid.YEAR / 1e9).toFixed(2)} billion years</dd></div>
-        <div><dt>Expansion rate in the kit model</dt><dd>${(cal.h0KmPerSecondPerMpc / f).toFixed(2)} <small>km/s per megaparsec</small></dd></div></dl></article>`;
-    };
-    const A = window.OPH_ACOUSTIC_SOURCE, sky = M.fixedSky;
-    const angle = A && sky ? Math.abs((sky.theta100 - A.earth.theta100[0]) / A.earth.theta100[1]) : null;
-    const row = (who, age, rate, matter, skyFit, cls) => `<tr${cls ? ` class="${cls}"` : ""}><th scope="row">${who}</th><td>${age}</td><td>${rate}</td><td>${matter}</td><td>${skyFit}</td></tr>`;
-    // One table for the three neighbouring levels and Earth. Cells, entropy and capacity
-    // follow from the size alone; the cosmological constant and the horizon follow once the
-    // model takes the area of the screen for the area of its horizon (12 pi / area).
-    const cells = k => 20 * 4 ** k, nats = k => cells(k) * Number(cal.P) / 4;
+    const n = cal.referenceLevel ?? 202;
+    const sky = window.OPH_MATCHED_SKY, fixed = sky.fixed, free = sky.free;
+    const near = [n - 1, n, n + 1];
+    const cells = k => 20 * 4 ** k;
     const lambda52 = k => 12 * Math.PI / (cells(k) * cal.areaPerHomeM2) * 1e52;
     const horizonGly = k => Math.sqrt(cells(k) * cal.areaPerHomeM2 / (4 * Math.PI)) / Kid.LIGHT_YEAR / 1e9;
-    const near = [n - 1, n, n + 1];
-    const cellsOf = k => k === n ? ` class="ours"` : "";
-    // On a phone every row becomes a small card, so each value carries the name of its column.
-    const line = (label, hint, f, earth) => `<tr${!earth || earth.includes("kl-quiet") ? ` class="kl-three"` : ""}><th scope="row">${label}<small>${hint}</small></th>${near.map(k => `<td${cellsOf(k)} data-l="Level ${k}">${f(k)}</td>`).join("")}${earth}</tr>`;
-    const earthCell = body => `<td class="earth" data-l="Our universe">${body}</td>`;
-    const about = x => "about " + Math.round(x);
-    const verdict = {[n - 1]: "too strong", [n]: "inside the measured range", [n + 1]: "too weak"};
-    const levelTable = `<div class="kid-board-wrap"><table class="kl-table">
-        <thead><tr><td></td><th scope="col">Level ${n - 1}<small>one level smaller</small></th><th scope="col" class="ours">Level ${n}<small>ours, says OPH</small></th><th scope="col">Level ${n + 1}<small>one level larger</small></th><th scope="col" class="earth">Our universe<small>measured or worked out on Earth</small></th></tr></thead>
-        <tbody>
-        <tr class="kl-group"><th colspan="5" scope="colgroup">Fixed by the size alone</th></tr>
-        ${line("Cells", "the homes of our story", k => Kid.sci(cells(k), 3), `<td rowspan="3" class="earth kl-quiet">No instrument counts cells. Their number reaches scientists as the cosmological constant below.</td>`)}
-        ${line("Entropy", "in nats", k => Kid.sci(nats(k), 3), "")}
-        ${line("Information capacity", "in bits", k => Kid.sci(nats(k) / Math.LN2, 3), "")}
-        <tr class="kl-group"><th colspan="5" scope="colgroup">What its late scientists conclude</th></tr>
-        ${line("Cosmological constant", "× 10<sup>−52</sup> per square metre", k => lambda52(k).toFixed(2), earthCell((3 / E.vacuumRadiusM ** 2 * 1e52).toFixed(2)))}
-        ${line("Distance to the horizon", "billion light-years", k => horizonGly(k).toFixed(1), earthCell((E.vacuumRadiusM / Kid.LIGHT_YEAR / 1e9).toFixed(1)))}
-        ${line("Age of the universe", "billion years", k => k === n ? FIT.age.toFixed(2) : about(ageAt(k) / Kid.YEAR / 1e9), earthCell(`${E.ageGyr}<small>± ${E.ageUncertaintyGyr}</small>`))}
-        ${line("Expansion rate today", "km/s per megaparsec", k => k === n ? FIT.h0.toFixed(1) : about(cal.h0KmPerSecondPerMpc / step(k)), earthCell(`${planck.h0KmSecMpc}<small>± ${planck.h0SigmaKmSecMpc}</small>`))}
-        <tr class="kl-group"><th colspan="5" scope="colgroup">Tested against our sky</th></tr>
-        ${line("Hot and cold patches", "strength near the first peak, μK²", k => `${peakForecast[k].toFixed(2)}<small>${verdict[k]}</small>`, earthCell(`0.745<small>± 0.021, measured by Planck</small>`))}
-        </tbody></table></div>`;
-    why.innerHTML = `<h2 class="kid-h">Which level is ours? Level ${n}</h2>
-      <p class="kid-lead">The scientists of a holographic screen are late observers, as we are: they look around long after the notes have spread. They cannot count its cells. Its size reaches them as one number in their model: the <b>cosmological constant</b>, the energy they book for empty space. One level up, the area is four times larger and that number four times smaller. Our measurements pin it down to a few percent. So one level fits, and its neighbours miss by a factor of four.</p>
-      ${levelTable}
-      <p class="kid-note"><b>How do we know that it is Level ${n}?</b> Read the row for the cosmological constant. Level ${n} gives ${lambda52(n).toFixed(2)} and our sky gives ${(3 / E.vacuumRadiusM ** 2 * 1e52).toFixed(2)}. Level ${n - 1} gives four times as much and Level ${n + 1} a quarter. Scientists on those two would call their universe about half as old as ours, or about twice as old. At Level ${n} a scientist who fits her own sky concludes what ours conclude, each number within one error bar.</p>
-      <p class="kid-note"><b>Is that a test?</b> The level is read off such measurements, so this match alone is no test. The tests are the forecasts that follow from it: the pattern of the sky in the last row, and the map of galaxies, where the fixed holographic screen misses.</p>
-      <p class="kid-note"><b>What is fixed and what is fitted?</b> Cells, entropy and capacity follow from the size alone, with every triangle at ${Number(cal.P).toFixed(3)} Planck areas. Entropy and capacity are one quantity in two units. The rule comes from black holes: a quarter of a nat for each Planck area of surface, and one bit is 0.693 nats. <a href="#related-reconstruct">Try how much fits on a surface.</a> The cosmological constant and the horizon follow once the model takes the area of the holographic screen for the area of its cosmic horizon. Age and expansion rate need the rest of the model. At Level ${n} Ada fits her matter to a sky like ours. For the two neighbours we scaled the same recipe to their size.</p>
-      <details class="dive" id="level-sky-test"><summary>How was the sky test done?</summary><div class="dive-body">
-      <p class="kid-box"><b>Short answer.</b> On each of the three holographic screens Ada gets three clues from our sky and fits the amount of matter. Then she forecasts how strong the hot and cold patches are near the first peak. Level ${n} lands inside the range that Planck measured. Level ${n - 1} forecasts patches that are too strong and Level ${n + 1} patches that are too weak.</p>
-      <p class="kid-measure"><b>Our universe.</b> The Planck satellite mapped tiny hot and cold patches in the microwave sky. For patches near the first peak in its temperature pattern, it measured <b>0.7449 ± 0.0212 μK²</b>. This measures how strongly the temperature varies on that angular scale. The number is Planck’s window-averaged temperature power (Cℓ near ℓ = 221). Can Ada forecast it? She gets three clues from our sky, the same cosmology on each holographic screen and a fixed triangle area of <b>${Number(cal.P).toFixed(3)} Planck areas</b>. She fits the amount of matter before checking the peak.</p>
-      <details class="dive"><summary>See the triangle area at full precision</summary><p>P = <code style="overflow-wrap:anywhere">${cal.P}</code> Planck areas. OPH calculates this number without any astronomy data.</p></details>
-      <div class="kid-three">${card(n - 1, "One level smaller")}${card(n, "The holographic screen OPH says is ours")}${card(n + 1, "One level larger")}</div>
-      <p class="kid-note"><b>Which forecast comes closest?</b> Earth’s measured range is 0.7237–0.7661 μK² at one standard deviation. Level ${n} lands inside. Level ${n - 1} makes these patches too strong and Level ${n + 1} too weak. Across 613 temperature and polarization bands, the three forecasts land within one reported error bar <b>155, 423 and 199 times</b>, respectively. Nearby bands can vary together. The calculation includes those correlations. <a href="data/neighbouring-screen-sky.json">See the measured bands, forecasts and fit scores</a>.</p>
-      <p class="kid-note"><b>What changed between holographic screens?</b> Ada’s model treats the holographic screen’s area as the area of a cosmic horizon. Changing that area changes which skies her model can fit. The temperature, age and expansion rate below the forecast on each card come from the kit’s separate size rule. We set the Level ${n} thermometer to ours. The fit scored above instead uses Earth’s temperature at all three levels. <a href="https://arxiv.org/abs/1808.05724">Where the three sky clues come from</a>.</p>
+    const col = (value, name, cls = "") => `<td class="${cls}" data-l="${name}">${value}</td>`;
+    const group = title => `<tr class="kl-group"><th colspan="5" scope="colgroup">${title}</th></tr>`;
+    const line = (title, unit, show, earth) => `<tr><th scope="row">${title}<small>${unit}</small></th>${near.map(k => col(show(k), "Level " + k, k === n ? "ours" : "")).join("")}${col(earth,"Our universe","earth")}</tr>`;
+    const compare = (title, unit, x, y, earth) => `<tr class="kl-three"><th scope="row">${title}<small>${unit}</small></th>${col(x, "Fixed horizon", "ours")}${col(y, "Free horizon")}${col(earth, "Our universe", "earth")}</tr>`;
+    const start = '<div class="kid-board-wrap"><table class="kl-table"><thead><tr><th scope="col">Comparison</th><th scope="col" class="ours">Level 202 · fixed horizon</th><th scope="col">Free horizon</th><th scope="col" class="earth">Our universe</th></tr></thead><tbody>';
+    const end = "</tbody></table></div>";
+    const ref = sky.reference, galaxy = sky.galaxy;
+    const earthFit = (reading, digits) => `${reading.planck.toFixed(digits)} ± ${reading.sigma}`;
+    const board = `<div class="kid-board-wrap"><table class="kl-table"><thead><tr><th scope="col">Comparison</th>${near.map(k => `<th scope="col" class="${k === n ? "ours" : ""}">Level ${k}</th>`).join("")}<th scope="col" class="earth">Our universe</th></tr></thead><tbody>
+      ${group("From the screen and its assumed horizon")}
+      ${line("Screen cells", "triangular homes", k => Kid.sci(cells(k),3), "Unknown")}
+      ${line("Entropy", "in nats", k => Kid.sci(cells(k) * Number(cal.P) / 4,3), "Inferred from a horizon model")}
+      ${line("Information capacity", "in bits", k => Kid.sci(cells(k) * Number(cal.P) / (4 * Math.LN2),3), "Inferred from a horizon model")}
+      ${line("Cosmological constant", "× 10<sup>−52</sup> per square metre", k => lambda52(k).toFixed(2), (3 / E.vacuumRadiusM ** 2 * 1e52).toFixed(2) + "<small>from a flat-universe fit</small>")}
+      ${line("Horizon radius", "billion light-years", k => horizonGly(k).toFixed(1), (E.vacuumRadiusM / Kid.LIGHT_YEAR / 1e9).toFixed(1) + "<small>vacuum horizon inferred from that fit</small>")}
+      ${group("After fitting the same three microwave clues")}
+      ${line("Inferred age", "billion years", k => sky.levels[k].age.toFixed(2), earthFit(ref.age_Gyr,3))}
+      ${line("Inferred expansion rate", "km/s per megaparsec", k => sky.levels[k].h0.toFixed(2), earthFit(ref.H0_km_s_Mpc,2))}
+      ${line("Sky bands within one error bar", "band powers compared after the fit", k => sky.levels[k].inBand + " / 613", "613 measured by Planck")}
+      ${end}`;
+    const fits = start +
+      compare("Expansion rate", "km/s per megaparsec", fixed.h0.toFixed(2), free.h0.toFixed(2), earthFit(ref.H0_km_s_Mpc,2)) +
+      compare("Matter share", "inferred with a flat model", fixed.share.toFixed(2)+"%", free.share.toFixed(2)+"%", (100*ref.matter_share.planck).toFixed(2)+" ± "+(100*ref.matter_share.sigma).toFixed(2)+"%") +
+      compare("Age", "billion years on model clocks", fixed.age.toFixed(2), free.age.toFixed(2), earthFit(ref.age_Gyr,3)) + end;
+    const scores = start +
+      compare("Microwave fit", "χ² on the three clues used to fit", fixed.sky.toFixed(3), "≈ 0", "3 correlated Planck summaries") +
+      compare("Microwave patterns", "χ² on 613 bands after fitting", fixed.bands.toFixed(2), free.bands.toFixed(2), "613 band powers from the same sky") +
+      compare("Galaxy distances", "χ² at the central forecast", fixed.point.toFixed(2), free.point.toFixed(2), "13 ratios from a separate survey") +
+      compare("Galaxy distances", "χ² allowing for the sky fit’s uncertainty", fixed.wide.toFixed(2), free.wide.toFixed(2), "The same 13 correlated ratios") + end;
+    const lower = Math.floor(2 * (galaxy.earth - 2 * galaxy.error)) / 2;
+    const upper = Math.ceil(2 * (Math.max(fixed.at0934,free.at0934) + galaxy.error)) / 2;
+    const pos = x => ((x-lower) / (upper-lower) * 100).toFixed(3) + "%";
+    const point = (who,x,cls,err=0) => `<li><span>${who}</span><span class="kl-axis" aria-hidden="true">${err ? `<i class="kl-error" style="left:${pos(x-err)};width:${200*err/(upper-lower)}%"></i>` : ""}<b class="kl-pin ${cls}" style="left:${pos(x)}"></b></span><strong>${x.toFixed(3)}${err ? " ± " + err.toFixed(3) : ""}</strong></li>`;
+    const plot = `<figure class="kl-distance"><figcaption><b>One galaxy reading at redshift 0.934</b><br>Distance across the sky, in lengths of the galaxy-spacing ruler. The shaded strip shows DESI’s quoted uncertainty.</figcaption><ul>${point("Our universe · DESI",galaxy.earth,"earth",galaxy.error)}${point("Level 202 · fixed horizon",fixed.at0934,"fixed")}${point("Free horizon",free.at0934,"free")}</ul></figure>`;
+    why.innerHTML = `<h2 class="kid-h">Which level fits our sky?</h2>
+      <p class="kid-lead">Level ${n} comes closest of these three. Ada gives a model three clues from Earth’s microwave sky. The model treats her screen’s area as the area of a cosmic horizon. A screen one level larger has four times the area and a quarter of the cosmological constant. That changes the sky Ada expects to see.</p>
+      ${board}
+      <p class="kid-note">A triangle covers ${Number(cal.P).toFixed(3)} Planck areas in all three cases. The clocks, early light and flat-universe equations come with the kit. The neighbouring levels are calculated alternatives. The separately dated two-observer forecast below used Level ${n}. Planck tests the same sky that supplied the clues. <a href="#level-sky-test">The separate DESI galaxy survey finds a discrepancy.</a></p>
+      <details class="dive" id="level-sky-test"><summary>Does the independent galaxy survey agree?</summary><div class="dive-body">
+        <p>Galaxies bunch up at a favourite spacing. DESI uses it like a ruler. Before Ada opened the survey page, she wrote down what each of two models expected. One keeps the horizon fixed by the Level ${n} screen. The other may choose its horizon. Both forecasts put these galaxies farther away than DESI reports.</p>
+        ${plot}${scores}
+        <p>A smaller χ² means a closer match. The score counts the uncertainties and how the readings vary together. Across the 13 DESI values, an error at least this large would occur about ${(100*fixed.tail).toFixed(3)}% of the time under the fixed model’s assumptions, or ${(100*free.tail).toFixed(1)}% under the free model’s. The seven readings below redshift 1 account for ${sky.desiSplit[0].toFixed(2)} of the fixed model’s ${fixed.wide.toFixed(2)} points. After accounting for those seven, the six more distant readings add ${sky.desiSplit[1].toFixed(2)}. <a href="data/matched-level202-desi-split.json">See the distance split</a>.</p>
+        <p>Planck’s 613 bands also helped produce the three sky clues. Checking those bands measures how well the models describe the <b>same sky</b>. DESI was a separate survey. Its measured ratios played no part in either sky fit.</p>
       </div></details>
-      <details class="dive" id="level-conclusions"><summary>What does the Level ${n} scientist conclude, number by number?</summary><div class="dive-body">
-      <p class="kid-box"><b>Short answer.</b> With her matter fitted to a sky like ours: an age of ${FIT.age.toFixed(2)} billion years, an expansion rate of ${FIT.h0.toFixed(1)} km/s per megaparsec and a matter share of ${FIT.matter.toFixed(1)}%. Each lies within one error bar of the Planck team’s value. One comparison misses: the map of galaxies.</p>
-      <div class="kid-board-wrap"><table class="kid-board kid-conclude"><thead><tr><th scope="col">Who</th><th scope="col"><em class="kb-kind concluded">concluded</em>Age<small>billion years</small></th><th scope="col"><em class="kb-kind concluded">concluded</em>Expansion rate<small>km/s per megaparsec</small></th><th scope="col"><em class="kb-kind concluded">concluded</em>Matter share<small>the rest is booked as dark energy</small></th><th scope="col"><em class="kb-kind concluded">compared</em>Sky pattern<small>which check?</small></th></tr></thead>
-        <tbody class="kb-stars">${row(`Level ${n}, matter share copied from our textbooks<small>the boards on this site today</small>`, top.ageGyr.toFixed(2), cal.h0KmPerSecondPerMpc.toFixed(1), (100 * cal.omegaMatter).toFixed(1) + "%", angle ? `acoustic angle off by ${Math.round(angle)} error bars` : "does not match", "kb-big")}
-        ${row(`Level ${n}, matter fitted by Ada to a sky like ours`, FIT.age.toFixed(2), FIT.h0.toFixed(1), FIT.matter.toFixed(1) + "%", `three sky clues, χ² = ${FIT.sky}`, "kb-big")}
-        ${row("Our universe<small>the Planck team’s fit</small>", `${E.ageGyr} ± ${E.ageUncertaintyGyr}`, `${planck.h0KmSecMpc} ± ${planck.h0SigmaKmSecMpc}`, `${(100 * planck.matterFraction).toFixed(1)} ± ${(100 * planck.matterSigma).toFixed(1)}%`, "the sky itself", "kb-earth")}</tbody></table></div>
-      <p class="kid-note"><b>Why are there two Level ${n} rows?</b> The fixed holographic screen settles one number in Ada’s model. Her matter is still open. In the run behind today’s boards we typed in the matter share of our textbooks, ${(100 * cal.omegaMatter).toFixed(1)}%. On a fixed holographic screen that share means 1.7% less matter in every cubic metre than in our universe, and it shifts the pattern of her sky away from ours. That, and no flaw of the holographic screen, is where the gap of ${(top.ageGyr - E.ageGyr).toFixed(2)} billion years in the age comes from. A real scientist does not copy her matter from a textbook. She measures her sky and fits. The second row does that, and every conclusion lands within one error bar of ours.</p>
-      <p class="kid-measure"><b>Our universe.</b> Measured: the microwave glow has a temperature of ${E.temperatureK} ± ${E.temperatureErrorK} K, and its bright and dark patches have a pattern. Concluded: the Planck team fitted that pattern with the ΛCDM model and got an age of ${E.ageGyr} ± ${E.ageUncertaintyGyr} billion years and an expansion rate of ${planck.h0KmSecMpc} ± ${planck.h0SigmaKmSecMpc} km/s per megaparsec. <a href="${M.comparison.temperatureSource}">Sky spectrum</a> · <a href="${E.planckTable}">Planck fit</a></p>
-      <p class="kid-note"><b>What fixing the holographic screen costs.</b> One comparison gets worse: the map of galaxies. Galaxies bunch at a favourite spacing, and the DESI telescope has measured it at thirteen distances. About 13 points would be a normal score. With the holographic screen fixed and the sky fitted, Ada’s forecast scores ${FIT.galaxies.toFixed(1)}, or ${FIT.galaxiesWide.toFixed(1)} once the leeway of her fit is counted in. Luck alone does that about once in 4,000 tries, so this is a real miss. A model that may choose its dark energy freely scores ${FIT.galaxiesFree.toFixed(1)}. Its fit has ten times the leeway, and counting that in brings it down to ${FIT.galaxiesFreeWide.toFixed(1)}. So the galaxies are where a fixed holographic screen can be caught out. On the microwave sky the two tie: over all 613 measured bands the fixed holographic screen scores ${FIT.bands} and the free model ${FIT.bandsFree}. <a href="#area-galaxies">Read the galaxy test</a> or <a href="data/fixed-screen-sky-scores.json">open the measured-band and galaxy fit scores</a>.</p>
+      <details class="dive" id="level-conclusions"><summary>What does a Level ${n} scientist infer?</summary><div class="dive-body">
+        <p>Ada fits her matter content to the microwave clues. For Earth, the last column shows what the Planck team inferred by fitting its sky maps. Each age and expansion rate in this table belongs to a reconstruction.</p>${fits}
+        <p><b>What if Ada copies the textbook matter share?</b> Putting in ${sky.copied.share.toFixed(2)}% from the start shifts the predicted size of the sky’s hot patches. The acoustic scale misses by about ${Math.round(sky.copied.scalePull)} published error bars. Checking the corresponding CAMB angle against Planck’s own angle also gives about ${Math.round(Math.abs(sky.copied.anglePull))}. Fitting her own sky lets Ada test a different assumption.</p>
+      </div></details>
+      <details class="dive" id="level-202-receipts"><summary>What was corrected, and when did the two readers see it?</summary><div class="dive-body">
+        <p>Chen, Huang and Wang published three compressed clues from Planck. At the published mean parameters, the earlier distance calculation gives an acoustic scale of ${sky.angularScale.old.toFixed(3)}. Using the authors’ distance and sound-horizon recipe gives ${sky.angularScale.matched.toFixed(3)}, beside their published ${sky.angularScale.earth.toFixed(3)}. The earlier sealed run had an inferred expansion rate of ${sky.previous.h0.toFixed(2)} and a band score of ${sky.previous.bands.toFixed(1)}.</p>
+        <p>In the corrected 27 December 2026 experiment, Ada (observer 0) first had the frozen forecasts on page ${sky.receipts["0"][0]} and the public readings on page ${sky.receipts["0"][1]}. Bea (observer 3) saw them on pages ${sky.receipts["3"][0]} and ${sky.receipts["3"][1]}. They compared all 613 band powers and 13 galaxy ratios from their own books. The Earth surveys had already been published when we ran this replay.</p>
+        <p><a href="data/matched-level202-observers.json">Both dated receipts</a> · <a href="data/matched-level202-paper.json">Matched-prior calculations</a> · <a href="data/fixed-screen-sky-scores.json">Earlier sealed fit</a> · <a href="data/neighbouring-screen-sky.json">Earlier three-level comparison</a> · <a href="https://arxiv.org/html/1808.05724">Published microwave priors</a> · <a href="https://arxiv.org/abs/2503.14738">DESI galaxy measurements</a></p>
       </div></details>`;
     // A link into one of these folds arrived before they existed. Ask the tabs once more.
     let wanted = null;
