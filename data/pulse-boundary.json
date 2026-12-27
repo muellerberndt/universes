@@ -1,0 +1,184 @@
+{
+  "title": "What Dee counted when payments could return across the edge",
+  "scope": "Simulated Level 202 with the original patch and four specified sparse full-screen preparations. No payments escaped the enlarged rim, so homes beyond it stayed vacant. Each choice of exterior is described below. Earth clocks are a separate observation.",
+  "level": 202,
+  "originalHomes": 3226,
+  "stepsPerTurn": 3,
+  "schedules": {
+    "fifo": "First ready, first served",
+    "parity": "Alternate between two groups of registers"
+  },
+  "fixedAdaDebitEndpoints": {
+    "short": [659, 695],
+    "long": [155, 1916]
+  },
+  "reading": "Dee records her own debit on receipt of each Ada pulse. Acknowledgements indicate which endpoint stamps Ada later saw. Each change uses the same schedule and the original absorbing patch as baseline. Each allAvailable span uses every consecutive pulse after both observers pass local credit 150.",
+  "conservation": "Remaining at active and resting registers = initial stock minus stock caught in internal collectors and at the outer edge. Crossing the old edge can happen repeatedly.",
+  "preparations": {
+    "absorbing": {
+      "opening": "Original patch. A collector catches payments at its edge.",
+      "boundary": {
+        "oldRimOut": 10208,
+        "oldRimIn": 0,
+        "oldRimInToWorking": 0,
+        "oldRimInToInternalCollector": 0,
+        "farRimOut": 10208,
+        "initialStock": 25704,
+        "heldInInternalCollectors": 9070,
+        "retainedOutsideCollectors": 6426,
+        "layersAdded": 0,
+        "homesComputed": 3226
+      },
+      "qualifyingGridWindows": 1,
+      "readings": {
+        "parity": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [657, 693], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": 0},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1912], "deeSteps": 1759, "deeTurnsPerAdaTurn": "1759/1761", "acknowledgedEndpoints": [true, false], "changeInDeeSteps": 0},
+          "allAvailable": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1912], "deeSteps": 1759, "deeTurnsPerAdaTurn": "1759/1761", "acknowledgedEndpoints": [true, false]},
+          "qualifyingGrid": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [657, 693], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [657, 693], "deeCreditEndpoints": [658, 694], "deeDoors": [2, 2]},
+          "pulseReportSHA256": "0110e7a03ec2dc51b534b129ed6378146d2915ffd569695f8067ce59344baf5d"
+        },
+        "fifo": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [656, 695], "deeSteps": 39, "deeTurnsPerAdaTurn": "13/12", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": 0},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1912], "deeSteps": 1759, "deeTurnsPerAdaTurn": "1759/1761", "acknowledgedEndpoints": [true, false], "changeInDeeSteps": 0},
+          "allAvailable": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1912], "deeSteps": 1759, "deeTurnsPerAdaTurn": "1759/1761", "acknowledgedEndpoints": [true, false]},
+          "qualifyingGrid": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [656, 695], "deeSteps": 39, "deeTurnsPerAdaTurn": "13/12", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [656, 693], "deeCreditEndpoints": [656, 693], "deeDoors": [1, 1]},
+          "pulseReportSHA256": "33e06f926604075b596d8a76aa6ae798db21394cd48931694f36d48224ae6557"
+        }
+      }
+    },
+    "vacant": {
+      "opening": "Full Level 202, with every newly added register vacant and door 0 next.",
+      "boundary": {
+        "oldRimOut": 93145,
+        "oldRimIn": 86174,
+        "oldRimInToWorking": 86108,
+        "oldRimInToInternalCollector": 66,
+        "farRimOut": 0,
+        "initialStock": 25704,
+        "heldInInternalCollectors": 12307,
+        "retainedOutsideCollectors": 13397,
+        "layersAdded": 32,
+        "homesComputed": 8570
+      },
+      "qualifyingGridWindows": 1,
+      "readings": {
+        "parity": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [657, 693], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": 0},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1910], "deeSteps": 1757, "deeTurnsPerAdaTurn": "1757/1761", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -2},
+          "allAvailable": {"adaDebitEndpoints": [155, 2093], "adaTurns": 646, "deeDebitEndpoints": [153, 2084], "deeSteps": 1931, "deeTurnsPerAdaTurn": "1931/1938", "acknowledgedEndpoints": [true, true]},
+          "qualifyingGrid": {"adaDebitEndpoints": [839, 875], "adaTurns": 12, "deeDebitEndpoints": [837, 876], "deeSteps": 39, "deeTurnsPerAdaTurn": "13/12", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [836, 874], "deeCreditEndpoints": [836, 874], "deeDoors": [2, 2]},
+          "pulseReportSHA256": "cab360e0ce95aa8d04039c1fbf03459f7b534a4f14b1394aee49e90ffd321d82"
+        },
+        "fifo": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [656, 694], "deeSteps": 38, "deeTurnsPerAdaTurn": "19/18", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -1},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1910], "deeSteps": 1757, "deeTurnsPerAdaTurn": "1757/1761", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -2},
+          "allAvailable": {"adaDebitEndpoints": [155, 2093], "adaTurns": 646, "deeDebitEndpoints": [153, 2084], "deeSteps": 1931, "deeTurnsPerAdaTurn": "1931/1938", "acknowledgedEndpoints": [true, true]},
+          "qualifyingGrid": {"adaDebitEndpoints": [839, 875], "adaTurns": 12, "deeDebitEndpoints": [838, 874], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [838, 874], "deeCreditEndpoints": [836, 873], "deeDoors": [0, 0]},
+          "pulseReportSHA256": "fafa8a41ee390cdea1f025b9c223dc85d50e29433bb71074350dd2831f39a149"
+        }
+      }
+    },
+    "resident": {
+      "opening": "Full Level 202, with one unit per newly added register in the first ring, vacant registers beyond, and door 0 next.",
+      "boundary": {
+        "oldRimOut": 96016,
+        "oldRimIn": 89165,
+        "oldRimInToWorking": 89095,
+        "oldRimInToInternalCollector": 70,
+        "farRimOut": 0,
+        "initialStock": 25960,
+        "heldInInternalCollectors": 12427,
+        "retainedOutsideCollectors": 13533,
+        "layersAdded": 32,
+        "homesComputed": 8570
+      },
+      "qualifyingGridWindows": 1,
+      "readings": {
+        "parity": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [657, 693], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": 0},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1910], "deeSteps": 1757, "deeTurnsPerAdaTurn": "1757/1761", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -2},
+          "allAvailable": {"adaDebitEndpoints": [155, 2102], "adaTurns": 649, "deeDebitEndpoints": [153, 2093], "deeSteps": 1940, "deeTurnsPerAdaTurn": "1940/1947", "acknowledgedEndpoints": [true, true]},
+          "qualifyingGrid": {"adaDebitEndpoints": [839, 875], "adaTurns": 12, "deeDebitEndpoints": [837, 876], "deeSteps": 39, "deeTurnsPerAdaTurn": "13/12", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [836, 874], "deeCreditEndpoints": [836, 874], "deeDoors": [2, 2]},
+          "pulseReportSHA256": "c498ba31841b281cf78293b13f554394fbe979741497b2ab656f7bc912f64255"
+        },
+        "fifo": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [656, 694], "deeSteps": 38, "deeTurnsPerAdaTurn": "19/18", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -1},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1910], "deeSteps": 1757, "deeTurnsPerAdaTurn": "1757/1761", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -2},
+          "allAvailable": {"adaDebitEndpoints": [155, 2102], "adaTurns": 649, "deeDebitEndpoints": [153, 2093], "deeSteps": 1940, "deeTurnsPerAdaTurn": "1940/1947", "acknowledgedEndpoints": [true, true]},
+          "qualifyingGrid": {"adaDebitEndpoints": [839, 875], "adaTurns": 12, "deeDebitEndpoints": [838, 874], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [838, 874], "deeCreditEndpoints": [836, 872], "deeDoors": [0, 0]},
+          "pulseReportSHA256": "895ee6071dd8d3b36f46c44485c991a671c4200270cc9a88276674414c1d22f2"
+        }
+      }
+    },
+    "vacantDoor1": {
+      "opening": "Full Level 202, every added register vacant and door 1 next.",
+      "boundary": {
+        "oldRimOut": 93102,
+        "oldRimIn": 86127,
+        "oldRimInToWorking": 86061,
+        "oldRimInToInternalCollector": 66,
+        "farRimOut": 0,
+        "initialStock": 25704,
+        "heldInInternalCollectors": 12303,
+        "retainedOutsideCollectors": 13401,
+        "layersAdded": 32,
+        "homesComputed": 8570
+      },
+      "qualifyingGridWindows": 1,
+      "readings": {
+        "parity": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [657, 693], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": 0},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1910], "deeSteps": 1757, "deeTurnsPerAdaTurn": "1757/1761", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -2},
+          "allAvailable": {"adaDebitEndpoints": [155, 2093], "adaTurns": 646, "deeDebitEndpoints": [153, 2084], "deeSteps": 1931, "deeTurnsPerAdaTurn": "1931/1938", "acknowledgedEndpoints": [true, true]},
+          "qualifyingGrid": {"adaDebitEndpoints": [839, 875], "adaTurns": 12, "deeDebitEndpoints": [837, 876], "deeSteps": 39, "deeTurnsPerAdaTurn": "13/12", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [836, 874], "deeCreditEndpoints": [836, 874], "deeDoors": [2, 2]},
+          "pulseReportSHA256": "698ee0692181ea487baf1d7dd35d694ea38992995f3be1630f90dc4005d58e14"
+        },
+        "fifo": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [656, 694], "deeSteps": 38, "deeTurnsPerAdaTurn": "19/18", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -1},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1910], "deeSteps": 1757, "deeTurnsPerAdaTurn": "1757/1761", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -2},
+          "allAvailable": {"adaDebitEndpoints": [155, 2093], "adaTurns": 646, "deeDebitEndpoints": [153, 2084], "deeSteps": 1931, "deeTurnsPerAdaTurn": "1931/1938", "acknowledgedEndpoints": [true, true]},
+          "qualifyingGrid": {"adaDebitEndpoints": [839, 875], "adaTurns": 12, "deeDebitEndpoints": [838, 874], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [838, 874], "deeCreditEndpoints": [836, 873], "deeDoors": [0, 0]},
+          "pulseReportSHA256": "43e913c4236901124e45ea678bb745fe192a813ea34505de3c4059a47e676d78"
+        }
+      }
+    },
+    "vacantDoor2": {
+      "opening": "Full Level 202, every added register vacant and door 2 next.",
+      "boundary": {
+        "oldRimOut": 93245,
+        "oldRimIn": 86270,
+        "oldRimInToWorking": 86205,
+        "oldRimInToInternalCollector": 65,
+        "farRimOut": 0,
+        "initialStock": 25704,
+        "heldInInternalCollectors": 12303,
+        "retainedOutsideCollectors": 13401,
+        "layersAdded": 32,
+        "homesComputed": 8570
+      },
+      "qualifyingGridWindows": 1,
+      "readings": {
+        "parity": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [657, 693], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": 0},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1910], "deeSteps": 1757, "deeTurnsPerAdaTurn": "1757/1761", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -2},
+          "allAvailable": {"adaDebitEndpoints": [155, 2093], "adaTurns": 646, "deeDebitEndpoints": [153, 2084], "deeSteps": 1931, "deeTurnsPerAdaTurn": "1931/1938", "acknowledgedEndpoints": [true, true]},
+          "qualifyingGrid": {"adaDebitEndpoints": [839, 875], "adaTurns": 12, "deeDebitEndpoints": [837, 876], "deeSteps": 39, "deeTurnsPerAdaTurn": "13/12", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [836, 874], "deeCreditEndpoints": [836, 874], "deeDoors": [2, 2]},
+          "pulseReportSHA256": "5ad6d833a28007b029338d1f20f67e21ae5108f98eeec2812cf374879914a227"
+        },
+        "fifo": {
+          "short": {"adaDebitEndpoints": [659, 695], "adaTurns": 12, "deeDebitEndpoints": [656, 694], "deeSteps": 38, "deeTurnsPerAdaTurn": "19/18", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -1},
+          "long": {"adaDebitEndpoints": [155, 1916], "adaTurns": 587, "deeDebitEndpoints": [153, 1910], "deeSteps": 1757, "deeTurnsPerAdaTurn": "1757/1761", "acknowledgedEndpoints": [true, true], "changeInDeeSteps": -2},
+          "allAvailable": {"adaDebitEndpoints": [155, 2093], "adaTurns": 646, "deeDebitEndpoints": [153, 2084], "deeSteps": 1931, "deeTurnsPerAdaTurn": "1931/1938", "acknowledgedEndpoints": [true, true]},
+          "qualifyingGrid": {"adaDebitEndpoints": [839, 875], "adaTurns": 12, "deeDebitEndpoints": [838, 874], "deeSteps": 36, "deeTurnsPerAdaTurn": "1", "acknowledgedEndpoints": [true, true], "adaCreditEndpoints": [838, 874], "deeCreditEndpoints": [836, 873], "deeDoors": [0, 0]},
+          "pulseReportSHA256": "ac5736a8958cb85bced76ae40281f3ab91a1a70bac42cd4f3f4d3c416916bace"
+        }
+      }
+    }
+  },
+  "fieldDefinitions": {
+    "oldRimIn": "All payments from outside the original patch directed at a home inside it, including arrivals caught by retained internal collectors.",
+    "deeTurnsPerAdaTurn": "Change in Dee\u2019s paid steps divided by change in Ada\u2019s paid steps. Each hand takes three steps per turn. A ratio of physical durations would require independent calibration."
+  },
+  "gridSelection": "After both observers passed local credit 150, divide consecutive Ada pulses into nonoverlapping blocks of 12 gaps. Keep a block if Ada acknowledged both endpoint stamps on each schedule, Dee ended on the same door where she started on each schedule, and her paid turn counts differed between schedules. The comparison at Ada steps 839 and 875 is the unique qualifying block per full-screen opening. It was found by scanning these blocks."
+}
