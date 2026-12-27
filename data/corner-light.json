@@ -565,5 +565,186 @@
         "verifiedChildren": 450
       }
     }
+  },
+  "learningTheNextSource": {
+    "scope": "Six fully supplied anonymous sources, fifty D calibration tickets per source. After a first sign Ada issues the unique completely calibrated handle that always gave that sign. Both observers separately read their local books. The inventory, repeatability criterion, exposure, paid transport and copying are supplied.",
+    "arms": {
+      "1": {
+        "missing": {
+          "learned": {},
+          "issued": {},
+          "positiveReturns": 0,
+          "children": 0,
+          "complete": false,
+          "endLocalCredits": [
+            1556,
+            1717
+          ]
+        },
+        "original": {
+          "learned": {
+            "0": 23,
+            "1": 67
+          },
+          "issued": {
+            "0": 23,
+            "1": 67
+          },
+          "positiveReturns": 340,
+          "children": 500,
+          "complete": true,
+          "endLocalCredits": [
+            1556,
+            1717
+          ]
+        },
+        "permuted": {
+          "learned": {
+            "0": 7,
+            "1": 41
+          },
+          "issued": {
+            "0": 7,
+            "1": 41
+          },
+          "positiveReturns": 340,
+          "children": 500,
+          "complete": true,
+          "endLocalCredits": [
+            1556,
+            1717
+          ]
+        },
+        "stale": {
+          "learned": {
+            "0": 7,
+            "1": 41
+          },
+          "issued": {
+            "0": 23,
+            "1": 67
+          },
+          "positiveReturns": 250,
+          "children": 500,
+          "complete": true,
+          "endLocalCredits": [
+            1514,
+            1675
+          ]
+        }
+      },
+      "202": {
+        "missing": {
+          "learned": {},
+          "issued": {},
+          "positiveReturns": 0,
+          "children": 0,
+          "complete": false,
+          "endLocalCredits": [
+            5901,
+            5895
+          ]
+        },
+        "original": {
+          "learned": {
+            "0": 23,
+            "1": 67
+          },
+          "issued": {
+            "0": 23,
+            "1": 67
+          },
+          "positiveReturns": 340,
+          "children": 500,
+          "complete": true,
+          "endLocalCredits": [
+            5901,
+            5895
+          ]
+        },
+        "permuted": {
+          "learned": {
+            "0": 7,
+            "1": 41
+          },
+          "issued": {
+            "0": 7,
+            "1": 41
+          },
+          "positiveReturns": 340,
+          "children": 500,
+          "complete": true,
+          "endLocalCredits": [
+            5901,
+            5895
+          ]
+        },
+        "stale": {
+          "learned": {
+            "0": 7,
+            "1": 41
+          },
+          "issued": {
+            "0": 23,
+            "1": 67
+          },
+          "positiveReturns": 250,
+          "children": 500,
+          "complete": true,
+          "endLocalCredits": [
+            5820,
+            5814
+          ]
+        }
+      }
+    },
+    "separateJointFlagCheck": {
+      "scope": "Different polygon mounting. H and V calibrate a sharp H outcome. HD is read from the same retained ticket. Any joint subeffect of a rank-one sharp H must be kH. The H preparation fixed k=1/2. The measured D and middle inputs disagree. Algebraic obstruction assumes one common qubit and the same joint flag across these preparations. This is a miniature detector test, distinct from Ryu’s marked laboratory instrument.",
+      "HCalibration": {
+        "H": [
+          1970,
+          1970
+        ],
+        "HD": [
+          985,
+          1970
+        ]
+      },
+      "DJointRead": [
+        985,
+        1970
+      ],
+      "readersAtBothLevelsAgree": true,
+      "dataByMount": {
+        "1": {
+          "D": {
+            "h": "1/2",
+            "joint": "1/2",
+            "forcedJoint": "1/4",
+            "excess": "1/4"
+          },
+          "middle": {
+            "h": "841/985",
+            "joint": "1393/1970",
+            "forcedJoint": "841/1970",
+            "excess": "276/985"
+          }
+        },
+        "202": {
+          "D": {
+            "h": "1/2",
+            "joint": "1/2",
+            "forcedJoint": "1/4",
+            "excess": "1/4"
+          },
+          "middle": {
+            "h": "841/985",
+            "joint": "1393/1970",
+            "forcedJoint": "841/1970",
+            "excess": "276/985"
+          }
+        }
+      }
+    }
   }
 }
