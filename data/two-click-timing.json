@@ -232,5 +232,43 @@
     "idealIndependentQuarterDraws": "1/64",
     "source": "https://doi.org/10.5523/bris.250jeya5avudl2pdsgf6tmq7cj",
     "analysisSHA256": "a63bbdcef39c09fedc4cf0c20421953c51a14677676d48167330bcfe915dc748"
+  },
+  "calControlledPreparation": {
+    "scope": "Mounted tilted detector; five double-rare prefixes across two openings, each with a registered third request.",
+    "fixedInlets": [
+      {
+        "extraServices": 0,
+        "thirdRare": 0,
+        "tested": 5
+      },
+      {
+        "extraServices": 1,
+        "thirdRare": 0,
+        "tested": 10
+      },
+      {
+        "extraServices": 2,
+        "thirdRare": 0,
+        "tested": 20
+      },
+      {
+        "extraServices": 3,
+        "thirdRare": 15,
+        "tested": 40
+      }
+    ],
+    "feedback": {
+      "extraServices": 3,
+      "prefixes": 5,
+      "thirdRare": 5,
+      "sourceInlets": "39 then 20. Final inlet 20 after reported code 3, or 39 after code 1.",
+      "firstCodeCounts": {
+        "3": 3,
+        "1": 2
+      }
+    },
+    "interpretation": "Controlled preparations. No natural exposure or implied outcome probability.",
+    "countsSHA256": "4444f2918c15e3f0c7d6bc3462583ec5b2a33e25253fba0730c6692cd41907d9",
+    "branchesSHA256": "5d9100cd6c39834968fe1528d32a345509ee9c48554adde32af78712c9e35b73"
   }
 }
