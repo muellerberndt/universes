@@ -115,7 +115,121 @@
     "maxADoddsRatioFixedTwoTag": "3+2*sqrt(2)",
     "observedADoddsRatio": "346527/5390",
     "fixedTwoTagMinSecondShareFromFirst": 0.03004,
-    "conditions": "Each nominal input has H/V proportions cos²(alpha), sin²(alpha); downstream response may have arbitrary unequal but fixed efficiencies and fixed stochastic disturbance for each mark. Bound describes underlying shares; no fitted sampling or systematic uncertainty. Printed proportions compared retrospectively."
+    "conditions": "Each nominal input has H/V proportions cos²(alpha), sin²(alpha); downstream response may have arbitrary unequal but fixed efficiencies and fixed stochastic disturbance for each mark. Bound describes underlying shares; no fitted sampling or systematic uncertainty. Printed proportions compared retrospectively.",
+    "matchedPolygonForecast": {
+      "calibration": "Endpoint physical polarizations 0° and 45°; held from this new fit was the 22.5° exposure on both arms. All published counts were previously known. Relative detector normalization and herald selection limit the interpretation. The finite optical mount used a supplied rational compass at physical 22.47943°. Half-angle conversion is declared.",
+      "rawSimulatedAntidiagonal": [
+        289,
+        1970
+      ],
+      "held": {
+        "bypass": [
+          8470,
+          1529,
+          0,
+          1
+        ],
+        "bypassAShare": 0.15291529152915292,
+        "marked": [
+          4152,
+          4262,
+          791,
+          795
+        ],
+        "markedShares": [
+          0.4152,
+          0.4262,
+          0.0791,
+          0.0795
+        ],
+        "markedPooledAShare": 0.5057
+      },
+      "bypass": {
+        "idealGrid": {
+          "pred": 0.1467005076142132,
+          "absError": 0.0062147839149397175,
+          "meanBinaryBrier": 0.12957082868481648
+        },
+        "endpointAffine": {
+          "pred": 0.14694757249927143,
+          "absError": 0.005967719029881488,
+          "meanBinaryBrier": 0.1295678188161267
+        },
+        "endpointConstant": {
+          "pred": 0.24842484248424843,
+          "absError": 0.09550955095509552,
+          "meanBinaryBrier": 0.13865427946935108
+        },
+        "idealContinuous": {
+          "pred": 0.14644660940672627,
+          "absError": 0.0064686821224266555,
+          "meanBinaryBrier": 0.1295740489941081
+        }
+      },
+      "marked": {
+        "idealGrid": {
+          "probabilities": [
+            0.42690355329949237,
+            0.42690355329949237,
+            0.07309644670050762,
+            0.07309644670050762
+          ],
+          "TV": 0.01240710659898477,
+          "meanCategoricalBrier": 0.6335999762941585,
+          "pooledA": {
+            "pred": 0.5,
+            "absError": 0.0057,
+            "meanBinaryBrier": 0.25
+          }
+        },
+        "endpointAffine": {
+          "probabilities": [
+            0.42166548456829445,
+            0.43088886589513636,
+            0.07161934722263814,
+            0.07582630231393105
+          ],
+          "TV": 0.011154350463430815,
+          "meanCategoricalBrier": 0.6335187041747495,
+          "pooledA": {
+            "pred": 0.5067151682090674,
+            "absError": 0.0010151682090674182,
+            "meanBinaryBrier": 0.2499685405664927
+          }
+        },
+        "endpointConstant": {
+          "probabilities": [
+            0.3692315384230788,
+            0.3805309734513274,
+            0.12134393280335984,
+            0.1288935553222339
+          ],
+          "TV": 0.09163748812559372,
+          "meanCategoricalBrier": 0.6418084926117176,
+          "pooledA": {
+            "pred": 0.5094245287735614,
+            "absError": 0.0037245287735613217,
+            "meanBinaryBrier": 0.2499813821145851
+          }
+        },
+        "idealContinuous": {
+          "probabilities": [
+            0.42677669529663687,
+            0.42677669529663687,
+            0.07322330470336313,
+            0.07322330470336313
+          ],
+          "TV": 0.012153390593273715,
+          "meanCategoricalBrier": 0.6335937449029126,
+          "pooledA": {
+            "pred": 0.5,
+            "absError": 0.005700000000000038,
+            "meanBinaryBrier": 0.25
+          }
+        }
+      },
+      "note": "Marked arm composes the actual initial H/V counts with counts from independently re-prepared poles. This mounted grid did not physically connect every single initial click to a new exposure. The lab used selected photons, not paid tickets."
+    }
   },
   "signedFirstClickCommission": {
     "scope": "Zero-rotation original on each mounting. Each sign was selected from the continuing reader notebook, then commanded a new calibrated cohort at the recorded pole or its opposite. Command copying, funding and the selection procedure are supplied. Removing the command blocks the new batch.",
@@ -358,5 +472,98 @@
       ]
     ],
     "withheldEndpoint": "No complete book on either opening."
+  },
+  "tenClicksAndFreshPreparations": {
+    "cause": "Each of ten fresh X admissions at the (3,4)/5 middle setting produced a dated command that funded fifty tickets at the recorded pole. Matched bypass paid for a new X cohort each time. The preparation instruction, flux weighting, funding and copying were supplied. Separate angle and mounting from the Ryu comparison.",
+    "measurements": {
+      "L1-bypass.json.gz": {
+        "accounted": 10,
+        "firstParents": 10,
+        "joint": {
+          "original X X+": 500,
+          "original X X-": 0,
+          "original X parents": 10
+        },
+        "completeReturn": "1",
+        "unresolved": [],
+        "verifiedChildren": 500
+      },
+      "L1-inserted.json.gz": {
+        "accounted": 10,
+        "firstParents": 10,
+        "joint": {
+          "minus X+": 20,
+          "minus X-": 80,
+          "minus parents": 2,
+          "plus X+": 320,
+          "plus X-": 80,
+          "plus parents": 8
+        },
+        "completeReturn": "17/25",
+        "unresolved": [],
+        "verifiedChildren": 500
+      },
+      "L1-withheld.json.gz": {
+        "accounted": 9,
+        "firstParents": 10,
+        "joint": {
+          "minus X+": 20,
+          "minus X-": 80,
+          "minus parents": 2,
+          "plus X+": 280,
+          "plus X-": 70,
+          "plus parents": 7
+        },
+        "completeReturn": null,
+        "unresolved": [
+          63
+        ],
+        "verifiedChildren": 450
+      },
+      "L202-bypass.json.gz": {
+        "accounted": 10,
+        "firstParents": 10,
+        "joint": {
+          "original X X+": 500,
+          "original X X-": 0,
+          "original X parents": 10
+        },
+        "completeReturn": "1",
+        "unresolved": [],
+        "verifiedChildren": 500
+      },
+      "L202-inserted.json.gz": {
+        "accounted": 10,
+        "firstParents": 10,
+        "joint": {
+          "minus X+": 20,
+          "minus X-": 80,
+          "minus parents": 2,
+          "plus X+": 320,
+          "plus X-": 80,
+          "plus parents": 8
+        },
+        "completeReturn": "17/25",
+        "unresolved": [],
+        "verifiedChildren": 500
+      },
+      "L202-withheld.json.gz": {
+        "accounted": 9,
+        "firstParents": 10,
+        "joint": {
+          "minus X+": 20,
+          "minus X-": 80,
+          "minus parents": 2,
+          "plus X+": 280,
+          "plus X-": 70,
+          "plus parents": 7
+        },
+        "completeReturn": null,
+        "unresolved": [
+          13
+        ],
+        "verifiedChildren": 450
+      }
+    }
   }
 }
