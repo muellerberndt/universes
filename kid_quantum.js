@@ -155,6 +155,16 @@
         <p>Bob’s ticket office usually gets 48 extra units to spend. On a Level 202 patch we took that grant out. A neighbour paid the office 245 units before its first turn. All 64 tickets arrived in each of eleven trials.</p>
         <p>In the original setup Bob counted 63 changes. With the grant removed he also counted 63. But his fifth notice arrived at a different reading on his clock, and the tickets for rounds 11, 13 and 15 had different details. He could tell the runs apart. The grant can go if the question is whether Bob gets all his tickets. His full notebook still records the difference.</p>
         <p class="kid-note">These are funds in a simulated ticket office. The Earth comparison is the ideal detector’s chance of a sign change in the table above. <a href="data/waiting-detector.json">Matched readings</a>.</p>
+      </div></details>
+      <details class="dive" data-current id="bobs-next-ticket"><summary>If Bob asks for the second ticket himself, can he predict it?</summary><div class="dive-body">
+        <p>Bob now sends a signed acknowledgment of his first ticket. The helpers wait for it before starting the second round. Call a sign <b>R</b> if it repeats the prepared sign and <b>C</b> if it changes it.</p>
+        <div class="kv-tablewrap"><table class="kv-table"><thead><tr><th scope="col">Where?</th><th scope="col">What can follow the first ticket?</th></tr></thead><tbody>
+          <tr><th scope="row">Whole Level 4</th><td>With the helpers choosing their next doors from their own payment counts, three of nine starts gave C R and six gave C C.</td></tr>
+          <tr><th scope="row">Level 202 patch</th><td>Bob and three neighbours had identical notebooks through the second notice. With the very same detector settings and first C ticket, the next ticket could say R or C.</td></tr>
+          <tr><th scope="row">Our universe · ideal independent trials</th><td>If each freshly prepared trial changes sign with a ¾ chance, R R, R C, C R and C C are all possible at one fixed setting.</td></tr>
+        </tbody></table></div>
+        <p>On the patch Bob received that same first ticket on credit 69,407 and the same second notice on 107,477. Two different starts for the helpers gave him R on 117,898 or C on 120,046. Nothing in the four notebooks before the answer told him which it would be.</p>
+        <p>Across nine choices of helper settings, both mixed pairs, R C and C R, appeared. Each fixed setting produced at most three of the four possible pairs across its nine tested starts. The census tells Bob which outcomes occurred. To turn those possibilities into odds he needs an independent account of how often each preparation occurs. <a href="data/bobs-second-ticket.json">Compare the signed results</a>.</p>
       </div></details>`;
     const part = key => host.querySelector(`[data-part="${key}"]`), fig = key => host.querySelector(`[data-fig="${key}"]`);
 

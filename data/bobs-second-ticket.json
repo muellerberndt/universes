@@ -1,0 +1,1650 @@
+{
+  "experiment": "A signed first ticket renews a second appointment. A 0 means the measured sign matches the prepared sign (R); a 1 means it changes (C).",
+  "wholeLevel4": {
+    "scope": "Earlier receiver-renewed comparison using local credit counts to choose each author’s next door. Nine selected starts.",
+    "comparisonSHA256": "fc2b70c98c3c3f5f7e5970deb89eac9ebd6736bafb6bd4e75626909d1b04863c",
+    "results": {
+      "aligned": {
+        "00": 9
+      },
+      "counts": {
+        "10": 3,
+        "11": 6
+      },
+      "invitationsBeforeFirstAnswer": 0,
+      "outcomes": [
+        {
+          "first": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              28270,
+              8,
+              30590,
+              0
+            ]
+          ],
+          "hands": [
+            0,
+            0
+          ],
+          "order": 3,
+          "pair": "11",
+          "second": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              51547,
+              8,
+              53834,
+              0
+            ]
+          ],
+          "secondNotice": [
+            15,
+            57053,
+            8,
+            46664,
+            2
+          ]
+        },
+        {
+          "first": [
+            1,
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              529,
+              28270,
+              8,
+              30590,
+              0
+            ]
+          ],
+          "hands": [
+            0,
+            1
+          ],
+          "order": 0,
+          "pair": "10",
+          "second": [
+            0,
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              97,
+              47423,
+              8,
+              57673,
+              2
+            ]
+          ],
+          "secondNotice": [
+            15,
+            59351,
+            8,
+            48700,
+            2
+          ]
+        },
+        {
+          "first": [
+            1,
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              529,
+              29599,
+              8,
+              31396,
+              0
+            ]
+          ],
+          "hands": [
+            0,
+            2
+          ],
+          "order": 3,
+          "pair": "11",
+          "second": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              52456,
+              8,
+              54409,
+              0
+            ]
+          ],
+          "secondNotice": [
+            15,
+            58214,
+            8,
+            48026,
+            2
+          ]
+        },
+        {
+          "first": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              28270,
+              8,
+              30590,
+              0
+            ]
+          ],
+          "hands": [
+            1,
+            0
+          ],
+          "order": 3,
+          "pair": "11",
+          "second": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              51547,
+              8,
+              53834,
+              0
+            ]
+          ],
+          "secondNotice": [
+            15,
+            57053,
+            8,
+            46664,
+            2
+          ]
+        },
+        {
+          "first": [
+            1,
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              529,
+              28270,
+              8,
+              30590,
+              0
+            ]
+          ],
+          "hands": [
+            1,
+            1
+          ],
+          "order": 0,
+          "pair": "10",
+          "second": [
+            0,
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              97,
+              47423,
+              8,
+              57673,
+              2
+            ]
+          ],
+          "secondNotice": [
+            15,
+            59351,
+            8,
+            48700,
+            2
+          ]
+        },
+        {
+          "first": [
+            1,
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              529,
+              29599,
+              8,
+              31396,
+              0
+            ]
+          ],
+          "hands": [
+            1,
+            2
+          ],
+          "order": 3,
+          "pair": "11",
+          "second": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              52456,
+              8,
+              54409,
+              0
+            ]
+          ],
+          "secondNotice": [
+            15,
+            58214,
+            8,
+            48026,
+            2
+          ]
+        },
+        {
+          "first": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              28270,
+              8,
+              30590,
+              0
+            ]
+          ],
+          "hands": [
+            2,
+            0
+          ],
+          "order": 3,
+          "pair": "11",
+          "second": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              51547,
+              8,
+              53834,
+              0
+            ]
+          ],
+          "secondNotice": [
+            15,
+            57053,
+            8,
+            46664,
+            2
+          ]
+        },
+        {
+          "first": [
+            1,
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              529,
+              28270,
+              8,
+              30590,
+              0
+            ]
+          ],
+          "hands": [
+            2,
+            1
+          ],
+          "order": 0,
+          "pair": "10",
+          "second": [
+            0,
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              97,
+              47423,
+              8,
+              57673,
+              2
+            ]
+          ],
+          "secondNotice": [
+            15,
+            59351,
+            8,
+            48700,
+            2
+          ]
+        },
+        {
+          "first": [
+            1,
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              529,
+              29599,
+              8,
+              31396,
+              0
+            ]
+          ],
+          "hands": [
+            2,
+            2
+          ],
+          "order": 3,
+          "pair": "11",
+          "second": [
+            1,
+            [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            [
+              529,
+              52456,
+              8,
+              54409,
+              0
+            ]
+          ],
+          "secondNotice": [
+            15,
+            58214,
+            8,
+            48026,
+            2
+          ]
+        }
+      ],
+      "pairedAgainstOriginalDoorSameOpening": {
+        "firstCut": [
+          {
+            "credit": "11",
+            "hands": [
+              0,
+              0
+            ],
+            "original": "11"
+          },
+          {
+            "credit": "10",
+            "hands": [
+              0,
+              1
+            ],
+            "original": "11"
+          },
+          {
+            "credit": "11",
+            "hands": [
+              0,
+              2
+            ],
+            "original": "11"
+          },
+          {
+            "credit": "11",
+            "hands": [
+              1,
+              0
+            ],
+            "original": "11"
+          },
+          {
+            "credit": "10",
+            "hands": [
+              1,
+              1
+            ],
+            "original": "11"
+          },
+          {
+            "credit": "11",
+            "hands": [
+              1,
+              2
+            ],
+            "original": "11"
+          },
+          {
+            "credit": "11",
+            "hands": [
+              2,
+              0
+            ],
+            "original": "11"
+          },
+          {
+            "credit": "10",
+            "hands": [
+              2,
+              1
+            ],
+            "original": "11"
+          },
+          {
+            "credit": "11",
+            "hands": [
+              2,
+              2
+            ],
+            "original": "11"
+          }
+        ],
+        "noticeCut": []
+      },
+      "sameFirstTicketAndAllFirstResultBooks": [],
+      "sameFirstTicketAndAllSecondNoticeBooks": [],
+      "sameSecondOrderAcrossDials": 6,
+      "secondInvitations": 9
+    }
+  },
+  "boundedLevel202": {
+    "scope": "Three possible next-door offsets for each of two helpers; nine selected starts per setting.",
+    "comparisonSHA256": "ce9ef13fd3d8ae70417aa0fde70aeb09a74bbadce7f39dac039847341e6ecbc8",
+    "results": {
+      "acrossDialsSameSecondOrder": 43,
+      "aligned": {
+        "00": 81
+      },
+      "dialTwo": {
+        "00": 4,
+        "01": 14,
+        "10": 10,
+        "11": 53
+      },
+      "freshThreeQuarters": {
+        "00": "1/16",
+        "01": "3/16",
+        "10": "3/16",
+        "11": "9/16"
+      },
+      "matchedFirstResultWithinOpening": {
+        "examples": [
+          {
+            "earlierBooksSha256": "e953508b5dee2e10159089b1e5ab982f6f9c17b93bfc4d7b548b351515a48071",
+            "members": 9,
+            "opposite": [
+              {
+                "first": [
+                  1,
+                  [
+                    0,
+                    2,
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    85,
+                    52527,
+                    58,
+                    69407,
+                    2
+                  ]
+                ],
+                "hands": [
+                  0,
+                  0
+                ],
+                "offsets": [
+                  1,
+                  0
+                ],
+                "order": 2,
+                "pair": "10",
+                "second": [
+                  0,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    37,
+                    129059,
+                    58,
+                    116251,
+                    0
+                  ]
+                ],
+                "secondNotice": [
+                  37,
+                  118253,
+                  58,
+                  105605,
+                  0
+                ]
+              },
+              {
+                "first": [
+                  1,
+                  [
+                    0,
+                    2,
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    85,
+                    52527,
+                    58,
+                    69407,
+                    2
+                  ]
+                ],
+                "hands": [
+                  0,
+                  0
+                ],
+                "offsets": [
+                  0,
+                  0
+                ],
+                "order": 0,
+                "pair": "11",
+                "second": [
+                  1,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    85,
+                    97806,
+                    58,
+                    118442,
+                    2
+                  ]
+                ],
+                "secondNotice": [
+                  37,
+                  118253,
+                  58,
+                  105605,
+                  0
+                ]
+              }
+            ],
+            "sameBooks": [
+              "0b3d258ea87318609ac2065ab315f7d7a9ad3afb7c6cca3a0c509b9dcaa31c67",
+              [
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              {
+                "ordinary": {
+                  "37": {
+                    "sha256": "899c853c9429b0da9cb89813b300979e5aa75a8b1542e15bf24df3e05186575c",
+                    "stamps": 164067
+                  },
+                  "58": {
+                    "sha256": "678a0b8409c7448e8fc5e0fbdc1ad30b95f721f6bd941fd0190111847b2b2196",
+                    "stamps": 141883
+                  },
+                  "85": {
+                    "sha256": "e4f6d2376c03b09de122c9b874fe0ca1fc18734caed4efc929225ae0cac3da37",
+                    "stamps": 104280
+                  },
+                  "87": {
+                    "sha256": "c82e5fb387c9885f0e704564813be66bf5870bc470d7d875fa5b698be49e4730",
+                    "stamps": 145468
+                  }
+                },
+                "signed": {
+                  "37": "6c4d144bc6ea18fec42d547b3871a786067c86a8a81dd66bc0c36c946956cedd",
+                  "58": "58c6300befcfff4f2bd20caf9faf01320dad6a38e0b2a08f14c0de91806ff997",
+                  "85": "5511895332a1904eae570bc69cc8b8b0306b4893fdb097ede31da66b6fd7bcea",
+                  "87": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                },
+                "stamp": [
+                  85,
+                  52527,
+                  58,
+                  69407,
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "groupSizes": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "groups": 9,
+        "mixed": 8,
+        "mixedPreparations": [
+          {
+            "hands": [
+              0,
+              0
+            ],
+            "matched": "e953508b5dee2e10159089b1e5ab982f6f9c17b93bfc4d7b548b351515a48071",
+            "members": 9
+          },
+          {
+            "hands": [
+              0,
+              1
+            ],
+            "matched": "f9955b462ea1dd435029c0fc2b0501e956d7f64df51157b344e304be5cf6c6e2",
+            "members": 9
+          },
+          {
+            "hands": [
+              0,
+              2
+            ],
+            "matched": "08f35438f43b633ef92e1b27cead7ef0bbfb55ac74a9e8ebf3ea0dc6a9a36e36",
+            "members": 9
+          },
+          {
+            "hands": [
+              1,
+              0
+            ],
+            "matched": "4b96f5d91e63adc57b841a0609e93664a5de885a2bbb3f5e0e530b60acb6faf7",
+            "members": 9
+          },
+          {
+            "hands": [
+              1,
+              1
+            ],
+            "matched": "f9955b462ea1dd435029c0fc2b0501e956d7f64df51157b344e304be5cf6c6e2",
+            "members": 9
+          },
+          {
+            "hands": [
+              1,
+              2
+            ],
+            "matched": "08f35438f43b633ef92e1b27cead7ef0bbfb55ac74a9e8ebf3ea0dc6a9a36e36",
+            "members": 9
+          },
+          {
+            "hands": [
+              2,
+              1
+            ],
+            "matched": "4b96f5d91e63adc57b841a0609e93664a5de885a2bbb3f5e0e530b60acb6faf7",
+            "members": 9
+          },
+          {
+            "hands": [
+              2,
+              2
+            ],
+            "matched": "08f35438f43b633ef92e1b27cead7ef0bbfb55ac74a9e8ebf3ea0dc6a9a36e36",
+            "members": 9
+          }
+        ]
+      },
+      "matchedFirstResultWithinSetting": {
+        "examples": [
+          {
+            "earlierBooksSha256": "e953508b5dee2e10159089b1e5ab982f6f9c17b93bfc4d7b548b351515a48071",
+            "members": 2,
+            "opposite": [
+              {
+                "first": [
+                  1,
+                  [
+                    0,
+                    2,
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    85,
+                    52527,
+                    58,
+                    69407,
+                    2
+                  ]
+                ],
+                "hands": [
+                  0,
+                  0
+                ],
+                "offsets": [
+                  1,
+                  0
+                ],
+                "order": 2,
+                "pair": "10",
+                "second": [
+                  0,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    37,
+                    129059,
+                    58,
+                    116251,
+                    0
+                  ]
+                ],
+                "secondNotice": [
+                  37,
+                  118253,
+                  58,
+                  105605,
+                  0
+                ]
+              },
+              {
+                "first": [
+                  1,
+                  [
+                    0,
+                    2,
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    85,
+                    52527,
+                    58,
+                    69407,
+                    2
+                  ]
+                ],
+                "hands": [
+                  2,
+                  0
+                ],
+                "offsets": [
+                  1,
+                  0
+                ],
+                "order": 1,
+                "pair": "11",
+                "second": [
+                  1,
+                  [
+                    0,
+                    2,
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    85,
+                    99333,
+                    58,
+                    120046,
+                    2
+                  ]
+                ],
+                "secondNotice": [
+                  37,
+                  120158,
+                  58,
+                  107477,
+                  0
+                ]
+              }
+            ],
+            "sameBooks": [
+              "0b3d258ea87318609ac2065ab315f7d7a9ad3afb7c6cca3a0c509b9dcaa31c67",
+              [
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              {
+                "ordinary": {
+                  "37": {
+                    "sha256": "899c853c9429b0da9cb89813b300979e5aa75a8b1542e15bf24df3e05186575c",
+                    "stamps": 164067
+                  },
+                  "58": {
+                    "sha256": "678a0b8409c7448e8fc5e0fbdc1ad30b95f721f6bd941fd0190111847b2b2196",
+                    "stamps": 141883
+                  },
+                  "85": {
+                    "sha256": "e4f6d2376c03b09de122c9b874fe0ca1fc18734caed4efc929225ae0cac3da37",
+                    "stamps": 104280
+                  },
+                  "87": {
+                    "sha256": "c82e5fb387c9885f0e704564813be66bf5870bc470d7d875fa5b698be49e4730",
+                    "stamps": 145468
+                  }
+                },
+                "signed": {
+                  "37": "6c4d144bc6ea18fec42d547b3871a786067c86a8a81dd66bc0c36c946956cedd",
+                  "58": "58c6300befcfff4f2bd20caf9faf01320dad6a38e0b2a08f14c0de91806ff997",
+                  "85": "5511895332a1904eae570bc69cc8b8b0306b4893fdb097ede31da66b6fd7bcea",
+                  "87": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                },
+                "stamp": [
+                  85,
+                  52527,
+                  58,
+                  69407,
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "groupSizes": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "groups": 36,
+        "mixed": 9,
+        "mixedPreparations": [
+          {
+            "matched": "e953508b5dee2e10159089b1e5ab982f6f9c17b93bfc4d7b548b351515a48071",
+            "members": 2,
+            "offsets": [
+              1,
+              0
+            ]
+          },
+          {
+            "matched": "08f35438f43b633ef92e1b27cead7ef0bbfb55ac74a9e8ebf3ea0dc6a9a36e36",
+            "members": 3,
+            "offsets": [
+              0,
+              2
+            ]
+          },
+          {
+            "matched": "08f35438f43b633ef92e1b27cead7ef0bbfb55ac74a9e8ebf3ea0dc6a9a36e36",
+            "members": 3,
+            "offsets": [
+              1,
+              1
+            ]
+          },
+          {
+            "matched": "08f35438f43b633ef92e1b27cead7ef0bbfb55ac74a9e8ebf3ea0dc6a9a36e36",
+            "members": 3,
+            "offsets": [
+              2,
+              1
+            ]
+          },
+          {
+            "matched": "08f35438f43b633ef92e1b27cead7ef0bbfb55ac74a9e8ebf3ea0dc6a9a36e36",
+            "members": 3,
+            "offsets": [
+              2,
+              2
+            ]
+          },
+          {
+            "matched": "4b96f5d91e63adc57b841a0609e93664a5de885a2bbb3f5e0e530b60acb6faf7",
+            "members": 2,
+            "offsets": [
+              0,
+              1
+            ]
+          },
+          {
+            "matched": "4b96f5d91e63adc57b841a0609e93664a5de885a2bbb3f5e0e530b60acb6faf7",
+            "members": 2,
+            "offsets": [
+              0,
+              2
+            ]
+          },
+          {
+            "matched": "4b96f5d91e63adc57b841a0609e93664a5de885a2bbb3f5e0e530b60acb6faf7",
+            "members": 2,
+            "offsets": [
+              1,
+              2
+            ]
+          },
+          {
+            "matched": "4b96f5d91e63adc57b841a0609e93664a5de885a2bbb3f5e0e530b60acb6faf7",
+            "members": 2,
+            "offsets": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "matchedSecondNoticeWithinOpening": {
+        "examples": [
+          {
+            "earlierBooksSha256": "fa7379c1eb355e7b52f608b1efb5e622cd81844a389f74ef5bb9690625dada18",
+            "members": 2,
+            "opposite": [
+              {
+                "first": [
+                  1,
+                  [
+                    0,
+                    2,
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    85,
+                    52527,
+                    58,
+                    69407,
+                    2
+                  ]
+                ],
+                "hands": [
+                  0,
+                  0
+                ],
+                "offsets": [
+                  1,
+                  0
+                ],
+                "order": 2,
+                "pair": "10",
+                "second": [
+                  0,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    37,
+                    129059,
+                    58,
+                    116251,
+                    0
+                  ]
+                ],
+                "secondNotice": [
+                  37,
+                  118253,
+                  58,
+                  105605,
+                  0
+                ]
+              },
+              {
+                "first": [
+                  1,
+                  [
+                    0,
+                    2,
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    85,
+                    52527,
+                    58,
+                    69407,
+                    2
+                  ]
+                ],
+                "hands": [
+                  0,
+                  0
+                ],
+                "offsets": [
+                  0,
+                  0
+                ],
+                "order": 0,
+                "pair": "11",
+                "second": [
+                  1,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    85,
+                    97806,
+                    58,
+                    118442,
+                    2
+                  ]
+                ],
+                "secondNotice": [
+                  37,
+                  118253,
+                  58,
+                  105605,
+                  0
+                ]
+              }
+            ],
+            "sameBooks": [
+              "0b3d258ea87318609ac2065ab315f7d7a9ad3afb7c6cca3a0c509b9dcaa31c67",
+              [
+                0,
+                2,
+                0,
+                2,
+                0
+              ],
+              {
+                "ordinary": {
+                  "37": {
+                    "sha256": "0b7dbd904326e1e00d54fbe47bd9fe939d528ae876cd337287ae08f7a229c2c4",
+                    "stamps": 234914
+                  },
+                  "58": {
+                    "sha256": "2213d85f9d913038d09255a59715cdf1c1bbe9e55474cd396ea1b770fc370b22",
+                    "stamps": 213015
+                  },
+                  "85": {
+                    "sha256": "fc7cbf1879f87ad9654e6c51cbad751903511c5c4c84fc90a293e23b15160949",
+                    "stamps": 170377
+                  },
+                  "87": {
+                    "sha256": "5d1316135a31c8e51cc22a229761c9b9266215bcc2c83a97ea420327c27b0050",
+                    "stamps": 222030
+                  }
+                },
+                "signed": {
+                  "37": "b87ed5d0c87f3886724feea208e6731818cea9bb6e7cbed2c79ce238c98c7ce5",
+                  "58": "582c7fa831a2e4adb8b9294feaa00132f656f760a5008ff0719cb33854e18e71",
+                  "85": "5511895332a1904eae570bc69cc8b8b0306b4893fdb097ede31da66b6fd7bcea",
+                  "87": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                },
+                "stamp": [
+                  37,
+                  118253,
+                  58,
+                  105605,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "groupSizes": [
+          2,
+          7,
+          7,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "groups": 18,
+        "mixed": 8,
+        "mixedPreparations": [
+          {
+            "hands": [
+              0,
+              0
+            ],
+            "matched": "fa7379c1eb355e7b52f608b1efb5e622cd81844a389f74ef5bb9690625dada18",
+            "members": 2
+          },
+          {
+            "hands": [
+              0,
+              1
+            ],
+            "matched": "9b97c1e076c423e37dbf18ae1a4eb0a69a75ddbb11b9af07d2217e9238f2bee0",
+            "members": 7
+          },
+          {
+            "hands": [
+              0,
+              2
+            ],
+            "matched": "a498049cd30821a51044d62b0165256e723a3ae57e973ec52aa1418e3381c9a0",
+            "members": 7
+          },
+          {
+            "hands": [
+              1,
+              0
+            ],
+            "matched": "83c07c5b66be9f68ba9ecc59ead4d79bb46343b34047220f2cc1c57cccbe198d",
+            "members": 6
+          },
+          {
+            "hands": [
+              1,
+              1
+            ],
+            "matched": "9b97c1e076c423e37dbf18ae1a4eb0a69a75ddbb11b9af07d2217e9238f2bee0",
+            "members": 7
+          },
+          {
+            "hands": [
+              1,
+              2
+            ],
+            "matched": "a498049cd30821a51044d62b0165256e723a3ae57e973ec52aa1418e3381c9a0",
+            "members": 7
+          },
+          {
+            "hands": [
+              2,
+              1
+            ],
+            "matched": "83c07c5b66be9f68ba9ecc59ead4d79bb46343b34047220f2cc1c57cccbe198d",
+            "members": 7
+          },
+          {
+            "hands": [
+              2,
+              2
+            ],
+            "matched": "a498049cd30821a51044d62b0165256e723a3ae57e973ec52aa1418e3381c9a0",
+            "members": 7
+          }
+        ]
+      },
+      "matchedSecondNoticeWithinSetting": {
+        "examples": [
+          {
+            "earlierBooksSha256": "a498049cd30821a51044d62b0165256e723a3ae57e973ec52aa1418e3381c9a0",
+            "members": 3,
+            "opposite": [
+              {
+                "first": [
+                  1,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    85,
+                    52527,
+                    58,
+                    69407,
+                    2
+                  ]
+                ],
+                "hands": [
+                  2,
+                  2
+                ],
+                "offsets": [
+                  0,
+                  2
+                ],
+                "order": 2,
+                "pair": "10",
+                "second": [
+                  0,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    37,
+                    130727,
+                    58,
+                    117898,
+                    0
+                  ]
+                ],
+                "secondNotice": [
+                  37,
+                  120158,
+                  58,
+                  107477,
+                  0
+                ]
+              },
+              {
+                "first": [
+                  1,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    85,
+                    52527,
+                    58,
+                    69407,
+                    2
+                  ]
+                ],
+                "hands": [
+                  0,
+                  2
+                ],
+                "offsets": [
+                  0,
+                  2
+                ],
+                "order": 0,
+                "pair": "11",
+                "second": [
+                  1,
+                  [
+                    0,
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    85,
+                    99333,
+                    58,
+                    120046,
+                    2
+                  ]
+                ],
+                "secondNotice": [
+                  37,
+                  120158,
+                  58,
+                  107477,
+                  0
+                ]
+              }
+            ],
+            "sameBooks": [
+              "0b3d258ea87318609ac2065ab315f7d7a9ad3afb7c6cca3a0c509b9dcaa31c67",
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ],
+              {
+                "ordinary": {
+                  "37": {
+                    "sha256": "3f76628a5290c4737cff7583069ed01364c8d3040f962c6d38353bbf8fec8ed2",
+                    "stamps": 238680
+                  },
+                  "58": {
+                    "sha256": "01044b2eb15ce07b2acdb0d7343e21ba21864d6d9789ab91a66c9e7ad155c353",
+                    "stamps": 216786
+                  },
+                  "85": {
+                    "sha256": "f2e40273de6b4f3ae278e24d3a2b57f50a1be426ed025f85f3e9de7343e123d3",
+                    "stamps": 173854
+                  },
+                  "87": {
+                    "sha256": "5ffb1484c469e7168c13fb8a1018a9a8048087d88dc20204d3052db58309ebcd",
+                    "stamps": 225940
+                  }
+                },
+                "signed": {
+                  "37": "441fe72d08972f38a67ac52aa997414b7b37de8046ca3665d5cb6180beea1ad1",
+                  "58": "122d819610fb86425757e341cece89905457be9642a0527d16255ae8ec03d5d1",
+                  "85": "b7c3e226db4ccac845c495e733f36d4921dc8d9bc96a2a5bfd261d5fce24a048",
+                  "87": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                },
+                "stamp": [
+                  37,
+                  120158,
+                  58,
+                  107477,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "groupSizes": [
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "groups": 48,
+        "mixed": 7,
+        "mixedPreparations": [
+          {
+            "matched": "a498049cd30821a51044d62b0165256e723a3ae57e973ec52aa1418e3381c9a0",
+            "members": 3,
+            "offsets": [
+              0,
+              2
+            ]
+          },
+          {
+            "matched": "a498049cd30821a51044d62b0165256e723a3ae57e973ec52aa1418e3381c9a0",
+            "members": 3,
+            "offsets": [
+              1,
+              1
+            ]
+          },
+          {
+            "matched": "a498049cd30821a51044d62b0165256e723a3ae57e973ec52aa1418e3381c9a0",
+            "members": 3,
+            "offsets": [
+              2,
+              2
+            ]
+          },
+          {
+            "matched": "83c07c5b66be9f68ba9ecc59ead4d79bb46343b34047220f2cc1c57cccbe198d",
+            "members": 2,
+            "offsets": [
+              0,
+              1
+            ]
+          },
+          {
+            "matched": "83c07c5b66be9f68ba9ecc59ead4d79bb46343b34047220f2cc1c57cccbe198d",
+            "members": 2,
+            "offsets": [
+              0,
+              2
+            ]
+          },
+          {
+            "matched": "83c07c5b66be9f68ba9ecc59ead4d79bb46343b34047220f2cc1c57cccbe198d",
+            "members": 2,
+            "offsets": [
+              1,
+              2
+            ]
+          },
+          {
+            "matched": "83c07c5b66be9f68ba9ecc59ead4d79bb46343b34047220f2cc1c57cccbe198d",
+            "members": 2,
+            "offsets": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "secondInvitedBeforeSignedFirst": 0,
+      "secondStarted": 81,
+      "settings": [
+        {
+          "absent": [
+            "00",
+            "10"
+          ],
+          "counts": {
+            "01": 2,
+            "11": 7
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "1/4",
+          "offsets": [
+            0,
+            0
+          ]
+        },
+        {
+          "absent": [
+            "00"
+          ],
+          "counts": {
+            "01": 2,
+            "10": 1,
+            "11": 6
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "1/16",
+          "offsets": [
+            0,
+            1
+          ]
+        },
+        {
+          "absent": [
+            "01"
+          ],
+          "counts": {
+            "00": 2,
+            "10": 2,
+            "11": 5
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "3/16",
+          "offsets": [
+            0,
+            2
+          ]
+        },
+        {
+          "absent": [
+            "00"
+          ],
+          "counts": {
+            "01": 2,
+            "10": 1,
+            "11": 6
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "1/16",
+          "offsets": [
+            1,
+            0
+          ]
+        },
+        {
+          "absent": [
+            "00"
+          ],
+          "counts": {
+            "01": 2,
+            "10": 1,
+            "11": 6
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "1/16",
+          "offsets": [
+            1,
+            1
+          ]
+        },
+        {
+          "absent": [
+            "00"
+          ],
+          "counts": {
+            "01": 2,
+            "10": 1,
+            "11": 6
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "1/16",
+          "offsets": [
+            1,
+            2
+          ]
+        },
+        {
+          "absent": [
+            "00",
+            "10"
+          ],
+          "counts": {
+            "01": 2,
+            "11": 7
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "1/4",
+          "offsets": [
+            2,
+            0
+          ]
+        },
+        {
+          "absent": [
+            "00"
+          ],
+          "counts": {
+            "01": 2,
+            "10": 3,
+            "11": 4
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "1/16",
+          "offsets": [
+            2,
+            1
+          ]
+        },
+        {
+          "absent": [
+            "01"
+          ],
+          "counts": {
+            "00": 2,
+            "10": 1,
+            "11": 6
+          },
+          "minimumTotalVariationFromFreshThreeQuarters": "3/16",
+          "offsets": [
+            2,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

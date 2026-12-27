@@ -1,0 +1,5311 @@
+{
+  "experiment": "Three named collectors, eight ordinary donor homes. All forecasts acknowledged before the held open and partly open surveys.",
+  "units": "Squared payment-response ranges, endpoints in units of 1/100,000,000. The two closed openings are compared separately.",
+  "apparatus": "Enrolled catchers and ordinary donors, batch funding, the three-door rule, and the payment-response ruler.",
+  "levels": {
+    "4": {
+      "domain": "whole sphere",
+      "sourceSHA256": "68283640cf6076f2e479a42c7d617eac7394b132674535bd6cafcd22276a14d6",
+      "homes": [
+        1536,
+        2,
+        1030,
+        272,
+        0,
+        4,
+        518,
+        2048
+      ],
+      "gates": [
+        513,
+        7,
+        1025
+      ],
+      "signedForecastSHA256": "dee975526d346f0a108400d9c76f67bce2d859310c4538a9cc13ccc3fdcc894f",
+      "acknowledgedAtCredit": 311118,
+      "heldBooksAtCredit": 4982488,
+      "trials": [
+        {
+          "forwarding": [
+            513,
+            7,
+            1025
+          ],
+          "pairs": [
+            {
+              "homes": [
+                1536,
+                2
+              ],
+              "expectedOpen": [
+                133153957,
+                137575213
+              ],
+              "observedOpen": [
+                135175825,
+                135551953
+              ],
+              "expectedGain": [
+                26145849,
+                30300840
+              ],
+              "gainFromFirstClosed": [
+                27901451,
+                28543846
+              ],
+              "gainFromRepeatedClosed": [
+                27901479,
+                28543873
+              ],
+              "firstVisitOnly": [
+                17952157,
+                18167764
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                1030
+              ],
+              "expectedOpen": [
+                148044465,
+                154223179
+              ],
+              "observedOpen": [
+                150946867,
+                151321979
+              ],
+              "expectedGain": [
+                37343984,
+                43256433
+              ],
+              "gainFromFirstClosed": [
+                39980121,
+                40621499
+              ],
+              "gainFromRepeatedClosed": [
+                39979146,
+                40620522
+              ],
+              "firstVisitOnly": [
+                23995760,
+                24268088
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                272
+              ],
+              "expectedOpen": [
+                161804865,
+                164194935
+              ],
+              "observedOpen": [
+                162832910,
+                163127659
+              ],
+              "expectedGain": [
+                48208902,
+                50329655
+              ],
+              "gainFromFirstClosed": [
+                48967630,
+                49531696
+              ],
+              "gainFromRepeatedClosed": [
+                48968319,
+                49532384
+              ],
+              "firstVisitOnly": [
+                13482883,
+                13627695
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                0
+              ],
+              "expectedOpen": [
+                108653760,
+                112048580
+              ],
+              "observedOpen": [
+                110161551,
+                110534374
+              ],
+              "expectedGain": [
+                17591087,
+                20763129
+              ],
+              "gainFromFirstClosed": [
+                18876100,
+                19471701
+              ],
+              "gainFromRepeatedClosed": [
+                18876194,
+                19471794
+              ],
+              "firstVisitOnly": [
+                8782539,
+                8967036
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                4
+              ],
+              "expectedOpen": [
+                144812470,
+                151029344
+              ],
+              "observedOpen": [
+                147731217,
+                148107346
+              ],
+              "expectedGain": [
+                34270808,
+                40221417
+              ],
+              "gainFromFirstClosed": [
+                36923290,
+                37565684
+              ],
+              "gainFromRepeatedClosed": [
+                36923458,
+                37565851
+              ],
+              "firstVisitOnly": [
+                23381626,
+                23650497
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                518
+              ],
+              "expectedOpen": [
+                101380166,
+                101986575
+              ],
+              "observedOpen": [
+                101495737,
+                101871102
+              ],
+              "expectedGain": [
+                1207869,
+                1547249
+              ],
+              "gainFromFirstClosed": [
+                1056411,
+                1698805
+              ],
+              "gainFromRepeatedClosed": [
+                1056412,
+                1698806
+              ],
+              "firstVisitOnly": [
+                596507,
+                633693
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                2048
+              ],
+              "expectedOpen": [
+                145955734,
+                151217310
+              ],
+              "observedOpen": [
+                148400439,
+                148773516
+              ],
+              "expectedGain": [
+                37003149,
+                41993372
+              ],
+              "gainFromFirstClosed": [
+                39176501,
+                39820931
+              ],
+              "gainFromRepeatedClosed": [
+                39175901,
+                39820329
+              ],
+              "firstVisitOnly": [
+                23730709,
+                23977866
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                1030
+              ],
+              "expectedOpen": [
+                130846440,
+                136012335
+              ],
+              "observedOpen": [
+                133239364,
+                133620071
+              ],
+              "expectedGain": [
+                26101211,
+                31003129
+              ],
+              "gainFromFirstClosed": [
+                28230158,
+                28874842
+              ],
+              "gainFromRepeatedClosed": [
+                28230050,
+                28875241
+              ],
+              "firstVisitOnly": [
+                18086154,
+                18326453
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                272
+              ],
+              "expectedOpen": [
+                167080606,
+                170051476
+              ],
+              "observedOpen": [
+                168395735,
+                168693281
+              ],
+              "expectedGain": [
+                56865991,
+                59571359
+              ],
+              "gainFromFirstClosed": [
+                57915617,
+                58478666
+              ],
+              "gainFromRepeatedClosed": [
+                57915657,
+                58478705
+              ],
+              "firstVisitOnly": [
+                12728662,
+                12892218
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                0
+              ],
+              "expectedOpen": [
+                97960130,
+                100501483
+              ],
+              "observedOpen": [
+                99041497,
+                99417626
+              ],
+              "expectedGain": [
+                9844946,
+                12165301
+              ],
+              "gainFromFirstClosed": [
+                10705315,
+                11302442
+              ],
+              "gainFromRepeatedClosed": [
+                10705271,
+                11302397
+              ],
+              "firstVisitOnly": [
+                6225293,
+                6376359
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                4
+              ],
+              "expectedOpen": [
+                100095398,
+                100916784
+              ],
+              "observedOpen": [
+                100314202,
+                100697960
+              ],
+              "expectedGain": [
+                1792557,
+                2350220
+              ],
+              "gainFromFirstClosed": [
+                1747638,
+                2395119
+              ],
+              "gainFromRepeatedClosed": [
+                1747124,
+                2395113
+              ],
+              "firstVisitOnly": [
+                1222640,
+                1279321
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                518
+              ],
+              "expectedOpen": [
+                98908824,
+                102361741
+              ],
+              "observedOpen": [
+                100443901,
+                100826134
+              ],
+              "expectedGain": [
+                18017533,
+                21205964
+              ],
+              "gainFromFirstClosed": [
+                19288124,
+                19934842
+              ],
+              "gainFromRepeatedClosed": [
+                19287925,
+                19934897
+              ],
+              "firstVisitOnly": [
+                12721427,
+                12905051
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                2048
+              ],
+              "expectedOpen": [
+                144929137,
+                151151669
+              ],
+              "observedOpen": [
+                147853668,
+                148229797
+              ],
+              "expectedGain": [
+                34340555,
+                40296821
+              ],
+              "gainFromFirstClosed": [
+                36998820,
+                37641215
+              ],
+              "gainFromRepeatedClosed": [
+                36997844,
+                37640238
+              ],
+              "firstVisitOnly": [
+                23407419,
+                23676515
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                272
+              ],
+              "expectedOpen": [
+                165207809,
+                168017916
+              ],
+              "observedOpen": [
+                166443507,
+                166740036
+              ],
+              "expectedGain": [
+                54856119,
+                57400724
+              ],
+              "gainFromFirstClosed": [
+                55826315,
+                56388347
+              ],
+              "gainFromRepeatedClosed": [
+                55826355,
+                56388386
+              ],
+              "firstVisitOnly": [
+                13006862,
+                13168474
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                0
+              ],
+              "expectedOpen": [
+                100387329,
+                103013276
+              ],
+              "observedOpen": [
+                101510741,
+                101885852
+              ],
+              "expectedGain": [
+                12200175,
+                14605124
+              ],
+              "gainFromFirstClosed": [
+                13102589,
+                13698698
+              ],
+              "gainFromRepeatedClosed": [
+                13102545,
+                13698653
+              ],
+              "firstVisitOnly": [
+                6637017,
+                6792750
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                4
+              ],
+              "expectedOpen": [
+                98921891,
+                102374391
+              ],
+              "observedOpen": [
+                100457507,
+                100838722
+              ],
+              "expectedGain": [
+                18029074,
+                21217088
+              ],
+              "gainFromFirstClosed": [
+                19300204,
+                19945905
+              ],
+              "gainFromRepeatedClosed": [
+                19300387,
+                19946086
+              ],
+              "firstVisitOnly": [
+                12724394,
+                12908069
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                518
+              ],
+              "expectedOpen": [
+                143318695,
+                148461194
+              ],
+              "observedOpen": [
+                145701424,
+                146080605
+              ],
+              "expectedGain": [
+                35991297,
+                40869056
+              ],
+              "gainFromFirstClosed": [
+                38109287,
+                38753207
+              ],
+              "gainFromRepeatedClosed": [
+                38109443,
+                38753362
+              ],
+              "firstVisitOnly": [
+                23087253,
+                23331069
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                2048
+              ],
+              "expectedOpen": [
+                101386108,
+                101992554
+              ],
+              "observedOpen": [
+                101501586,
+                101876697
+              ],
+              "expectedGain": [
+                1199188,
+                1539368
+              ],
+              "gainFromFirstClosed": [
+                1048400,
+                1689777
+              ],
+              "gainFromRepeatedClosed": [
+                1047893,
+                1689269
+              ],
+              "firstVisitOnly": [
+                595935,
+                633197
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                0
+              ],
+              "expectedOpen": [
+                160350249,
+                164249935
+              ],
+              "observedOpen": [
+                162121980,
+                162416729
+              ],
+              "expectedGain": [
+                70816888,
+                74494559
+              ],
+              "gainFromFirstClosed": [
+                72366604,
+                72883368
+              ],
+              "gainFromRepeatedClosed": [
+                72366692,
+                72883456
+              ],
+              "firstVisitOnly": [
+                10552026,
+                10754224
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                4
+              ],
+              "expectedOpen": [
+                166789112,
+                169755875
+              ],
+              "observedOpen": [
+                168102258,
+                168399805
+              ],
+              "expectedGain": [
+                56744505,
+                59445766
+              ],
+              "gainFromFirstClosed": [
+                57792149,
+                58355198
+              ],
+              "gainFromRepeatedClosed": [
+                57792570,
+                58355618
+              ],
+              "firstVisitOnly": [
+                12700161,
+                12863579
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                518
+              ],
+              "expectedOpen": [
+                165717293,
+                168535881
+              ],
+              "observedOpen": [
+                166957599,
+                167254383
+              ],
+              "expectedGain": [
+                55134560,
+                57686882
+              ],
+              "gainFromFirstClosed": [
+                56108600,
+                56671649
+              ],
+              "gainFromRepeatedClosed": [
+                56108387,
+                56671436
+              ],
+              "firstVisitOnly": [
+                13089123,
+                13250951
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                2048
+              ],
+              "expectedOpen": [
+                161570820,
+                163957198
+              ],
+              "observedOpen": [
+                162599070,
+                162893819
+              ],
+              "expectedGain": [
+                48042759,
+                50159819
+              ],
+              "gainFromFirstClosed": [
+                48801691,
+                49365758
+              ],
+              "gainFromRepeatedClosed": [
+                48801871,
+                49365937
+              ],
+              "firstVisitOnly": [
+                13424911,
+                13569658
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                4
+              ],
+              "expectedOpen": [
+                97945775,
+                100488279
+              ],
+              "observedOpen": [
+                99027255,
+                99403384
+              ],
+              "expectedGain": [
+                9856658,
+                12178164
+              ],
+              "gainFromFirstClosed": [
+                10717141,
+                11314268
+              ],
+              "gainFromRepeatedClosed": [
+                10717223,
+                11314349
+              ],
+              "firstVisitOnly": [
+                6223673,
+                6374769
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                518
+              ],
+              "expectedOpen": [
+                100398463,
+                103025246
+              ],
+              "observedOpen": [
+                101522567,
+                101897932
+              ],
+              "expectedGain": [
+                12171254,
+                14576785
+              ],
+              "gainFromFirstClosed": [
+                13074106,
+                13670724
+              ],
+              "gainFromRepeatedClosed": [
+                13074062,
+                13670679
+              ],
+              "firstVisitOnly": [
+                6643293,
+                6799060
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                2048
+              ],
+              "expectedOpen": [
+                108703433,
+                112099102
+              ],
+              "observedOpen": [
+                110212287,
+                110584601
+              ],
+              "expectedGain": [
+                17628045,
+                20800935
+              ],
+              "gainFromFirstClosed": [
+                18914120,
+                19509212
+              ],
+              "gainFromRepeatedClosed": [
+                18913705,
+                19508797
+              ],
+              "firstVisitOnly": [
+                8785462,
+                8969991
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                4,
+                518
+              ],
+              "expectedOpen": [
+                130817220,
+                135980584
+              ],
+              "observedOpen": [
+                133207703,
+                133589935
+              ],
+              "expectedGain": [
+                26076060,
+                30974684
+              ],
+              "gainFromFirstClosed": [
+                28201803,
+                28848775
+              ],
+              "gainFromRepeatedClosed": [
+                28201822,
+                28848793
+              ],
+              "firstVisitOnly": [
+                18078802,
+                18318942
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                4,
+                2048
+              ],
+              "expectedOpen": [
+                133209283,
+                137630308
+              ],
+              "observedOpen": [
+                135231900,
+                135608029
+              ],
+              "expectedGain": [
+                26173329,
+                30328087
+              ],
+              "gainFromFirstClosed": [
+                27929680,
+                28572074
+              ],
+              "gainFromRepeatedClosed": [
+                27929072,
+                28571465
+              ],
+              "firstVisitOnly": [
+                17965796,
+                18181469
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                518,
+                2048
+              ],
+              "expectedOpen": [
+                148158790,
+                154347064
+              ],
+              "observedOpen": [
+                151066648,
+                151442014
+              ],
+              "expectedGain": [
+                37407829,
+                43329074
+              ],
+              "gainFromFirstClosed": [
+                40048658,
+                40691053
+              ],
+              "gainFromRepeatedClosed": [
+                40048446,
+                40690840
+              ],
+              "firstVisitOnly": [
+                24020047,
+                24292617
+              ],
+              "rejectsFirstVisitOnly": true
+            }
+          ]
+        },
+        {
+          "forwarding": [
+            7
+          ],
+          "pairs": [
+            {
+              "homes": [
+                1536,
+                2
+              ],
+              "expectedOpen": [
+                128968356,
+                129546665
+              ],
+              "observedOpen": [
+                129114294,
+                129397853
+              ],
+              "expectedGain": [
+                21960249,
+                22272292
+              ],
+              "gainFromFirstClosed": [
+                21839920,
+                22389745
+              ],
+              "gainFromRepeatedClosed": [
+                21839948,
+                22389772
+              ],
+              "firstVisitOnly": [
+                10673855,
+                10791030
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                1030
+              ],
+              "expectedOpen": [
+                111846267,
+                112171948
+              ],
+              "observedOpen": [
+                111874598,
+                112144679
+              ],
+              "expectedGain": [
+                1145787,
+                1205202
+              ],
+              "gainFromFirstClosed": [
+                907852,
+                1444199
+              ],
+              "gainFromRepeatedClosed": [
+                906877,
+                1443222
+              ],
+              "firstVisitOnly": [
+                556914,
+                583926
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                272
+              ],
+              "expectedOpen": [
+                113647038,
+                113928811
+              ],
+              "observedOpen": [
+                113652749,
+                113922067
+              ],
+              "expectedGain": [
+                51075,
+                63531
+              ],
+              "gainFromFirstClosed": [
+                -212531,
+                326104
+              ],
+              "gainFromRepeatedClosed": [
+                -211843,
+                326792
+              ],
+              "firstVisitOnly": [
+                24825,
+                30781
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                1536,
+                0
+              ],
+              "expectedOpen": [
+                96976988,
+                97344498
+              ],
+              "observedOpen": [
+                97040060,
+                97279623
+              ],
+              "expectedGain": [
+                5914315,
+                6059047
+              ],
+              "gainFromFirstClosed": [
+                5754609,
+                6216950
+              ],
+              "gainFromRepeatedClosed": [
+                5754703,
+                6217043
+              ],
+              "firstVisitOnly": [
+                2874673,
+                2935637
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                4
+              ],
+              "expectedOpen": [
+                132481485,
+                133059617
+              ],
+              "observedOpen": [
+                132628634,
+                132912193
+              ],
+              "expectedGain": [
+                21939824,
+                22251689
+              ],
+              "gainFromFirstClosed": [
+                21820706,
+                22370531
+              ],
+              "gainFromRepeatedClosed": [
+                21820875,
+                22370699
+              ],
+              "firstVisitOnly": [
+                10663927,
+                10781048
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                518
+              ],
+              "expectedOpen": [
+                101325672,
+                101652322
+              ],
+              "observedOpen": [
+                101353067,
+                101623148
+              ],
+              "expectedGain": [
+                1153374,
+                1212996
+              ],
+              "gainFromFirstClosed": [
+                913741,
+                1450851
+              ],
+              "gainFromRepeatedClosed": [
+                913743,
+                1450851
+              ],
+              "firstVisitOnly": [
+                560601,
+                587702
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                2048
+              ],
+              "expectedOpen": [
+                108952585,
+                109224161
+              ],
+              "observedOpen": [
+                108952806,
+                109224412
+              ],
+              "expectedGain": [
+                0,
+                223
+              ],
+              "gainFromFirstClosed": [
+                -271132,
+                271826
+              ],
+              "gainFromRepeatedClosed": [
+                -271733,
+                271224
+              ],
+              "firstVisitOnly": [
+                0,
+                108
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                2,
+                1030
+              ],
+              "expectedOpen": [
+                117726375,
+                118217941
+              ],
+              "observedOpen": [
+                117830844,
+                118112877
+              ],
+              "expectedGain": [
+                12981146,
+                13208735
+              ],
+              "gainFromFirstClosed": [
+                12821638,
+                13367648
+              ],
+              "gainFromRepeatedClosed": [
+                12821530,
+                13368047
+              ],
+              "firstVisitOnly": [
+                6309531,
+                6399695
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                272
+              ],
+              "expectedOpen": [
+                134470250,
+                135067425
+              ],
+              "observedOpen": [
+                134627909,
+                134909179
+              ],
+              "expectedGain": [
+                24255635,
+                24587307
+              ],
+              "gainFromFirstClosed": [
+                24147791,
+                24694564
+              ],
+              "gainFromRepeatedClosed": [
+                24147831,
+                24694603
+              ],
+              "firstVisitOnly": [
+                11789535,
+                11912666
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                0
+              ],
+              "expectedOpen": [
+                93139119,
+                93492197
+              ],
+              "observedOpen": [
+                93189519,
+                93441035
+              ],
+              "expectedGain": [
+                5023936,
+                5156016
+              ],
+              "gainFromFirstClosed": [
+                4853338,
+                5325852
+              ],
+              "gainFromRepeatedClosed": [
+                4853293,
+                5325806
+              ],
+              "firstVisitOnly": [
+                2441901,
+                2498114
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                4
+              ],
+              "expectedOpen": [
+                98302841,
+                98566790
+              ],
+              "observedOpen": [
+                98275127,
+                98594036
+              ],
+              "expectedGain": [
+                0,
+                226
+              ],
+              "gainFromFirstClosed": [
+                -291437,
+                291194
+              ],
+              "gainFromRepeatedClosed": [
+                -291951,
+                291188
+              ],
+              "firstVisitOnly": [
+                0,
+                110
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                2,
+                518
+              ],
+              "expectedOpen": [
+                93846954,
+                94338766
+              ],
+              "observedOpen": [
+                93951566,
+                94233599
+              ],
+              "expectedGain": [
+                12955663,
+                13182989
+              ],
+              "gainFromFirstClosed": [
+                12795789,
+                13342308
+              ],
+              "gainFromRepeatedClosed": [
+                12795590,
+                13342362
+              ],
+              "firstVisitOnly": [
+                6297145,
+                6387220
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                2048
+              ],
+              "expectedOpen": [
+                132568080,
+                133146556
+              ],
+              "observedOpen": [
+                132715990,
+                132999549
+              ],
+              "expectedGain": [
+                21979498,
+                22291708
+              ],
+              "gainFromFirstClosed": [
+                21861142,
+                22410967
+              ],
+              "gainFromRepeatedClosed": [
+                21860166,
+                22409990
+              ],
+              "firstVisitOnly": [
+                10683211,
+                10800438
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                272
+              ],
+              "expectedOpen": [
+                112065797,
+                112404823
+              ],
+              "observedOpen": [
+                112101063,
+                112369872
+              ],
+              "expectedGain": [
+                1714108,
+                1787631
+              ],
+              "gainFromFirstClosed": [
+                1483871,
+                2018182
+              ],
+              "gainFromRepeatedClosed": [
+                1483911,
+                2018222
+              ],
+              "firstVisitOnly": [
+                833148,
+                866116
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                0
+              ],
+              "expectedOpen": [
+                90006135,
+                90303022
+              ],
+              "observedOpen": [
+                90034904,
+                90273958
+              ],
+              "expectedGain": [
+                1818981,
+                1894870
+              ],
+              "gainFromFirstClosed": [
+                1626752,
+                2086804
+              ],
+              "gainFromRepeatedClosed": [
+                1626707,
+                2086759
+              ],
+              "firstVisitOnly": [
+                884122,
+                918074
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                4
+              ],
+              "expectedOpen": [
+                93858261,
+                94350173
+              ],
+              "observedOpen": [
+                93962883,
+                94244916
+              ],
+              "expectedGain": [
+                12965444,
+                13192871
+              ],
+              "gainFromFirstClosed": [
+                12805580,
+                13352099
+              ],
+              "gainFromRepeatedClosed": [
+                12805762,
+                13352280
+              ],
+              "firstVisitOnly": [
+                6301899,
+                6392008
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                518
+              ],
+              "expectedOpen": [
+                107327397,
+                107592407
+              ],
+              "observedOpen": [
+                107325208,
+                107594525
+              ],
+              "expectedGain": [
+                0,
+                269
+              ],
+              "gainFromFirstClosed": [
+                -266930,
+                267127
+              ],
+              "gainFromRepeatedClosed": [
+                -266774,
+                267283
+              ],
+              "firstVisitOnly": [
+                0,
+                131
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                1030,
+                2048
+              ],
+              "expectedOpen": [
+                101337108,
+                101662908
+              ],
+              "observedOpen": [
+                101365529,
+                101635609
+              ],
+              "expectedGain": [
+                1150187,
+                1209722
+              ],
+              "gainFromFirstClosed": [
+                912343,
+                1448689
+              ],
+              "gainFromRepeatedClosed": [
+                911836,
+                1448181
+              ],
+              "firstVisitOnly": [
+                559052,
+                586116
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                0
+              ],
+              "expectedOpen": [
+                96666326,
+                97049260
+              ],
+              "observedOpen": [
+                96738064,
+                96976864
+              ],
+              "expectedGain": [
+                7132966,
+                7293884
+              ],
+              "gainFromFirstClosed": [
+                6982688,
+                7443504
+              ],
+              "gainFromRepeatedClosed": [
+                6982776,
+                7443591
+              ],
+              "firstVisitOnly": [
+                3467002,
+                3533921
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                4
+              ],
+              "expectedOpen": [
+                134278776,
+                134875770
+              ],
+              "observedOpen": [
+                134436666,
+                134717937
+              ],
+              "expectedGain": [
+                24234169,
+                24565660
+              ],
+              "gainFromFirstClosed": [
+                24126557,
+                24673330
+              ],
+              "gainFromRepeatedClosed": [
+                24126978,
+                24673750
+              ],
+              "firstVisitOnly": [
+                11779102,
+                11902178
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                518
+              ],
+              "expectedOpen": [
+                112306118,
+                112646119
+              ],
+              "observedOpen": [
+                112342278,
+                112611087
+              ],
+              "expectedGain": [
+                1723385,
+                1797119
+              ],
+              "gainFromFirstClosed": [
+                1493279,
+                2028354
+              ],
+              "gainFromRepeatedClosed": [
+                1493066,
+                2028140
+              ],
+              "firstVisitOnly": [
+                837657,
+                870713
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                2048
+              ],
+              "expectedOpen": [
+                113578212,
+                113859877
+              ],
+              "observedOpen": [
+                113583703,
+                113853021
+              ],
+              "expectedGain": [
+                50151,
+                62498
+              ],
+              "gainFromFirstClosed": [
+                -213675,
+                324960
+              ],
+              "gainFromRepeatedClosed": [
+                -213496,
+                325139
+              ],
+              "firstVisitOnly": [
+                24376,
+                30281
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                0,
+                4
+              ],
+              "expectedOpen": [
+                93103286,
+                93456220
+              ],
+              "observedOpen": [
+                93153916,
+                93405431
+              ],
+              "expectedGain": [
+                5014169,
+                5146106
+              ],
+              "gainFromFirstClosed": [
+                4843801,
+                5316315
+              ],
+              "gainFromRepeatedClosed": [
+                4843884,
+                5316397
+              ],
+              "firstVisitOnly": [
+                2437154,
+                2493313
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                518
+              ],
+              "expectedOpen": [
+                90036658,
+                90333587
+              ],
+              "observedOpen": [
+                90065040,
+                90304094
+              ],
+              "expectedGain": [
+                1809449,
+                1885126
+              ],
+              "gainFromFirstClosed": [
+                1616579,
+                2076886
+              ],
+              "gainFromRepeatedClosed": [
+                1616535,
+                2076841
+              ],
+              "firstVisitOnly": [
+                879489,
+                913353
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                2048
+              ],
+              "expectedOpen": [
+                96999696,
+                97367343
+              ],
+              "observedOpen": [
+                97063584,
+                97303147
+              ],
+              "expectedGain": [
+                5924307,
+                6069176
+              ],
+              "gainFromFirstClosed": [
+                5765417,
+                6227758
+              ],
+              "gainFromRepeatedClosed": [
+                5765002,
+                6227343
+              ],
+              "firstVisitOnly": [
+                2879530,
+                2940545
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                4,
+                518
+              ],
+              "expectedOpen": [
+                117681136,
+                118173040
+              ],
+              "observedOpen": [
+                117785703,
+                118067737
+              ],
+              "expectedGain": [
+                12939976,
+                13167140
+              ],
+              "gainFromFirstClosed": [
+                12779803,
+                13326576
+              ],
+              "gainFromRepeatedClosed": [
+                12779822,
+                13326595
+              ],
+              "firstVisitOnly": [
+                6289520,
+                6379541
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                4,
+                2048
+              ],
+              "expectedOpen": [
+                128995019,
+                129573318
+              ],
+              "observedOpen": [
+                129142904,
+                129426463
+              ],
+              "expectedGain": [
+                21959064,
+                22271097
+              ],
+              "gainFromFirstClosed": [
+                21840683,
+                22390508
+              ],
+              "gainFromRepeatedClosed": [
+                21840075,
+                22389899
+              ],
+              "firstVisitOnly": [
+                10673279,
+                10790451
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                518,
+                2048
+              ],
+              "expectedOpen": [
+                111908750,
+                112235520
+              ],
+              "observedOpen": [
+                111936396,
+                112206477
+              ],
+              "expectedGain": [
+                1157789,
+                1217530
+              ],
+              "gainFromFirstClosed": [
+                918406,
+                1455515
+              ],
+              "gainFromRepeatedClosed": [
+                918194,
+                1455302
+              ],
+              "firstVisitOnly": [
+                562747,
+                589899
+              ],
+              "rejectsFirstVisitOnly": true
+            }
+          ]
+        },
+        {
+          "forwarding": [
+            513,
+            1025
+          ],
+          "pairs": [
+            {
+              "homes": [
+                1536,
+                2
+              ],
+              "expectedOpen": [
+                123876761,
+                124536725
+              ],
+              "observedOpen": [
+                124059203,
+                124347340
+              ],
+              "expectedGain": [
+                16868653,
+                17262352
+              ],
+              "gainFromFirstClosed": [
+                16784830,
+                17339233
+              ],
+              "gainFromRepeatedClosed": [
+                16784858,
+                17339259
+              ],
+              "firstVisitOnly": [
+                7278302,
+                7376734
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                1030
+              ],
+              "expectedOpen": [
+                149086978,
+                150715477
+              ],
+              "observedOpen": [
+                149735578,
+                150067202
+              ],
+              "expectedGain": [
+                38386498,
+                39748731
+              ],
+              "gainFromFirstClosed": [
+                38768832,
+                39366722
+              ],
+              "gainFromRepeatedClosed": [
+                38767857,
+                39365746
+              ],
+              "firstVisitOnly": [
+                23438846,
+                23684162
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                272
+              ],
+              "expectedOpen": [
+                145502344,
+                146386461
+              ],
+              "observedOpen": [
+                145798063,
+                146084674
+              ],
+              "expectedGain": [
+                31906382,
+                32521181
+              ],
+              "gainFromFirstClosed": [
+                31932783,
+                32488711
+              ],
+              "gainFromRepeatedClosed": [
+                31933471,
+                32489399
+              ],
+              "firstVisitOnly": [
+                13458057,
+                13596915
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                0
+              ],
+              "expectedOpen": [
+                100690583,
+                101440152
+              ],
+              "observedOpen": [
+                100922771,
+                101207093
+              ],
+              "expectedGain": [
+                9627910,
+                10154700
+              ],
+              "gainFromFirstClosed": [
+                9637320,
+                10144420
+              ],
+              "gainFromRepeatedClosed": [
+                9637414,
+                10144513
+              ],
+              "firstVisitOnly": [
+                5907865,
+                6031400
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                4
+              ],
+              "expectedOpen": [
+                136321691,
+                137280497
+              ],
+              "observedOpen": [
+                136655286,
+                136943422
+              ],
+              "expectedGain": [
+                25780029,
+                26472570
+              ],
+              "gainFromFirstClosed": [
+                25847358,
+                26401761
+              ],
+              "gainFromRepeatedClosed": [
+                25847527,
+                26401928
+              ],
+              "firstVisitOnly": [
+                12717699,
+                12869449
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1536,
+                518
+              ],
+              "expectedOpen": [
+                100276655,
+                100574587
+              ],
+              "observedOpen": [
+                100259271,
+                100590895
+              ],
+              "expectedGain": [
+                104358,
+                135261
+              ],
+              "gainFromFirstClosed": [
+                -180055,
+                418598
+              ],
+              "gainFromRepeatedClosed": [
+                -180054,
+                418598
+              ],
+              "firstVisitOnly": [
+                35905,
+                45991
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                1536,
+                2048
+              ],
+              "expectedOpen": [
+                147762570,
+                149410294
+              ],
+              "observedOpen": [
+                148416970,
+                148756223
+              ],
+              "expectedGain": [
+                38809985,
+                40186356
+              ],
+              "gainFromFirstClosed": [
+                39193032,
+                39803637
+              ],
+              "gainFromRepeatedClosed": [
+                39192431,
+                39803036
+              ],
+              "firstVisitOnly": [
+                23730709,
+                23977758
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                1030
+              ],
+              "expectedOpen": [
+                127980392,
+                128926764
+              ],
+              "observedOpen": [
+                128310413,
+                128595498
+              ],
+              "expectedGain": [
+                23235163,
+                23917558
+              ],
+              "gainFromFirstClosed": [
+                23301207,
+                23850269
+              ],
+              "gainFromRepeatedClosed": [
+                23301099,
+                23850668
+              ],
+              "firstVisitOnly": [
+                11776622,
+                11926759
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                272
+              ],
+              "expectedOpen": [
+                112566800,
+                112969164
+              ],
+              "observedOpen": [
+                112633339,
+                112902402
+              ],
+              "expectedGain": [
+                2352185,
+                2489046
+              ],
+              "gainFromFirstClosed": [
+                2153221,
+                2687787
+              ],
+              "gainFromRepeatedClosed": [
+                2153261,
+                2687826
+              ],
+              "firstVisitOnly": [
+                939126,
+                979553
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                0
+              ],
+              "expectedOpen": [
+                98845916,
+                99442585
+              ],
+              "observedOpen": [
+                99009199,
+                99275974
+              ],
+              "expectedGain": [
+                10730733,
+                11106403
+              ],
+              "gainFromFirstClosed": [
+                10673018,
+                11160790
+              ],
+              "gainFromRepeatedClosed": [
+                10672973,
+                11160745
+              ],
+              "firstVisitOnly": [
+                3783391,
+                3878245
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                4
+              ],
+              "expectedOpen": [
+                100273572,
+                100738445
+              ],
+              "observedOpen": [
+                100370660,
+                100641249
+              ],
+              "expectedGain": [
+                1970730,
+                2171881
+              ],
+              "gainFromFirstClosed": [
+                1804096,
+                2338407
+              ],
+              "gainFromRepeatedClosed": [
+                1803581,
+                2338401
+              ],
+              "firstVisitOnly": [
+                1222640,
+                1279211
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                518
+              ],
+              "expectedOpen": [
+                95394661,
+                96028479
+              ],
+              "observedOpen": [
+                95568101,
+                95853186
+              ],
+              "expectedGain": [
+                14503370,
+                14872702
+              ],
+              "gainFromFirstClosed": [
+                14412324,
+                14961895
+              ],
+              "gainFromRepeatedClosed": [
+                14412125,
+                14961949
+              ],
+              "firstVisitOnly": [
+                6424282,
+                6517831
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                2,
+                2048
+              ],
+              "expectedOpen": [
+                136356127,
+                137315440
+              ],
+              "observedOpen": [
+                136691779,
+                136979916
+              ],
+              "expectedGain": [
+                25767544,
+                26460592
+              ],
+              "gainFromFirstClosed": [
+                25836931,
+                26391334
+              ],
+              "gainFromRepeatedClosed": [
+                25835955,
+                26390357
+              ],
+              "firstVisitOnly": [
+                12724208,
+                12876078
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                272
+              ],
+              "expectedOpen": [
+                138748695,
+                139569615
+              ],
+              "observedOpen": [
+                139015684,
+                139299243
+              ],
+              "expectedGain": [
+                28397005,
+                28952423
+              ],
+              "gainFromFirstClosed": [
+                28398492,
+                28947554
+              ],
+              "gainFromRepeatedClosed": [
+                28398532,
+                28947593
+              ],
+              "firstVisitOnly": [
+                12173714,
+                12302358
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                0
+              ],
+              "expectedOpen": [
+                97577917,
+                98315976
+              ],
+              "observedOpen": [
+                97806303,
+                98087573
+              ],
+              "expectedGain": [
+                9390763,
+                9907824
+              ],
+              "gainFromFirstClosed": [
+                9398150,
+                9900419
+              ],
+              "gainFromRepeatedClosed": [
+                9398106,
+                9900374
+              ],
+              "firstVisitOnly": [
+                5752895,
+                5874677
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                4
+              ],
+              "expectedOpen": [
+                95382040,
+                96015777
+              ],
+              "observedOpen": [
+                95555767,
+                95840852
+              ],
+              "expectedGain": [
+                14489223,
+                14858475
+              ],
+              "gainFromFirstClosed": [
+                14398464,
+                14948035
+              ],
+              "gainFromRepeatedClosed": [
+                14398647,
+                14948216
+              ],
+              "firstVisitOnly": [
+                6422495,
+                6516061
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                518
+              ],
+              "expectedOpen": [
+                145082881,
+                146696579
+              ],
+              "observedOpen": [
+                145726093,
+                146054665
+              ],
+              "expectedGain": [
+                37755483,
+                39104441
+              ],
+              "gainFromFirstClosed": [
+                38133955,
+                38727267
+              ],
+              "gainFromRepeatedClosed": [
+                38134111,
+                38727422
+              ],
+              "firstVisitOnly": [
+                23087253,
+                23330939
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                1030,
+                2048
+              ],
+              "expectedOpen": [
+                100293967,
+                100591494
+              ],
+              "observedOpen": [
+                100277073,
+                100608697
+              ],
+              "expectedGain": [
+                107046,
+                138308
+              ],
+              "gainFromFirstClosed": [
+                -176113,
+                421777
+              ],
+              "gainFromRepeatedClosed": [
+                -176620,
+                421269
+              ],
+              "firstVisitOnly": [
+                36882,
+                47081
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                272,
+                0
+              ],
+              "expectedOpen": [
+                110388364,
+                111204060
+              ],
+              "observedOpen": [
+                110661783,
+                110928049
+              ],
+              "expectedGain": [
+                20855003,
+                21448684
+              ],
+              "gainFromFirstClosed": [
+                20906407,
+                21394688
+              ],
+              "gainFromRepeatedClosed": [
+                20906495,
+                21394776
+              ],
+              "firstVisitOnly": [
+                7085023,
+                7220303
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                4
+              ],
+              "expectedOpen": [
+                112362518,
+                112764519
+              ],
+              "observedOpen": [
+                112428363,
+                112697426
+              ],
+              "expectedGain": [
+                2317912,
+                2454410
+              ],
+              "gainFromFirstClosed": [
+                2118253,
+                2652820
+              ],
+              "gainFromRepeatedClosed": [
+                2118674,
+                2653239
+              ],
+              "firstVisitOnly": [
+                921059,
+                961401
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                518
+              ],
+              "expectedOpen": [
+                139138715,
+                139961392
+              ],
+              "observedOpen": [
+                139407706,
+                139691266
+              ],
+              "expectedGain": [
+                28555982,
+                29112393
+              ],
+              "gainFromFirstClosed": [
+                28558707,
+                29108532
+              ],
+              "gainFromRepeatedClosed": [
+                28558494,
+                29108318
+              ],
+              "firstVisitOnly": [
+                12251466,
+                12380238
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                272,
+                2048
+              ],
+              "expectedOpen": [
+                145322144,
+                146205895
+              ],
+              "observedOpen": [
+                145618646,
+                145905256
+              ],
+              "expectedGain": [
+                31794083,
+                32408516
+              ],
+              "gainFromFirstClosed": [
+                31821267,
+                32377196
+              ],
+              "gainFromRepeatedClosed": [
+                31821447,
+                32377374
+              ],
+              "firstVisitOnly": [
+                13400535,
+                13539377
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                4
+              ],
+              "expectedOpen": [
+                98835362,
+                99432503
+              ],
+              "observedOpen": [
+                98999790,
+                99266564
+              ],
+              "expectedGain": [
+                10746246,
+                11122389
+              ],
+              "gainFromFirstClosed": [
+                10689675,
+                11177448
+              ],
+              "gainFromRepeatedClosed": [
+                10689758,
+                11177529
+              ],
+              "firstVisitOnly": [
+                3786518,
+                3881457
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                518
+              ],
+              "expectedOpen": [
+                97634241,
+                98373216
+              ],
+              "observedOpen": [
+                97863141,
+                98144412
+              ],
+              "expectedGain": [
+                9407032,
+                9924755
+              ],
+              "gainFromFirstClosed": [
+                9414681,
+                9917203
+              ],
+              "gainFromRepeatedClosed": [
+                9414636,
+                9917158
+              ],
+              "firstVisitOnly": [
+                5763803,
+                5885708
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                2048
+              ],
+              "expectedOpen": [
+                100699697,
+                101449148
+              ],
+              "observedOpen": [
+                100932308,
+                101216630
+              ],
+              "expectedGain": [
+                9624308,
+                10150981
+              ],
+              "gainFromFirstClosed": [
+                9634141,
+                10141241
+              ],
+              "gainFromRepeatedClosed": [
+                9633726,
+                10140826
+              ],
+              "firstVisitOnly": [
+                5905932,
+                6029447
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                4,
+                518
+              ],
+              "expectedOpen": [
+                128028009,
+                128975244
+              ],
+              "observedOpen": [
+                128358605,
+                128643690
+              ],
+              "expectedGain": [
+                23286849,
+                23969344
+              ],
+              "gainFromFirstClosed": [
+                23352705,
+                23902530
+              ],
+              "gainFromRepeatedClosed": [
+                23352724,
+                23902548
+              ],
+              "firstVisitOnly": [
+                11789282,
+                11939401
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                4,
+                2048
+              ],
+              "expectedOpen": [
+                123926802,
+                124586933
+              ],
+              "observedOpen": [
+                124111973,
+                124400110
+              ],
+              "expectedGain": [
+                16890847,
+                17284712
+              ],
+              "gainFromFirstClosed": [
+                16809752,
+                17364155
+              ],
+              "gainFromRepeatedClosed": [
+                16809145,
+                17363546
+              ],
+              "firstVisitOnly": [
+                7292517,
+                7391018
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                518,
+                2048
+              ],
+              "expectedOpen": [
+                149164028,
+                150794093
+              ],
+              "observedOpen": [
+                149813144,
+                150144768
+              ],
+              "expectedGain": [
+                38413066,
+                39776103
+              ],
+              "gainFromFirstClosed": [
+                38795154,
+                39393806
+              ],
+              "gainFromRepeatedClosed": [
+                38794941,
+                39393593
+              ],
+              "firstVisitOnly": [
+                23457299,
+                23702718
+              ],
+              "rejectsFirstVisitOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    "202": {
+      "domain": "bounded patch",
+      "sourceSHA256": "575a668b29b06f73a106615545285d11e14df37bda1a8db1c1c73c9c797eb041",
+      "homes": [
+        8,
+        12,
+        16,
+        228,
+        0,
+        10,
+        14,
+        18
+      ],
+      "gates": [
+        3,
+        5,
+        7
+      ],
+      "signedForecastSHA256": "138de92082320f0274645acfffdc7d8ace93dd16166bf57a898ae77e65e1e556",
+      "acknowledgedAtCredit": 305258,
+      "heldBooksAtCredit": 4487847,
+      "trials": [
+        {
+          "forwarding": [
+            3,
+            5,
+            7
+          ],
+          "pairs": [
+            {
+              "homes": [
+                8,
+                12
+              ],
+              "expectedOpen": [
+                132220054,
+                135869796
+              ],
+              "observedOpen": [
+                133864210,
+                134225842
+              ],
+              "expectedGain": [
+                25777157,
+                29161905
+              ],
+              "gainFromFirstClosed": [
+                27156319,
+                27782946
+              ],
+              "gainFromRepeatedClosed": [
+                27156217,
+                27782843
+              ],
+              "firstVisitOnly": [
+                17622742,
+                17836256
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                16
+              ],
+              "expectedOpen": [
+                146785943,
+                151826450
+              ],
+              "observedOpen": [
+                149122940,
+                149484319
+              ],
+              "expectedGain": [
+                36929401,
+                41704914
+              ],
+              "gainFromFirstClosed": [
+                39001404,
+                39627777
+              ],
+              "gainFromRepeatedClosed": [
+                39001824,
+                39628196
+              ],
+              "firstVisitOnly": [
+                23571918,
+                23841191
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                228
+              ],
+              "expectedOpen": [
+                147286278,
+                149094540
+              ],
+              "observedOpen": [
+                148030542,
+                148324274
+              ],
+              "expectedGain": [
+                37908099,
+                39447044
+              ],
+              "gainFromFirstClosed": [
+                38383046,
+                38946095
+              ],
+              "gainFromRepeatedClosed": [
+                38383591,
+                38946894
+              ],
+              "firstVisitOnly": [
+                11906128,
+                12037450
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                0
+              ],
+              "expectedOpen": [
+                108134578,
+                111001069
+              ],
+              "observedOpen": [
+                109385772,
+                109742827
+              ],
+              "expectedGain": [
+                17893082,
+                20537303
+              ],
+              "gainFromFirstClosed": [
+                18922007,
+                19501332
+              ],
+              "gainFromRepeatedClosed": [
+                18922479,
+                19501803
+              ],
+              "firstVisitOnly": [
+                8811949,
+                8996802
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                10
+              ],
+              "expectedOpen": [
+                101106858,
+                101651565
+              ],
+              "observedOpen": [
+                101197556,
+                101559443
+              ],
+              "expectedGain": [
+                1192688,
+                1471639
+              ],
+              "gainFromFirstClosed": [
+                1017629,
+                1645273
+              ],
+              "gainFromRepeatedClosed": [
+                1017757,
+                1645400
+              ],
+              "firstVisitOnly": [
+                578332,
+                613931
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                14
+              ],
+              "expectedOpen": [
+                142969568,
+                148021190
+              ],
+              "observedOpen": [
+                145312581,
+                145674214
+              ],
+              "expectedGain": [
+                33543451,
+                38330842
+              ],
+              "gainFromFirstClosed": [
+                35622233,
+                36248097
+              ],
+              "gainFromRepeatedClosed": [
+                35623414,
+                36249277
+              ],
+              "firstVisitOnly": [
+                22798939,
+                23064176
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                18
+              ],
+              "expectedOpen": [
+                145175077,
+                149514993
+              ],
+              "observedOpen": [
+                147164355,
+                147522682
+              ],
+              "expectedGain": [
+                36723615,
+                40794722
+              ],
+              "gainFromFirstClosed": [
+                38444084,
+                39071220
+              ],
+              "gainFromRepeatedClosed": [
+                38444372,
+                39072015
+              ],
+              "firstVisitOnly": [
+                23386028,
+                23631597
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                16
+              ],
+              "expectedOpen": [
+                130990157,
+                135276522
+              ],
+              "observedOpen": [
+                132949830,
+                133315278
+              ],
+              "expectedGain": [
+                26341821,
+                30364718
+              ],
+              "gainFromFirstClosed": [
+                28038026,
+                28666942
+              ],
+              "gainFromRepeatedClosed": [
+                28038426,
+                28666832
+              ],
+              "firstVisitOnly": [
+                18005122,
+                18244896
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                228
+              ],
+              "expectedOpen": [
+                156881643,
+                159136057
+              ],
+              "observedOpen": [
+                157845848,
+                158141869
+              ],
+              "expectedGain": [
+                45829193,
+                47818359
+              ],
+              "gainFromFirstClosed": [
+                46528150,
+                47089419
+              ],
+              "gainFromRepeatedClosed": [
+                46527685,
+                47088953
+              ],
+              "firstVisitOnly": [
+                12144453,
+                12294983
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                0
+              ],
+              "expectedOpen": [
+                97987233,
+                100161370
+              ],
+              "observedOpen": [
+                98892470,
+                99253340
+              ],
+              "expectedGain": [
+                10313410,
+                12266803
+              ],
+              "gainFromFirstClosed": [
+                10997903,
+                11579517
+              ],
+              "gainFromRepeatedClosed": [
+                10997857,
+                11579470
+              ],
+              "firstVisitOnly": [
+                6277591,
+                6429609
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                10
+              ],
+              "expectedOpen": [
+                98773128,
+                101659240
+              ],
+              "observedOpen": [
+                100031916,
+                100398126
+              ],
+              "expectedGain": [
+                17984960,
+                20607350
+              ],
+              "gainFromFirstClosed": [
+                18980026,
+                19609959
+              ],
+              "gainFromRepeatedClosed": [
+                18980589,
+                19610521
+              ],
+              "firstVisitOnly": [
+                12596047,
+                12778406
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                14
+              ],
+              "expectedOpen": [
+                99939516,
+                100680236
+              ],
+              "observedOpen": [
+                100126011,
+                100492730
+              ],
+              "expectedGain": [
+                1770952,
+                2248967
+              ],
+              "gainFromFirstClosed": [
+                1694742,
+                2324167
+              ],
+              "gainFromRepeatedClosed": [
+                1694609,
+                2323778
+              ],
+              "firstVisitOnly": [
+                1188230,
+                1244928
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                18
+              ],
+              "expectedOpen": [
+                144353964,
+                149471559
+              ],
+              "observedOpen": [
+                146730117,
+                147091750
+              ],
+              "expectedGain": [
+                34320293,
+                39172894
+              ],
+              "gainFromFirstClosed": [
+                36431452,
+                37058079
+              ],
+              "gainFromRepeatedClosed": [
+                36432508,
+                37059134
+              ],
+              "firstVisitOnly": [
+                23137962,
+                23405850
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                228
+              ],
+              "expectedOpen": [
+                153917432,
+                156137199
+              ],
+              "observedOpen": [
+                154870141,
+                155165144
+              ],
+              "expectedGain": [
+                43226616,
+                45181134
+              ],
+              "gainFromFirstClosed": [
+                43914076,
+                44474328
+              ],
+              "gainFromRepeatedClosed": [
+                43913610,
+                44473860
+              ],
+              "firstVisitOnly": [
+                11814150,
+                11967519
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                0
+              ],
+              "expectedOpen": [
+                100336659,
+                102596443
+              ],
+              "observedOpen": [
+                101283767,
+                101642603
+              ],
+              "expectedGain": [
+                12744725,
+                14783765
+              ],
+              "gainFromFirstClosed": [
+                13471089,
+                14050669
+              ],
+              "gainFromRepeatedClosed": [
+                13471043,
+                14050621
+              ],
+              "firstVisitOnly": [
+                6696793,
+                6853939
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                10
+              ],
+              "expectedOpen": [
+                142800434,
+                147072250
+              ],
+              "observedOpen": [
+                144751950,
+                145117652
+              ],
+              "expectedGain": [
+                35811400,
+                39819748
+              ],
+              "gainFromFirstClosed": [
+                37499447,
+                38128618
+              ],
+              "gainFromRepeatedClosed": [
+                37499602,
+                38128517
+              ],
+              "firstVisitOnly": [
+                22811275,
+                23054497
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                14
+              ],
+              "expectedOpen": [
+                98971987,
+                101862785
+              ],
+              "observedOpen": [
+                100233331,
+                100598524
+              ],
+              "expectedGain": [
+                18143765,
+                20772112
+              ],
+              "gainFromFirstClosed": [
+                19142658,
+                19770303
+              ],
+              "gainFromRepeatedClosed": [
+                19142713,
+                19770611
+              ],
+              "firstVisitOnly": [
+                12659453,
+                12842529
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                18
+              ],
+              "expectedOpen": [
+                100904730,
+                101448447
+              ],
+              "observedOpen": [
+                100994869,
+                101355484
+              ],
+              "expectedGain": [
+                1098008,
+                1376731
+              ],
+              "gainFromFirstClosed": [
+                923152,
+                1548762
+              ],
+              "gainFromRepeatedClosed": [
+                923153,
+                1548762
+              ],
+              "firstVisitOnly": [
+                555864,
+                591477
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                0
+              ],
+              "expectedOpen": [
+                148931519,
+                152019262
+              ],
+              "observedOpen": [
+                150306128,
+                150599351
+              ],
+              "expectedGain": [
+                58400997,
+                61266216
+              ],
+              "gainFromFirstClosed": [
+                59553081,
+                60068828
+              ],
+              "gainFromRepeatedClosed": [
+                59552919,
+                60068665
+              ],
+              "firstVisitOnly": [
+                9757691,
+                9952061
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                10
+              ],
+              "expectedOpen": [
+                154675838,
+                156894883
+              ],
+              "observedOpen": [
+                155627483,
+                155922995
+              ],
+              "expectedGain": [
+                43975866,
+                45928900
+              ],
+              "gainFromFirstClosed": [
+                44661500,
+                45223023
+              ],
+              "gainFromRepeatedClosed": [
+                44662305,
+                45223827
+              ],
+              "firstVisitOnly": [
+                11759282,
+                11911930
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                14
+              ],
+              "expectedOpen": [
+                155596469,
+                157824830
+              ],
+              "observedOpen": [
+                156552671,
+                156847928
+              ],
+              "expectedGain": [
+                44887469,
+                46851345
+              ],
+              "gainFromFirstClosed": [
+                45579185,
+                46138929
+              ],
+              "gainFromRepeatedClosed": [
+                45578973,
+                46138715
+              ],
+              "firstVisitOnly": [
+                11975283,
+                12124621
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                18
+              ],
+              "expectedOpen": [
+                148351623,
+                150144697
+              ],
+              "observedOpen": [
+                149087972,
+                149381450
+              ],
+              "expectedGain": [
+                38005147,
+                39528649
+              ],
+              "gainFromFirstClosed": [
+                38471924,
+                39034973
+              ],
+              "gainFromRepeatedClosed": [
+                38471583,
+                39034886
+              ],
+              "firstVisitOnly": [
+                12146629,
+                12277701
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                10
+              ],
+              "expectedOpen": [
+                100333151,
+                102584683
+              ],
+              "observedOpen": [
+                101274612,
+                101634974
+              ],
+              "expectedGain": [
+                12470628,
+                14501162
+              ],
+              "gainFromFirstClosed": [
+                13191091,
+                13772450
+              ],
+              "gainFromRepeatedClosed": [
+                13191299,
+                13772658
+              ],
+              "firstVisitOnly": [
+                6698809,
+                6855619
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                14
+              ],
+              "expectedOpen": [
+                97628049,
+                99800027
+              ],
+              "observedOpen": [
+                98531092,
+                98891199
+              ],
+              "expectedGain": [
+                10405504,
+                12356993
+              ],
+              "gainFromFirstClosed": [
+                11088058,
+                11668655
+              ],
+              "gainFromRepeatedClosed": [
+                11088265,
+                11668861
+              ],
+              "firstVisitOnly": [
+                6227439,
+                6379260
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                18
+              ],
+              "expectedOpen": [
+                108471169,
+                111347117
+              ],
+              "observedOpen": [
+                109726550,
+                110084877
+              ],
+              "expectedGain": [
+                18149692,
+                20803370
+              ],
+              "gainFromFirstClosed": [
+                19182803,
+                19763400
+              ],
+              "gainFromRepeatedClosed": [
+                19182894,
+                19763490
+              ],
+              "firstVisitOnly": [
+                8851295,
+                9036556
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                10,
+                14
+              ],
+              "expectedOpen": [
+                130105505,
+                134331596
+              ],
+              "observedOpen": [
+                132032780,
+                132399245
+              ],
+              "expectedGain": [
+                25841055,
+                29804186
+              ],
+              "gainFromFirstClosed": [
+                27505370,
+                28134795
+              ],
+              "gainFromRepeatedClosed": [
+                27506532,
+                28135447
+              ],
+              "firstVisitOnly": [
+                17755279,
+                17992474
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                10,
+                18
+              ],
+              "expectedOpen": [
+                147620966,
+                152723397
+              ],
+              "observedOpen": [
+                149988110,
+                150349235
+              ],
+              "expectedGain": [
+                37399866,
+                42236540
+              ],
+              "gainFromFirstClosed": [
+                39501253,
+                40128135
+              ],
+              "gainFromRepeatedClosed": [
+                39501802,
+                40128682
+              ],
+              "firstVisitOnly": [
+                23764665,
+                24036002
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                14,
+                18
+              ],
+              "expectedOpen": [
+                132193868,
+                135834703
+              ],
+              "observedOpen": [
+                133832675,
+                134193545
+              ],
+              "expectedGain": [
+                25893387,
+                29269990
+              ],
+              "gainFromFirstClosed": [
+                27267962,
+                27893064
+              ],
+              "gainFromRepeatedClosed": [
+                27267987,
+                27893088
+              ],
+              "firstVisitOnly": [
+                17675874,
+                17889572
+              ],
+              "rejectsFirstVisitOnly": true
+            }
+          ]
+        },
+        {
+          "forwarding": [
+            5
+          ],
+          "pairs": [
+            {
+              "homes": [
+                8,
+                12
+              ],
+              "expectedOpen": [
+                127735946,
+                128303996
+              ],
+              "observedOpen": [
+                127878464,
+                128159734
+              ],
+              "expectedGain": [
+                21293049,
+                21596106
+              ],
+              "gainFromFirstClosed": [
+                21170573,
+                21716837
+              ],
+              "gainFromRepeatedClosed": [
+                21170471,
+                21716735
+              ],
+              "firstVisitOnly": [
+                10525714,
+                10642075
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                16
+              ],
+              "expectedOpen": [
+                110892043,
+                111212872
+              ],
+              "observedOpen": [
+                110918003,
+                111186049
+              ],
+              "expectedGain": [
+                1035502,
+                1091336
+              ],
+              "gainFromFirstClosed": [
+                796467,
+                1329507
+              ],
+              "gainFromRepeatedClosed": [
+                796887,
+                1329926
+              ],
+              "firstVisitOnly": [
+                511875,
+                537786
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                228
+              ],
+              "expectedOpen": [
+                109420406,
+                109700993
+              ],
+              "observedOpen": [
+                109425445,
+                109694762
+              ],
+              "expectedGain": [
+                42227,
+                53496
+              ],
+              "gainFromFirstClosed": [
+                -222052,
+                316583
+              ],
+              "gainFromRepeatedClosed": [
+                -221506,
+                317382
+              ],
+              "firstVisitOnly": [
+                20874,
+                26362
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                8,
+                0
+              ],
+              "expectedOpen": [
+                96310639,
+                96678354
+              ],
+              "observedOpen": [
+                96374271,
+                96613325
+              ],
+              "expectedGain": [
+                6069143,
+                6214589
+              ],
+              "gainFromFirstClosed": [
+                5910505,
+                6371829
+              ],
+              "gainFromRepeatedClosed": [
+                5910978,
+                6372301
+              ],
+              "firstVisitOnly": [
+                3000137,
+                3062410
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                10
+              ],
+              "expectedOpen": [
+                101031822,
+                101355692
+              ],
+              "observedOpen": [
+                101058701,
+                101327510
+              ],
+              "expectedGain": [
+                1117653,
+                1175766
+              ],
+              "gainFromFirstClosed": [
+                878775,
+                1413341
+              ],
+              "gainFromRepeatedClosed": [
+                878902,
+                1413468
+              ],
+              "firstVisitOnly": [
+                552485,
+                579391
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                14
+              ],
+              "expectedOpen": [
+                130378826,
+                130943155
+              ],
+              "observedOpen": [
+                130519496,
+                130800257
+              ],
+              "expectedGain": [
+                20952709,
+                21252806
+              ],
+              "gainFromFirstClosed": [
+                20829147,
+                21374140
+              ],
+              "gainFromRepeatedClosed": [
+                20830329,
+                21375321
+              ],
+              "firstVisitOnly": [
+                10357475,
+                10472905
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                18
+              ],
+              "expectedOpen": [
+                108451461,
+                108720911
+              ],
+              "observedOpen": [
+                108450666,
+                108720492
+              ],
+              "expectedGain": [
+                0,
+                640
+              ],
+              "gainFromFirstClosed": [
+                -269605,
+                269031
+              ],
+              "gainFromRepeatedClosed": [
+                -269317,
+                269826
+              ],
+              "firstVisitOnly": [
+                0,
+                316
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                12,
+                16
+              ],
+              "expectedOpen": [
+                117494288,
+                117981685
+              ],
+              "observedOpen": [
+                117597639,
+                117877384
+              ],
+              "expectedGain": [
+                12845952,
+                13069881
+              ],
+              "gainFromFirstClosed": [
+                12685835,
+                13229048
+              ],
+              "gainFromRepeatedClosed": [
+                12686235,
+                13228939
+              ],
+              "firstVisitOnly": [
+                6350091,
+                6440544
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                228
+              ],
+              "expectedOpen": [
+                134406955,
+                134992875
+              ],
+              "observedOpen": [
+                134558990,
+                134841024
+              ],
+              "expectedGain": [
+                23354506,
+                23675176
+              ],
+              "gainFromFirstClosed": [
+                23241292,
+                23788574
+              ],
+              "gainFromRepeatedClosed": [
+                23240827,
+                23788108
+              ],
+              "firstVisitOnly": [
+                11544745,
+                11666595
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                0
+              ],
+              "expectedOpen": [
+                92245542,
+                92590419
+              ],
+              "observedOpen": [
+                92292433,
+                92543186
+              ],
+              "expectedGain": [
+                4571719,
+                4695852
+              ],
+              "gainFromFirstClosed": [
+                4397866,
+                4869363
+              ],
+              "gainFromRepeatedClosed": [
+                4397820,
+                4869316
+              ],
+              "firstVisitOnly": [
+                2259921,
+                2314011
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                10
+              ],
+              "expectedOpen": [
+                93351861,
+                93836605
+              ],
+              "observedOpen": [
+                93453368,
+                93733876
+              ],
+              "expectedGain": [
+                12563694,
+                12784714
+              ],
+              "gainFromFirstClosed": [
+                12401478,
+                12945708
+              ],
+              "gainFromRepeatedClosed": [
+                12402042,
+                12946271
+              ],
+              "firstVisitOnly": [
+                6210564,
+                6300020
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                14
+              ],
+              "expectedOpen": [
+                98169154,
+                98433752
+              ],
+              "observedOpen": [
+                98143648,
+                98458487
+              ],
+              "expectedGain": [
+                590,
+                2483
+              ],
+              "gainFromFirstClosed": [
+                -287622,
+                289923
+              ],
+              "gainFromRepeatedClosed": [
+                -287755,
+                289535
+              ],
+              "firstVisitOnly": [
+                292,
+                1224
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                12,
+                18
+              ],
+              "expectedOpen": [
+                131442516,
+                132011570
+              ],
+              "observedOpen": [
+                131585318,
+                131867351
+              ],
+              "expectedGain": [
+                21408845,
+                21712904
+              ],
+              "gainFromFirstClosed": [
+                21286653,
+                21833680
+              ],
+              "gainFromRepeatedClosed": [
+                21287709,
+                21834736
+              ],
+              "firstVisitOnly": [
+                10582954,
+                10699631
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                228
+              ],
+              "expectedOpen": [
+                112218034,
+                112551799
+              ],
+              "observedOpen": [
+                112250599,
+                112518899
+              ],
+              "expectedGain": [
+                1527218,
+                1595734
+              ],
+              "gainFromFirstClosed": [
+                1294534,
+                1828083
+              ],
+              "gainFromRepeatedClosed": [
+                1294067,
+                1827615
+              ],
+              "firstVisitOnly": [
+                754944,
+                786342
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                0
+              ],
+              "expectedOpen": [
+                89646137,
+                89947128
+              ],
+              "observedOpen": [
+                89676959,
+                89915505
+              ],
+              "expectedGain": [
+                2054202,
+                2134450
+              ],
+              "gainFromFirstClosed": [
+                1864281,
+                2323571
+              ],
+              "gainFromRepeatedClosed": [
+                1864235,
+                2323524
+              ],
+              "firstVisitOnly": [
+                1015446,
+                1051809
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                10
+              ],
+              "expectedOpen": [
+                106989756,
+                107255248
+              ],
+              "observedOpen": [
+                106988498,
+                107256290
+              ],
+              "expectedGain": [
+                722,
+                2746
+              ],
+              "gainFromFirstClosed": [
+                -264004,
+                267256
+              ],
+              "gainFromRepeatedClosed": [
+                -263849,
+                267155
+              ],
+              "firstVisitOnly": [
+                357,
+                1353
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                16,
+                14
+              ],
+              "expectedOpen": [
+                93410131,
+                93893792
+              ],
+              "observedOpen": [
+                93511479,
+                93790714
+              ],
+              "expectedGain": [
+                12581910,
+                12803119
+              ],
+              "gainFromFirstClosed": [
+                12420806,
+                12962493
+              ],
+              "gainFromRepeatedClosed": [
+                12420861,
+                12962801
+              ],
+              "firstVisitOnly": [
+                6219568,
+                6309089
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                18
+              ],
+              "expectedOpen": [
+                100867882,
+                101189430
+              ],
+              "observedOpen": [
+                100894034,
+                101162334
+              ],
+              "expectedGain": [
+                1061160,
+                1117714
+              ],
+              "gainFromFirstClosed": [
+                822318,
+                1355612
+              ],
+              "gainFromRepeatedClosed": [
+                822318,
+                1355612
+              ],
+              "firstVisitOnly": [
+                524559,
+                550785
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                0
+              ],
+              "expectedOpen": [
+                97722434,
+                98105068
+              ],
+              "observedOpen": [
+                97794096,
+                98033404
+              ],
+              "expectedGain": [
+                7191911,
+                7352021
+              ],
+              "gainFromFirstClosed": [
+                7041049,
+                7502882
+              ],
+              "gainFromRepeatedClosed": [
+                7040887,
+                7502718
+              ],
+              "firstVisitOnly": [
+                3555150,
+                3622911
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                10
+              ],
+              "expectedOpen": [
+                112326621,
+                112663481
+              ],
+              "observedOpen": [
+                112360334,
+                112629398
+              ],
+              "expectedGain": [
+                1626649,
+                1697498
+              ],
+              "gainFromFirstClosed": [
+                1394351,
+                1929426
+              ],
+              "gainFromRepeatedClosed": [
+                1395156,
+                1930230
+              ],
+              "firstVisitOnly": [
+                804095,
+                836489
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                14
+              ],
+              "expectedOpen": [
+                133707006,
+                134289153
+              ],
+              "observedOpen": [
+                133857089,
+                134138613
+              ],
+              "expectedGain": [
+                22998006,
+                23315667
+              ],
+              "gainFromFirstClosed": [
+                22883603,
+                23429614
+              ],
+              "gainFromRepeatedClosed": [
+                22883391,
+                23429400
+              ],
+              "firstVisitOnly": [
+                11368519,
+                11489437
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                18
+              ],
+              "expectedOpen": [
+                110383710,
+                110663897
+              ],
+              "observedOpen": [
+                110388016,
+                110658605
+              ],
+              "expectedGain": [
+                37234,
+                47848
+              ],
+              "gainFromFirstClosed": [
+                -228032,
+                312129
+              ],
+              "gainFromRepeatedClosed": [
+                -228373,
+                312042
+              ],
+              "firstVisitOnly": [
+                18406,
+                23579
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                0,
+                10
+              ],
+              "expectedOpen": [
+                89804795,
+                90103668
+              ],
+              "observedOpen": [
+                89834252,
+                90073052
+              ],
+              "expectedGain": [
+                1942271,
+                2020147
+              ],
+              "gainFromFirstClosed": [
+                1750730,
+                2210528
+              ],
+              "gainFromRepeatedClosed": [
+                1750939,
+                2210736
+              ],
+              "firstVisitOnly": [
+                960116,
+                995483
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                14
+              ],
+              "expectedOpen": [
+                91637298,
+                91979538
+              ],
+              "observedOpen": [
+                91682847,
+                91933091
+              ],
+              "expectedGain": [
+                4414754,
+                4536504
+              ],
+              "gainFromFirstClosed": [
+                4239813,
+                4710547
+              ],
+              "gainFromRepeatedClosed": [
+                4240019,
+                4710752
+              ],
+              "firstVisitOnly": [
+                2182329,
+                2235487
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                18
+              ],
+              "expectedOpen": [
+                96452515,
+                96821064
+              ],
+              "observedOpen": [
+                96516431,
+                96755740
+              ],
+              "expectedGain": [
+                6131038,
+                6277317
+              ],
+              "gainFromFirstClosed": [
+                5972684,
+                6434263
+              ],
+              "gainFromRepeatedClosed": [
+                5972775,
+                6434353
+              ],
+              "firstVisitOnly": [
+                3030733,
+                3093321
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                10,
+                14
+              ],
+              "expectedOpen": [
+                116567033,
+                117048304
+              ],
+              "observedOpen": [
+                116666730,
+                116946728
+              ],
+              "expectedGain": [
+                12302583,
+                12520894
+              ],
+              "gainFromFirstClosed": [
+                12139320,
+                12682278
+              ],
+              "gainFromRepeatedClosed": [
+                12140482,
+                12682930
+              ],
+              "firstVisitOnly": [
+                6081490,
+                6170015
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                10,
+                18
+              ],
+              "expectedOpen": [
+                111365403,
+                111689996
+              ],
+              "observedOpen": [
+                111392168,
+                111661231
+              ],
+              "expectedGain": [
+                1144303,
+                1203139
+              ],
+              "gainFromFirstClosed": [
+                905311,
+                1440131
+              ],
+              "gainFromRepeatedClosed": [
+                905859,
+                1440679
+              ],
+              "firstVisitOnly": [
+                565659,
+                592880
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                14,
+                18
+              ],
+              "expectedOpen": [
+                127368058,
+                127933387
+              ],
+              "observedOpen": [
+                127508694,
+                127790218
+              ],
+              "expectedGain": [
+                21067577,
+                21368674
+              ],
+              "gainFromFirstClosed": [
+                20943981,
+                21489737
+              ],
+              "gainFromRepeatedClosed": [
+                20944006,
+                21489761
+              ],
+              "firstVisitOnly": [
+                10414256,
+                10530002
+              ],
+              "rejectsFirstVisitOnly": true
+            }
+          ]
+        },
+        {
+          "forwarding": [
+            3,
+            7
+          ],
+          "pairs": [
+            {
+              "homes": [
+                8,
+                12
+              ],
+              "expectedOpen": [
+                122502794,
+                123138541
+              ],
+              "observedOpen": [
+                122676381,
+                122962229
+              ],
+              "expectedGain": [
+                16059897,
+                16430650
+              ],
+              "gainFromFirstClosed": [
+                15968490,
+                16519332
+              ],
+              "gainFromRepeatedClosed": [
+                15968388,
+                16519230
+              ],
+              "firstVisitOnly": [
+                7097028,
+                7194181
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                16
+              ],
+              "expectedOpen": [
+                147480288,
+                149024037
+              ],
+              "observedOpen": [
+                148088526,
+                148414809
+              ],
+              "expectedGain": [
+                37623746,
+                38902501
+              ],
+              "gainFromFirstClosed": [
+                37966989,
+                38558267
+              ],
+              "gainFromRepeatedClosed": [
+                37967409,
+                38558686
+              ],
+              "firstVisitOnly": [
+                23060042,
+                23303405
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                228
+              ],
+              "expectedOpen": [
+                136308024,
+                137093187
+              ],
+              "observedOpen": [
+                136555722,
+                136842333
+              ],
+              "expectedGain": [
+                26929845,
+                27445690
+              ],
+              "gainFromFirstClosed": [
+                26908226,
+                27464154
+              ],
+              "gainFromRepeatedClosed": [
+                26908771,
+                27464953
+              ],
+              "firstVisitOnly": [
+                11885254,
+                12011089
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                0
+              ],
+              "expectedOpen": [
+                99675224,
+                100395573
+              ],
+              "observedOpen": [
+                99893951,
+                100175222
+              ],
+              "expectedGain": [
+                9433728,
+                9931808
+              ],
+              "gainFromFirstClosed": [
+                9430186,
+                9933726
+              ],
+              "gainFromRepeatedClosed": [
+                9430658,
+                9934197
+              ],
+              "firstVisitOnly": [
+                5811812,
+                5934393
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                10
+              ],
+              "expectedOpen": [
+                99987038,
+                100278360
+              ],
+              "observedOpen": [
+                99967829,
+                100294875
+              ],
+              "expectedGain": [
+                72869,
+                98434
+              ],
+              "gainFromFirstClosed": [
+                -212098,
+                380706
+              ],
+              "gainFromRepeatedClosed": [
+                -211970,
+                380833
+              ],
+              "firstVisitOnly": [
+                25847,
+                34540
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                8,
+                14
+              ],
+              "expectedOpen": [
+                134277111,
+                135190715
+              ],
+              "observedOpen": [
+                134590398,
+                134874720
+              ],
+              "expectedGain": [
+                24850994,
+                25500367
+              ],
+              "gainFromFirstClosed": [
+                24900050,
+                25448603
+              ],
+              "gainFromRepeatedClosed": [
+                24901231,
+                25449783
+              ],
+              "firstVisitOnly": [
+                12441464,
+                12591271
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                8,
+                18
+              ],
+              "expectedOpen": [
+                146562195,
+                148124204
+              ],
+              "observedOpen": [
+                147174782,
+                147509203
+              ],
+              "expectedGain": [
+                38110733,
+                39403933
+              ],
+              "gainFromFirstClosed": [
+                38454511,
+                39057742
+              ],
+              "gainFromRepeatedClosed": [
+                38454799,
+                39058537
+              ],
+              "firstVisitOnly": [
+                23386028,
+                23631282
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                16
+              ],
+              "expectedOpen": [
+                127277420,
+                128186632
+              ],
+              "observedOpen": [
+                127589947,
+                127872997
+              ],
+              "expectedGain": [
+                22629084,
+                23274828
+              ],
+              "gainFromFirstClosed": [
+                22678142,
+                23224661
+              ],
+              "gainFromRepeatedClosed": [
+                22678543,
+                23224552
+              ],
+              "firstVisitOnly": [
+                11655030,
+                11804352
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                228
+              ],
+              "expectedOpen": [
+                112409161,
+                112764469
+              ],
+              "observedOpen": [
+                112452523,
+                112721840
+              ],
+              "expectedGain": [
+                1356712,
+                1446771
+              ],
+              "gainFromFirstClosed": [
+                1134824,
+                1669391
+              ],
+              "gainFromRepeatedClosed": [
+                1134359,
+                1668924
+              ],
+              "firstVisitOnly": [
+                599707,
+                628389
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                0
+              ],
+              "expectedOpen": [
+                98707339,
+                99302093
+              ],
+              "observedOpen": [
+                98871108,
+                99136102
+              ],
+              "expectedGain": [
+                11033516,
+                11407526
+              ],
+              "gainFromFirstClosed": [
+                10976541,
+                11462279
+              ],
+              "gainFromRepeatedClosed": [
+                10976495,
+                11462232
+              ],
+              "firstVisitOnly": [
+                4017670,
+                4115599
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                10
+              ],
+              "expectedOpen": [
+                94918791,
+                95533147
+              ],
+              "observedOpen": [
+                95082746,
+                95366051
+              ],
+              "expectedGain": [
+                14130624,
+                14481257
+              ],
+              "gainFromFirstClosed": [
+                14030856,
+                14577884
+              ],
+              "gainFromRepeatedClosed": [
+                14031420,
+                14578446
+              ],
+              "firstVisitOnly": [
+                6385482,
+                6478387
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                14
+              ],
+              "expectedOpen": [
+                100078410,
+                100530976
+              ],
+              "observedOpen": [
+                100171024,
+                100439070
+              ],
+              "expectedGain": [
+                1909846,
+                2099706
+              ],
+              "gainFromFirstClosed": [
+                1739755,
+                2270507
+              ],
+              "gainFromRepeatedClosed": [
+                1739622,
+                2270118
+              ],
+              "firstVisitOnly": [
+                1187938,
+                1243705
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                12,
+                18
+              ],
+              "expectedOpen": [
+                134958678,
+                135880371
+              ],
+              "observedOpen": [
+                135275515,
+                135561363
+              ],
+              "expectedGain": [
+                24925007,
+                25581705
+              ],
+              "gainFromFirstClosed": [
+                24976850,
+                25527692
+              ],
+              "gainFromRepeatedClosed": [
+                24977906,
+                25528747
+              ],
+              "firstVisitOnly": [
+                12555008,
+                12706220
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                228
+              ],
+              "expectedOpen": [
+                135151160,
+                135910840
+              ],
+              "observedOpen": [
+                135389193,
+                135673006
+              ],
+              "expectedGain": [
+                24460344,
+                24954775
+              ],
+              "gainFromFirstClosed": [
+                24433128,
+                24982190
+              ],
+              "gainFromRepeatedClosed": [
+                24432661,
+                24981722
+              ],
+              "firstVisitOnly": [
+                11059206,
+                11181177
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                0
+              ],
+              "expectedOpen": [
+                96863771,
+                97573192
+              ],
+              "observedOpen": [
+                97079478,
+                97357951
+              ],
+              "expectedGain": [
+                9271837,
+                9760514
+              ],
+              "gainFromFirstClosed": [
+                9266800,
+                9766017
+              ],
+              "gainFromRepeatedClosed": [
+                9266754,
+                9765970
+              ],
+              "firstVisitOnly": [
+                5681347,
+                5802130
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                10
+              ],
+              "expectedOpen": [
+                144161182,
+                145694662
+              ],
+              "observedOpen": [
+                144765428,
+                145088914
+              ],
+              "expectedGain": [
+                37172148,
+                38442159
+              ],
+              "gainFromFirstClosed": [
+                37512926,
+                38099880
+              ],
+              "gainFromRepeatedClosed": [
+                37513081,
+                38099780
+              ],
+              "firstVisitOnly": [
+                22810918,
+                23053144
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                14
+              ],
+              "expectedOpen": [
+                95028890,
+                95644412
+              ],
+              "observedOpen": [
+                95194644,
+                95476168
+              ],
+              "expectedGain": [
+                14200668,
+                14553739
+              ],
+              "gainFromFirstClosed": [
+                14103971,
+                14647947
+              ],
+              "gainFromRepeatedClosed": [
+                14104026,
+                14648255
+              ],
+              "firstVisitOnly": [
+                6439884,
+                6533441
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                16,
+                18
+              ],
+              "expectedOpen": [
+                99893996,
+                100186657
+              ],
+              "observedOpen": [
+                99877294,
+                100203577
+              ],
+              "expectedGain": [
+                87274,
+                114941
+              ],
+              "gainFromFirstClosed": [
+                -194422,
+                396855
+              ],
+              "gainFromRepeatedClosed": [
+                -194422,
+                396855
+              ],
+              "firstVisitOnly": [
+                31305,
+                40693
+              ],
+              "rejectsFirstVisitOnly": false
+            },
+            {
+              "homes": [
+                228,
+                0
+              ],
+              "expectedOpen": [
+                108156922,
+                108898927
+              ],
+              "observedOpen": [
+                108393573,
+                108658822
+              ],
+              "expectedGain": [
+                17626399,
+                18145880
+              ],
+              "gainFromFirstClosed": [
+                17640526,
+                18128299
+              ],
+              "gainFromRepeatedClosed": [
+                17640364,
+                18128136
+              ],
+              "firstVisitOnly": [
+                6202540,
+                6329151
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                10
+              ],
+              "expectedOpen": [
+                135108237,
+                135860604
+              ],
+              "observedOpen": [
+                135341636,
+                135625704
+              ],
+              "expectedGain": [
+                24408266,
+                24894620
+              ],
+              "gainFromFirstClosed": [
+                24375653,
+                24925732
+              ],
+              "gainFromRepeatedClosed": [
+                24376458,
+                24926536
+              ],
+              "firstVisitOnly": [
+                10955186,
+                11075442
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                14
+              ],
+              "expectedOpen": [
+                112054952,
+                112408642
+              ],
+              "observedOpen": [
+                112099029,
+                112367329
+              ],
+              "expectedGain": [
+                1345952,
+                1435156
+              ],
+              "gainFromFirstClosed": [
+                1125543,
+                1658329
+              ],
+              "gainFromRepeatedClosed": [
+                1125331,
+                1658116
+              ],
+              "firstVisitOnly": [
+                606764,
+                635185
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                228,
+                18
+              ],
+              "expectedOpen": [
+                137633323,
+                138418108
+              ],
+              "observedOpen": [
+                137880435,
+                138167045
+              ],
+              "expectedGain": [
+                27286847,
+                27802059
+              ],
+              "gainFromFirstClosed": [
+                27264386,
+                27820569
+              ],
+              "gainFromRepeatedClosed": [
+                27264045,
+                27820482
+              ],
+              "firstVisitOnly": [
+                12128223,
+                12254123
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                10
+              ],
+              "expectedOpen": [
+                97217975,
+                97931035
+              ],
+              "observedOpen": [
+                97433990,
+                97712717
+              ],
+              "expectedGain": [
+                9355452,
+                9847514
+              ],
+              "gainFromFirstClosed": [
+                9350468,
+                9850193
+              ],
+              "gainFromRepeatedClosed": [
+                9350677,
+                9850401
+              ],
+              "firstVisitOnly": [
+                5738693,
+                5860136
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                14
+              ],
+              "expectedOpen": [
+                98377255,
+                98975474
+              ],
+              "observedOpen": [
+                98542791,
+                98807276
+              ],
+              "expectedGain": [
+                11154711,
+                11532440
+              ],
+              "gainFromFirstClosed": [
+                11099757,
+                11584732
+              ],
+              "gainFromRepeatedClosed": [
+                11099963,
+                11584938
+              ],
+              "firstVisitOnly": [
+                4045109,
+                4143773
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                0,
+                18
+              ],
+              "expectedOpen": [
+                99769721,
+                100490563
+              ],
+              "observedOpen": [
+                99989318,
+                100270589
+              ],
+              "expectedGain": [
+                9448244,
+                9946816
+              ],
+              "gainFromFirstClosed": [
+                9445571,
+                9949111
+              ],
+              "gainFromRepeatedClosed": [
+                9445663,
+                9949202
+              ],
+              "firstVisitOnly": [
+                5820562,
+                5943235
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                10,
+                14
+              ],
+              "expectedOpen": [
+                127083435,
+                127989131
+              ],
+              "observedOpen": [
+                127394126,
+                127675905
+              ],
+              "expectedGain": [
+                22818985,
+                23461721
+              ],
+              "gainFromFirstClosed": [
+                22866716,
+                23411455
+              ],
+              "gainFromRepeatedClosed": [
+                22867878,
+                23412107
+              ],
+              "firstVisitOnly": [
+                11673789,
+                11822459
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                10,
+                18
+              ],
+              "expectedOpen": [
+                148059546,
+                149609718
+              ],
+              "observedOpen": [
+                148669883,
+                148996930
+              ],
+              "expectedGain": [
+                37838446,
+                39122861
+              ],
+              "gainFromFirstClosed": [
+                38183026,
+                38775830
+              ],
+              "gainFromRepeatedClosed": [
+                38183575,
+                38776377
+              ],
+              "firstVisitOnly": [
+                23199006,
+                23443122
+              ],
+              "rejectsFirstVisitOnly": true
+            },
+            {
+              "homes": [
+                14,
+                18
+              ],
+              "expectedOpen": [
+                122673389,
+                123311515
+              ],
+              "observedOpen": [
+                122848550,
+                123132872
+              ],
+              "expectedGain": [
+                16372908,
+                16746802
+              ],
+              "gainFromFirstClosed": [
+                16283838,
+                16832391
+              ],
+              "gainFromRepeatedClosed": [
+                16283863,
+                16832415
+              ],
+              "firstVisitOnly": [
+                7261617,
+                7359570
+              ],
+              "rejectsFirstVisitOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
