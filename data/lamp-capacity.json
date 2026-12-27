@@ -1,0 +1,77 @@
+{
+  "inputSHA256": "2cb8ae13cc2b3cc00e92b2a92b8cbc90f46624161448f506bce202270ff8291b",
+  "cases": {
+    "4/fillable": {
+      "working": 6,
+      "captured": 1747706,
+      "minimumStableRegisters": 1747712
+    },
+    "4/alreadyFull": {
+      "working": 6,
+      "captured": 1747704,
+      "minimumStableRegisters": 1747710
+    },
+    "202/fillable": {
+      "working": 6,
+      "captured": 1747706,
+      "minimumStableRegisters": 1747712
+    },
+    "202/alreadyFull": {
+      "working": 6,
+      "captured": 1747704,
+      "minimumStableRegisters": 1747710
+    }
+  },
+  "screens": [
+    {
+      "level": 4,
+      "faces": "5120",
+      "twoRegisters": "10240",
+      "oneRegisterMeetsBound": false,
+      "twoRegistersMeetBound": false
+    },
+    {
+      "level": 5,
+      "faces": "20480",
+      "twoRegisters": "40960",
+      "oneRegisterMeetsBound": false,
+      "twoRegistersMeetBound": false
+    },
+    {
+      "level": 6,
+      "faces": "81920",
+      "twoRegisters": "163840",
+      "oneRegisterMeetsBound": false,
+      "twoRegistersMeetBound": false
+    },
+    {
+      "level": 7,
+      "faces": "327680",
+      "twoRegisters": "655360",
+      "oneRegisterMeetsBound": false,
+      "twoRegistersMeetBound": false
+    },
+    {
+      "level": 8,
+      "faces": "1310720",
+      "twoRegisters": "2621440",
+      "oneRegisterMeetsBound": false,
+      "twoRegistersMeetBound": true
+    },
+    {
+      "level": 9,
+      "faces": "5242880",
+      "twoRegisters": "10485760",
+      "oneRegisterMeetsBound": true,
+      "twoRegistersMeetBound": true
+    },
+    {
+      "level": 202,
+      "faces": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+      "twoRegisters": "1652639921975621497379788270081927599571011707410703048211621988186014478090778364562973026099288212118978030062558395760640",
+      "oneRegisterMeetsBound": true,
+      "twoRegistersMeetBound": true
+    }
+  ],
+  "domain": "Necessary settled capacity if every captured outlet unit remains a separate stored unit, with one place per ordinary register. Includes delivery of the final books."
+}
