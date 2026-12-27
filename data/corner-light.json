@@ -1,0 +1,362 @@
+{
+  "question": "Can a twelve-corner count predict adjacent-setting one-shot readings?",
+  "mounts": [
+    {
+      "screen": "Whole Level 1, one collecting face",
+      "rotations": [
+        0,
+        1
+      ],
+      "authenticCornerAndFaceRoles": true
+    },
+    {
+      "screen": "Bounded Level 202, 3,226 working triangles",
+      "rotations": [
+        0,
+        1
+      ],
+      "declaredLocalReplica": true
+    }
+  ],
+  "originalCohortEach": {
+    "depth": 3,
+    "sourceCorner": 0,
+    "analyzers": [
+      1,
+      2
+    ],
+    "bothReaders": [
+      {
+        "flagPair": "++",
+        "tickets": 805
+      },
+      {
+        "flagPair": "+-",
+        "tickets": 190
+      },
+      {
+        "flagPair": "-+",
+        "tickets": 190
+      },
+      {
+        "flagPair": "--",
+        "tickets": 190
+      }
+    ],
+    "positiveEach": 995,
+    "total": 1375,
+    "savedTicketAfterFirstYes": [
+      805,
+      995
+    ],
+    "freshCornerOneAfterPreparation": [
+      995,
+      1375
+    ]
+  },
+  "recurrence": {
+    "initial": [
+      1,
+      0
+    ],
+    "matrix": [
+      [
+        5,
+        10
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "adjacentShareAtPositiveDepth": "(a+3b)/(a+5b)",
+    "adjacentShareAtDepthZero": 0,
+    "limit": "(1+1/sqrt(5))/2",
+    "settings": 12,
+    "adjacentBlochDegrees": 63.43495,
+    "cohort": "Every unmatched positive mark enrolled once after comparing opposing sources; each ticket received a separate working payment. Equal exposure, membership and reading supplied. No post-filter preparation on a retained tag."
+  },
+  "controls": {
+    "misroute": "233 ticket rows reached each reader",
+    "missingRequiredPage": "No complete nonempty cohort reached either reader"
+  },
+  "earth": {
+    "source": "https://doi.org/10.1038/s41598-019-53121-5",
+    "table": 1,
+    "preparation": "Separate heralded-photon experiment, two physical linear polarizations at phase zero, not the icosahedral angle. Final diagonal/antidiagonal outputs conditioned on accepted detections. Relative-efficiency procedure described by authors; individual time tags and lost-herald denominator unavailable.",
+    "physicalDegrees": [
+      22.5,
+      45
+    ],
+    "bypassAntidiagonalAmongTwo": [
+      [
+        1529,
+        9999
+      ],
+      [
+        28,
+        10000
+      ]
+    ],
+    "markedAntidiagonalAmongFour": [
+      [
+        5057,
+        10000
+      ],
+      [
+        5160,
+        10001
+      ]
+    ],
+    "unusedBypassPortCounts": [
+      1,
+      0
+    ],
+    "maxADoddsRatioFixedTwoTag": "3+2*sqrt(2)",
+    "observedADoddsRatio": "346527/5390",
+    "fixedTwoTagMinSecondShareFromFirst": 0.03004,
+    "conditions": "Each nominal input has H/V proportions cos²(alpha), sin²(alpha); downstream response may have arbitrary unequal but fixed efficiencies and fixed stochastic disturbance for each mark. Bound describes underlying shares; no fitted sampling or systematic uncertainty. Printed proportions compared retrospectively."
+  },
+  "signedFirstClickCommission": {
+    "scope": "Zero-rotation original on each mounting. Each sign was selected from the continuing reader notebook, then commanded a new calibrated cohort at the recorded pole or its opposite. Command copying, funding and the selection procedure are supplied. Removing the command blocks the new batch.",
+    "byMount": {
+      "level1": {
+        "prior0-first0": {
+          "selectedHomeCredit": 433,
+          "firstSignsIn1375": 380,
+          "renewedAndSavedFlags": {
+            "new1": [
+              0,
+              1375
+            ],
+            "new2": [
+              380,
+              1375
+            ],
+            "old1": [
+              0,
+              380
+            ],
+            "old2": [
+              190,
+              380
+            ]
+          }
+        },
+        "prior0-first1": {
+          "selectedHomeCredit": 433,
+          "firstSignsIn1375": 995,
+          "renewedAndSavedFlags": {
+            "new1": [
+              1375,
+              1375
+            ],
+            "new2": [
+              995,
+              1375
+            ],
+            "old1": [
+              995,
+              995
+            ],
+            "old2": [
+              805,
+              995
+            ]
+          }
+        },
+        "prior2-first0": {
+          "selectedHomeCredit": 1079,
+          "firstSignsIn1375": 380,
+          "renewedAndSavedFlags": {
+            "new1": [
+              0,
+              1375
+            ],
+            "new2": [
+              380,
+              1375
+            ],
+            "old1": [
+              0,
+              380
+            ],
+            "old2": [
+              380,
+              380
+            ]
+          }
+        },
+        "prior2-first1": {
+          "selectedHomeCredit": 1078,
+          "firstSignsIn1375": 995,
+          "renewedAndSavedFlags": {
+            "new1": [
+              1375,
+              1375
+            ],
+            "new2": [
+              995,
+              1375
+            ],
+            "old1": [
+              995,
+              995
+            ],
+            "old2": [
+              995,
+              995
+            ]
+          }
+        }
+      },
+      "level202": {
+        "prior0-first0": {
+          "selectedHomeCredit": 4997,
+          "firstSignsIn1375": 380,
+          "renewedAndSavedFlags": {
+            "new1": [
+              0,
+              1375
+            ],
+            "new2": [
+              380,
+              1375
+            ],
+            "old1": [
+              0,
+              380
+            ],
+            "old2": [
+              190,
+              380
+            ]
+          }
+        },
+        "prior0-first1": {
+          "selectedHomeCredit": 4996,
+          "firstSignsIn1375": 995,
+          "renewedAndSavedFlags": {
+            "new1": [
+              1375,
+              1375
+            ],
+            "new2": [
+              995,
+              1375
+            ],
+            "old1": [
+              995,
+              995
+            ],
+            "old2": [
+              805,
+              995
+            ]
+          }
+        },
+        "prior2-first0": {
+          "selectedHomeCredit": 5420,
+          "firstSignsIn1375": 380,
+          "renewedAndSavedFlags": {
+            "new1": [
+              0,
+              1375
+            ],
+            "new2": [
+              380,
+              1375
+            ],
+            "old1": [
+              0,
+              380
+            ],
+            "old2": [
+              380,
+              380
+            ]
+          }
+        },
+        "prior2-first1": {
+          "selectedHomeCredit": 5420,
+          "firstSignsIn1375": 995,
+          "renewedAndSavedFlags": {
+            "new1": [
+              1375,
+              1375
+            ],
+            "new2": [
+              995,
+              1375
+            ],
+            "old1": [
+              995,
+              995
+            ],
+            "old2": [
+              995,
+              995
+            ]
+          }
+        }
+      }
+    }
+  },
+  "flatPolygon": {
+    "scope": "Independent coplanar instrument, on continuations of the original Level 1 and bounded Level 202 mounted experiments. Two separately prepared sources, five enrolled analyzer questions, two observers. Direction came from earlier 5 and 2 readings through supplied rational circle chart. Edge projection and equal positive ticket exposure supplied. Removing new heading vertices is the old control. Each source enrolled 1,450 actual payment tickets.",
+    "registeredHeading": [
+      21,
+      20,
+      29
+    ],
+    "registeredCountsFromXandY": [
+      [
+        1450,
+        725,
+        1160,
+        522,
+        1250
+      ],
+      [
+        725,
+        1450,
+        1305,
+        1421,
+        1225
+      ]
+    ],
+    "oldControlCountsFromXandY": [
+      [
+        1450,
+        725,
+        1160,
+        522,
+        1160
+      ],
+      [
+        725,
+        1450,
+        1305,
+        1421,
+        1305
+      ]
+    ],
+    "idealForEnrolledSettings": [
+      [
+        "1",
+        "1/2",
+        "4/5",
+        "9/25",
+        "25/29"
+      ],
+      [
+        "1/2",
+        "1",
+        "9/10",
+        "49/50",
+        "49/58"
+      ]
+    ],
+    "withheldEndpoint": "No complete book on either opening."
+  }
+}

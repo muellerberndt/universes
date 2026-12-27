@@ -1,0 +1,68 @@
+{
+  "preparation": "Bounded Level 202 trial 820, identical openings, marked 12→8→12 payment, paired extra spendable unit released at 16. Full returned-page copying supplied on actual paid contacts.",
+  "launcher12": {
+    "issueAndReturnCredits": [
+      3108943,
+      3108945
+    ],
+    "far8TurnCredit": 2780577,
+    "fixedTurnRangeInLauncherCredits": [
+      0.5,
+      0.5
+    ],
+    "blankThenSource": {
+      "remoteReceipts": [
+        176,
+        32
+      ],
+      "distinctRemoteRegisters": [
+        73,
+        16
+      ],
+      "distinctInLastBin": [
+        71,
+        14
+      ],
+      "widestMutuallyUnorderedSet": [
+        1,
+        1
+      ]
+    }
+  },
+  "passive0": {
+    "blankThenSource": {
+      "elapsedCredits": [
+        1,
+        2
+      ],
+      "remoteReceipts": [
+        143,
+        6
+      ],
+      "distinctRemoteRegisters": [
+        59,
+        4
+      ]
+    }
+  },
+  "heldPairs": {
+    "count": 60,
+    "selection": "Both probes returned, passive anchors occurred, companion retained spending power through collection, and had not visited launch, target or passive receiver or competed with probe at any working home.",
+    "launcher12ReporterCountSmallerEqualLarger": [
+      35,
+      21,
+      4
+    ],
+    "equalLaunchCreditPairsCountSmallerEqualLarger": [
+      34,
+      21,
+      4
+    ],
+    "passive0ReporterCountSmallerEqualLarger": [
+      28,
+      28,
+      4
+    ]
+  },
+  "control": "Suppress copying: same payments, clocks and entrance stamps; no tagged remote receipt pages come home. Fixed target half-credit persists in all 61 pairs; local clock ticks came from the probe. Reporter count admits a traffic explanation; spatial sampling density and independent clock calibration remain open."
+}
