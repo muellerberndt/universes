@@ -78,6 +78,17 @@
       <aside class="callout"><strong>Could the arrows tell you the colour of a lamp?</strong> In a separate run we swapped the two prepared lamp settings. On the second sample, at Ada’s mark 20 and Bea’s mark 50, the two observers shared a reading of +30,212 with one connection and +32,767 with the other. The payments followed the same route. Bea’s red-line verdict reversed. A history needs the contents of the pages as well as their order. <a href="hydrogen-lines.html#retained-payment">See the crossed-lamp control</a> or <a href="data/shared-readings.json">check the two signed readings</a>.</aside>
     </section>
 
+    <section id="pulse-books" class="explain" aria-labelledby="pulse-title">
+      <h2 id="pulse-title">Can a missing reply change a clock measurement?</h2>
+      <p>Yes. Ada’s hand pays through three doors in turn. Once per turn it reaches Dee. Dee writes down her own hand reading. If two pulses arrive before she can reply, sending only the newest stamp makes Ada miss the short gap between them.</p>
+      <details><summary>Compare the two notebooks</summary>
+        <figure><a href="data/clock-acknowledgements.svg" aria-label="Open the clock comparison at full size"><img src="data/clock-acknowledgements.svg" width="815" height="670" loading="lazy" alt="On whole Levels 4 and 5 and the bounded Level 202 patch, averaging only intervals acknowledged by Ada can change the measured rate. Both schedules give the same complete mean at each level." style="width:100%;height:auto"></a></figure>
+        <div class="pulse-small"><table><caption>Receiver turns per Ada turn</caption><thead><tr><th scope="col">Screen</th><th scope="col">All gaps<br>either order</th><th scope="col">Shared<br>parity</th><th scope="col">Shared<br>FIFO</th></tr></thead><tbody><tr><th scope="row">Whole 4</th><td>1.0000</td><td>1.0028</td><td>1.1081</td></tr><tr><th scope="row">Whole 5</th><td>0.9948</td><td>0.9996</td><td>1.0874</td></tr><tr><th scope="row">Patch 202</th><td>0.9989</td><td>1.0184</td><td>1.0895</td></tr></tbody></table><p><a href="data/clock-acknowledgements.svg">Open the full-size graph</a></p></div>
+        <p>On bounded Level 202, Dee measured <strong>0.9989 turns per Ada turn</strong> across 587 consecutive gaps under either payment order. With just the pairs Ada could confirm, the two averages became <strong>1.0184</strong> and <strong>1.0895</strong>. Sending the oldest waiting stamp next let them share all of their first 512 readings. A box holding eight stamps per direction sufficed on every tested screen. <a href="data/two-clocks.json">See the counts for each screen.</a></p>
+        <p><strong>Our universe.</strong> Scientists raised an aluminum-ion clock by 33 cm and measured its fractional frequency change against a second clock as (4.1 ± 1.6) × 10⁻¹⁷. One step on Dee’s counter changes her single long comparison by about 0.00057. It is far too coarse to resolve a difference that small. Ada and Dee also need an independent way to establish the height and the physical rate of their clocks. <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905055#page=3">The optical-clock measurement</a>.</p>
+      </details>
+    </section>
+
     <section class="explain" id="maps" aria-labelledby="map-title">
       <div class="section-head"><div><p class="kicker">A view from the inside</p><h2 id="map-title">Whose map puts them at the centre?</h2></div></div>
       <div class="map-grid">

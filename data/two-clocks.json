@@ -1,0 +1,173 @@
+{
+  "records": [
+    {
+      "level": 4,
+      "domain": "whole screen",
+      "commonAdaSpan": [
+        155,
+        3431
+      ],
+      "receiverCountGranularity": "1/3276",
+      "matchedTwelveTurnExample": null,
+      "numberOfDifferentPhaseClosedWindows": 0,
+      "records": [
+        {
+          "schedule": "parity",
+          "receivedTurnsPerSentTurn": "1",
+          "latestAckOnly": "358/357",
+          "allIntervals": 1092,
+          "latestAckIntervals": 1071,
+          "zeroIntervals": 0,
+          "zeroIntervalsInLatest": 0,
+          "capturedFirst512Old": 512,
+          "capturedFirst512Queue": 512,
+          "requiredQueue": 2,
+          "lastUnacknowledgedCount": 1
+        },
+        {
+          "schedule": "fifo",
+          "receivedTurnsPerSentTurn": "1",
+          "latestAckOnly": "646/583",
+          "allIntervals": 1092,
+          "latestAckIntervals": 583,
+          "zeroIntervals": 223,
+          "zeroIntervalsInLatest": 0,
+          "capturedFirst512Old": 329,
+          "capturedFirst512Queue": 512,
+          "requiredQueue": 3,
+          "lastUnacknowledgedCount": 2
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "domain": "whole screen",
+      "commonAdaSpan": [
+        155,
+        2651
+      ],
+      "receiverCountGranularity": "1/2496",
+      "matchedTwelveTurnExample": {
+        "AdaDebits": [
+          947,
+          983
+        ],
+        "DeeDebits": [
+          [
+            945,
+            981
+          ],
+          [
+            946,
+            979
+          ]
+        ],
+        "DeeTurns": [
+          12,
+          11
+        ],
+        "receiverPhase": [
+          0,
+          1
+        ]
+      },
+      "numberOfDifferentPhaseClosedWindows": 1,
+      "records": [
+        {
+          "schedule": "parity",
+          "receivedTurnsPerSentTurn": "191/192",
+          "latestAckOnly": "2363/2364",
+          "allIntervals": 832,
+          "latestAckIntervals": 788,
+          "zeroIntervals": 0,
+          "zeroIntervalsInLatest": 0,
+          "capturedFirst512Old": 512,
+          "capturedFirst512Queue": 512,
+          "requiredQueue": 6,
+          "lastUnacknowledgedCount": 5
+        },
+        {
+          "schedule": "fifo",
+          "receivedTurnsPerSentTurn": "191/192",
+          "latestAckOnly": "585/538",
+          "allIntervals": 832,
+          "latestAckIntervals": 538,
+          "zeroIntervals": 113,
+          "zeroIntervalsInLatest": 0,
+          "capturedFirst512Old": 400,
+          "capturedFirst512Queue": 512,
+          "requiredQueue": 7,
+          "lastUnacknowledgedCount": 6
+        }
+      ]
+    },
+    {
+      "level": 202,
+      "domain": "bounded patch",
+      "commonAdaSpan": [
+        155,
+        1916
+      ],
+      "receiverCountGranularity": "1/1761",
+      "matchedTwelveTurnExample": {
+        "AdaDebits": [
+          659,
+          695
+        ],
+        "DeeDebits": [
+          [
+            657,
+            693
+          ],
+          [
+            656,
+            695
+          ]
+        ],
+        "DeeTurns": [
+          12,
+          13
+        ],
+        "receiverPhase": [
+          2,
+          1
+        ]
+      },
+      "numberOfDifferentPhaseClosedWindows": 1,
+      "records": [
+        {
+          "schedule": "parity",
+          "receivedTurnsPerSentTurn": "1759/1761",
+          "latestAckOnly": "1607/1578",
+          "allIntervals": 587,
+          "latestAckIntervals": 526,
+          "zeroIntervals": 0,
+          "zeroIntervalsInLatest": 0,
+          "capturedFirst512Old": 483,
+          "capturedFirst512Queue": 512,
+          "requiredQueue": 3,
+          "lastUnacknowledgedCount": 2
+        },
+        {
+          "schedule": "fifo",
+          "receivedTurnsPerSentTurn": "1759/1761",
+          "latestAckOnly": "755/693",
+          "allIntervals": 587,
+          "latestAckIntervals": 462,
+          "zeroIntervals": 56,
+          "zeroIntervalsInLatest": 0,
+          "capturedFirst512Old": 453,
+          "capturedFirst512Queue": 512,
+          "requiredQueue": 4,
+          "lastUnacknowledgedCount": 3
+        }
+      ]
+    }
+  ],
+  "earth": {
+    "heightChangeMetres": 0.33,
+    "fractionalFrequencyChange": 4.1e-17,
+    "reportedUncertainty": 1.6e-17,
+    "source": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905055#page=3"
+  }
+}
