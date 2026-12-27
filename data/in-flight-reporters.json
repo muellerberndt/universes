@@ -114,5 +114,69 @@
       0
     ],
     "scope": "Range needs an independent clock, signal speed and response-delay calibration. These contacts alone establish no length or contraction."
+  },
+  "fourFlightsOnOneRoute": {
+    "mount": "Bounded Level 202, continuing blank bank. Four trips selected retrospectively from 4,096 admissions.",
+    "fromTo": [
+      12,
+      25,
+      10,
+      3,
+      10,
+      23,
+      38,
+      21,
+      8,
+      3,
+      0,
+      5,
+      12
+    ],
+    "columns": [
+      "grant",
+      "home 12 launch",
+      "home 8 receives",
+      "home 12 return"
+    ],
+    "records": [
+      [
+        605,
+        3108571,
+        2780391,
+        3108572
+      ],
+      [
+        1470,
+        3110051,
+        2781141,
+        3110052
+      ],
+      [
+        3146,
+        3113016,
+        2782638,
+        3113017
+      ],
+      [
+        3966,
+        3114449,
+        2783358,
+        3114450
+      ]
+    ],
+    "rateBoundsWithOneCreditPerStamp": [
+      [
+        "374/741",
+        605,
+        1470
+      ],
+      [
+        "722/1431",
+        3146,
+        3966
+      ]
+    ],
+    "conclusion": "The lower and upper bounds on one constant clock conversion with fixed one-way delay are incompatible. Source and observer books still allow variable signal or station delay or a varying clock rate.",
+    "supplied": "A passive tag carries the route and local stamps at home 8 back to home 12. Credits count incoming local payments."
   }
 }

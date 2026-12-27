@@ -229,6 +229,43 @@
         }
       },
       "note": "Marked arm composes the actual initial H/V counts with counts from independently re-prepared poles. This mounted grid did not physically connect every single initial click to a new exposure. The lab used selected photons, not paid tickets."
+    },
+    "positivityIntervalForBypass": {
+      "study": "Ryu and colleagues, Table 1, DOI 10.1038/s41598-019-53121-5",
+      "observable": "First polarization splitter bypassed, relative phase zero. Antidiagonal D01 divided by D00+D01, the two active detection outputs.",
+      "correctedRowsD00D01D10D11ByBlochAngle": {
+        "0": [
+          5058,
+          4940,
+          2,
+          0
+        ],
+        "45": [
+          8470,
+          1529,
+          0,
+          1
+        ],
+        "90": [
+          9972,
+          28,
+          0,
+          0
+        ]
+      },
+      "calibrationAnglesDegrees": [
+        0,
+        90
+      ],
+      "heldAngleDegrees": 45,
+      "predictedHeldFractionBounds": [
+        "0.143684835807735",
+        "0.167326689567558"
+      ],
+      "observedHeldFraction": "0.152915291529153",
+      "formula": "For the two endpoint fractions p, q, let a be the response to an equal mixture of opposite inputs. Require (p−a)²+(q−a)² ≤ min(a,1−a)² and 0 ≤ a ≤ 1. Then the middle fraction is (p+q)/√2 + (1−√2)a.",
+      "scope": "Sharp conditional range for a positive affine binary qubit effect, nominal pure input directions and fixed corrected endpoint probabilities. Accepted detections only. The accepted fractions need not be affine if the total acceptance varies with preparation. The lab used its 45° input to normalize detector efficiencies, so this is a retrospective comparison, and the range is not a statistical confidence interval.",
+      "sensitivity": "Shifting either endpoint by plus or minus one nominal binomial standard error gives four intervals. All include the observed middle share. The table does not supply full efficiency-calibration uncertainty."
     }
   },
   "signedFirstClickCommission": {
@@ -2095,7 +2132,88 @@
       ],
       "raysPerDirection": 25600,
       "totalCalculatedRays": 102400,
-      "scope": "A separate tetrahedral geometry computes first hits on three triangular walls. The second detector has yet to receive the same isolated source in a paid measurement."
+      "scope": "This forecast used a separate calculation of intersections on three triangular walls. The subsequent paid detector used a supplied transfer of the measured slope and a uniformly illuminated inlet."
+    },
+    "paidThreeFaceReadout": {
+      "mounts": [
+        "whole Level 1",
+        "bounded Level 202"
+      ],
+      "exposures": "25,600 separate admissions for each of the four rows. Each admission starts from its enrolled opening.",
+      "directionOrder": [
+        "(3,4)/5",
+        "−(3,4)/5",
+        "(4,3)/5",
+        "−(4,3)/5"
+      ],
+      "countsByMountEFR": {
+        "1": [
+          [
+            11520,
+            12960,
+            1120
+          ],
+          [
+            2880,
+            1440,
+            21280
+          ],
+          [
+            12960,
+            11520,
+            1120
+          ],
+          [
+            1440,
+            2880,
+            21280
+          ]
+        ],
+        "202": [
+          [
+            11520,
+            12960,
+            1120
+          ],
+          [
+            2880,
+            1440,
+            21280
+          ],
+          [
+            12960,
+            11520,
+            1120
+          ],
+          [
+            1440,
+            2880,
+            21280
+          ]
+        ]
+      },
+      "stationOperation": "Two funded marker devices supply the entrance position and slope to each of the three active stations. Each tests against its own triangle. The teller waits for thirteen signed pages and thirteen seals, including ten neutral stations, before sending the unique result along paid links.",
+      "bounded202AcknowledgementCreditsByOpening": {
+        "Ada": [
+          8638,
+          8641
+        ],
+        "BeaAccepts": [
+          8626,
+          8629
+        ]
+      },
+      "mixtureComparison": {
+        "fairOppositeMixturesEFRPer51200": [
+          14400,
+          14400,
+          22400
+        ],
+        "totalVariationEachReaderAndPairOnEachFixedOpening": "0",
+        "earlierPlanarFourOutcomeTotalVariation": "29/1720"
+      },
+      "controls": "Withhold one neutral seal and no result reaches either subscriber by the enrolled cut. Repainting E as F moves precisely that wall’s hits. Reverse admission order and every ray retains its result.",
+      "supplied": "Calibration transfer from the guard-beam books to the new slope marker, stable source, uniform illumination grid, wall geometry and colouring, funding and private reporting. The slope transfer between the two apparatuses was external."
     }
   }
 }
