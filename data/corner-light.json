@@ -2024,6 +2024,78 @@
         10638
       ],
       "scope": "Two opposite exposures. The contrast does not fix single-direction probabilities."
+    },
+    "forecastFromEachReadersNotebook": {
+      "domain": "Bounded Level 202, using each subscriber’s own paid paired exposures and two reference directions. No set angle, private marker record or second subscriber required by the forecast reader.",
+      "fittedDirectionsAndCalculatedExitCounts": [
+        {
+          "directionFromLocalReceipts": [
+            "3/5",
+            "4/5"
+          ],
+          "forecastFractions": [
+            "9/20",
+            "81/160",
+            "7/160"
+          ],
+          "independentWallIntersections": [
+            11520,
+            12960,
+            1120
+          ]
+        },
+        {
+          "directionFromLocalReceipts": [
+            "-3/5",
+            "-4/5"
+          ],
+          "forecastFractions": [
+            "9/80",
+            "9/160",
+            "133/160"
+          ],
+          "independentWallIntersections": [
+            2880,
+            1440,
+            21280
+          ]
+        },
+        {
+          "directionFromLocalReceipts": [
+            "4/5",
+            "3/5"
+          ],
+          "forecastFractions": [
+            "81/160",
+            "9/20",
+            "7/160"
+          ],
+          "independentWallIntersections": [
+            12960,
+            11520,
+            1120
+          ]
+        },
+        {
+          "directionFromLocalReceipts": [
+            "-4/5",
+            "-3/5"
+          ],
+          "forecastFractions": [
+            "9/160",
+            "9/80",
+            "133/160"
+          ],
+          "independentWallIntersections": [
+            1440,
+            2880,
+            21280
+          ]
+        }
+      ],
+      "raysPerDirection": 25600,
+      "totalCalculatedRays": 102400,
+      "scope": "A separate tetrahedral geometry computes first hits on three triangular walls. The second detector has yet to receive the same isolated source in a paid measurement."
     }
   }
 }
