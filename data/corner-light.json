@@ -1985,6 +1985,45 @@
         "0": 8596,
         "4": 8588
       }
+    },
+    "separateWiderGeometryForecast": {
+      "where": "Separate full-width optical geometry computation. Forecast learned from H/V and D/A contrasts before the reserved direction was scored.",
+      "heading": [
+        4,
+        3,
+        5
+      ],
+      "halfWidth": 16512,
+      "transverseRaysPerUnit": 5,
+      "order": [
+        "E",
+        "F",
+        "R",
+        "miss"
+      ],
+      "forward": [
+        77958,
+        71865,
+        6953,
+        8344
+      ],
+      "opposite": [
+        7038,
+        18675,
+        131063,
+        8344
+      ],
+      "differencePerUnitDensity": [
+        "14184",
+        "10638",
+        "-24822",
+        "0"
+      ],
+      "previouslyForecastEandF": [
+        14184,
+        10638
+      ],
+      "scope": "Two opposite exposures. The contrast does not fix single-direction probabilities."
     }
   }
 }
