@@ -143,5 +143,19 @@
         }
       }
     ]
+  },
+  "continuingAppointments": {
+    "scope": "Four later coupon-funded appointments in one continuing notebook per opening; four starts.",
+    "assignedLateSettings": [
+      0,
+      1,
+      2,
+      2
+    ],
+    "tiltedChanges": 15,
+    "alignedChanges": 0,
+    "enrolledPerDial": 16,
+    "restartedTiltedChangesOutOf16": 12,
+    "receiptSHA256": "4cc0a8debe54ad938aadbb5e3577c4dfb9e4fa7b1c22d5116ce91b4211f75a74"
   }
 }

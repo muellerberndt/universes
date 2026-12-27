@@ -59,5 +59,13 @@
   "trialArchiveSHA256": {
     "4": "c727796d04c79b75d30481a5c7ea462cf04e73402cea9cd654a5532910e9adc5",
     "202": "bd77cb88db3a88b7856935a834120aba47c79990f6cab681a43b2672d3166c27"
+  },
+  "selectionAtHome8": {
+    "closedJointTimingBinsFitWithinOpenCounts": true,
+    "closedOnlyLaunches": 1221,
+    "returnedInBoth": 312,
+    "sameLaunchChangedAtLeastOneClock": 269,
+    "sameLaunchBothClocksUnchanged": 43,
+    "selectionSHA256": "6b4834081c3d3d557c5867c95727eb2b5953c716d13d47f7866a98af59cd228a"
   }
 }
