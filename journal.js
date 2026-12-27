@@ -11,20 +11,8 @@
   // How many of the first clicks H (or V) answered “slanted” to the last question.
   const returned=f=>first.paths.find(p=>p.first===f&&p.last==="M").count;
   get("qubit-reader").innerHTML=`
-    <nav class="kf-jump" aria-label="On this page"><span>On this page</span><a href="#q-click">One click</a><a href="#q-arrow">A forecast is an arrow</a><a href="#q-collapse">What collapses?</a><a href="#q-pair">Spooky action?</a><a href="#q-sizes">Every universe</a><a href="#q-words">Three spooky words</a></nav>
-    <details class="kid-box kq-quick" id="q-quick"><summary><b>Quick words</b><span>holographic screen, home, page, the kit and five more, in one line each</span></summary>
-      <dl>
-        <div><dt>Holographic screen</dt><dd>The sphere of triangles that a universe is written on.</dd></div>
-        <div><dt>Home</dt><dd>One triangle of the holographic screen, with a notebook and a clock. Its number is its address: Ada lives at home 0, Bea at home 3.</dd></div>
-        <div><dt>Page</dt><dd>A notebook after one more swap with the neighbours. Page 3 means three swaps.</dd></div>
-        <div><dt>The sharing rule</dt><dd>Each home swaps pages with its three neighbours and keeps every original note once. A note travels one home per page.</dd></div>
-        <div><dt>Counter and payment</dt><dd>A counter is a token that a home holds. Handing one to a neighbour is a payment.</dd></div>
-        <div><dt>Hand</dt><dd>Every home has a hand. It points at the neighbour that is paid next and moves on by one neighbour after each payment.</dd></div>
-        <div><dt>The kit</dt><dd>Everything we hand to an experiment: the equipment and the physics that goes with it. The quantum rules for detectors are part of it. Ada’s H/V kit holds the prepared light, an ideal filter and the odds, which we set.</dd></div>
-        <div><dt>Archive</dt><dd>The saved notebooks of the universes we ran. Links marked ↗ open them.</dd></div>
-        <div><dt>Baby universe</dt><dd>A small universe, Level 4 to 8, that a computer can run in full. The Level 202 OPH Universe is the size of ours.</dd></div>
-      </dl>
-      <p><a href="#kid-words">The full word list →</a></p></details>
+    <nav class="kf-jump" aria-label="On this page"><span>On this page</span><a href="#q-click">One click</a><a href="#q-arrow">A forecast is an arrow</a><a href="#q-collapse">What collapses?</a><a href="#q-order">Was the answer there?</a><a href="#q-sizes">Every universe</a></nav>
+    
     <h3 class="kid-h" id="q-click">One particle of light, one click</h3>
     <p class="kid-lead">Physicists picture light as vibrating in a direction, called its polarisation. A polarising filter asks one particle of light a yes-or-no question: do you vibrate my way? Ada prepares light that vibrates on a slant, which we call M. Her filter asks: horizontal (H) or vertical (V)? Each particle gives one click. Bea lives next door and learns the answer when Ada’s note arrives.</p>
     <div class="intro-row"><h3 id="journal-title"></h3><label>Replay <select id="journal-trial"></select></label></div>
@@ -77,14 +65,10 @@
 
     <div id="kid-between"></div>
 
-    <div id="kid-pair"></div>
-
     <h3 class="kid-h" id="q-sizes">Do the quantum rules depend on the size of the universe?</h3>
     <p class="kid-box"><b>Short answer.</b> No. Ada’s polarisation test gives the same odds of 36% and 64% at every level, because every level gets the same kit.</p>
     <p class="kid-lead">The rules for clicks never mention the size of the sphere. What a small universe runs short of is time to collect clicks.</p>
     <div id="jq-comparison"></div>
-
-    <div id="kid-quantum-sum"></div>
 
     <h2 class="kid-h">More to explore</h2>
     <details class="dive" id="q-proofs"><summary>What OPH proves about notebooks, and what this sketch types in</summary><div class="dive-body">
@@ -107,8 +91,6 @@
     <p>For the ideal sharp instrument the recorded answer has its proper weight, and every preparation certain to give that answer is left unchanged. Under these conditions the forecast after the click is fixed: keep only the part of the old forecast that fits the answer, then scale it so the chances add up to one again. In symbols that is PρP divided by its trace, where P picks the answer and ρ is the forecast before the click. This is Lüders’ update. Copying notes alone cannot pin down how the detector behaves.</p>
     <p><a href="https://arxiv.org/abs/quant-ph/9909073">Busch’s probability theorem</a> · <a href="#modular-clock">Try the clock</a> · <a href="data/journal_qubit.js">Detector and journal records</a></p></div></details>
     <details class="dive"><summary>Which parts were supplied, and what could have gone differently?</summary><div class="dive-body" id="jq-scope"></div></details>`;
-  // The word box starts open where there is room for it. A link to it opens it anywhere.
-  get("q-quick").open=matchMedia("(min-width:721px)").matches;
   const select=get("journal-trial"),scrub=get("journal-step"),play=get("journal-play");
   const current=()=>books[level].sequence.tickExamples[Number(select.value)];
   const steps=["Prepare light","First click","Repeat H/V","Test M again","Bea confirms"];

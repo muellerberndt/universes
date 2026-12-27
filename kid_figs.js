@@ -761,7 +761,8 @@
 
   // ---- 10 · Start: a row of jumps for a long page ------------------------------
   function jumps() {
-    const first = $("quick-view");
+    // The Start page is short since its long sections moved to pages of their own, so it needs no row of jumps.
+    const first = null;
     if (!first || document.querySelector("#sketch .kf-jump")) return;
     const stops = [["inside-a-home", "Inside a home"], ["why-small", "What is a level?"], ["level-202", "Which level is ours?"], ["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-patches", "Patch notes"], ["kid-rules", "Like the Game of Life?"],
       ["kid-score", "The score card"], ["kit", "What we handed over"], ["kit-swaps", "What has come out"], ["tiny-press-office", "Ada’s press office"]].filter(([id]) => $(id));

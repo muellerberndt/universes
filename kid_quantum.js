@@ -81,9 +81,7 @@
       : over.length ? `<b>Did ${called(over[0])} just beat the limit?</b> It landed at ${best}, a little above the 85.4% line. That is luck. The line limits the long-run share. ` : "";
 
     host.innerHTML = `
-      <h3 class="kid-h" id="q-pair">Spooky action at a distance?</h3>
-      <p class="kid-box"><b>Short answer.</b> The pattern is real, and laboratories on Earth find it too. In the notebook telling nothing has to travel: each notebook alone looks like coin flips, and the match shows only when two notebooks are compared.</p>
-      <p class="kid-lead">This is the experiment behind the most famous complaint about quantum mechanics. A source prepares particles of light two at a time. One flies to Cleo and its partner to Dan, in laboratories far apart. Each has a filter with a dial. For every pair, a coin in each laboratory picks one of two dial positions, too late for news of it to reach the other laboratory before its own click. Each detector writes + in its notebook when the particle passes the filter and − when it does not.</p>
+      <p class="kid-lead">This is the experiment behind the most famous complaint about quantum mechanics. A source prepares particles of light two at a time. One flies to a scientist called Cleo and its partner to one called Dan, in laboratories far apart. Each has a filter with a dial. For every pair, a coin in each laboratory picks one of two dial positions, too late for news of it to reach the other laboratory before its own click. Each detector writes + in its notebook when the particle passes the filter and − when it does not.</p>
       <div class="kid-fig" data-fig="setup"></div>
       <div class="kd-jumps kq-level" role="group" aria-label="Choose a universe"><span>Notebooks from</span>${levels.map(n => `<button type="button" data-kq-level="${n}" aria-pressed="${n === level}">Level ${n}${n === 202 ? " OPH Universe" : ""}</button>`).join("")}</div>
       <div class="kq-steps">

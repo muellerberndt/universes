@@ -134,7 +134,7 @@
         note:"<b>Why are the spots in different places?</b> The kit is everything we typed in. Its recipe says how many spots of each size a sky gets. Where they land is a roll of the dice. Our sky is one roll and the simulated sky is another, so compare the kind of pattern: how big the blobs are, how fine the speckle is, how much red there is. Every simulated universe got the same roll, which is why the Level 202 map and the five baby maps look alike. Their glow differs in temperature. In the scientists’ picture a small universe is young and has had little time and little room to cool. K stands for kelvin, degrees above absolute zero."});
     }
     const compare = node("p","kid-note sp-how");
-    compare.innerHTML = "The eye says the two big maps are the same kind of sky. The camera chart below checks eleven patch sizes. On the Start tab, a separate scorecard checks our forecast against 613 measured sky bands. Two satellites appear on this page. NASA’s WMAP took the photograph. The Planck satellite, a later and sharper one, measured the numbers in the charts.";
+    compare.innerHTML = "The eye says the two big maps are the same kind of sky. The camera chart below checks eleven patch sizes. On the page Which is ours?, a separate scorecard checks our forecast against 613 measured sky bands. Two satellites appear on this page. NASA’s WMAP took the photograph. The Planck satellite, a later and sharper one, measured the numbers in the charts.";
     const section = node("div","sp-section");
     section.append(node("h3","","Do the patch sizes match our sky?"));
     const controls = node("div","switcher");

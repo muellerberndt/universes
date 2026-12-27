@@ -320,6 +320,7 @@
       ["sky", "What does the sky look like?", "The same speckled glow at very different temperatures."],
       ["growth", "Does space grow?", "Four beacons, six echoes and the story Ada tells about them."],
       ["hilbert", "What changes when a detector clicks?", "Ada gets a result. Bea has to wait for the note."],
+      ["pairs", "Spooky action at a distance?", "Two far-apart laboratories, two lists of coin flips and a match that no message carried."],
       ["quantum", "Two slits, one dot at a time", "Stripes build up from single hits."],
       ["particles", "Can Ada recover the same lab readings?", "Light through a filter, the sign of a charge and a count of collisions, beside three Earth laboratories."],
       ["constants", "Can they measure the constants?", "A metre stick is awkward luggage in a universe smaller than a proton."],
@@ -327,63 +328,89 @@
       ["laboratory", "Watch the sharing rule at work", "Open the notebooks of a Level 3 holographic screen."]
     ];
     questions.innerHTML = '<h2 class="kid-h">Pick a question for the scientists</h2><div class="kid-qs">' +
-      cards.map(([id, q, t], i) => `<a href="#${id}">${i < 9 ? `<small>Ada’s story · part ${i + 1}</small>` : ""}<b>${q}</b><span>${t}</span></a>`).join("") + "</div>";
+      cards.map(([id, q, t], i) => `<a href="#${id}">${i < 10 ? `<small>Ada’s story · part ${i + 1}</small>` : ""}<b>${q}</b><span>${t}</span></a>`).join("") + "</div>";
   }
 
   // ---------- A path through the tabs ----------
-  const tour = [["sketch", "Start"], ["history", "How old do they think it is?"], ["gravity", "Would they invent dark matter too?"],
-    ["sky", "What does the sky look like?"], ["growth", "Does space grow?"], ["hilbert", "What changes when a detector clicks?"],
+  // One closing line per page from inside the box.
+  const quips = {
+    history: "Ada arrived late to her own universe and missed the whole start. She filled the gap with a curve that has worked in every laboratory she ever built. Our scientists did exactly the same.",
+    gravity: "Ada’s recipe for the universe lists 95 parts in 100 as “ingredient unknown”. It is also the most precise recipe she has ever written. Ours reads the same.",
+    sky: "The far sides of Ada’s sky agree, although in her box they never had time to talk. So she adds a burst of growth at the very first instant and calls it a very short meeting. We call ours inflation.",
+    growth: "Every distance doubled, so Ada orders a bigger box. Delivery address: everywhere, please. On the holographic screen no home has moved an inch.",
+    hilbert: "Ada announces that her click collapsed a wave across the entire universe at once. Bea, a few homes away, has heard nothing about it. The universe forgot to tell the neighbours.",
+    pairs: "The box needs a secret line between the two laboratories that is faster than light and never carries a message. The notebooks manage with the ordinary post, one home per page.",
+    quantum: "Ada proudly confirms the square rule on 384 clicks. Then she reads the label on her detector: “square rule included”.",
+    particles: "Asked where the 19 to 26 numbers of her rule book come from, Ada says: “From the box. The box knows.” Our own textbooks put it more politely.",
+    constants: "At Level 202 Ada measures the speed of light and gets exactly the number we typed in. She calls it a constant of nature. We call it a constant of the keyboard.",
+    bulk: "Ada looks for the clock on the wall of the box, the one that would settle every argument about “at the same time”. The wall is in every drawing she makes. The clock never turns up for work.",
+    laboratory: "Ada was sure that every home has a fixed spot in the great box of space. It took her four echoes and a page of sums to find out where she lives.",
+    related: "Every scientist of Level 202, us included, grows up sure that the world is a box with an inside. Black holes keep pointing at the wrapping paper."
+  };
+  const tour = [["sketch", "Start"], ["works", "How does a holographic screen work?"], ["ours", "Which holographic screen is ours?"], ["history", "How old do they think it is?"], ["gravity", "Would they invent dark matter too?"],
+    ["sky", "What does the sky look like?"], ["growth", "Does space grow?"], ["hilbert", "What changes when a detector clicks?"], ["pairs", "Spooky action at a distance?"],
     ["quantum", "Two slits, one dot at a time"], ["particles", "Can Ada recover the same three laboratory readings?"],
-    ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
+    ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["starter", "Where do we cheat? The starter kit"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
   tour.forEach(([id], i) => {
     const panel = get(id), next = tour[(i + 1) % tour.length];
     if (!panel || panel.querySelector(".kid-next")) return;
     panel.insertAdjacentHTML("beforeend",
-      `<nav class="kid-next" aria-label="Continue the tour"><span>${i + 1 < tour.length ? "Next question" : "Back to the beginning"}</span><a href="#${next[0]}">${next[1]} →</a></nav>`);
+      `${quips[id] ? `<aside class="kid-quip"><b>Meanwhile, inside the box</b><p>${quips[id]}</p></aside>` : ""}<nav class="kid-next" aria-label="Continue the tour"><span>${i + 1 < tour.length ? "Next page" : "Back to the beginning"}</span><a href="#${next[0]}">${next[1]} →</a></nav>`);
+  });
+
+  // A link with data-office opens that dispatch of the press office before the page scrolls there.
+  document.addEventListener("click", e => {
+    const link = e.target.closest && e.target.closest(".kst-foot [data-office]");
+    const button = link && document.querySelector(`[data-rw-case="${link.dataset.office}"]`);
+    if (button) button.click();
   });
 
   // ---------- One story through every tab ----------
   // Under each tab's headline: what the friends measure, what they conclude
   // in their container picture, and what there is on the holographic screen.
   const thread = [
-    ["history", "The age nobody clocked",
+    ["history", "The age nobody clocked", "rewind", "The Big Rewind",
       "Far light arrives redder, and a clock times how long the colour takes to change.",
-      "Space stretched the light. Follow the growth curve back to its start and you get an age: close to 14 billion years at Level 202 and on Earth.",
-      "No clock ran that long, and no clock shows it. Every home keeps its own time. The age belongs to the map that Ada draws."],
-    ["gravity", "The matter nobody sees",
+      "The box has a birthday. Wind its one master clock back and everything starts in a single point, close to 14 billion years ago. What came before? Please do not ask.",
+      "No master clock exists, and no notebook holds an age. Ada works the number out with her theory. Asking what came before is like asking which page of a book comes before page one. On this site the growth curve behind her number comes from the starter kit."],
+    ["gravity", "The matter nobody sees", "pull", "Missing matter",
       "The last stretch on Ada’s clock takes about a fifth longer than her forecast from the atoms she can count.",
-      "The container must hold matter that nobody can see. She books about 84% of her matter as dark.",
-      "There is no such matter. In this sketch we typed the extra pull into the kit. OPH bets that the notes neighbouring regions share supply it."],
-    ["sky", "The glow from everywhere",
+      "The box must hold matter that nobody can see, about five times as much as all the atoms. Nobody has caught a crumb of it. She books 84% of her matter as dark and keeps looking.",
+      "OPH’s bet needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part could pull like matter. That is open, and on this site the extra pull is typed into the starter kit."],
+    ["sky", "The glow from everywhere", "sky", "Thermostats",
       "A faint microwave glow from every direction, speckled with slightly warmer and cooler spots.",
-      "The oldest light there is, from a hot beginning. A burst of growth called inflation explains why far sides of the sky agree.",
-      "OPH bets that today’s sky traces back to repairs of the whole holographic screen, made before any scientist existed. In this sketch the glow and its pattern come from the kit."],
-    ["growth", "The space that grows",
+      "The oldest light in the box. Far sides of the sky agree in temperature although they never met, so the box gets a patch: inflation, a split second of furious growth.",
+      "Every cell of one holographic screen starts with the same odds, so far-apart regions agree without ever meeting. The speckles are a pattern of the whole holographic screen. OPH has a first guess at it and nothing that makes it from the sharing rule. On this site the glow and its pattern come from the starter kit."],
+    ["growth", "The space that grows", "push", "The budget committee",
       "Echo times between four beacons, taken three times.",
-      "Every distance doubles, so space grows. To make the growth curve fit, empty space gets an energy of its own: dark energy.",
-      "No home moves. In this sketch the doubling comes from the kit. OPH bets that the size of the holographic screen does the job of dark energy."],
-    ["hilbert", "The click and the forecast",
+      "Every distance doubles, so the box grows. It even grows faster and faster, so empty space gets an energy of its own: dark energy. Nobody knows what it is.",
+      "No home moves. OPH’s bet: the push is the size of the holographic screen in disguise, as the pitch of an organ pipe is set by its length. Sizes come in steps of four, and Level 202 lands within 2% of the number our scientists work out from the sky. On this site the doubling comes from the starter kit."],
+    ["hilbert", "The click and the forecast", "", "",
       "Which detector fired, flash after flash, in Ada’s notebook and in Bea’s.",
-      "A wave that collapses at every click, and far-apart particles that seem to feel each other at once.",
-      "A click brings two forecasts up to date: Ada’s at once, Bea’s when the note arrives. In this sketch the pairs and the square rule for the odds come from the kit."],
-    ["quantum", "The dot and the stripes",
+      "A blurry wave fills the box and collapses everywhere at once when somebody looks. Nobody has ever seen the wave, only the clicks.",
+      "The wave is a forecast in Ada’s notebook. A click writes one more line and the forecast updates: Ada’s at once, Bea’s when the note arrives. A forecast says rain, then it rains, and nothing in the sky collapsed. A theorem that OPH builds on shows that only the square rule meets three fair demands on the odds. On this site the rule is typed into the starter kit."],
+    ["pairs", "The match nobody sent", "", "",
+      "Two lists of plus and minus signs from laboratories far apart. Each list alone looks like coin flips.",
+      "Side by side the lists match more often than any answer sheet allows. So the box needs a link between the two laboratories that is faster than light and never carries a message. Einstein called it spooky.",
+      "Neither list holds the pattern. It exists only where the two lists meet, and they travel to that meeting page by page, like any other note. Nothing passes between the laboratories. Whether the sharing rule alone makes such pairs is open. On this site the pairs come from the starter kit."],
+    ["quantum", "The dot and the stripes", "", "",
       "One dot per arrival. After many arrivals, bright and dark stripes.",
-      "Something that travels like a wave and lands like a particle. Nobody can say which slit it took.",
-      "A dot is one line in a notebook, and the stripes are a pattern in many lines. No notebook says where the particle was. In this sketch the dots follow the textbook square rule from the kit."],
-    ["particles", "The rule book of clicks",
-      "The exit a photon takes at a filter, the sign of a charge, a count of collisions.",
-      "A rule book of particles and their odds: the Standard Model.",
-      "Particles belong to the picture that observers build from their detector records. In this sketch the particles and their odds are typed in."],
-    ["constants", "The numbers nobody chose",
+      "A thing in the box that travels like a wave and lands like a ball. It goes through both slits, unless somebody watches. Then it behaves.",
+      "A dot is one line in a notebook, and the stripes come from the ways that nobody wrote down. Record the way, like footprints in snow, and the stripes fade. Whether the homes make stripes by themselves is open. On this site the dots follow the square rule from the starter kit."],
+    ["particles", "The rule book of clicks", "", "",
+      "The exit a particle of light takes at a filter, the sign of a charge, a count of collisions.",
+      "The box holds 17 kinds of particles. Their rule book, the Standard Model, needs 19 to 26 numbers that nobody can explain, so they are measured and typed in. It works superbly, which is a little embarrassing.",
+      "Particles belong to the picture that observers build from their detector records. A theorem says that twelve ports which pass four tests can only sort their pushes as 8 + 3 + 1, the pattern of the three forces in the rule book. Which particles exist, and how heavy they are, is open. On this site particles and odds are typed in."],
+    ["constants", "The numbers nobody chose", "", "",
       "The speed of light, the strength of electric forces and the strength of gravity, each on a laboratory instrument.",
-      "Constants of nature: numbers that hold everywhere, with no reason given.",
-      "In this sketch we typed all three into the kit, and the instruments read them back. OPH itself fixes two numbers: the level and the size of one triangle."],
-    ["bulk", "The room nobody has seen",
+      "Numbers that came with the box, such as 137 for the strength of electric forces. Why these? The box does not say.",
+      "OPH has one equation that ties the strength of electric forces to the area of one triangle. It claims no forecast of 137, because the equation was written with the measured value known. On this site all three constants are typed into the starter kit and read back."],
+    ["bulk", "The room nobody has seen", "", "",
       "Her own pages, and the pages that a friend confirms.",
-      "One room for everybody, where each event has its place and its time.",
-      "What every notebook agrees on is which event had news of which. Clocks, distances and maps are each observer’s own."]
+      "One room for everybody, where each event has its place and its time whether or not anybody looks.",
+      "First come the notebooks. The shared world is what is left when all of them are compared: which event had news of which. OPH proves that swaps which end and join up leave the homes with one shared history, whatever their order. A city map is trusted because every street on it was walked and checked twice. Clocks, distances and maps are each observer’s own."]
   ];
-  thread.forEach(([id, title, measured, concluded, actual], i) => {
+  thread.forEach(([id, title, office, officeName, measured, concluded, actual], i) => {
     const panel = get(id);
     if (!panel || panel.querySelector(".kst-thread")) return;
     const head = panel.querySelector("header.brief") || panel;
@@ -393,6 +420,7 @@
     const after = box && box.parentElement === h2.parentElement ? box : h2;
     after.insertAdjacentHTML("afterend", `<aside class="kst-thread" aria-label="Ada’s story, part ${i + 1} of ${thread.length}">
       <p><b>Ada’s story · part ${i + 1} of ${thread.length}</b>${title}</p>
-      <dl><div class="m"><dt>They measure</dt><dd>${measured}</dd></div><div class="c"><dt>They conclude</dt><dd>${concluded}</dd></div><div class="s"><dt>On the holographic screen</dt><dd>${actual}</dd></div></dl></aside>`);
+      <dl><div class="m"><dt>They measure</dt><dd>${measured}</dd></div><div class="c"><dt>Inside the box, they conclude</dt><dd>${concluded}</dd></div><div class="s"><dt>On the holographic screen, says OPH</dt><dd>${actual}</dd></div></dl>
+      <p class="kst-foot"><a href="#kid-story">The story so far</a>${office ? `<a href="#tiny-press-office" data-office="${office}">Ada’s press office on this: ${officeName}</a>` : ""}</p></aside>`);
   });
 })();

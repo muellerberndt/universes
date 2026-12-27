@@ -66,7 +66,6 @@
     let count = total, timer = 0, started = 0;
     host.innerHTML = `
       <nav class="kf-jump" aria-label="On this page"><span>On this page</span><a href="#s-plate">The plate</a><a href="#s-six">Six pixels</a><a href="#s-why">Why stripes?</a><a href="#s-which">Which slit?</a><a href="#s-later">A later choice</a><a href="#s-rule">Which rule?</a></nav>
-      <p class="hint ksl-quick">New here? <a href="#q-quick">Quick words</a> explains holographic screen, home, page, the kit and the sharing rule in one line each.</p>
       <h3 class="kid-h" id="s-plate">Two plates, 6,235 electrons each</h3>
       <p class="kid-lead">In 2013 Roger Bach and colleagues fired electrons one at a time at a wall with two slits, each 62 nanometres wide. A camera behind the wall recorded where every electron landed. We give the scientists of the Level 202 OPH Universe the same gun, the same slits and the same camera. Press play and watch both plates fill.</p>
       <div class="ksl-plates">

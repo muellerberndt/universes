@@ -701,7 +701,7 @@
       title: "Sandpiles", tag: "when the order does not matter",
       icon: icon('<path d="M3 22h20"/><circle cx="8" cy="19" r="2"/><circle cx="13" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="10.500" cy="15" r="2"/><circle cx="15.500" cy="15" r="2"/><circle cx="13" cy="11" r="2"/>'),
       what: `Drop sand on a board. A square with four grains topples and hands one to each neighbour, which can set off an avalanche. Per Bak, Chao Tang and Kurt Wiesenfeld studied this in 1987. Deepak Dhar proved in 1990 that the final pile is the same whatever order the topples happen in. Mathematicians call such systems ${tip("abelian", "abelian")} networks.`,
-      meets: "A computer has to work through the homes of a holographic screen in some order, and no observer may ever find out which. Abelian networks say when that is guaranteed and when the work is sure to stop. Our newest detector is a cousin: a ring of arrows that pops its loops until none is left. The order of the pops does not matter either.",
+      meets: "A computer has to work through the homes of a holographic screen in some order, and no observer may ever find out which. Abelian networks say when that is guaranteed and when the work is sure to stop. One detector on this site is a cousin: a ring of arrows that pops its loops until none is left. The order of the pops does not matter either.",
       differs: "Sand keeps no notebook. For a holographic screen the same final pile is too little: every note taken on the way has to come out the same as well."},
     settling: {
       title: "Networks that settle", tag: "Hopfield networks and the free energy principle",
@@ -737,13 +737,13 @@
       title: "Complexity", tag: "when there is no shortcut",
       icon: icon('<path d="M3 22h5v-5h5v-5h5V7h5"/>'),
       what: `Complexity theory asks how much work a computation needs as the problem grows. Some problems have clever shortcuts. For others nobody has found one. Stephen Wolfram noticed that even tiny rules can be like that and called it ${tip("irreducible", "computational irreducibility")}.`,
-      meets: "It explains the plan of this site. The size of a holographic screen follows a shortcut: one level up doubles every length. Which note reaches which home has to be run, and the Level 202 holographic screen has more triangles than the visible universe has atoms. So we run the babies and use shortcuts for the giant.",
+      meets: "It explains the plan of this site. The size of a holographic screen follows a shortcut: one level up doubles its radius. Which note reaches which home has to be run, and the Level 202 holographic screen has more triangles than the visible universe has atoms. So we run the babies and use shortcuts for the giant.",
       differs: "A law of physics is a shortcut. A universe without any would leave its scientists nothing to find."},
     "it-from-bit": {
       title: "Digital physics", tag: "it from bit",
       icon: icon('<path d="M9 9.500a4 4 0 117 2.600c-1.500 1.200-3 2-3 4"/><circle cx="13" cy="20.500" r=".900" fill="currentColor"/>'),
       what: "Is the universe made of information? Konrad Zuse, Edward Fredkin and John Wheeler thought so. Wheeler’s motto was “it from bit”: every thing owes its existence to answers to yes-or-no questions.",
-      meets: "A holographic screen holds a finite number of notes, and everything its observers call real is read from them.",
+      meets: "In OPH a holographic screen has room for a finite amount of information, and everything its observers call real is read from it.",
       differs: "Digital physics often pictures the universe as the memory of a giant computer. OPH’s motto runs the other way. What sits in the computer’s memory is only the paper. The universe is what observers inside can record and agree on."}
   };
   const GROUPS = [
