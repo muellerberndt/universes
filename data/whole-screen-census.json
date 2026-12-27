@@ -227,5 +227,52 @@
     "areaPerTriangleInPlanckAreas": "1.631",
     "screenAreaInPlanckAreas": "1.631 * 20 * 4^202",
     "scope": "This construction counts screen area. The bounded aperture, terrestrial sky maps and any reconstructed three-dimensional volume require distinct readings."
+  },
+  "outletCondition": {
+    "closedCensus": "All outlets closed, one resident per register and one travelling surplus.",
+    "ordinarySettlement": "The concrete level-indexed repair specification requires a path from every working register to a permanent collector. The collector has no outgoing payment.",
+    "bounded202Control": {
+      "mountedFaces": 3226,
+      "opening": "One resident per register and one marked surplus released by 0/0. An external capture detector records the first exit. Home 0 reads its own returns.",
+      "trials": [
+        {
+          "initialDoorOffset": 0,
+          "returnsReceivedAtHome0": 12,
+          "completedThreeReturnLengths": [
+            16,
+            190,
+            760,
+            1992
+          ],
+          "stepsInLastUncompletedRoundAtCollection": 757,
+          "certifiedTriangleCount": null
+        },
+        {
+          "initialDoorOffset": 1,
+          "returnsReceivedAtHome0": 13,
+          "completedThreeReturnLengths": [
+            72,
+            338,
+            948,
+            2306
+          ],
+          "stepsInLastUncompletedRoundAtCollection": 2842,
+          "certifiedTriangleCount": null
+        },
+        {
+          "initialDoorOffset": 2,
+          "returnsReceivedAtHome0": 13,
+          "completedThreeReturnLengths": [
+            76,
+            342,
+            1006,
+            2276
+          ],
+          "stepsInLastUncompletedRoundAtCollection": 3901,
+          "certifiedTriangleCount": null
+        }
+      ],
+      "sourceSHA256": "f53b3bb5d7fca2638d782238a44cd25068148c50e2baaa5408cb852a3c6473d9"
+    }
   }
 }
