@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#102e36">
+  <title>Two notebooks, one shared history.</title>
+  <meta name="description" content="Follow one signed ticket across two notebooks. See which events the observers can order, and what it would take for them to measure gravity.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="shared-reality.css">
+  <script defer src="shared-reality.js"></script>
+</head>
+<body>
+  <a class="skip" href="#notebooks">Skip to the notebooks</a>
+  <header><nav class="wrap" aria-label="Breadcrumb"><a href="index.html#bulk">← Universes</a><span>Shared reality</span></nav></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <p class="kicker">Inside an observer’s notebook</p>
+      <h1 id="title">Two notebooks, one shared history.</h1>
+      <p class="lede">Bea signs a ticket. Ada gets a copy. How many times did Bea sign? Once. How many events can they describe? At least two. Ada can even tell you how long she waited by her own clock.</p>
+    </section>
+
+    <section class="feature" id="notebooks" aria-labelledby="notebook-title">
+      <div class="section-head"><div>
+        <p class="kicker">A real run of the sketch law</p>
+        <h2 id="notebook-title">Follow Bea’s signature</h2>
+      </div>
+        <label for="record-level">Screen <select id="record-level"><option value="4" selected>Whole Level 4</option><option value="5">Whole Level 5</option><option value="202">Bounded Level 202</option></select></label>
+      </div>
+      <p>Each incoming payment adds one mark to its receiver’s notebook. At mark 6 Ada opens separate tickets for Bea and Cal. Each signs the first ticket that reaches them. Find Bea’s signature in both books.</p>
+      <div class="controls" role="group" aria-label="Show the experiment">
+          <button type="button" data-mode="books" aria-pressed="true" aria-controls="open-books">Open the books</button>
+          <button type="button" data-mode="match" aria-pressed="false" aria-controls="matching">Match the copies</button>
+          <button type="button" data-mode="order" aria-pressed="false" aria-controls="order-view">Trace the order</button>
+      </div>
+      <div id="open-books">
+        <div class="books">
+          <article class="book bea">
+            <header><span class="avatar" aria-hidden="true">B</span><h3>Bea’s notebook</h3></header>
+            <div class="entry"><span class="clock">Mark 7</span><p>I received Ada’s first ticket and signed it.</p>
+              <div class="slip"><strong>Ada → Bea · Ticket 1</strong><br>Signed by Bea at Bea’s mark 7</div>
+            </div>
+          </article>
+          <article class="book ada">
+            <header><span class="avatar" aria-hidden="true">A</span><h3>Ada’s notebook</h3></header>
+            <div class="entry"><span class="clock" id="received-stamp">Mark 7</span><p>I received Bea’s signed ticket.</p>
+              <div class="slip copy"><strong>Ada → Bea · Ticket 1</strong><br>Signed by Bea at Bea’s mark 7</div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="match-note" id="matching" hidden>
+        <p class="mini-flow">Bea’s original → Ada’s copy</p>
+        <strong>One signature, two copies.</strong> Both pages name the same ticket, signer and original clock mark. Count them once when asking what Bea signed. Keep Ada’s receipt when asking when she found out.
+      </div>
+      <div id="order-view" hidden>
+        <svg id="order-graph" viewBox="0 0 600 225" role="img" aria-label="Causal order of five signed events">
+          <title>The five-event order on whole Level 4</title>
+          <desc>Ada 6 precedes both signings. Bea 7 precedes Ada 7. Ada 7 and Cal 7 both precede Ada 8. Bea and Cal have neither received the other’s signature when they sign.</desc>
+        </svg>
+        <p class="caption">Follow an arrow to see which earlier record could have reached a later page along the payments. Other payments can lie between the five events shown.</p>
+      </div>
+      <p id="ticket-reading" class="callout" role="status" aria-live="polite">On whole Level 4, Ada got Bea’s reply at her mark 7 and Cal’s at 8. Both signed at their own mark 7.</p>
+      <noscript><p>On whole Level 5 the same two replies arrived in the same order. On the bounded Level 202 run, Ada got Cal’s at 7 and Bea’s at 8. The five-event example and all marked pages are available below.</p></noscript>
+      <p class="source"><a href="data/shared-event-example.json" download>Download the five events and clock records</a></p>
+    </section>
+
+    <section class="explain" aria-labelledby="shared-title">
+      <div class="section-head"><p class="kicker">What survives the comparison?</p><h2 id="shared-title">Is the causal set the quotient?</h2><p><strong>Yes, if you keep just the matched events and their order.</strong> If you keep everything the observers agreed they measured, there is more in the quotient. Bea’s signature is one event. “Ticket 1, signed at Bea’s mark 7” is a shared fact about that event.</p></div>
+      <div class="pair">
+        <article><h3>Match what was recorded</h3><p>Ada can file her copy under Bea’s original. Mathematicians call grouping copies that refer to the same event a <em>quotient</em>. Ada and Bea agree wherever their records overlap. Either may also have pages the other has yet to see.</p></article>
+        <article><h3>Keep what came before what</h3><p>When Bea and Cal signed, each had heard only up to the other’s mark 6. Every payment carried the latest marks it had, so neither signing could have influenced the other along these routes. This is a <em>partial order</em>. These two signings are incomparable in the measured payment history. An arrow certifies a recorded dependency. Claiming that one physical cause explains a reading needs a further test.</p></article>
+      </div>
+      <p class="caption">No chain of these payments carries a signature back to its own past. Once the events are matched and the arrows are known, following all their chains gives the unique smallest order containing those arrows. A cycle would send a record back to its own past and invalidate the proposed matching or dependencies. A reader with only part of the history can be missing arrows. Observers need agree only on comparisons they can actually make. The least order can be drawn in many equivalent ways.</p>
+      <aside class="callout"><strong>Could the arrows tell you the colour of a lamp?</strong> In a separate run we swapped the two prepared lamp settings. On the second sample, at Ada’s mark 20 and Bea’s mark 50, the two observers shared a reading of +30,212 with one connection and +32,767 with the other. The payments followed the same route. Bea’s red-line verdict reversed. A history needs the contents of the pages as well as their order. <a href="hydrogen-lines.html#retained-payment">See the crossed-lamp control</a> or <a href="data/shared-readings.json">check the two signed readings</a>.</aside>
+    </section>
+
+    <section class="explain" id="maps" aria-labelledby="map-title">
+      <div class="section-head"><div><p class="kicker">A view from the inside</p><h2 id="map-title">Whose map puts them at the centre?</h2></div></div>
+      <div class="map-grid">
+        <figure><svg id="map-a" viewBox="0 0 320 163" role="img" aria-label="Illustration with Ada as the map origin"><title>Ada’s reference frame</title><path d="M75 116V43M75 116H250" fill="none" stroke="currentColor"/><circle cx="75" cy="116" r="5" fill="currentColor"/><circle cx="190" cy="68" r="5" fill="currentColor"/><text x="85" y="140">Ada</text><text x="201" y="70">Bea</text></svg><figcaption>Ada puts her own station at the origin.</figcaption></figure>
+        <figure><svg id="map-b" viewBox="0 0 320 163" role="img" aria-label="Illustration with Bea as the map origin"><title>Bea’s reference frame</title><path d="M201 76V24M201 76H287" fill="none" stroke="currentColor"/><circle cx="86" cy="124" r="5" fill="currentColor"/><circle cx="201" cy="76" r="5" fill="currentColor"/><text x="96" y="146">Ada</text><text x="211" y="95">Bea</text></svg><figcaption>Bea can put hers at the origin instead.</figcaption></figure>
+      </div>
+      <p class="caption">Illustrated coordinate frames. The dots give example positions. The ticket experiment measures no map coordinates.</p>
+      <p>An observer can build an inside-out map by measuring a bearing and a range, then repeating that survey in different directions over time. In a 3+1-dimensional view, three numbers locate something in space, and a clock reading places the observation in its history. Two observers can choose different origins and still predict exactly the same round trip.</p>
+      <p>In the sketch, each observer’s fundamental clock comes from modular flow in its own algebra. The link between that mathematical flow and a physical instrument needs calibration. Where their records overlap, the observers can try to fit their maps together into a virtual spacetime. A unique fit would require enough measurements to distinguish it from every competing fit. The simulator settles a screen. The universe its observers experience is the history they can record and compare. There is no global clock or pre-existing expanding container in this construction.</p>
+    </section>
+
+    <section class="feature" id="gravity" aria-labelledby="gravity-title">
+      <div class="section-head"><h2 id="gravity-title">Can the notebooks tell when space curves?</h2></div><p>A flat map and a map with a gravitational wave describe physically different possibilities. A gravitational tide changes the relative motion of freely falling objects. Changing the origin of a map cannot make that effect disappear.</p>
+      <div class="worlds">
+        <article><h3>Whole Levels 4 and 5</h3><strong>36 Ada marks, twice</strong><p>Ada sent twelve tickets to Dee and waited for each reply. She repeated the series later. Recalibrating the other stations on early readings gave a flat map that also predicted the later order in which Ada paid her three neighbours.</p></article>
+        <article><h3>Bounded Level 202</h3><strong>36 Ada marks, twice</strong><p>Both a flat map and a weak gravitational wave still fit. In the tested wave, the endpoints would have to spend about <strong>0.024 of an Ada mark less</strong> waiting across the twelve later trips, given the fitted arm and clock rates. In the flat map their total wait would stay the same. Ada’s whole-mark counter cannot resolve that difference.</p></article>
+        <article class="earth"><h3>Our universe</h3><strong>About 7 milliseconds apart</strong><p>For event GW150914, two laser detectors recorded a matching disturbance. It reached Livingston, Louisiana, first and Hanford, Washington, about 7 ms later. Each site compared light returning along its own arms. The arrival delay helped narrow the direction of the source. <a href="https://ligo.org/detections/gw150914/">LIGO’s measurements</a>.</p></article>
+      </div>
+      <p class="source"><a href="index.html#twelve-echoes">Explore Ada’s twelve echoes</a></p>
+      <details><summary>How could an entropy result become a gravity prediction?</summary>
+        <p>Entropy measures uncertainty about possible readings. One OPH route asks observers to vary a preparation while holding the surveyed volume fixed. They must measure the same source in each comparison and establish how the calibrated boundary area and uncertainty respond at equilibrium. The five tickets establish none of those quantities.</p>
+        <p>If the measured response meets every premise of a finite theorem connecting that source to a change in clock or range readings, the theorem predicts what another observer would record, even below the first detector’s resolution. A target for a late Level 202 observer is the actual kind of comparison people make with calibrated light, clocks and freely moving objects.</p>
+      </details>
+    </section>
+    <section class="explain" id="late-observer"><p class="kicker">The Level 202 target</p><h2>What would a late observer actually read?</h2>
+      <p>For each proposed law, pick a preparation, a detector and a question before the answer arrives. Can the observer predict the next reading as well as our calibrated Earth measurements require? On one prepared Level 202 lamp, Ada and Bea can reconstruct a four-line pattern. An atom and its coupling to Ada’s clock are still supplied. The echo test asks a different question about gravity. Matching these records is a step toward the full target. <a href="hydrogen-lines.html#closed-lamp">Read both lamp clocks.</a></p>
+    </section>
+  </main>
+  <footer><nav aria-label="Return"><a href="index.html">← Back to Universes</a></nav></footer>
+</body>
+</html>

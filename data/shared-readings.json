@@ -1,0 +1,91 @@
+{
+  "originalObserverBooksSHA256": "2cb8ae13cc2b3cc00e92b2a92b8cbc90f46624161448f506bce202270ff8291b",
+  "nativeCaptureSourceSHA256": "3e99046b798f07025eb096dcb0aed757ecd68e310ce7ec1032a4de3787009815",
+  "publicationSourceSHA256": "ab8e34b08786d511f6b68b2ebe60bfed337eaee4fe17a3a565f19e6f684f37c6",
+  "cases": [
+    {
+      "case": "4/fillable",
+      "numberOfDirectContacts": 131072,
+      "differentSignedCodes": 131068,
+      "firstDifference": {
+        "contact": 2,
+        "AdaCredit": 20,
+        "BeaCredit": 50,
+        "calibratedCode": 30212,
+        "crossedCode": 32767
+      },
+      "acquisitionGrants": 1747624,
+      "acquisitionPayments": 3932154,
+      "publicationGrants": 13,
+      "publicationPayments": 28,
+      "orderedGrantAndDoorSHA256": "532fa37ef49970074f3e2f6bbe9900c7543fd42735d7e0bddff5c350920d41be",
+      "commonSealWithinEachArm": {
+        "calibrated": "c0912060c82c1816c2a3872b88a85663341eaec76a0f15057ee71d7cff8b6c88",
+        "crossed": "a341babb681d5548b6826a5d1e139507d4bf9c44c9b1a69532d868b6ac28b0bc"
+      }
+    },
+    {
+      "case": "4/alreadyFull",
+      "numberOfDirectContacts": 131072,
+      "differentSignedCodes": 131068,
+      "firstDifference": {
+        "contact": 2,
+        "AdaCredit": 20,
+        "BeaCredit": 49,
+        "calibratedCode": 32767,
+        "crossedCode": 30212
+      },
+      "acquisitionGrants": 1747624,
+      "acquisitionPayments": 3932154,
+      "publicationGrants": 13,
+      "publicationPayments": 28,
+      "orderedGrantAndDoorSHA256": "532fa37ef49970074f3e2f6bbe9900c7543fd42735d7e0bddff5c350920d41be",
+      "commonSealWithinEachArm": {
+        "calibrated": "04d0ec519518e302be934bb820497074fa47306290e13ea47cd4b46a299a790e",
+        "crossed": "05cf0dde0af0061730469cd17ead19f6aa52ee356b7edf7077cd722d3fbf3bce"
+      }
+    },
+    {
+      "case": "202/fillable",
+      "numberOfDirectContacts": 131072,
+      "differentSignedCodes": 131068,
+      "firstDifference": {
+        "contact": 2,
+        "AdaCredit": 20,
+        "BeaCredit": 50,
+        "calibratedCode": 30212,
+        "crossedCode": 32767
+      },
+      "acquisitionGrants": 1747624,
+      "acquisitionPayments": 3932154,
+      "publicationGrants": 13,
+      "publicationPayments": 28,
+      "orderedGrantAndDoorSHA256": "532fa37ef49970074f3e2f6bbe9900c7543fd42735d7e0bddff5c350920d41be",
+      "commonSealWithinEachArm": {
+        "calibrated": "c0912060c82c1816c2a3872b88a85663341eaec76a0f15057ee71d7cff8b6c88",
+        "crossed": "a341babb681d5548b6826a5d1e139507d4bf9c44c9b1a69532d868b6ac28b0bc"
+      }
+    },
+    {
+      "case": "202/alreadyFull",
+      "numberOfDirectContacts": 131072,
+      "differentSignedCodes": 131068,
+      "firstDifference": {
+        "contact": 2,
+        "AdaCredit": 20,
+        "BeaCredit": 49,
+        "calibratedCode": 32767,
+        "crossedCode": 30212
+      },
+      "acquisitionGrants": 1747624,
+      "acquisitionPayments": 3932154,
+      "publicationGrants": 13,
+      "publicationPayments": 28,
+      "orderedGrantAndDoorSHA256": "532fa37ef49970074f3e2f6bbe9900c7543fd42735d7e0bddff5c350920d41be",
+      "commonSealWithinEachArm": {
+        "calibrated": "04d0ec519518e302be934bb820497074fa47306290e13ea47cd4b46a299a790e",
+        "crossed": "05cf0dde0af0061730469cd17ead19f6aa52ee356b7edf7077cd722d3fbf3bce"
+      }
+    }
+  ]
+}

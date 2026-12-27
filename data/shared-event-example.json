@@ -1,0 +1,503 @@
+{
+  "title": "Two replies to Ada’s sixth credit",
+  "reading": "At Ada’s sixth incoming payment she opens separate first tickets to Bea and Cal. Each signs when its first ticket arrives. Ada keeps the signatures and the local credits at which she receives them.",
+  "clock": "Each station counts its own incoming payments. Tickets issued during the same credit can leave on different outgoing payments.",
+  "eventLabels": {
+    "A6": "Ada opens the requests",
+    "B7": "Bea records her first ticket",
+    "C7": "Cal records the first ticket from Ada",
+    "A7": "Ada receives the first reply",
+    "A8": "Ada receives the second reply"
+  },
+  "ancestryColumnOrder": [
+    "Ada",
+    "Bea",
+    "Cal",
+    "Dee"
+  ],
+  "ancestryKey": "On each page the four numbers give the latest credit from each station that could reach that page along the recorded payments. Every earlier credit of the same station precedes that latest one.",
+  "matchingKey": "Within one run, agree on the addressee, ticket, signing credit and original author. Original and forwarded inscriptions then name one fact. The payment on which Ada receives a copy remains a distinct event on her clock.",
+  "diagramKey": "Each arrow is a cover among the five selected events; omitted events may lie in between. All other ordered pairs follow by chaining arrows. Incomparable pairs have no directed paid-record path either way.",
+  "instrument": "Each actual payment copies the latest signed credit available from every marked station. Complete forwarding and retention are required to certify these absences. Direct donor and debit stamps separately identify the actual tickets and signed returns.",
+  "agreement": "Ada later holds all four station acknowledgements of the closed ticket book at her credit 153 in each run. The replay also separately confirms all four signed clock books. The diagram shows only five earlier events.",
+  "geometry": "The clocks fix this paid-record order. Bearings, distances, free-motion laws, physical elapsed time per credit and all possible light paths need further measurements. Each observer may fit a spacetime description to its own records and test shared predictions.",
+  "runs": [
+    {
+      "level": 4,
+      "domain": "whole Level 4 sphere",
+      "stationRegisters": {
+        "Ada": 0,
+        "Bea": 7,
+        "Cal": 513,
+        "Dee": 1025
+      },
+      "records": [
+        {
+          "id": "A6",
+          "author": "Ada",
+          "credit": 6,
+          "latestAncestorCredits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "B7",
+          "author": "Bea",
+          "credit": 7,
+          "latestAncestorCredits": [
+            6,
+            7,
+            6,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "C7",
+          "author": "Cal",
+          "credit": 7,
+          "latestAncestorCredits": [
+            6,
+            6,
+            7,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "A7",
+          "author": "Ada",
+          "credit": 7,
+          "latestAncestorCredits": [
+            7,
+            9,
+            6,
+            6
+          ],
+          "receivedSignedOriginal": "B7"
+        },
+        {
+          "id": "A8",
+          "author": "Ada",
+          "credit": 8,
+          "latestAncestorCredits": [
+            8,
+            9,
+            9,
+            6
+          ],
+          "receivedSignedOriginal": "C7"
+        }
+      ],
+      "matchingPages": [
+        {
+          "origin": "B7",
+          "ticket": {
+            "requester": "Ada",
+            "epoch": "early",
+            "addressee": "Bea",
+            "number": 1
+          },
+          "originalCopy": {
+            "heldBy": "Bea",
+            "localCredit": 7
+          },
+          "matchingCopy": {
+            "heldBy": "Ada",
+            "localCredit": 7,
+            "receiptEvent": "A7"
+          },
+          "firstRequest": {
+            "senderCredit": 6,
+            "senderDebitOrdinal": 7
+          },
+          "signedReply": {
+            "senderCredit": 9,
+            "senderDebitOrdinal": 9
+          }
+        },
+        {
+          "origin": "C7",
+          "ticket": {
+            "requester": "Ada",
+            "epoch": "early",
+            "addressee": "Cal",
+            "number": 1
+          },
+          "originalCopy": {
+            "heldBy": "Cal",
+            "localCredit": 7
+          },
+          "matchingCopy": {
+            "heldBy": "Ada",
+            "localCredit": 8,
+            "receiptEvent": "A8"
+          },
+          "firstRequest": {
+            "senderCredit": 6,
+            "senderDebitOrdinal": 9
+          },
+          "signedReply": {
+            "senderCredit": 9,
+            "senderDebitOrdinal": 8
+          }
+        }
+      ],
+      "coversWithinFive": [
+        [
+          "A6",
+          "B7"
+        ],
+        [
+          "A6",
+          "C7"
+        ],
+        [
+          "B7",
+          "A7"
+        ],
+        [
+          "C7",
+          "A8"
+        ],
+        [
+          "A7",
+          "A8"
+        ]
+      ],
+      "incomparableWithinFive": [
+        [
+          "B7",
+          "C7"
+        ],
+        [
+          "C7",
+          "A7"
+        ]
+      ],
+      "completeBookAcknowledgementAtAdaCredit": 153
+    },
+    {
+      "level": 5,
+      "domain": "whole Level 5 sphere",
+      "stationRegisters": {
+        "Ada": 0,
+        "Bea": 7,
+        "Cal": 2049,
+        "Dee": 4097
+      },
+      "records": [
+        {
+          "id": "A6",
+          "author": "Ada",
+          "credit": 6,
+          "latestAncestorCredits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "B7",
+          "author": "Bea",
+          "credit": 7,
+          "latestAncestorCredits": [
+            6,
+            7,
+            6,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "C7",
+          "author": "Cal",
+          "credit": 7,
+          "latestAncestorCredits": [
+            6,
+            6,
+            7,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "A7",
+          "author": "Ada",
+          "credit": 7,
+          "latestAncestorCredits": [
+            7,
+            9,
+            6,
+            6
+          ],
+          "receivedSignedOriginal": "B7"
+        },
+        {
+          "id": "A8",
+          "author": "Ada",
+          "credit": 8,
+          "latestAncestorCredits": [
+            8,
+            9,
+            9,
+            6
+          ],
+          "receivedSignedOriginal": "C7"
+        }
+      ],
+      "matchingPages": [
+        {
+          "origin": "B7",
+          "ticket": {
+            "requester": "Ada",
+            "epoch": "early",
+            "addressee": "Bea",
+            "number": 1
+          },
+          "originalCopy": {
+            "heldBy": "Bea",
+            "localCredit": 7
+          },
+          "matchingCopy": {
+            "heldBy": "Ada",
+            "localCredit": 7,
+            "receiptEvent": "A7"
+          },
+          "firstRequest": {
+            "senderCredit": 6,
+            "senderDebitOrdinal": 7
+          },
+          "signedReply": {
+            "senderCredit": 9,
+            "senderDebitOrdinal": 9
+          }
+        },
+        {
+          "origin": "C7",
+          "ticket": {
+            "requester": "Ada",
+            "epoch": "early",
+            "addressee": "Cal",
+            "number": 1
+          },
+          "originalCopy": {
+            "heldBy": "Cal",
+            "localCredit": 7
+          },
+          "matchingCopy": {
+            "heldBy": "Ada",
+            "localCredit": 8,
+            "receiptEvent": "A8"
+          },
+          "firstRequest": {
+            "senderCredit": 6,
+            "senderDebitOrdinal": 9
+          },
+          "signedReply": {
+            "senderCredit": 9,
+            "senderDebitOrdinal": 9
+          }
+        }
+      ],
+      "coversWithinFive": [
+        [
+          "A6",
+          "B7"
+        ],
+        [
+          "A6",
+          "C7"
+        ],
+        [
+          "B7",
+          "A7"
+        ],
+        [
+          "C7",
+          "A8"
+        ],
+        [
+          "A7",
+          "A8"
+        ]
+      ],
+      "incomparableWithinFive": [
+        [
+          "B7",
+          "C7"
+        ],
+        [
+          "C7",
+          "A7"
+        ]
+      ],
+      "completeBookAcknowledgementAtAdaCredit": 153
+    },
+    {
+      "level": 202,
+      "domain": "bounded Level 202 patch",
+      "stationRegisters": {
+        "Ada": 0,
+        "Bea": 5,
+        "Cal": 3,
+        "Dee": 7
+      },
+      "records": [
+        {
+          "id": "A6",
+          "author": "Ada",
+          "credit": 6,
+          "latestAncestorCredits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "B7",
+          "author": "Bea",
+          "credit": 7,
+          "latestAncestorCredits": [
+            6,
+            7,
+            6,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "C7",
+          "author": "Cal",
+          "credit": 7,
+          "latestAncestorCredits": [
+            6,
+            6,
+            7,
+            6
+          ],
+          "receivedSignedOriginal": null
+        },
+        {
+          "id": "A7",
+          "author": "Ada",
+          "credit": 7,
+          "latestAncestorCredits": [
+            7,
+            6,
+            9,
+            6
+          ],
+          "receivedSignedOriginal": "C7"
+        },
+        {
+          "id": "A8",
+          "author": "Ada",
+          "credit": 8,
+          "latestAncestorCredits": [
+            8,
+            9,
+            9,
+            6
+          ],
+          "receivedSignedOriginal": "B7"
+        }
+      ],
+      "matchingPages": [
+        {
+          "origin": "B7",
+          "ticket": {
+            "requester": "Ada",
+            "epoch": "early",
+            "addressee": "Bea",
+            "number": 1
+          },
+          "originalCopy": {
+            "heldBy": "Bea",
+            "localCredit": 7
+          },
+          "matchingCopy": {
+            "heldBy": "Ada",
+            "localCredit": 8,
+            "receiptEvent": "A8"
+          },
+          "firstRequest": {
+            "senderCredit": 6,
+            "senderDebitOrdinal": 7
+          },
+          "signedReply": {
+            "senderCredit": 9,
+            "senderDebitOrdinal": 7
+          }
+        },
+        {
+          "origin": "C7",
+          "ticket": {
+            "requester": "Ada",
+            "epoch": "early",
+            "addressee": "Cal",
+            "number": 1
+          },
+          "originalCopy": {
+            "heldBy": "Cal",
+            "localCredit": 7
+          },
+          "matchingCopy": {
+            "heldBy": "Ada",
+            "localCredit": 7,
+            "receiptEvent": "A7"
+          },
+          "firstRequest": {
+            "senderCredit": 6,
+            "senderDebitOrdinal": 9
+          },
+          "signedReply": {
+            "senderCredit": 9,
+            "senderDebitOrdinal": 8
+          }
+        }
+      ],
+      "coversWithinFive": [
+        [
+          "A6",
+          "B7"
+        ],
+        [
+          "A6",
+          "C7"
+        ],
+        [
+          "B7",
+          "A8"
+        ],
+        [
+          "C7",
+          "A7"
+        ],
+        [
+          "A7",
+          "A8"
+        ]
+      ],
+      "incomparableWithinFive": [
+        [
+          "B7",
+          "C7"
+        ],
+        [
+          "B7",
+          "A7"
+        ]
+      ],
+      "completeBookAcknowledgementAtAdaCredit": 153
+    }
+  ]
+}
