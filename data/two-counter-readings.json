@@ -1,0 +1,219 @@
+{
+  "articleFigure2": "https://www.cpt.univ-mrs.fr/~verga/pdfs/Grangier-1986.pdf#page=4",
+  "earth": {
+    "doubleClicks": 9,
+    "normalizedCoincidences": "0.18",
+    "reportedError": "0.06",
+    "chanceCoincidencesFromSinglesApprox": 50,
+    "integrationHoursApprox": 5
+  },
+  "labInputs": {
+    "heraldsPerSecond": 8800,
+    "darkHeraldsPerSecond": 300,
+    "heraldsPerSecondForOneExtraCascadePerGate": 70000,
+    "gateCaptureFactor": "1"
+  },
+  "expectedNormalized": 0.21087891983818186,
+  "approximateExpectedDoubles": 10.543945991909093,
+  "controlNormalized": 1,
+  "calculationByLevel": [
+    {
+      "level": 4,
+      "schedule": "parity",
+      "normalizedCoincidences": {
+        "independentPrimary": "1",
+        "oneCredit": "55723825837/25395367712",
+        "oneDebit": "8184/38809"
+      },
+      "forecastEdition": 3,
+      "laboratoryReportEdition": 4
+    },
+    {
+      "level": 4,
+      "schedule": "fifo",
+      "normalizedCoincidences": {
+        "independentPrimary": "1",
+        "oneCredit": "8649615066/3657709441",
+        "oneDebit": "8184/38809"
+      },
+      "forecastEdition": 3,
+      "laboratoryReportEdition": 4
+    },
+    {
+      "level": 5,
+      "schedule": "parity",
+      "normalizedCoincidences": {
+        "independentPrimary": "1",
+        "oneCredit": "18046039/8576789",
+        "oneDebit": "8184/38809"
+      },
+      "forecastEdition": 3,
+      "laboratoryReportEdition": 4
+    },
+    {
+      "level": 5,
+      "schedule": "fifo",
+      "normalizedCoincidences": {
+        "independentPrimary": "1",
+        "oneCredit": "8524622293/3849930418",
+        "oneDebit": "8184/38809"
+      },
+      "forecastEdition": 3,
+      "laboratoryReportEdition": 4
+    },
+    {
+      "level": 202,
+      "schedule": "parity",
+      "normalizedCoincidences": {
+        "independentPrimary": "1",
+        "oneCredit": "10922352188/5282176563",
+        "oneDebit": "8184/38809"
+      },
+      "forecastEdition": 3,
+      "laboratoryReportEdition": 4
+    },
+    {
+      "level": 202,
+      "schedule": "fifo",
+      "normalizedCoincidences": {
+        "independentPrimary": "1",
+        "oneCredit": "454163944/199517069",
+        "oneDebit": "8184/38809"
+      },
+      "forecastEdition": 3,
+      "laboratoryReportEdition": 4
+    }
+  ],
+  "bounded202": [
+    {
+      "schedule": "parity",
+      "singleDebitGates": 1916,
+      "singleDebitCounts": {
+        "neither": 638,
+        "BeaOnly": 639,
+        "DeeOnly": 639,
+        "both": 0
+      },
+      "mergedCreditGates": 1914,
+      "mergedCreditCounts": {
+        "neither": 1138,
+        "BeaOnly": 137,
+        "DeeOnly": 137,
+        "both": 502
+      },
+      "mergedGateExample": {
+        "AdaLaunchCredit": 153,
+        "allAdaDebitsInGate": [
+          154,
+          155,
+          156
+        ],
+        "matched": [
+          {
+            "target": "Bea",
+            "AdaDebit": 154,
+            "receiverCreditDebitDoor": [
+              154,
+              153,
+              1
+            ],
+            "reverseDebit": 154,
+            "returnedOriginalSerialCreditDebit": [
+              154,
+              154,
+              153
+            ],
+            "AdaCreditDebitAtReturn": [
+              155,
+              156
+            ]
+          },
+          {
+            "target": "Dee",
+            "AdaDebit": 155,
+            "receiverCreditDebitDoor": [
+              154,
+              153,
+              2
+            ],
+            "reverseDebit": 154,
+            "returnedOriginalSerialCreditDebit": [
+              155,
+              154,
+              153
+            ],
+            "AdaCreditDebitAtReturn": [
+              156,
+              156
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "fifo",
+      "singleDebitGates": 1916,
+      "singleDebitCounts": {
+        "neither": 638,
+        "BeaOnly": 639,
+        "DeeOnly": 639,
+        "both": 0
+      },
+      "mergedCreditGates": 1914,
+      "mergedCreditCounts": {
+        "neither": 1213,
+        "BeaOnly": 118,
+        "DeeOnly": 119,
+        "both": 464
+      },
+      "mergedGateExample": {
+        "AdaLaunchCredit": 153,
+        "allAdaDebitsInGate": [
+          154,
+          155,
+          156
+        ],
+        "matched": [
+          {
+            "target": "Bea",
+            "AdaDebit": 154,
+            "receiverCreditDebitDoor": [
+              154,
+              153,
+              1
+            ],
+            "reverseDebit": 154,
+            "returnedOriginalSerialCreditDebit": [
+              154,
+              154,
+              153
+            ],
+            "AdaCreditDebitAtReturn": [
+              155,
+              156
+            ]
+          },
+          {
+            "target": "Dee",
+            "AdaDebit": 155,
+            "receiverCreditDebitDoor": [
+              154,
+              153,
+              2
+            ],
+            "reverseDebit": 154,
+            "returnedOriginalSerialCreditDebit": [
+              155,
+              154,
+              153
+            ],
+            "AdaCreditDebitAtReturn": [
+              156,
+              156
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

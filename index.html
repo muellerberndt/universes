@@ -1250,10 +1250,31 @@
     <p><a href="https://www.quantumlab.nat.fau.de/english/basis/index.html">How the Earth lab set up the experiment</a> · <a href="https://www.quantumlab.nat.fau.de/english/basis/datas_Malus_law.txt">Original angle-by-angle readings</a> · <a href="data/angular-prediction.js">Ada’s forecasts and journal receipts</a></p>
   </div>
 </details>
+<details class="dive" id="two-counter-clicks">
+  <summary>One trigger, two detectors. How often do both click?</summary>
+  <div class="dive-body">
+    <p>A photon announces the arrival of its partner. A beam splitter gives the partner two ways to go, with a detector at each exit. The lab opens both detectors for about nine billionths of a second. A click on each side during that little window counts as a <strong>double</strong>.</p>
+    <h3>Double clicks compared with chance</h3>
+    <p>From how often each detector clicked on its own, the lab estimated at least 50 doubles in five hours in its classical comparison. Here a full bar means the rounded chance benchmark of 50 doubles. Half a bar means half as many.</p>
+    <div class="kid-three">
+      <article><h4>Ada’s forecast</h4><dl><dt>One payment + accidental clicks</dt><dd>0.21 of chance</dd></dl>
+        <meter min="0" max="1" value="0.21088" aria-label="Forecast, 0.21 times the chance benchmark" style="width:100%">0.21</meter>
+        <p>About <strong>10.5 doubles expected</strong> per five-hour run.</p></article>
+      <article><h4>Our universe</h4><dl><dt>Earth laboratory measurement</dt><dd>0.18 ± 0.06</dd></dl>
+        <meter min="0" max="1" value="0.18" aria-label="Measured, 0.18 times the chance benchmark, with uncertainty 0.06" style="width:100%">0.18</meter>
+        <p><strong>9 doubles counted.</strong> Ada’s forecast falls inside the reported uncertainty.</p></article>
+      <article><h4>Independent clicks</h4><dl><dt>Same rates at each detector</dt><dd>1.00 of chance</dd></dl>
+        <meter min="0" max="1" value="1" aria-label="Independent control, one times the chance benchmark" style="width:100%">1.00</meter>
+        <p>About <strong>50 doubles expected</strong> if the two decisions are independent.</p></article>
+    </div>
+    <p><strong>Why the gate matters.</strong> On the tested Level 202 patch, Ada sent 1,916 numbered payments. Bea received 639, Dee received 639, and a third neighbor received 638. No single payment went to both Bea and Dee. Now group departures made between two incoming ticks on Ada’s clock. At tick 153, payment 154 went to Bea and payment 155 to Dee. Each sent back a receipt. With this wider gate, both got paid in <strong>502 of 1,914 windows</strong> under one service order and <strong>464 of 1,914</strong> under the other.</p>
+    <p><strong>What did we supply?</strong> We treated one direct payment as the signal selected by an Earth trigger. We used the lab’s calibration for each detector, treated unrelated clicks in the two arms as independent, and set the lab’s timing and collection correction to about one. These choices gave the same 0.21 forecast on Levels 4 and 5 and the bounded Level 202 patch. Mapping a payment to a nine-nanosecond gate is still an assumption. <a href="https://www.cpt.univ-mrs.fr/~verga/pdfs/Grangier-1986.pdf#page=4">Grangier, Roger and Aspect, Figure 2 and the five-hour count on the next page</a> · <a href="data/two-counter-readings.json">Forecasts, gates and receipts</a></p>
+  </div>
+</details>
 <details class="dive"><summary>What would happen on the next trial?</summary>
   <div class="dive-body">
     <p><b>Light.</b> An ideal 30° filter sends a prepared photon straight through with probability ¾. A real lab also counts how many photons arrive and which clicks it catches. FAU recorded 13,105 paired clicks per second at +30°. Using the parallel and crossed settings to calibrate a simple ideal filter gives 12,800.75 per second. Replaying the measured +30° response closes that gap for this setting. Predicting another setting needs a test of its own. <a href="https://www.quantumlab.nat.fau.de/english/basis/index.html">How the lab measured polarization</a> · <a href="https://www.quantumlab.nat.fau.de/english/basis/datas_Malus_law.txt">Measured rates by angle</a>.</p>
-    <p><b>Charge.</b> Prepare an electron and the detector reads −e. Prepare a positron and it reads +e. In the sketch, reversing the detector makes its raw pointer move the other way. Ada uses the recorded setting to recover the same sign. A coin toss selects the beam only in the one-shot example. Mass and lifetime need their own instruments. <a href="https://pdg.lbl.gov/2024/tables/rpp2024-sum-leptons.pdf">Particle Data Group lepton measurements</a>.</p>
+    <p><b>Charge.</b> An antihydrogen atom contains an antiproton and a positron. The lab finds that the whole atom is electrically neutral to about one part in a billion. A separate experiment puts the antiproton’s charge very close to −e. If the two charges add, what must the positron contribute? Subtract the antiproton’s charge from the atom’s total and the answer rounds to <strong>+e</strong>. That is how the sketch now sets the positron detector. It still uses a known electron as its −e standard. Reversing the detector reverses its pointer. Bea records the direction she mounted it, so Ada can recover the charge either way. <a href="https://doi.org/10.1038/nature16491">The antiatom measurement</a> · <a href="https://arxiv.org/pdf/1304.4330#page=5">Calibrating the antiproton</a> · <a href="https://pdg.lbl.gov/2024/tables/rpp2024-sum-leptons.pdf">Compare the Earth charges</a>.</p>
     <p><b>Collisions.</b> BESIII recorded 83,802 candidate events and estimated that 2,075 were background. After correcting for the apparatus, it reported a hadronic rate of 2.233 times the textbook muon-pair rate, with uncertainties of 0.008 from statistics and 0.055 from systematics. Putting that ratio and the rounded calibrations back into the formula gives about 83,841 expected candidates. A fresh exposure has its own count. <a href="https://arxiv.org/pdf/2112.11728#page=7">BESIII measurements, Table II</a>.</p>
   </div>
 </details>

@@ -142,7 +142,7 @@ window.OPH_PARTICLE_REFERENCE = {
       },
       "sourceURL": "https://pdg.lbl.gov/2025/listings/rpp2025-list-electron.pdf#page=2"
     },
-    "protocol": "Two separately tagged preparations, each read with both orientations of an ideal sign detector. Four fresh openings per level.",
+    "protocol": "Two tagged source preparations. Bea supplies an ordinary electron calibration and derives the displayed positron charge from the antihydrogen and antiproton calibrations with charge additivity. Ada receives the instrument page and an independently readable calibration page in each exposure, using both orientations of an ideal sign detector.",
     "byLevel": [
       {
         "level": 4,
@@ -390,7 +390,272 @@ window.OPH_PARTICLE_REFERENCE = {
           }
         ]
       }
-    ]
+    ],
+    "neutrality": {
+      "inputs": {
+        "antihydrogen": {
+          "absNetChargeBoundPpb": "0.71",
+          "confidencePercent": "68.3",
+          "source": "https://doi.org/10.1038/nature16491"
+        },
+        "antiproton": {
+          "absMagnitudeDifferenceFromProtonPpb": "0.7",
+          "confidencePercent": "90",
+          "signedSpecificChargeRatioPlusOne": "1.6e-10",
+          "ratioError": "0.9e-10",
+          "source": "https://arxiv.org/pdf/1304.4330#page=5"
+        },
+        "ordinaryProtonChargeE": "1",
+        "composition": "one antiproton plus one positron; additive charge",
+        "displayIncrementE": "1"
+      },
+      "forecast": {
+        "roundedChargeE": "1",
+        "positive": true,
+        "conditionalRangeE": [
+          "0.99999999859",
+          "1.00000000141"
+        ],
+        "combinedHalfWidthPpb": "1.41"
+      },
+      "ordinaryElectronChargeE": -1
+    },
+    "signedAntiprotonControl": {
+      "changedRatioPlusOne": "1.99999999984",
+      "forecast": {
+        "roundedChargeE": "-1",
+        "positive": false,
+        "conditionalRangeE": [
+          "-1.00000000141",
+          "-0.99999999859"
+        ],
+        "combinedHalfWidthPpb": "1.41"
+      },
+      "byLevel": [
+        {
+          "level": 4,
+          "settings": [
+            {
+              "tag": "L4/charge/electron/polarity/+1",
+              "source": "electron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L4/charge/electron/polarity/-1",
+              "source": "electron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L4/charge/positron/polarity/+1",
+              "source": "positron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            },
+            {
+              "tag": "L4/charge/positron/polarity/-1",
+              "source": "positron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "settings": [
+            {
+              "tag": "L5/charge/electron/polarity/+1",
+              "source": "electron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L5/charge/electron/polarity/-1",
+              "source": "electron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L5/charge/positron/polarity/+1",
+              "source": "positron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            },
+            {
+              "tag": "L5/charge/positron/polarity/-1",
+              "source": "positron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "settings": [
+            {
+              "tag": "L6/charge/electron/polarity/+1",
+              "source": "electron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L6/charge/electron/polarity/-1",
+              "source": "electron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L6/charge/positron/polarity/+1",
+              "source": "positron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            },
+            {
+              "tag": "L6/charge/positron/polarity/-1",
+              "source": "positron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "settings": [
+            {
+              "tag": "L7/charge/electron/polarity/+1",
+              "source": "electron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L7/charge/electron/polarity/-1",
+              "source": "electron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L7/charge/positron/polarity/+1",
+              "source": "positron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            },
+            {
+              "tag": "L7/charge/positron/polarity/-1",
+              "source": "positron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "settings": [
+            {
+              "tag": "L8/charge/electron/polarity/+1",
+              "source": "electron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L8/charge/electron/polarity/-1",
+              "source": "electron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L8/charge/positron/polarity/+1",
+              "source": "positron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            },
+            {
+              "tag": "L8/charge/positron/polarity/-1",
+              "source": "positron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            }
+          ]
+        },
+        {
+          "level": 202,
+          "settings": [
+            {
+              "tag": "L202/charge/electron/polarity/+1",
+              "source": "electron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L202/charge/electron/polarity/-1",
+              "source": "electron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": true
+            },
+            {
+              "tag": "L202/charge/positron/polarity/+1",
+              "source": "positron",
+              "polarity": 1,
+              "rawSign": -1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            },
+            {
+              "tag": "L202/charge/positron/polarity/-1",
+              "source": "positron",
+              "polarity": -1,
+              "rawSign": 1,
+              "chargeE": -1,
+              "matchesUnchangedEarthReference": false
+            }
+          ]
+        }
+      ]
+    }
   },
   "collision": {
     "earth": {

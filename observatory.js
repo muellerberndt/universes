@@ -398,7 +398,7 @@
             const signs = n === "earth" ? [chargeTest.earth.referenceChargeE.electron, chargeTest.earth.referenceChargeE.positron] :
               chargeBooks.get(n).settings.filter(row => row.polarity === 1).map(row => row.chargeE);
             return {html:chargePair(signs), sub:n === "earth" ? "Electron / positron · laboratory signs" :
-              "Electron / positron · supplied charge response"};
+              "Known electron · positron inferred from antiatom"};
           }},
         {label:"Collisions at 2.8 GeV", short:"Collisions",
           hint:"Count events that pass the BESIII selection for particles made of quarks.",
@@ -407,10 +407,10 @@
               "Selected candidates · published exposure replayed"})}
       ],
       gap:"Every level uses the same three laboratory references.",
-      who:["The measured light rate, the two tagged beams and their charge response, and the recorded collision exposure.",
+      who:["The measured light rate, the tagged beams, the electron standard, the antiatom and antiproton calibrations, and the collision exposure. The sketch assumes that constituent charges add.",
         "Bea writes the readings at home 3. Ada receives the original values at home 0 on her second notebook page.",
-        "Ada can check the signs and use the collision count, background and detector corrections to recover a rate."],
-      note:`At every level, including 202, we settled the neighbourhood whose pages can reach Ada within five editions. Exact agreement here tests the calibrated apparatus and the delivery of its readings. Recovering these responses from the repair itself, and predicting new experiments, remain open. <a href="data/particle-reference.js">Reference inputs, returned readings and controls</a>.`
+        "The calibrated apparatus infers the positron charge. Ada can check the pointer in either direction and recover the collision rate from the corrected counts."],
+      note:`At each level we settled the neighbourhood whose pages can reach Ada within five editions. The +e reading follows at the whole-charge precision shown here. Explaining why the antiatom and the antiproton have their measured charges still needs a particle model. <a href="data/particle-reference.js">Reference inputs, returned readings and controls</a>.`
     });
     const sampleName = {"Aligned":"Straight through", "Orthogonal":"Side exit", "Hadronic tag":"Hadrons", "Muon-pair tag":"Muon pair"};
     const tagRows = runs.full.filter(row => row.level >= 4 && row.level <= 8)
