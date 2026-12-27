@@ -3889,6 +3889,35 @@
             "counts.json": "877d36f400d3803da0fe78406b32797bbf381ed2a44309fd2ece33481db71b96",
             "L1.json.gz": "863de93b0b7ca2965628ed10e720a0e7662d4503dd72cfdd3a318bb80ced1431",
             "L202.json.gz": "11d54f04d092f1d83addf62e0105e35ab85cf95a93ec4d696f7c5ff01876ee63"
+          },
+          "oneBeamTransfer": {
+            "use": "+x calibrates each fixture in a two-parameter stable reader; reserve +y and the two signed near-diagonal headings. Retrospective split of finite counts, with an analytic finite-grid error envelope. Every interval is conditional on the first R; final setting K.",
+            "apertureTreatmentsAndCalibrationsChecked": 8,
+            "reservedSharesPerFixture": 9,
+            "newBeamDisplayed": {
+              "N,N,positive": {
+                "predictedRangeOfEAfterR": [
+                  "430488300797139823380397/3027346557021770796236800",
+                  "2153427578443279948464281/15137323844443699989708800"
+                ],
+                "countedEAfterR": "578792063753/4069418598400"
+              },
+              "N,N,reflected": {
+                "predictedRangeOfEAfterR": [
+                  "4278723226081/8138837196800",
+                  "4279086336511/8138837196800"
+                ],
+                "countedEAfterR": "133715774421/254338662400"
+              },
+              "N,N,erased": {
+                "predictedRangeOfEAfterR": [
+                  "2527547287183830128793523/7568366392591051757977600",
+                  "543685201921/1627767439360"
+                ],
+                "countedEAfterR": "171/512"
+              }
+            },
+            "sourceSha256": "8141faa428470b44e7edf9e1ecd6c722f692311838341c4ff60b1bb7d2eae24e"
           }
         },
         "serialExactHit": {
@@ -3982,6 +4011,228 @@
             "L1.json.gz": "16ab98b5f710a05f8c85a756b76dcfdfab976bb57f3f4e5bc8230a89e9e95a74",
             "L202.json.gz": "b237d2bcfbd8700835022d7fccff5a30715d50301d58e5191e0fdb93372134a3"
           }
+        },
+        "illuminationSurvey": {
+          "mounts": {
+            "1": {
+              "balanced": {
+                "weights": [
+                  3,
+                  3,
+                  3,
+                  3,
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "held": 18,
+                "optics": {
+                  "x": {
+                    "E": 9,
+                    "F": 3,
+                    "RE": 6,
+                    "RF": 3,
+                    "RR": 3
+                  },
+                  "y": {
+                    "E": 3,
+                    "F": 9,
+                    "RF": 6,
+                    "RR": 6
+                  }
+                },
+                "calForecast": 4872,
+                "heldGrant": 4913
+              },
+              "displaced": {
+                "weights": [
+                  3,
+                  3,
+                  3,
+                  3,
+                  0,
+                  6,
+                  3,
+                  3
+                ],
+                "held": 15,
+                "optics": {
+                  "x": {
+                    "E": 9,
+                    "F": 3,
+                    "RE": 3,
+                    "RF": 3,
+                    "RR": 6
+                  },
+                  "y": {
+                    "E": 3,
+                    "F": 9,
+                    "RF": 3,
+                    "RR": 9
+                  }
+                },
+                "calForecast": 4872,
+                "heldGrant": 4913
+              },
+              "payer": {
+                "weights": [
+                  3,
+                  3,
+                  3,
+                  4,
+                  2,
+                  3,
+                  4,
+                  2
+                ],
+                "held": 19,
+                "optics": {
+                  "x": {
+                    "E": 9,
+                    "F": 4,
+                    "RE": 6,
+                    "RF": 2,
+                    "RR": 3
+                  },
+                  "y": {
+                    "E": 3,
+                    "F": 10,
+                    "RF": 5,
+                    "RR": 6
+                  }
+                },
+                "calForecast": 4872,
+                "heldGrant": 4913
+              },
+              "unlistedEntrance": {
+                "E": 9,
+                "F": 3,
+                "RE": 6,
+                "RF": 6
+              }
+            },
+            "202": {
+              "balanced": {
+                "weights": [
+                  3,
+                  3,
+                  3,
+                  3,
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "held": 18,
+                "optics": {
+                  "x": {
+                    "E": 9,
+                    "F": 3,
+                    "RE": 6,
+                    "RF": 3,
+                    "RR": 3
+                  },
+                  "y": {
+                    "E": 3,
+                    "F": 9,
+                    "RF": 6,
+                    "RR": 6
+                  }
+                },
+                "calForecast": 8928,
+                "heldGrant": 8972
+              },
+              "displaced": {
+                "weights": [
+                  3,
+                  3,
+                  3,
+                  3,
+                  0,
+                  6,
+                  3,
+                  3
+                ],
+                "held": 15,
+                "optics": {
+                  "x": {
+                    "E": 9,
+                    "F": 3,
+                    "RE": 3,
+                    "RF": 3,
+                    "RR": 6
+                  },
+                  "y": {
+                    "E": 3,
+                    "F": 9,
+                    "RF": 3,
+                    "RR": 9
+                  }
+                },
+                "calForecast": 8928,
+                "heldGrant": 8972
+              },
+              "payer": {
+                "weights": [
+                  2,
+                  3,
+                  3,
+                  3,
+                  4,
+                  2,
+                  3,
+                  4
+                ],
+                "held": 18,
+                "optics": {
+                  "x": {
+                    "E": 8,
+                    "F": 3,
+                    "RE": 7,
+                    "RF": 4,
+                    "RR": 2
+                  },
+                  "y": {
+                    "E": 2,
+                    "F": 10,
+                    "RF": 7,
+                    "RR": 5
+                  }
+                },
+                "calForecast": 8928,
+                "heldGrant": 8972
+              },
+              "unlistedEntrance": {
+                "E": 9,
+                "F": 3,
+                "RE": 6,
+                "RF": 6
+              }
+            }
+          },
+          "knownSupport": 8,
+          "offersPerPreparation": 24,
+          "target": "Cal receives eight aggregate aperture readings before a reserved aperture and later paired detector records. The ensemble comparisons retain all 24 offers. Only 12 first R events continue in the displayed +x exposure.",
+          "control": "A ninth entrance has the same calibration and held-aperture responses as a listed spot, but moves three subsequent RR into RF in the balanced population. The registered finite set of possible entrances and stable calibrated geometry are supplied. The later wait shows whether first R required a second reading.",
+          "sourceSha256": {
+            "results.json": "865e7ddc63023b37bcc119a8ede064b76afceea851f9d09e33e718f2abb54c5e",
+            "L1.json.gz": "b24bf623cb4f2b338312526429c072704d3d56682756950b544e7caaf759dc2d",
+            "L202.json.gz": "bbb6829ede595ab20828327da3d63c08f2ee38ae8aa2ea6f552d6033af60dbcb"
+          },
+          "firstKOnAdaClock": {
+            "1": {
+              "first": 5224,
+              "last": 11089,
+              "increment": 255
+            },
+            "202": {
+              "first": 9550,
+              "last": 15415,
+              "increment": 255
+            }
+          },
+          "replayManifest": "8ef52c133df7dd99e189bb91856a2fb563eb2234b57a9812fb4e72f8bdf75b5c"
         }
       }
     }
