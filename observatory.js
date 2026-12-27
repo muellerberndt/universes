@@ -378,27 +378,46 @@
   new ResizeObserver(drawGrowth).observe(growthPanels);
 
   function displays() {
-    const tags=n=>n==="earth"?null:n===202?runs.endpointTags:runs.full.find(r=>r.level===n).tags;
-    // Plain names for the saved detector tags. The odds are those of the detector menu in the kit.
-    const plain={"Aligned":"Straight through","Orthogonal":"Side exit","Hadronic tag":"A spray of particles","Muon-pair tag":"Two muons"};
-    const meaning={
-      "Aligned":"the likelier exit, 3 chances in 4","Orthogonal":"the other exit, 1 chance in 4",
-      "Hadronic tag":"built from quarks, 69% of the time","Muon-pair tag":"heavy cousins of the electron, 31% of the time"};
-    const particle=(i,earthText,earthSub)=>n=>{
-      if (n==="earth") return {html:earthText,sub:earthSub};
-      const text=tags(n)[i];
-      return {html:plain[text]||text.replace(/,.*$/,""),sub:i===1?text.replace(/^.*, /,"electric charge ").replace(/ e$/,"")+", 1 chance in 2":meaning[text]||""};
-    };
-    Kid.board(get("particle-view"),{
-      columns:[
-        {label:"One photon meets a filter",short:"Photon",hint:"a particle of light and a polarizing filter turned by 30°, with two exits",cell:particle(0,"Straight through 3 times in 4","measured with single photons")},
-        {label:"Electron or positron?",short:"Charge",hint:"a coin flip loads an electron or its mirror twin, the positron, and the detector reads the charge",cell:particle(1,"Electrons and positrons","electric charges −1 and +1")},
-        {label:"One collision",short:"Collision",hint:"an electron hits a positron and something new flies out",cell:particle(2,"Sprays and muon pairs","both kinds are observed")}],
-      gap:"One roll of the dice per universe. Run it again and the dice can land differently, so compare the odds.",
-      who:["The detectors, the particles and their odds, all copied from the Standard Model, and the filter and the charge standards.",
-        "It carries the three sealed results from Bea’s home 3 to Ada at home 0. They arrive on page 2, unchanged.",
-        "Nothing to work out here. She reads the three results off her notes."],
-      note:`The three detectors sit at home 3, Bea’s home. On the screen her triangle touches Ada’s, which is why the results arrive so soon. On the map of space that the two work out from their notes, Bea is millions of light-years away in the Level 202 OPH Universe. The answers differ from universe to universe because every detector rolls its own dice. The row for our universe lists what laboratory instruments detect. Quarks are the small pieces that protons and neutrons are made of. The 69% rests on <a href="https://doi.org/10.1103/PhysRevLett.128.062004">a number measured by the BESIII experiment</a>: at one beam energy, sprays turn up 2.233 times as often as the textbook rate for muon pairs. To turn that into odds we assumed a detector that catches both kinds equally well. So the 69% is our illustration, and BESIII never counted 69 sprays in every 100 collisions.`});
+    const {photon, charge: chargeTest, collision} = window.OPH_PARTICLE_REFERENCE;
+    const photonBooks = new Map(photon.closedBooks.map(book => [book.level, book]));
+    const chargeBooks = new Map(chargeTest.byLevel.map(book => [book.level, book]));
+    const colliderBooks = new Map(collision.closedBooks.map(book => [book.level, book]));
+    const signedCharge = value => value === -1 ? "−e" : value === 1 ? "+e" : value + "e";
+    const chargePair = signs => signs.map(signedCharge).join(" / ");
+    const references = collision.earth;
+    Kid.board(get("particle-view"), {
+      smallGroup:"Small screens · Ada’s local detector records",
+      columns: [
+        {label:"Light through a 30° filter", short:"Photon",
+          hint:"Count transmitted clicks paired with a flash from the source, per second.",
+          cell:n => ({html:integer(n === "earth" ? photon.earth.rateAt30Hz : photonBooks.get(n).matchedRateHz) + " / s",
+            sub:n === "earth" ? "FAU laboratory · measured at +30°" : "Published rate supplied to Bea’s detector"})},
+        {label:"Charge of each beam", short:"Charge",
+          hint:"Load an electron, then a positron. Read the charge in each test.",
+          cell:n => {
+            const signs = n === "earth" ? [chargeTest.earth.referenceChargeE.electron, chargeTest.earth.referenceChargeE.positron] :
+              chargeBooks.get(n).settings.filter(row => row.polarity === 1).map(row => row.chargeE);
+            return {html:chargePair(signs), sub:n === "earth" ? "Electron / positron · laboratory signs" :
+              "Electron / positron · supplied charge response"};
+          }},
+        {label:"Collisions at 2.8 GeV", short:"Collisions",
+          hint:"Count events that pass the BESIII selection for particles made of quarks.",
+          cell:n => ({html:integer(n === "earth" ? references.observedCandidates : colliderBooks.get(n).observedCandidates),
+            sub:n === "earth" ? "Selected candidates · estimated background " + integer(references.estimatedBackground) :
+              "Selected candidates · published exposure replayed"})}
+      ],
+      gap:"Every level uses the same three laboratory references.",
+      who:["The measured light rate, the two tagged beams and their charge response, and the recorded collision exposure.",
+        "Bea writes the readings at home 3. Ada receives the original values at home 0 on her second notebook page.",
+        "Ada can check the signs and use the collision count, background and detector corrections to recover a rate."],
+      note:`At every level, including 202, we settled the neighbourhood whose pages can reach Ada within five editions. Exact agreement here tests the calibrated apparatus and the delivery of its readings. Recovering these responses from the repair itself, and predicting new experiments, remain open. <a href="data/particle-reference.js">Reference inputs, returned readings and controls</a>.`
+    });
+    const sampleName = {"Aligned":"Straight through", "Orthogonal":"Side exit", "Hadronic tag":"Hadrons", "Muon-pair tag":"Muon pair"};
+    const tagRows = runs.full.filter(row => row.level >= 4 && row.level <= 8)
+      .map(row => [row.level, row.tags]).concat([[202, runs.endpointTags]]);
+    get("particle-ticket-list").innerHTML = '<table><caption>One recorded outcome for each setting</caption><thead><tr><th scope="col">Screen</th><th scope="col">Filter exit</th><th scope="col">Loaded charge</th><th scope="col">Collision tag</th></tr></thead><tbody>' +
+      tagRows.map(([n, tags]) => `<tr><th scope="row">Level ${n}</th><td>${sampleName[tags[0]]}</td><td>${tags[1].split(",")[0]}</td><td>${sampleName[tags[2]]}</td></tr>`).join("") +
+      "</tbody></table>";
     const alpha=window.OPH_ALPHA_CALIBRATION;
     const gravity=window.OPH_SI_GRAVITY;
     const ruler=window.OPH_SI_RULER;
