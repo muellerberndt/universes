@@ -1,0 +1,563 @@
+{
+  "format": 1,
+  "scope": "Full Level 4 and bounded Level 202, the same six-home optics with a supplied static-field transducer. The Earth spectrum is a separate Sloan observation.",
+  "clocks": "Cycles per direct paid contact; Ada and Bea keep their own incoming-credit stamps.",
+  "samples": 131072,
+  "redPilotCyclesPerDirect": 0.05208396911621094,
+  "redWindowRelativeHalfWidth": 0.03,
+  "evidence": {
+    "dipole/radial_field/resident/optics/books.json": "2cb8ae13cc2b3cc00e92b2a92b8cbc90f46624161448f506bce202270ff8291b",
+    "dipole/radial_field/resident/receipts.json": "71eb0ac28030134bedaef25b299c1bd65ffcda91c1fced95bf19f80b439b2952",
+    "dipole/radial_field/refined.json": "8e2e7d9bbc294faa5127177464a16c46bcb1eb990611f914fef6531d8b0e066f",
+    "score.json": "09514de98569480895e0b62361065ef27cb8d6bb0b5be6531ba28c702a883217"
+  },
+  "spectra": {
+    "1": {
+      "peaks": [
+        {
+          "bin": 4,
+          "frequency": 3.05106808816408e-05,
+          "amplitude": 0.4999842997365054
+        },
+        {
+          "bin": 6828,
+          "frequency": 0.05209049042940266,
+          "amplitude": 0.2992210436537629
+        },
+        {
+          "bin": 9217,
+          "frequency": 0.07031991009633419,
+          "amplitude": 0.04531137696998838
+        },
+        {
+          "bin": 10323,
+          "frequency": 0.0787574041890092,
+          "amplitude": 0.014895014120841724
+        },
+        {
+          "bin": 10924,
+          "frequency": 0.08334072335121226,
+          "amplitude": 0.006414015106566975
+        },
+        {
+          "bin": 11286,
+          "frequency": 0.08610440657843059,
+          "amplitude": 0.003809296208786332
+        },
+        {
+          "bin": 11521,
+          "frequency": 0.08789817853789517,
+          "amplitude": 0.0023701240410775033
+        },
+        {
+          "bin": 11682,
+          "frequency": 0.08912805590125114,
+          "amplitude": 0.0015421502565543203
+        },
+        {
+          "bin": 11798,
+          "frequency": 0.09000965278162074,
+          "amplitude": 0.0010721373612901887
+        },
+        {
+          "bin": 11890,
+          "frequency": 0.09071198958244103,
+          "amplitude": 0.0008863649954837416
+        },
+        {
+          "bin": 11988,
+          "frequency": 0.09146498807049794,
+          "amplitude": 0.000906942389522349
+        },
+        {
+          "bin": 12109,
+          "frequency": 0.09238571777825712,
+          "amplitude": 0.0012149997435554072
+        },
+        {
+          "bin": 12251,
+          "frequency": 0.09347142037165297,
+          "amplitude": 0.0011710211285373942
+        },
+        {
+          "bin": 12414,
+          "frequency": 0.09470845856539044,
+          "amplitude": 0.0013392456022282098
+        },
+        {
+          "bin": 12594,
+          "frequency": 0.09608819632623092,
+          "amplitude": 0.0013161455261929582
+        },
+        {
+          "bin": 12793,
+          "frequency": 0.09760433116411144,
+          "amplitude": 0.0015226117348058046
+        },
+        {
+          "bin": 13009,
+          "frequency": 0.09925273981834931,
+          "amplitude": 0.0015146839063173861
+        },
+        {
+          "bin": 13242,
+          "frequency": 0.10103036435728945,
+          "amplitude": 0.0015148169131377078
+        },
+        {
+          "bin": 13492,
+          "frequency": 0.10293466417336035,
+          "amplitude": 0.001535379092139801
+        },
+        {
+          "bin": 13758,
+          "frequency": 0.10496417112956369,
+          "amplitude": 0.0015089302407373687
+        },
+        {
+          "bin": 14040,
+          "frequency": 0.1071172931305568,
+          "amplitude": 0.0014794787364606154
+        },
+        {
+          "bin": 14338,
+          "frequency": 0.1093926433729904,
+          "amplitude": 0.001356159128703904
+        },
+        {
+          "bin": 14652,
+          "frequency": 0.11178912018472856,
+          "amplitude": 0.0012354927741993205
+        },
+        {
+          "bin": 14982,
+          "frequency": 0.11430604601664786,
+          "amplitude": 0.0012423287642408481
+        },
+        {
+          "bin": 15328,
+          "frequency": 0.11694238137877384,
+          "amplitude": 0.0012449920185019685
+        },
+        {
+          "bin": 15689,
+          "frequency": 0.11969801701029952,
+          "amplitude": 0.0011882904733221213
+        },
+        {
+          "bin": 16066,
+          "frequency": 0.12257185288091706,
+          "amplitude": 0.0010802737110722287
+        },
+        {
+          "bin": 16458,
+          "frequency": 0.1255638838755072,
+          "amplitude": 0.001051862403241571
+        },
+        {
+          "bin": 16865,
+          "frequency": 0.12867347229932144,
+          "amplitude": 0.0008478590372136114
+        },
+        {
+          "bin": 17288,
+          "frequency": 0.13190024490124788,
+          "amplitude": 0.000825870927485919
+        },
+        {
+          "bin": 17727,
+          "frequency": 0.135243611389085,
+          "amplitude": 0.0008025751952904604
+        },
+        {
+          "bin": 18180,
+          "frequency": 0.1387039634077603,
+          "amplitude": 0.0007833472617769336
+        },
+        {
+          "bin": 18649,
+          "frequency": 0.1422802708816223,
+          "amplitude": 0.0007437149092613699
+        },
+        {
+          "bin": 19133,
+          "frequency": 0.1459727635878869,
+          "amplitude": 0.0006879557124846938
+        },
+        {
+          "bin": 19632,
+          "frequency": 0.14978122096752647,
+          "amplitude": 0.0006316255685321234
+        },
+        {
+          "bin": 20146,
+          "frequency": 0.15370523259852895,
+          "amplitude": 0.0005167442381015922
+        },
+        {
+          "bin": 20676,
+          "frequency": 0.15774462606344278,
+          "amplitude": 0.0005388608931324904
+        },
+        {
+          "bin": 36815,
+          "frequency": 0.28087692271450987,
+          "amplitude": 0.03074768016216605
+        }
+      ],
+      "redCandidates": [
+        {
+          "bin": 6828,
+          "frequency": 0.05209049042940266,
+          "amplitude": 0.2992210436537629
+        }
+      ],
+      "normalizedRedMaximum": 0.2992210436537629,
+      "classification": "occupied-like"
+    },
+    "0": {
+      "peaks": [
+        {
+          "bin": 9,
+          "frequency": 6.684451679166395e-05,
+          "amplitude": 0.4271674971379177
+        },
+        {
+          "bin": 14,
+          "frequency": 0.00011035661659276775,
+          "amplitude": 0.1196215816765198
+        },
+        {
+          "bin": 47,
+          "frequency": 0.0003577190315151701,
+          "amplitude": 0.0020584633642810493
+        }
+      ],
+      "redCandidates": [],
+      "normalizedRedMaximum": 1.4957943549722113e-07,
+      "classification": "empty-like"
+    }
+  },
+  "runs": {
+    "4/fillable": {
+      "homeIDs": [
+        0,
+        7,
+        513,
+        1025,
+        2,
+        4
+      ],
+      "firstOutgoingCreditOfBea": 2,
+      "initialResidents": 0,
+      "finalResidents": 1,
+      "inferredIncrease": 1,
+      "exposures": {
+        "coupled": {
+          "spectrum": "1",
+          "tape": "9bb95d3a5e911ec54a59e97acf726223dad8c285ee7966fc2c25be0b31dbd238",
+          "directContactTimes": "2decf7d418c67104ecfba73e14e0a5a2c004c2f458e353e15d0bceb482ca6efd",
+          "firstAndLastBeaCredits": [
+            41,
+            917540
+          ],
+          "fullNativePayments": "722ae63da6380a532a9cbbd41fb2d6545ced5cd75c4a698b71e465d1ecac0ccd"
+        },
+        "crossed": {
+          "spectrum": "0",
+          "tape": "71af88f0d4c64e03a23ea1cd022fbbb4f292bf13786d456a8f8510619989cfd7",
+          "directContactTimes": "2decf7d418c67104ecfba73e14e0a5a2c004c2f458e353e15d0bceb482ca6efd",
+          "firstAndLastBeaCredits": [
+            41,
+            917540
+          ],
+          "fullNativePayments": "722ae63da6380a532a9cbbd41fb2d6545ced5cd75c4a698b71e465d1ecac0ccd"
+        }
+      }
+    },
+    "4/alreadyFull": {
+      "homeIDs": [
+        0,
+        7,
+        513,
+        1025,
+        2,
+        4
+      ],
+      "firstOutgoingCreditOfBea": 1,
+      "initialResidents": 1,
+      "finalResidents": 1,
+      "inferredIncrease": 0,
+      "exposures": {
+        "coupled": {
+          "spectrum": "0",
+          "tape": "71af88f0d4c64e03a23ea1cd022fbbb4f292bf13786d456a8f8510619989cfd7",
+          "directContactTimes": "2decf7d418c67104ecfba73e14e0a5a2c004c2f458e353e15d0bceb482ca6efd",
+          "firstAndLastBeaCredits": [
+            40,
+            917539
+          ],
+          "fullNativePayments": "350598962fae7fa83348a6ee1fd9885716ddda117aa775447e4527a041f57b05"
+        },
+        "crossed": {
+          "spectrum": "1",
+          "tape": "9bb95d3a5e911ec54a59e97acf726223dad8c285ee7966fc2c25be0b31dbd238",
+          "directContactTimes": "2decf7d418c67104ecfba73e14e0a5a2c004c2f458e353e15d0bceb482ca6efd",
+          "firstAndLastBeaCredits": [
+            40,
+            917539
+          ],
+          "fullNativePayments": "350598962fae7fa83348a6ee1fd9885716ddda117aa775447e4527a041f57b05"
+        }
+      }
+    },
+    "202/fillable": {
+      "homeIDs": [
+        0,
+        5,
+        3,
+        7,
+        12,
+        14
+      ],
+      "firstOutgoingCreditOfBea": 2,
+      "initialResidents": 0,
+      "finalResidents": 1,
+      "inferredIncrease": 1,
+      "exposures": {
+        "coupled": {
+          "spectrum": "1",
+          "tape": "9bb95d3a5e911ec54a59e97acf726223dad8c285ee7966fc2c25be0b31dbd238",
+          "directContactTimes": "2decf7d418c67104ecfba73e14e0a5a2c004c2f458e353e15d0bceb482ca6efd",
+          "firstAndLastBeaCredits": [
+            41,
+            917540
+          ],
+          "fullNativePayments": "722ae63da6380a532a9cbbd41fb2d6545ced5cd75c4a698b71e465d1ecac0ccd"
+        },
+        "crossed": {
+          "spectrum": "0",
+          "tape": "71af88f0d4c64e03a23ea1cd022fbbb4f292bf13786d456a8f8510619989cfd7",
+          "directContactTimes": "2decf7d418c67104ecfba73e14e0a5a2c004c2f458e353e15d0bceb482ca6efd",
+          "firstAndLastBeaCredits": [
+            41,
+            917540
+          ],
+          "fullNativePayments": "722ae63da6380a532a9cbbd41fb2d6545ced5cd75c4a698b71e465d1ecac0ccd"
+        }
+      }
+    },
+    "202/alreadyFull": {
+      "homeIDs": [
+        0,
+        5,
+        3,
+        7,
+        12,
+        14
+      ],
+      "firstOutgoingCreditOfBea": 1,
+      "initialResidents": 1,
+      "finalResidents": 1,
+      "inferredIncrease": 0,
+      "exposures": {
+        "coupled": {
+          "spectrum": "0",
+          "tape": "71af88f0d4c64e03a23ea1cd022fbbb4f292bf13786d456a8f8510619989cfd7",
+          "directContactTimes": "2decf7d418c67104ecfba73e14e0a5a2c004c2f458e353e15d0bceb482ca6efd",
+          "firstAndLastBeaCredits": [
+            40,
+            917539
+          ],
+          "fullNativePayments": "350598962fae7fa83348a6ee1fd9885716ddda117aa775447e4527a041f57b05"
+        },
+        "crossed": {
+          "spectrum": "1",
+          "tape": "9bb95d3a5e911ec54a59e97acf726223dad8c285ee7966fc2c25be0b31dbd238",
+          "directContactTimes": "2decf7d418c67104ecfba73e14e0a5a2c004c2f458e353e15d0bceb482ca6efd",
+          "firstAndLastBeaCredits": [
+            40,
+            917539
+          ],
+          "fullNativePayments": "350598962fae7fa83348a6ee1fd9885716ddda117aa775447e4527a041f57b05"
+        }
+      }
+    }
+  },
+  "controls": {
+    "spherical": {
+      "inferred": "abstain",
+      "redBandMaximum": 0.3043500335279413,
+      "qualifyingRed": 2
+    },
+    "cylindrical": {
+      "inferred": "empty-like",
+      "redBandMaximum": 1.5062317256950062e-07,
+      "qualifyingRed": 0
+    },
+    "groundS": {
+      "inferred": "abstain",
+      "redBandMaximum": 0.0006546326098111928,
+      "qualifyingRed": 1
+    },
+    "disconnected": {
+      "inferred": "abstain",
+      "redBandMaximum": 0,
+      "qualifyingRed": 0
+    }
+  },
+  "earth": {
+    "galaxy": "bd8dcd6da550ed31490c4bcef4cd1aa3b8fe7a02b71bfe2fb4301ea1e2e50bc1",
+    "measuredHalphaAngstrom": 7222.227833325995,
+    "measuredHbetaAngstrom": 5349.9159581411395,
+    "formalSigmaAngstrom": 0.05073445899239229,
+    "forecastHbetaAngstrom": 5349.969721455108,
+    "betaPixelColumns": [
+      "wavelengthAngstrom",
+      "flux (1e-17 erg/s/cm^2/angstrom)",
+      "inverseFluxVariance"
+    ],
+    "betaPixels": [
+      [
+        5333.348931453034,
+        36.89234161376953,
+        0.44581806659698486
+      ],
+      [
+        5334.575861365898,
+        33.916412353515625,
+        0.4825833737850189
+      ],
+      [
+        5335.806002777369,
+        34.06051254272461,
+        0.49284088611602783
+      ],
+      [
+        5337.033497936262,
+        34.00633239746094,
+        0.4828769862651825
+      ],
+      [
+        5338.264206073298,
+        31.37984848022461,
+        0.4837067723274231
+      ],
+      [
+        5339.492266738629,
+        31.59315299987793,
+        0.4660452902317047
+      ],
+      [
+        5340.72354186232,
+        32.70054244995117,
+        0.45575186610221863
+      ],
+      [
+        5341.952168294618,
+        31.48908233642578,
+        0.48930323123931885
+      ],
+      [
+        5343.181077370811,
+        31.39871597290039,
+        0.5071313977241516
+      ],
+      [
+        5344.413203126087,
+        29.620101928710938,
+        0.518185555934906
+      ],
+      [
+        5345.642678360109,
+        29.099872589111328,
+        0.5005397796630859
+      ],
+      [
+        5346.875371755136,
+        40.25785446166992,
+        0.39391037821769714
+      ],
+      [
+        5348.105413407816,
+        64.5971908569336,
+        0.25248292088508606
+      ],
+      [
+        5349.338674704106,
+        87.17523956298828,
+        0.17417706549167633
+      ],
+      [
+        5350.569283036392,
+        82.5914535522461,
+        0.18142308294773102
+      ],
+      [
+        5351.800174468508,
+        61.290122985839844,
+        0.24658922851085663
+      ],
+      [
+        5353.034287768538,
+        42.43489074707031,
+        0.35941192507743835
+      ],
+      [
+        5354.2657462717525,
+        31.647132873535156,
+        0.47699886560440063
+      ],
+      [
+        5355.500428127195,
+        29.325632095336914,
+        0.5364556312561035
+      ],
+      [
+        5356.732453962759,
+        31.267494201660156,
+        0.5210804343223572
+      ],
+      [
+        5357.967704635546,
+        31.81703758239746,
+        0.5001358985900879
+      ],
+      [
+        5359.2002980648285,
+        29.53707504272461,
+        0.5257697701454163
+      ],
+      [
+        5360.433175050609,
+        31.051197052001953,
+        0.5178133249282837
+      ],
+      [
+        5361.669279101506,
+        34.171817779541016,
+        0.4876052439212799
+      ],
+      [
+        5362.902724073129,
+        34.24968338012695,
+        0.4939773976802826
+      ],
+      [
+        5364.139397596577,
+        32.53978729248047,
+        0.5086302161216736
+      ],
+      [
+        5365.373410815713,
+        32.22813415527344,
+        0.5047277808189392
+      ],
+      [
+        5366.610654074067,
+        31.566713333129883,
+        0.5003570914268494
+      ]
+    ]
+  }
+}

@@ -6,7 +6,7 @@
   <title>The hydrogen line hunt · Universes</title>
   <meta name="description" content="Count pulses with a tiny simulated receiver, then check where hydrogen's fingerprint shows up in real galaxy light.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hydrogen-lines.css"><script defer src="hydrogen-lines.js"></script><script defer src="dipole-lines.js"></script>
+  <link rel="stylesheet" href="hydrogen-lines.css"><script defer src="hydrogen-lines.js"></script><script defer src="dipole-lines.js"></script><script defer src="resident-source.js"></script>
 </head>
 <body>
   <a href="#dipole" class="skip">Skip to the experiment</a>
@@ -54,6 +54,36 @@
       </details>
       <a class="download" href="data/dipole-lines.json" download>Download the dipole peaks &amp; telescope pixels <span>JSON ↓</span></a>
     </section>
+    <section id="retained-payment" class="resident" aria-labelledby="resident-title">
+      <div class="resident-head"><p class="eyebrow">Whole Level 4 · bounded Level 202</p>
+        <h2 id="resident-title">Did Bea keep the payment?</h2>
+        <p>A home keeps its first counter and passes on any extra. Each arrival ticks Bea’s clock. She ends with one counter in both experiments. What does her notebook tell her about how it got there?</p>
+      </div>
+      <div class="resident-control" hidden><label for="resident-wiring">Lamp connection</label>
+        <select id="resident-wiring"><option value="coupled">As calibrated</option><option value="crossed">Swap the two drives</option></select></div>
+      <p class="resident-chart-key">Each spike is a rhythm in the light signal. Taller means stronger. The pink strip marks where Bea expects hydrogen’s red line.</p>
+      <div class="resident-pair">
+        <article class="resident-card" id="resident-filled"><h3>Bea started empty</h3>
+          <p>The first arrival stayed. When the next arrived, Bea paid one out on <strong>credit 2</strong>.</p>
+          <div class="resident-ending"><span>Started with <b>0</b></span><span aria-hidden="true">→</span><span>Ended with <b>1</b></span></div>
+          <figure><figcaption>Bea’s optical reading</figcaption><div class="resident-chart"></div></figure>
+          <p class="resident-result"><b>38</b> peaks in all · one red line</p>
+        </article>
+        <article class="resident-card" id="resident-full"><h3>Bea already had one</h3>
+          <p>Her first arrival was already an extra. Bea paid one out straight away on <strong>credit 1</strong>.</p>
+          <div class="resident-ending"><span>Started with <b>1</b></span><span aria-hidden="true">→</span><span>Ended with <b>1</b></span></div>
+          <figure><figcaption>Bea’s optical reading</figcaption><div class="resident-chart"></div></figure>
+          <p class="resident-result"><b>3</b> slow peaks in all · no red line</p>
+        </article>
+      </div>
+      <p class="resident-reading" id="resident-verdict" aria-live="polite">The lamp turns the extra retained counter into an attractive field. That connection is part of the apparatus. Bea sees the red line only when the field is on.</p>
+      <aside class="resident-earth"><div><p class="eyebrow">Our universe · Sloan telescope</p><h3>Where is the galaxy’s next line?</h3>
+        <p>Use the galaxy’s red Hα line to set the scale. From Bea’s four-line pattern, the next line, Hβ, should fall at <b>534.9970 nm</b>. The telescope measured <b>534.9916 ± 0.0051 nm</b>. The pixels come from the galaxy. Switching the lamp changes only Bea’s experiment.</p></div>
+        <figure aria-label="The telescope’s Hβ pixels"><div id="resident-earth-chart"></div><figcaption>Galaxy brightness near Hβ · observed wavelength</figcaption></figure>
+      </aside>
+      <p class="resident-data"><a href="data/resident-source.json" download>Download the clock readings, peaks and telescope pixels</a></p>
+    </section>
+    <details class="dipole-why" id="lamp-ruler"><summary>Can Bea use the spectrum as a ruler?</summary><p>Imagine that the lamp chamber is twice as wide, the mass in its motion equation is a quarter as large, and the electrical pull is twice as strong at the original distance. Together those changes give exactly the same 131,072 signed readings at Bea. She could tell the setups apart by measuring the chamber with a separate ruler, or by measuring the absolute response to a calibrated nudge. Scaling every trace to the same starting height erased that clue.</p></details>
     <section id="experiment" aria-labelledby="experiment-title">
       <div class="control-row"><h2 id="experiment-title">Four prepared rhythms</h2>
         <fieldset class="picks"><legend class="sr">Hydrogen line</legend>

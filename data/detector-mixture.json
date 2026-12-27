@@ -1,0 +1,210 @@
+[
+  {
+    "level": 4,
+    "calibrationBudgets": [
+      54,
+      18
+    ],
+    "blocks": [
+      {
+        "source": "A+wB",
+        "program": "calibrated",
+        "ticketsByContext": [
+          108,
+          108
+        ],
+        "counts": [
+          12,
+          102,
+          102
+        ],
+        "fractions": [
+          "1/18",
+          "17/36",
+          "17/36"
+        ],
+        "firstFinalLabel": 0
+      },
+      {
+        "source": "A+wB",
+        "program": "equalSweeps",
+        "ticketsByContext": [
+          108,
+          36
+        ],
+        "counts": [
+          8,
+          86,
+          50
+        ],
+        "fractions": [
+          "1/18",
+          "43/72",
+          "25/72"
+        ],
+        "firstFinalLabel": 0
+      },
+      {
+        "source": "A+wB",
+        "program": "reverse",
+        "ticketsByContext": [
+          108,
+          108
+        ],
+        "counts": [
+          12,
+          102,
+          102
+        ],
+        "fractions": [
+          "1/18",
+          "17/36",
+          "17/36"
+        ],
+        "firstFinalLabel": 2
+      },
+      {
+        "source": "A+w2B",
+        "program": "calibrated",
+        "ticketsByContext": [
+          108,
+          108
+        ],
+        "counts": [
+          12,
+          102,
+          102
+        ],
+        "fractions": [
+          "1/18",
+          "17/36",
+          "17/36"
+        ],
+        "firstFinalLabel": 0
+      },
+      {
+        "source": "A+w2B",
+        "program": "equalSweeps",
+        "ticketsByContext": [
+          108,
+          36
+        ],
+        "counts": [
+          8,
+          50,
+          86
+        ],
+        "fractions": [
+          "1/18",
+          "25/72",
+          "43/72"
+        ],
+        "firstFinalLabel": 0
+      }
+    ]
+  },
+  {
+    "level": 202,
+    "calibrationBudgets": [
+      54,
+      18
+    ],
+    "blocks": [
+      {
+        "source": "A+wB",
+        "program": "calibrated",
+        "ticketsByContext": [
+          108,
+          108
+        ],
+        "counts": [
+          12,
+          102,
+          102
+        ],
+        "fractions": [
+          "1/18",
+          "17/36",
+          "17/36"
+        ],
+        "firstFinalLabel": 0
+      },
+      {
+        "source": "A+wB",
+        "program": "equalSweeps",
+        "ticketsByContext": [
+          108,
+          36
+        ],
+        "counts": [
+          8,
+          86,
+          50
+        ],
+        "fractions": [
+          "1/18",
+          "43/72",
+          "25/72"
+        ],
+        "firstFinalLabel": 0
+      },
+      {
+        "source": "A+wB",
+        "program": "reverse",
+        "ticketsByContext": [
+          108,
+          108
+        ],
+        "counts": [
+          12,
+          102,
+          102
+        ],
+        "fractions": [
+          "1/18",
+          "17/36",
+          "17/36"
+        ],
+        "firstFinalLabel": 2
+      },
+      {
+        "source": "A+w2B",
+        "program": "calibrated",
+        "ticketsByContext": [
+          108,
+          108
+        ],
+        "counts": [
+          12,
+          102,
+          102
+        ],
+        "fractions": [
+          "1/18",
+          "17/36",
+          "17/36"
+        ],
+        "firstFinalLabel": 0
+      },
+      {
+        "source": "A+w2B",
+        "program": "equalSweeps",
+        "ticketsByContext": [
+          108,
+          36
+        ],
+        "counts": [
+          8,
+          50,
+          86
+        ],
+        "fractions": [
+          "1/18",
+          "25/72",
+          "43/72"
+        ],
+        "firstFinalLabel": 0
+      }
+    ]
+  }
+]

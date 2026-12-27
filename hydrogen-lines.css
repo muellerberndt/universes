@@ -31,3 +31,35 @@
   border-color: var(--teal);
 }
 .dipole{border-top:1px solid var(--line);padding:1.7rem 0 1.35rem}.dipole-heading{margin-bottom:1rem}.dipole-heading h2{margin:.35rem 0 .55rem}.dipole-heading>p:last-child,.dipole-why p{max-width:81ch;color:var(--body);line-height:1.55}.dipole-select{display:flex;gap:.5rem;align-items:center;font-size:.88rem;font-weight:600}.dipole-windows{align-self:flex-start}.dipole .chart{margin-top:1rem}.dipole .chart svg{width:100%}.dip-key{width:.72rem;height:.62rem;border-left:3px solid}.dip-key.early{color:#00756b}.dip-key.next{color:#7a408f}.dip-key.other{color:#768184}.dipole-levels{font-size:.82rem;margin:.9rem 0 0}.dipole-levels>div{display:flex;justify-content:space-between;gap:.4rem;align-items:baseline;border-top:1px solid var(--line);padding:.3rem 0}.dipole-levels dt{font-weight:650}.dipole-levels dd{margin:0;text-align:right}.dipole-why{margin:1rem 0 0}.dipole-why summary{font-weight:650;cursor:pointer}.dipole-why p{margin:.5rem 0}.dipole-why+.download{margin-bottom:0}
+
+.resident {border-top:1px solid var(--line);padding:clamp(1.5rem,4vw,3rem) 0}
+.resident-head h2 {margin:.3rem 0 .65rem}
+.resident-head>p:last-child {color:var(--body);max-width:68ch}
+.resident-control:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:1rem 0}
+.resident-control label {font-size:.88rem;font-weight:650}
+.resident-control select {max-width:100%;min-height:2.5rem}
+.resident-chart-key {font-size:.87rem;color:var(--muted);max-width:75ch}
+.resident-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 .6rem}
+.resident-card {border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:.6rem;background:var(--white);padding:clamp(.9rem,2vw,1.35rem)}
+.resident-card h3,.resident-earth h3 {font-size:clamp(1.18rem,2vw,1.55rem);margin:.15rem 0 .5rem}
+.resident-card>p,.resident-earth p:last-child,.resident-reading {color:var(--body)}
+.resident-ending {display:flex;align-items:center;gap:.65rem;margin:.9rem 0;padding:.45rem 0;border-block:1px solid var(--line);font-size:.85rem}
+.resident-ending b {font-variant-numeric:tabular-nums}
+.resident-card figure>figcaption {font-size:.8rem;color:var(--muted);font-weight:650}
+.resident svg {width:100%;height:auto;display:block}
+.resident .rs-axis,.resident .rs-forecast {stroke:var(--muted);stroke-width:1}
+.resident .rs-forecast {stroke:var(--teal);stroke-dasharray:3 3}
+.resident .rs-band {fill:#ffe4dd}
+.resident .rs-peak {stroke:var(--teal);stroke-width:2.25}
+.resident .rs-red {stroke:#a3362c}
+.resident .rs-label {font-size:10px;fill:var(--muted)}
+.resident .rs-red-text {font-size:11px;fill:var(--ink);font-weight:650}
+.resident .rs-pixel {fill:var(--rust)}
+.resident-card .resident-result {margin-top:.3rem;font-size:.9rem;color:var(--ink)}
+.resident-result b {font-size:1.12rem}
+.resident-reading {font-size:.93rem;max-width:80ch;margin:.6rem 0 1.2rem}
+.resident-earth {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:1.1rem;border-left:3px solid var(--rust);background:#fbf1e9;padding:clamp(.85rem,2vw,1.3rem)}
+.resident-earth .eyebrow {color:var(--rust)}.resident-earth h3 {margin:.25rem 0 .5rem}
+.resident-earth figure figcaption {color:var(--muted);font-size:.8rem}
+.resident-data {font-size:.85rem;margin-top:.65rem}
+@media(max-width:660px){.resident-pair,.resident-earth{grid-template-columns:minmax(0,1fr)}.resident-pair{gap:.65rem}.resident-card figure{max-width:27rem}.resident-earth figure{max-width:25rem}}
