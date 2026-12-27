@@ -1,0 +1,118 @@
+{
+  "source": "results.json",
+  "sourceSHA256": "c35b6135e3197ec195542101f261dd44baf12d5312f3e6d4b779006f457545c6",
+  "meaning": "Conditional fits and predictive scores from the sky-fitted preparation. The cosmological model, inherited spectrum and calibrations are supplied.",
+  "area": {
+    "level": 202,
+    "P": "1.63096824140452660176252565604587651097085241710554167679810",
+    "sealedPacketP": "1.6309682414",
+    "sealedH": 0.6707475380594059,
+    "hCorrection": -6.319389456166391e-13
+  },
+  "cambVersion": "1.6.6",
+  "inheritedSpectrum": {
+    "temperatureK": 2.7255,
+    "neutrinoMassEV": 0.06,
+    "nEff": 3.046,
+    "tilt": 0.9660499,
+    "scalarAmplitude": 2.100549e-09,
+    "opticalDepth": 0.05430842,
+    "calibration": 1.000442
+  },
+  "spectrumOrderAndCount": [
+    [
+      "TT",
+      215
+    ],
+    [
+      "TE",
+      199
+    ],
+    [
+      "EE",
+      199
+    ]
+  ],
+  "inputSha256": {
+    "area-transfer.json": "5d759530040a66016230e668ea03468a53b87f449ba177a03300d37271088254",
+    "plik_lite.npz": "ce3a78053a72a8cd544077d8ad99a9e3e10aa441086dec40843f292744251a73",
+    "desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+  },
+  "bookSha256": "ba2a0ed6d9c7d5f9c8407f7f34553ec1f87c23ea0cdc5559b61adf6e534578f5",
+  "receipts": {
+    "0": {
+      "receiver": "0",
+      "firstSeen": {
+        "L202/sky-fitted-test/sky": 2,
+        "L202/sky-fitted-test/forecast": 2,
+        "L202/sky-fitted-test/release": 4
+      },
+      "copySha256": "0d4b27ab51c016a7899e68e150431ea0c3050ccaf79f27ad6efadb5e4fcea46a"
+    },
+    "3": {
+      "receiver": "3",
+      "firstSeen": {
+        "L202/sky-fitted-test/sky": 1,
+        "L202/sky-fitted-test/forecast": 3,
+        "L202/sky-fitted-test/release": 3
+      },
+      "copySha256": "0d4b27ab51c016a7899e68e150431ea0c3050ccaf79f27ad6efadb5e4fcea46a"
+    }
+  },
+  "cases": {
+    "freeArea": {
+      "parametersUsed": {
+        "h": 0.6746513820809285,
+        "omegaM": 0.14361984615435214,
+        "omegaB": 0.02236,
+        "omegaLambda": 0.311498502842682,
+        "rDragMpc": 146.9403358402084
+      },
+      "microwave": {
+        "bands": 613,
+        "chiSquared": 598.2414734121492,
+        "withinOne": 425,
+        "withinTwo": 593,
+        "maxAbsSigma": 3.176484826350925
+      },
+      "galaxy": {
+        "pointChi2": 28.01603360562138,
+        "pointTail13": 0.009003346904721472,
+        "linearizedPredictiveChi2": 14.316574669864792,
+        "linearizedPredictiveTail13": 0.3519330639478676,
+        "parameterOrder": [
+          "h",
+          "omegaM",
+          "omegaB"
+        ]
+      }
+    },
+    "ophArea": {
+      "parametersUsed": {
+        "h": 0.670747538058774,
+        "omegaM": 0.144417021944381,
+        "omegaB": 0.02229254411629303,
+        "omegaLambda": 0.30544909952085264,
+        "rDragMpc": 146.78833844402448
+      },
+      "microwave": {
+        "bands": 613,
+        "chiSquared": 601.9674432075498,
+        "withinOne": 423,
+        "withinTwo": 591,
+        "maxAbsSigma": 3.290825443746801
+      },
+      "galaxy": {
+        "pointChi2": 39.38811389565704,
+        "pointTail13": 0.0001733229862558715,
+        "linearizedPredictiveChi2": 38.47307141093181,
+        "linearizedPredictiveTail13": 0.00024256176318536318,
+        "parameterOrder": [
+          "omegaM",
+          "omegaB"
+        ]
+      }
+    }
+  }
+}

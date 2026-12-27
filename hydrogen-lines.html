@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#102e36">
+  <title>The hydrogen line hunt · Universes</title>
+  <meta name="description" content="Count pulses with a tiny simulated receiver, then check where hydrogen's fingerprint shows up in real galaxy light.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="hydrogen-lines.css"><script defer src="hydrogen-lines.js"></script>
+</head>
+<body>
+  <a href="#experiment" class="skip">Skip to the experiment</a>
+  <header><nav class="wrap" aria-label="Breadcrumb"><a href="index.html#particles"><span aria-hidden="true">←</span> Universes</a><span class="divider" aria-hidden="true">/</span><span>Particles &amp; light</span></nav></header>
+  <main class="wrap">
+    <section class="intro">
+      <div><p class="eyebrow">Spectroscopy lab</p><h1>The hydrogen <br>line hunt<span>.</span></h1>
+      <p class="lede">A telescope finds one bright red line in a galaxy. Can Bea, a receiver on a tiny simulated screen, tell us where to look for three more?</p></div>
+      <figure class="ruler"><figcaption>Hydrogen’s fingerprint <span>Forecast positions in this galaxy</span></figcaption>
+        <div class="spectrum" aria-hidden="true"><i style="--at:10.1%"><b>Hδ</b></i><i style="--at:17.6%"><b>Hγ</b></i><i style="--at:34%"><b>Hβ</b></i><i style="--at:87.5%"><b>Hα</b></i></div>
+        <div class="scale"><span>Shorter wavelength</span><span>Longer →</span></div>
+        <p>The red line, Hα, is our starting mark. Each other line comes from a different jump between hydrogen energy levels.</p>
+      </figure>
+    </section>
+    <section id="experiment" aria-labelledby="experiment-title">
+      <div class="control-row"><h2 id="experiment-title">Choose a line to investigate</h2>
+        <fieldset class="picks"><legend class="sr">Hydrogen line</legend>
+          <label><input type="radio" name="line" value="beta" checked><span>Hβ <small>beta</small></span></label>
+          <label><input type="radio" name="line" value="gamma"><span>Hγ <small>gamma</small></span></label>
+          <label><input type="radio" name="line" value="delta"><span>Hδ <small>delta</small></span></label>
+        </fieldset>
+      </div>
+      <noscript><p>The chart controls need JavaScript. The downloadable measurements include every wavelength, brightness and receiver count. The galaxy spectrum resolves Hβ and Hγ. Hδ falls below the detection threshold.</p></noscript>
+      <p id="load" role="status">Opening the receiver’s notebook and telescope pixels…</p>
+      <div id="live" hidden>
+        <div class="compare">
+          <section class="panel lamp" aria-labelledby="lamp-title">
+            <p class="eyebrow"><span class="dot"></span> OPH screen · receiver record</p><h3 id="lamp-title">What Bea counts</h3>
+            <p>Bea adds a mark to her notebook whenever a pulse reaches her. She counts the red pulses and the selected pulses during the same stretch of her own clock.</p>
+            <div class="select-row"><label for="level">Screen</label><select id="level"><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7" selected>Level 7</option><option value="8">Level 8</option><option value="202">Level 202 · local patch</option></select></div>
+            <div class="bars" aria-label="Recorded pulse counts">
+              <div><span>Hα <small>anchor</small></span><div class="track"><i id="red-bar"></i></div><b id="red-count"></b></div>
+              <div><span id="line-symbol"></span><div class="track"><i id="line-bar"></i></div><b id="line-count"></b></div>
+            </div>
+            <div class="reading"><span>Wavelength inferred from Bea’s counts</span><strong id="count-wave"></strong></div>
+            <p id="count-text" class="fine"></p>
+          </section>
+          <section class="panel earth" aria-labelledby="earth-title">
+            <p class="eyebrow"><span class="dot"></span> Our universe · telescope record</p><h3 id="earth-title">What Earth sees</h3>
+            <p>Each dot is the brightness recorded in one wavelength bin. A bump near the forecast is a candidate fingerprint. A weak bump can be noise.</p>
+            <figure class="chart"><svg role="img" id="sky"></svg>
+              <figcaption><span><i class="legend-sky"></i> Galaxy pixels</span><span><i class="legend-forecast"></i> Sealed forecast</span></figcaption>
+            </figure>
+            <div class="reading"><span id="earth-reading"></span><strong id="earth-wave"></strong></div>
+            <p class="fine" id="earth-text"></p>
+          </section>
+        </div>
+        <p class="take" id="take" aria-live="polite" aria-atomic="true"></p>
+        <section class="lab-block" aria-labelledby="lab-title"><div class="block-head"><div><p class="eyebrow">Repeat the experiment</p><h2 id="lab-title">Change the receiver’s setup</h2></div>
+          <label class="arm-label" for="arm">Pulse delivery <select id="arm"><option value="oneSided">Original setup</option><option value="balanced">Balanced funding</option><option value="loss">Lose alternate Hγ pulses</option></select></label></div>
+          <p id="arm-description"></p>
+          <div class="table-wrap"><table><caption id="table-caption"></caption><thead><tr><th scope="col">Screen</th><th scope="col">Hα marks</th><th scope="col" id="table-channel"></th><th scope="col">Bea’s clock span¹</th></tr></thead><tbody id="cases"></tbody></table></div>
+          <p class="fine">¹ One tick here counts one credit received by Bea. Mapping this local tally to seconds or to an algebraic modular clock needs a separate calibration. Each run uses the same six connected homes. Level 202 covers their local patch.</p>
+        </section>
+      </div>
+    </section>
+    <section class="notes"><h2>Where did the fingerprint come from?</h2>
+      <details id="one-bit"><summary>Take the colour labels off Bea’s detector</summary>
+        <p>Give Bea just one light. It flashes whenever any mark arrives. Two marks at once still give one flash. Could she find the lamp’s four rhythms in that run of flashes and gaps?</p>
+        <div class="select-row"><label for="blind-arm">Choose a lamp test</label><select id="blind-arm"><option value="original">All four channels open</option><option value="gammaShutter">Cover the Hγ channel</option><option value="softCore">Change the force, keep red fixed</option></select></div>
+        <figure class="blind-trace"><figcaption>Bea’s first 48 contacts on the bounded Level 202 patch. A filled square means a flash.</figcaption><div id="bit-trace" aria-hidden="true"></div></figure>
+        <p aria-live="polite" id="blind-reading">In the ordinary run Bea saw 96,809 flashes during 131,072 contacts.</p><p id="blind-result"></p>
+        <p>Bea searched the whole range for its four strongest rhythms. Only then did she identify red from her earlier red-only trial. The same ordinary notebook occurs on the six-home circuits at Levels 4–8. This check uses the order of equally paced direct contacts. A changing lamp or a different contact rhythm can change which peaks stand out.</p>
+      </details>
+      <details><summary>What the sketch supplies and what Bea measures</summary><p>We give a source the Coulomb attraction between an electron and a proton. Its calculated energy gaps set four pulse rhythms. We choose four allowed transitions into energy level 2, one common coupling to the emitter’s clock and a detector that can tell the channels apart. This experiment starts with that source already prepared.</p><p>The sketch runs the exchanges between homes. Marks ride actual payments, so Bea can tally how many arrive. A short red-only trial fixes a count range before the longer run begins. The tally and its return receipt are records two stations can compare. Here the physical question is what those observers can read from their notebooks.</p></details>
+      <details><summary>How can pulse counts predict a wavelength?</summary><p>Across one exposure, more pulses mean a higher frequency. A higher frequency means a shorter wavelength. Multiply Earth’s measured Hα wavelength (7,222.23 Å) by Bea’s red count divided by her count for the other line. One ångström (Å) is one ten-billionth of a metre.</p><p>The dashed mark uses the ideal Coulomb ratio and the same Earth anchor. Finite counting gives a slightly different estimate. Both forecasts were saved before the reserved telescope bands were opened. The red anchor carries this galaxy’s redshift into the calculation. Absolute wavelengths, redshift and line brightness each need further physics.</p></details>
+      <details><summary>What if the source clock speeds up?</summary><p>On Level 4 and the local Level 202 patch, we let some incoming credits advance all four rhythms twice as far. Bea counted 30,341 red marks instead of 27,307. All four totals missed the old count ranges. Once she used the red marks from the same exposure, all four fell in their relative ranges. Her wavelength comparison survived this change of pace.</p><p>Changing the force near the centre of the source told a different story. We kept the red rhythm fixed. All three other channels missed their predicted ranges. One matching red mark cannot establish the whole fingerprint.</p></details>
+      <details><summary>Which telescope readings were reserved?</summary><p>The pixels come from the Sloan Digital Sky Survey’s combined galaxy spectrum 0401-51788-0161. Hβ had already been inspected. Hγ and Hδ were reserved for this comparison. The test requires a signal at least five times its estimated noise at the forecast position. Only lines passing that test receive a reported centre here.</p><p>The download contains every plotted pixel, its inverse variance, the fitted centres, the fixed-position and offset checks, and the results for all six screens. Each wavelength window uses its own brightness scale to show the pixels clearly.</p></details>
+      <a class="download" href="data/hydrogen-lines.json" download>Download measurements &amp; forecasts <span>JSON ↓</span></a>
+    </section>
+  </main>
+</body></html>

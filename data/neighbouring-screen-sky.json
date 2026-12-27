@@ -1,0 +1,101 @@
+{
+  "sourceSHA256": "9dd7d18e162bba7ded3a71afc63b033683535af9e31e47df9dd86f6d4f153592",
+  "cambVersion": "1.6.6",
+  "P": "1.63096824140452660176252565604587651097085241710554167679810",
+  "comparison": "Wider-density fits to three correlated, cosmology-dependent Planck summaries in a supplied flat model with a fixed screen-to-horizon assignment. Spectral bands are scored at those fits without refitting. Both comparisons use the same Earth sky.",
+  "summaries": [
+    "shift parameter R",
+    "acoustic scale l_A",
+    "physical baryon density omega_b"
+  ],
+  "mean": [
+    1.7502,
+    301.471,
+    0.02236
+  ],
+  "covariance": [
+    [
+      2.116e-05,
+      0.00019044,
+      -4.554e-07
+    ],
+    [
+      0.00019044,
+      0.0081,
+      -4.455e-06
+    ],
+    [
+      -4.554e-07,
+      -4.455e-06,
+      2.2499999999999996e-08
+    ]
+  ],
+  "examplesMicroK2": {
+    "TT": {
+      "index": 27,
+      "effectiveMultipole": 221.0,
+      "observed": 0.744894616010666,
+      "marginalSigma": 0.02118446983689279,
+      "forecast": {
+        "201": 1.1265428389168726,
+        "202": 0.7272425023730892,
+        "203": 0.5896203024362953
+      }
+    },
+    "TE": {
+      "index": 251,
+      "effectiveMultipole": 302.0,
+      "observed": 0.008039854094141163,
+      "marginalSigma": 0.0003207547207164962,
+      "forecast": {
+        "201": 0.013170591736904928,
+        "202": 0.008099937907812603,
+        "203": 0.006410487948679037
+      }
+    },
+    "EE": {
+      "index": 461,
+      "effectiveMultipole": 401.0,
+      "observed": 0.0008253277462924597,
+      "marginalSigma": 2.671652263044312e-05,
+      "forecast": {
+        "201": 0.001226813627209006,
+        "202": 0.0008320112721879436,
+        "203": 0.0007073585796471267
+      }
+    }
+  },
+  "sourceFilesSHA256": {
+    "compressedFitPacket": "5d759530040a66016230e668ea03468a53b87f449ba177a03300d37271088254",
+    "bands": "ce3a78053a72a8cd544077d8ad99a9e3e10aa441086dec40843f292744251a73"
+  },
+  "levels": {
+    "201": {
+      "fittedH0": 114.25760496150832,
+      "fittedMatterFraction": 0.06407412664759915,
+      "compressedChi2": 4014.251926273636,
+      "originalBoxChi2": 5479.695632391062,
+      "bandChi2": 26155.2666163467,
+      "bandsWithinOneMarginalSigma": 155,
+      "bands": 613
+    },
+    "202": {
+      "fittedH0": 67.07475380465317,
+      "fittedMatterFraction": 0.32099643596724087,
+      "compressedChi2": 0.4116382810771414,
+      "originalBoxChi2": 0.4116382810774197,
+      "bandChi2": 601.9674444339232,
+      "bandsWithinOneMarginalSigma": 423,
+      "bands": 613
+    },
+    "203": {
+      "fittedH0": 51.1395488333271,
+      "fittedMatterFraction": 0.7078737699994699,
+      "compressedChi2": 825.1463005435032,
+      "originalBoxChi2": 825.146300786138,
+      "bandChi2": 4445.156986659185,
+      "bandsWithinOneMarginalSigma": 199,
+      "bands": 613
+    }
+  }
+}

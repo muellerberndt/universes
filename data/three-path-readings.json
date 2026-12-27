@@ -1,0 +1,580 @@
+{
+  "sourceSHA256": "070de464b8467c02c4d7ac878cc6d1b1a29687eda2e06c8babfad16d44c82519",
+  "readouts": "Counts at three exits, summed over the analyzer settings. Cases give the first two visible histograms, followed by the withheld pair and all-open readings. The three paths and common optical analyzer are supplied.",
+  "domains": {
+    "4": "whole screen for the source-return run, with mounted optical assay",
+    "202": "bounded patch with mounted optical assay"
+  },
+  "scores": [
+    {
+      "level": 4,
+      "receiptSHA256": "7923aab4ba175b39d6aa5f068deaa6b90e50dbfff1e0205d5c14233e266711fa",
+      "cases": [
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            0,
+            0
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              2,
+              2,
+              8
+            ]
+          ],
+          "firstHeld": [
+            [
+              6,
+              0,
+              6
+            ],
+            [
+              2,
+              2,
+              14
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "determinate": 6,
+          "scoredHistograms": 30
+        },
+        {
+          "path": "detour",
+          "tags": [
+            0,
+            0,
+            0
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              6,
+              0,
+              6
+            ],
+            [
+              2,
+              2,
+              8
+            ]
+          ],
+          "firstHeld": [
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              2,
+              2,
+              14
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "determinate": 6,
+          "scoredHistograms": 30
+        },
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            0,
+            1
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          "firstHeld": [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              2,
+              8,
+              8
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "determinate": 6,
+          "scoredHistograms": 30
+        },
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            1,
+            0
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          "firstHeld": [
+            [
+              6,
+              0,
+              6
+            ],
+            [
+              8,
+              2,
+              8
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "determinate": 0,
+          "scoredHistograms": 0
+        },
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            1,
+            2
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          "firstHeld": [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              6,
+              6,
+              6
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "determinate": 0,
+          "scoredHistograms": 0
+        },
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            0,
+            0
+          ],
+          "extraEnvironment": true,
+          "firstCalibration": [
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              4,
+              4,
+              10
+            ]
+          ],
+          "firstHeld": [
+            [
+              8,
+              2,
+              8
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              4
+            ],
+            [
+              "1",
+              "4/9"
+            ]
+          ],
+          "determinate": 6,
+          "scoredHistograms": 30
+        }
+      ],
+      "freshNativeMeters": 252,
+      "heldHistograms": 120,
+      "ambiguousPairsWithDifferentOutcomes": 6
+    },
+    {
+      "level": 202,
+      "receiptSHA256": "d190abe19146b9852c665f51c27279a928f808a25453f47a0db8c51816e1207f",
+      "cases": [
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            0,
+            0
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              2,
+              2,
+              8
+            ]
+          ],
+          "firstHeld": [
+            [
+              6,
+              0,
+              6
+            ],
+            [
+              2,
+              2,
+              14
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "determinate": 6,
+          "scoredHistograms": 30
+        },
+        {
+          "path": "detour",
+          "tags": [
+            0,
+            0,
+            0
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              6,
+              0,
+              6
+            ],
+            [
+              2,
+              2,
+              8
+            ]
+          ],
+          "firstHeld": [
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              2,
+              2,
+              14
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "determinate": 6,
+          "scoredHistograms": 30
+        },
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            0,
+            1
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          "firstHeld": [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              2,
+              8,
+              8
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "determinate": 6,
+          "scoredHistograms": 30
+        },
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            1,
+            0
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          "firstHeld": [
+            [
+              6,
+              0,
+              6
+            ],
+            [
+              8,
+              2,
+              8
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "determinate": 0,
+          "scoredHistograms": 0
+        },
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            1,
+            2
+          ],
+          "extraEnvironment": false,
+          "firstCalibration": [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          "firstHeld": [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              6,
+              6,
+              6
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "determinate": 0,
+          "scoredHistograms": 0
+        },
+        {
+          "path": "direct",
+          "tags": [
+            0,
+            0,
+            0
+          ],
+          "extraEnvironment": true,
+          "firstCalibration": [
+            [
+              0,
+              6,
+              6
+            ],
+            [
+              4,
+              4,
+              10
+            ]
+          ],
+          "firstHeld": [
+            [
+              8,
+              2,
+              8
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "firstPowersAndVisibility2": [
+            [
+              2,
+              2,
+              4
+            ],
+            [
+              "1",
+              "4/9"
+            ]
+          ],
+          "determinate": 6,
+          "scoredHistograms": 30
+        }
+      ],
+      "freshNativeMeters": 252,
+      "heldHistograms": 120,
+      "ambiguousPairsWithDifferentOutcomes": 6
+    }
+  ]
+}
