@@ -3104,7 +3104,194 @@
       },
       "alignedEnumeratedGrid": 5120,
       "raysEnumeratedPerInput": 26214400,
-      "repeatsAfterEOrFAmongEligible": "9/16"
+      "repeatsAfterEOrFAmongEligible": "9/16",
+      "firstHitAddress": {
+        "mounts": [
+          "whole level 1",
+          "bounded level 202"
+        ],
+        "supplied": "Finite entrance grid, illumination, wall hit coordinates, grid-aligned tile boundaries, fixed representative ray per tile, and control of which observers can read the address.",
+        "conditionalOn": "First wall E (or F where shown). Beam p4 has planar direction (3/5, 4/5) and p6 has (4/5, 3/5). The depth readout is a calibrated yes/no test on normalized impact depth.",
+        "gridReadings": {
+          "160": {
+            "firstEAndDepthPass": {
+              "p4": [
+                11520,
+                11520
+              ],
+              "p6": [
+                12960,
+                0
+              ]
+            },
+            "distanceBetweenTileDistributions": {
+              "E": "149/1080",
+              "F": "223/1620"
+            }
+          },
+          "5120": {
+            "firstEAndDepthPass": {
+              "p4": [
+                11796480,
+                11796480
+              ],
+              "p6": [
+                13271040,
+                0
+              ]
+            },
+            "distanceBetweenTileDistributions": {
+              "E": "0",
+              "F": "0"
+            }
+          }
+        },
+        "tileAddresses": 1024,
+        "uniformity": "On the aligned 5120-grid, every tile occurred equally often on a given wall for each of six tested preparations.",
+        "fineGridSecondExitSharesGivenFirstWall": {
+          "E": {
+            "K": {
+              "E": "9/16",
+              "F": "9/32",
+              "R": "5/32"
+            },
+            "N": {
+              "E": "13/32",
+              "F": "11/32",
+              "R": "1/4"
+            },
+            "W": {
+              "E": "9/16",
+              "F": "5/16",
+              "R": "1/8"
+            }
+          },
+          "F": {
+            "K": {
+              "E": "9/32",
+              "F": "9/16",
+              "R": "5/32"
+            },
+            "N": {
+              "E": "1/4",
+              "F": "1/2",
+              "R": "1/4"
+            },
+            "W": {
+              "E": "9/32",
+              "F": "19/32",
+              "R": "1/8"
+            }
+          }
+        },
+        "beforeChoiceDisclosure": "When Ada receives the tile, the addressed ray and her next setting fix the next sign. The signed demonstration used two distinct single-ray choices for each first wall on both mounts.",
+        "control": "Withhold the relay on the first beam and neither reader gets a second result.",
+        "sourceSha256": {
+          "counts.json": "41fcc95878e5aa8f8c142f8216f911cae25ffeb0afabc8b0cf264e7a3059947b",
+          "receipts.json.gz": "e3c75b826cc4a74dc30fc0ec1b6dda9af2300253321dc388c20e959fb4e8f524"
+        }
+      },
+      "thirdDetection": {
+        "grids": {
+          "163840": {
+            "sourceHeadings": 4,
+            "entrancePositionsPerHeadingPerSetting": 26843545600,
+            "firstRelaySubdivisionsPerSide": 1024,
+            "secondRelaySubdivisionsPerSide": 32,
+            "lastSettings": [
+              "K",
+              "N",
+              "W"
+            ],
+            "completePathProbabilitiesThatMissTheProductPerHeading": {
+              "p4": 0,
+              "p5": 0,
+              "p6": 0,
+              "p7": 0
+            },
+            "thirdSharesAfterEEAtUnchangedSetting": {
+              "E": "9/16",
+              "F": "9/32",
+              "R": "5/32"
+            }
+          },
+          "5120": {
+            "sourceHeadings": 4,
+            "entrancePositionsPerHeadingPerSetting": 26214400,
+            "firstRelaySubdivisionsPerSide": 32,
+            "secondRelaySubdivisionsPerSide": 32,
+            "lastSettings": [
+              "K",
+              "N",
+              "W"
+            ],
+            "completePathProbabilitiesThatMissTheProductPerHeading": {
+              "p4": 29,
+              "p5": 29,
+              "p6": 29,
+              "p7": 29
+            },
+            "thirdSharesAfterEEAtUnchangedSetting": {
+              "E": "79/144",
+              "F": "79/288",
+              "R": "17/96"
+            }
+          }
+        },
+        "individualReceipts": {
+          "1": {
+            "paidPaths": 156,
+            "sameEntranceAndFirstTwoSettings": {
+              "K": "EEE",
+              "N": "EEF",
+              "W": "EEF",
+              "withheld": "EE"
+            },
+            "ownCreditsForSettingK": [
+              [
+                4324,
+                4402,
+                4480
+              ],
+              [
+                4473,
+                4551,
+                4629
+              ]
+            ]
+          },
+          "202": {
+            "paidPaths": 156,
+            "sameEntranceAndFirstTwoSettings": {
+              "K": "EEE",
+              "N": "EEF",
+              "W": "EEF",
+              "withheld": "EE"
+            },
+            "ownCreditsForSettingK": [
+              [
+                8650,
+                8707,
+                8764
+              ],
+              [
+                8638,
+                8695,
+                8752
+              ]
+            ]
+          }
+        },
+        "exampleStart": "On the reserved ray both readers recorded E then E. They saw E at final setting K, F at N and F at W. Withholding the information from the second wall left both with only E, E.",
+        "exposureAccounting": "The population totals are finite geometry counts with all early R stops retained. The per-mount paid paths are individual examples of the reachable outcome and setting combinations. They are not billions of independently run detections.",
+        "supplied": "Uniform entrance illumination, two calibrated and privately handled tile maps, each wall setting and its rule for launching the next ray.",
+        "sourceSha256": {
+          "counts.json": "32a7e7ddeb6109511aba30a16fb90cf46c6445f2376ccf3e3d23b1188e3f5171",
+          "L1.json.gz": "224e96fcb22e1d490cc4b142e779ab09808a7343771cc2d92dc8cd7798012dfc",
+          "L202.json.gz": "1bb4356596c7f33e5fe01bf33364545b32dacd5e2252dda71948d5d549455685",
+          "checked.json": "6d4b6e67016d11a13fcff09c853ec1135995ec83df06309652ad25dfd9b92ab7"
+        }
+      }
     }
   }
 }
