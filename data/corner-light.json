@@ -1782,6 +1782,95 @@
       4
     ],
     "exactFiniteConstruction": "A four-level model reproduces the separately chosen dials. Whether three levels suffice remains open.",
-    "limit": "The probability table approaches the ideal single-qubit table as the number of rounds tends to infinity."
+    "limit": "The probability table approaches the ideal single-qubit table as the number of rounds tends to infinity.",
+    "separateSamplingForecast": {
+      "shots": 1375,
+      "bestEqualPriorAccuracy": 0.500488905392,
+      "experiment": "Depth-three versus its limiting qubit fit. The observer may choose source and dial afresh on each independent draw with replacement. These assumptions differ from counting every ticket."
+    }
+  },
+  "twoClockChosenQuestions": {
+    "domain": "Bounded Level 202 patch. Four calibrated sources, two source-independent equally weighted openings and two alternative settings. One actual chosen question per shot.",
+    "orderedSources": [
+      "H",
+      "D",
+      "middle",
+      "V"
+    ],
+    "localCreditsOddHorizontalEvenDiagonal": [
+      8601,
+      8604
+    ],
+    "denominatorPerSource": 3940,
+    "agreedPositiveCounts": {
+      "Ecounts": [
+        1970,
+        985,
+        1682,
+        0
+      ],
+      "Fcounts": [
+        985,
+        1970,
+        1681,
+        985
+      ],
+      "remainder": [
+        985,
+        985,
+        577,
+        2955
+      ]
+    },
+    "stationReadout": {
+      "kind": "Mathematical bound for one source-independent three-outcome stochastic mapping of the same six station identities.",
+      "sourceTicketCounts": [
+        [
+          985,
+          0,
+          0,
+          0,
+          288,
+          697
+        ],
+        [
+          985,
+          696,
+          289,
+          0,
+          0,
+          0
+        ],
+        [
+          1393,
+          288,
+          0,
+          0,
+          0,
+          289
+        ],
+        [
+          0,
+          288,
+          697,
+          985,
+          0,
+          0
+        ]
+      ],
+      "stationRegisters": [
+        28,
+        31,
+        32,
+        35,
+        36,
+        39
+      ],
+      "maxCommonFraction": "3363/6029",
+      "target": "9/16",
+      "gap": "453/96464",
+      "flagsAloneMaximum": "1/2",
+      "physicalStatus": "The half-strength test used paid selections and shared readings. The stronger mathematical optimum has no mounted three-way detector in this run."
+    }
   }
 }
