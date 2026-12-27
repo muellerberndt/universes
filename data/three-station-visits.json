@@ -1,0 +1,125 @@
+{
+  "level": 202,
+  "opening": "Four units per working core register; initially vacant exterior with next door 1; 26 core collecting registers retained.",
+  "schedule": "FIFO after the initial parity prefix",
+  "guard": {
+    "addedLayers": 32,
+    "physicalHomes": 8570,
+    "farOut": 0
+  },
+  "localReading": "Visit numbers count closed intakes. Credits count incoming payments at that particular observer.",
+  "pages": [
+    {
+      "author": "Ada",
+      "visit": 355,
+      "credit": 1234,
+      "latestReceivedOthers": {
+        "Bea": 1219,
+        "Dee": 1231
+      }
+    },
+    {
+      "author": "Bea",
+      "visit": 355,
+      "credit": 1222,
+      "latestReceivedOthers": {
+        "Ada": 1234,
+        "Dee": 1231
+      }
+    },
+    {
+      "author": "Ada",
+      "visit": 356,
+      "credit": 1236,
+      "latestReceivedOthers": {
+        "Bea": 1222,
+        "Dee": 1231
+      }
+    },
+    {
+      "author": "Dee",
+      "visit": 356,
+      "credit": 1232,
+      "latestReceivedOthers": {
+        "Ada": 1232,
+        "Bea": 1216
+      }
+    },
+    {
+      "author": "Dee",
+      "visit": 357,
+      "credit": 1235,
+      "latestReceivedOthers": {
+        "Ada": 1236,
+        "Bea": 1222
+      }
+    },
+    {
+      "author": "Ada",
+      "visit": 357,
+      "credit": 1238,
+      "latestReceivedOthers": {
+        "Bea": 1222,
+        "Dee": 1235
+      }
+    },
+    {
+      "author": "Bea",
+      "visit": 356,
+      "credit": 1224,
+      "latestReceivedOthers": {
+        "Ada": 1234,
+        "Dee": 1231
+      }
+    }
+  ],
+  "windows": [
+    {
+      "start": "Ada-355",
+      "reached": "Bea-355",
+      "end": "Ada-356",
+      "incomparable": "Dee-356"
+    },
+    {
+      "start": "Ada-356",
+      "reached": "Dee-357",
+      "end": "Ada-357",
+      "incomparable": "Bea-356"
+    }
+  ],
+  "mutuallyConfirmedLastCredit": {
+    "Ada": 2089,
+    "Bea": 2071,
+    "Dee": 2081
+  },
+  "evidenceOfMutualPossession": {
+    "Ada": {
+      "author": "Ada",
+      "visit": 942,
+      "credit": 2092,
+      "latestReceivedOthers": {
+        "Bea": 2071,
+        "Dee": 2083
+      }
+    },
+    "Bea": {
+      "author": "Bea",
+      "visit": 914,
+      "credit": 2071,
+      "latestReceivedOthers": {
+        "Ada": 2089,
+        "Dee": 2081
+      }
+    },
+    "Dee": {
+      "author": "Dee",
+      "visit": 911,
+      "credit": 2083,
+      "latestReceivedOthers": {
+        "Ada": 2090,
+        "Bea": 2071
+      }
+    }
+  },
+  "odometer": "3557438489b6a5455fbe6fa177fd4c0e2b5f8718c4a5232d60c7ec675bf6ed3c"
+}

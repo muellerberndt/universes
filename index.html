@@ -20,6 +20,7 @@
 <script defer src="data/consensus_view.js"></script><script defer src="consensus_view.js"></script><script defer src="kids_bulk.js"></script>
 <script defer src="data/photon_carrier.js"></script><script defer src="photon_carrier.js"></script>
 <script defer src="data/particle_history.js"></script><script defer src="data/particle-reference.js"></script><script defer src="particle_history.js"></script>
+<link rel="stylesheet" href="angular-prediction.css"><script defer src="data/angular-prediction.js"></script><script defer src="angular-prediction.js"></script>
 <script defer src="data/match_history.js"></script><script defer src="topics.js"></script><script defer src="kids_topics.js"></script><script defer src="comparisons.js"></script><script defer src="universe_comparison.js"></script><script defer src="data/born_slits.js"></script><script defer src="quantum.js"></script><script defer src="data/si_ruler.js"></script><script defer src="data/si_gravity.js"></script><script defer src="data/alpha_calibration.js"></script><script defer src="constants.js"></script><script defer src="gravity_interview.js"></script><script defer src="cosmologist.js"></script><script defer src="data/dark_transfer.js"></script><script defer src="dark_transfer_view.js"></script>
 <script defer src="data/size_play.js"></script><script defer src="fit_lab.js"></script><script defer src="borrow_second.js"></script>
 <script defer src="data/postcard.js"></script><script defer src="postcard.js"></script>
@@ -1223,6 +1224,32 @@
   <p>A new Level 202 experiment has a harder test. Give Ada the same source, detector and settings that scientists used. Her repeated readings must have the same chances, including missed clicks and correlations between trials. That is the target while we remove supplied physics.</p>
 </header>
 <section id="particle-view" aria-label="Three matched particle measurements"></section>
+<details class="dive" id="angular-prediction">
+  <summary>Can Ada call the brighter filter setting from just two clues?</summary>
+  <div class="dive-body">
+    <p>At an Earth lab, one detector announced a photon’s arrival and another looked for its partner behind a filter. Two clicks together counted as a pair. Turning the light’s polarization by a quarter turn changed how many pairs the lab counted each second. Which setting would give more?</p>
+    <h3>The two clues Bea sent</h3>
+    <p>Bea sent Ada only the winner of each contest. Here are the Earth readings behind those two clues.</p>
+    <div class="angular-duo" id="angular-clues"></div>
+    <p>Between 45° and 46°, the winner flips. Ada’s supplied rule for a rotating filter says the winner will flip again after each quarter turn. That pins down the brighter setting at every whole degree in the scan.</p>
+    <div class="angular-test" hidden>
+      <label for="angular-choice">Choose another pair of settings</label>
+      <select id="angular-choice"></select>
+      <div class="angular-duo">
+        <section class="angular-call"><h4>Levels 4–8 and 202 · Ada’s call</h4><strong id="angular-verdict" aria-live="polite"></strong><p>Ada writes her choice before the Earth readings reach her.</p></section>
+        <section class="angular-earth"><h4>Our universe · Earth lab</h4>
+          <button type="button" id="angular-reveal" aria-expanded="false" aria-controls="angular-readings">Reveal the readings</button>
+          <div id="angular-readings" hidden></div>
+        </section>
+      </div>
+    </div>
+    <p><strong>348 out of 348 comparisons agreed.</strong> Some comparisons reuse the same exposure. We chose the two clues after studying the public scan, then withheld the other readings from Ada during the replay.</p>
+    <p><strong>Open Ada’s journal.</strong> On page 2 she received Bea’s clues. On page 3 she wrote the forecasts. On page 4 she received the other lab readings, and Bea could check Ada’s earlier forecast against them. The same forecasts arrived in the finite neighborhoods tested at Levels 4–8 and 202. At Level 202 we ran just the neighborhood needed for these exchanges.</p>
+    <p><strong>Could Ada call the exact count?</strong> The lab tried 165° twice and counted 15,816 and 15,966 pairs per second. Any single prediction for 165° must miss at least one by 75. In a separate test, Ada used eight measured rates to calibrate a rotating-filter model. It missed all 349 remaining rates at the published whole-number precision. Even adjusting that same smooth curve to all 357 readings leaves at least one miss of 245.65 pairs per second.</p>
+    <p>Absolute rates still need a model of the source and detectors. The lab lists no uncertainty for each exposure, so these differences alone cannot tell us whether the model’s average rate is wrong.</p>
+    <p><a href="https://www.quantumlab.nat.fau.de/english/basis/index.html">How the Earth lab set up the experiment</a> · <a href="https://www.quantumlab.nat.fau.de/english/basis/datas_Malus_law.txt">Original angle-by-angle readings</a> · <a href="data/angular-prediction.js">Ada’s forecasts and journal receipts</a></p>
+  </div>
+</details>
 <details class="dive"><summary>What would happen on the next trial?</summary>
   <div class="dive-body">
     <p><b>Light.</b> An ideal 30° filter sends a prepared photon straight through with probability ¾. A real lab also counts how many photons arrive and which clicks it catches. FAU recorded 13,105 paired clicks per second at +30°. Using the parallel and crossed settings to calibrate a simple ideal filter gives 12,800.75 per second. Replaying the measured +30° response closes that gap for this setting. Predicting another setting needs a test of its own. <a href="https://www.quantumlab.nat.fau.de/english/basis/index.html">How the lab measured polarization</a> · <a href="https://www.quantumlab.nat.fau.de/english/basis/datas_Malus_law.txt">Measured rates by angle</a>.</p>

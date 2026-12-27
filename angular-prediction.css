@@ -1,0 +1,57 @@
+#angular-prediction .angular-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 50rem;
+}
+#angular-prediction .angular-duo section {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+#angular-prediction .angular-duo h4, #angular-prediction .angular-duo p {
+  margin: 0;
+  font-size: .9rem;
+}
+#angular-prediction .angular-duo strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 1.15rem;
+}
+#angular-prediction .angular-test { margin: 18px 0; }
+#angular-prediction .angular-test label { display: block; font-weight: 650; }
+#angular-prediction .angular-test select, #angular-prediction .angular-test button {
+  max-width: 100%;
+  min-height: 44px;
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  border: 1px solid #879ead;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+#angular-prediction .angular-call { background: var(--big-soft, #f5f2fc); }
+#angular-prediction .angular-earth { background: var(--earth-soft, #fbf5ed); }
+#angular-prediction #angular-verdict { font-size: clamp(1.25rem, 2.4vw, 1.8rem); }
+#angular-prediction .angular-rate {
+  display: grid;
+  grid-template-columns: 4.5ch minmax(1rem, 1fr) 6ch;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+#angular-prediction .angular-rate > :last-child { text-align: right; }
+#angular-prediction .angular-track, #angular-prediction .angular-track span {
+  display: block;
+  height: 8px;
+  border-radius: 6px;
+  background: #e4d8ca;
+}
+#angular-prediction .angular-track span { background: #975423; }
+@media (max-width: 580px) {
+  #angular-prediction .angular-duo { grid-template-columns: 1fr; }
+}

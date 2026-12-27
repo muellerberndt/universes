@@ -10,6 +10,15 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="shared-reality.css">
   <link rel="stylesheet" href="shared-more.css">
+  <style>
+    #three-visits .pair { margin-bottom: .65rem; }
+    .visit-path { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: .18rem; margin: .85rem 0; text-align: center; }
+    .visit-path b { display: grid; min-width: 0; padding: .48rem .15rem; border: 1px solid #9bb8aa; border-radius: .38rem; background: #eff5ef; color: #173f38; font-size: .92rem; }
+    .visit-path small { font-weight: 500; font-size: .77rem; white-space: nowrap; }
+    .visit-path .shared-mark { border: 2px solid #86511c; background: #fff1dc; color: #643c15; }
+    #three-visits .apart { border-top: 1px dashed var(--line); padding-top: .6rem; }
+    @media(max-width:700px){ #three-visits .pair { grid-template-columns: 1fr; } }
+  </style>
   <script defer src="shared-reality.js"></script>
   <script defer src="shared-more.js"></script>
   <script defer src="long-echo.js"></script>
@@ -181,6 +190,33 @@
         <p>Over the same 12 turns of Ada’s hand, Dee counted <strong>39 steps</strong> when payments stopped at the patch edge and <strong>38</strong> when they could come back, using first-in, first-out order (three steps make one turn). With the alternating order, Dee counted <strong>36 steps</strong> either way. Between Ada’s steps 839 and 875, Dee counted <strong>13 full turns</strong> under alternating order or <strong>12</strong> under first-in, first-out, and both stamps later reached Ada. The <a href="data/pulse-boundary.json" download>boundary check</a> covers four specially prepared, mostly empty full Level 202 screens, while the clock measurement below comes from our universe.</p>
         <p><strong>Our universe.</strong> Scientists raised an aluminum-ion clock by 33 cm and measured its fractional frequency change against a second clock as (4.1 ± 1.6) × 10⁻¹⁷. One step on Dee’s counter changes her single long comparison by about 0.00057. It is far too coarse to resolve a difference that small. Ada and Dee also need an independent way to establish the height and the physical rate of their clocks. <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905055#page=3">The optical-clock measurement</a>.</p>
       </details>
+    </section>
+
+    <section class="explain" id="three-visits" aria-labelledby="three-visits-title">
+      <h2 id="three-visits-title">What can a third notebook settle?</h2>
+      <p>Watch two visits in a row on a specially prepared Level 202 screen. Every payment forwards the latest signed pages it knows. An arrow below means the next observer had received the earlier page, possibly through a relay. The highlighted Ada page ends the first interval and starts the second.</p>
+      <div class="pair">
+        <article aria-labelledby="visit-one">
+          <h3 id="visit-one">First, Bea’s page fits</h3>
+          <div class="visit-path" role="img" aria-label="Ada visit 355 precedes Bea visit 355, which precedes Ada visit 356">
+            <b>Ada <small>visit 355</small></b><span aria-hidden="true">→</span><b>Bea <small>visit 355</small></b><span aria-hidden="true">→</span><b class="shared-mark">Ada <small>visit 356</small></b>
+          </div>
+          <p class="apart"><strong>Dee, visit 356.</strong> No chain of payments links this page to either end in either direction.</p>
+          <details><summary>Check their receipt counts</summary><p>Bea’s receipt 1,222 already knows Ada’s 1,234. Ada’s 1,236 knows Bea’s 1,222. At Dee’s 1,232, her book knew Ada only through 1,232. Ada still knew Dee only through 1,231 at the end.</p></details>
+        </article>
+        <article aria-labelledby="visit-two">
+          <h3 id="visit-two">Next, Dee’s page fits</h3>
+          <div class="visit-path" role="img" aria-label="The same Ada visit 356 precedes Dee visit 357, which precedes Ada visit 357">
+            <b class="shared-mark">Ada <small>visit 356</small></b><span aria-hidden="true">→</span><b>Dee <small>visit 357</small></b><span aria-hidden="true">→</span><b>Ada <small>visit 357</small></b>
+          </div>
+          <p class="apart"><strong>Bea, visit 356.</strong> This time it is Bea’s page that has no payment chain to either end.</p>
+          <details><summary>Check their receipt counts</summary><p>Dee’s 1,235 knows Ada’s 1,236. Ada’s 1,238 knows Dee’s 1,235. At Bea’s 1,224, her book knew Ada only through 1,234. Ada still knew Bea only through 1,222 at the end.</p></details>
+        </article>
+      </div>
+      <p>All three later held the pages needed to check the switch. Could another Dee page fit in the first interval? It would come before or after Dee 356 in her own book, linking Dee 356 to one of Ada’s ends. The records rule that out.</p>
+      <p>Could the stations and signal routes stay fixed if their clocks ran unevenly? Imagine sliding the intervals to the same start. Whichever lasts longer would have room for the other’s return as well. That conflicts with the books <em>if</em> every possible connection must appear in the payment history. A possible route that carried no message would change the answer.</p>
+      <p class="caption"><strong>Our universe.</strong> At Apache Point, astronomers measured a laser pulse’s round trip to a lunar reflector at about 2.52 seconds. That takes a calibrated clock. Here the three notebooks establish the order of the receipts. <a href="https://www.apo.nmsu.edu/mainpage/apollo/firstrange/">Read the observatory’s measurement</a>.</p>
+      <p class="source"><a href="data/three-station-visits.json" download>Download the seven signed-page summaries and the preparation</a></p>
     </section>
 
     <section class="explain" id="maps" aria-labelledby="map-title">
