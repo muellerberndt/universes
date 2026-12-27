@@ -485,5 +485,446 @@
       },
       "sourceSHA256": "a54afe946cfe93c1dc8e1d50052d0f89b3e2b9ff308e9381cc0710beb45cfbb0"
     }
+  },
+  "workingObserverCommissionsLevel0": {
+    "preparation": "Whole Level 0 with face 19 absorbing in both lanes, one resident per working register, and one seed inlet known to home 0/0.",
+    "controller": "Commands for the next block follow the previous complete delivered block. Each inlet must actually receive its command and acknowledge the funds. Only then may 0 release those grants.",
+    "supplied": "Funding, message copying and storage, continuing local door pointers, carried lengths and serial clearing of acknowledged grants during a block.",
+    "cases": {
+      "address": {
+        "seed": 97,
+        "enrolledInletsAtLastDecision": [
+          97,
+          100,
+          103,
+          106,
+          109,
+          112
+        ],
+        "localDecisions": [
+          {
+            "action": "commission",
+            "credit": 0,
+            "block": 1,
+            "ports": [
+              97
+            ],
+            "batches": 2
+          },
+          {
+            "action": "release",
+            "credit": 8,
+            "block": 1
+          },
+          {
+            "action": "read",
+            "credit": 13,
+            "block": 1,
+            "lengths": [
+              20,
+              1
+            ],
+            "newPorts": [
+              112
+            ]
+          },
+          {
+            "action": "commission",
+            "credit": 13,
+            "block": 2,
+            "ports": [
+              97,
+              112
+            ],
+            "batches": 4
+          },
+          {
+            "action": "release",
+            "credit": 27,
+            "block": 2
+          },
+          {
+            "action": "read",
+            "credit": 54,
+            "block": 2,
+            "lengths": [
+              20,
+              81,
+              68,
+              13
+            ],
+            "newPorts": [
+              103,
+              106
+            ]
+          },
+          {
+            "action": "commission",
+            "credit": 54,
+            "block": 3,
+            "ports": [
+              97,
+              103,
+              106,
+              112
+            ],
+            "batches": 8
+          },
+          {
+            "action": "release",
+            "credit": 58,
+            "block": 3
+          },
+          {
+            "action": "read",
+            "credit": 89,
+            "block": 3,
+            "lengths": [
+              110,
+              30,
+              94,
+              58,
+              48,
+              112,
+              87,
+              75
+            ],
+            "newPorts": [
+              100,
+              109
+            ]
+          },
+          {
+            "action": "commission",
+            "credit": 89,
+            "block": 4,
+            "ports": [
+              97,
+              100,
+              103,
+              106,
+              109,
+              112
+            ],
+            "batches": 16
+          },
+          {
+            "action": "release",
+            "credit": 109,
+            "block": 4
+          },
+          {
+            "action": "read",
+            "credit": 170,
+            "block": 4,
+            "lengths": [
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114
+            ],
+            "newPorts": []
+          },
+          {
+            "action": "certify",
+            "credit": 170,
+            "block": 4,
+            "pair": [
+              1,
+              2
+            ],
+            "length": 114,
+            "registers": 38
+          }
+        ],
+        "waitingFor": [],
+        "finalRecordedCredit": 172,
+        "grants": {
+          "communication": 39,
+          "survey": 138
+        },
+        "actualTransfers": {
+          "communication": 1364,
+          "survey": 2641
+        },
+        "sourceLocalBookSHA256": "81d7395bbcbe8f3e81bb126299aecaea26e51afb7930fd4dddc1fe5091119cec"
+      },
+      "held-command": {
+        "seed": 97,
+        "enrolledInletsAtLastDecision": [
+          97,
+          112
+        ],
+        "localDecisions": [
+          {
+            "action": "commission",
+            "credit": 0,
+            "block": 1,
+            "ports": [
+              97
+            ],
+            "batches": 2
+          },
+          {
+            "action": "release",
+            "credit": 8,
+            "block": 1
+          },
+          {
+            "action": "read",
+            "credit": 13,
+            "block": 1,
+            "lengths": [
+              20,
+              1
+            ],
+            "newPorts": [
+              112
+            ]
+          },
+          {
+            "action": "commission",
+            "credit": 13,
+            "block": 2,
+            "ports": [
+              97,
+              112
+            ],
+            "batches": 4
+          }
+        ],
+        "waitingFor": [
+          112
+        ],
+        "finalRecordedCredit": 2666,
+        "grants": {
+          "communication": 1029,
+          "survey": 2
+        },
+        "actualTransfers": {
+          "communication": 35952,
+          "survey": 21
+        },
+        "sourceLocalBookSHA256": "d22f5fa9d18342c5395e92719b7399b2c33c1327590d47c97d3cda986b1c1746"
+      },
+      "held-report": {
+        "seed": 97,
+        "enrolledInletsAtLastDecision": [
+          97
+        ],
+        "localDecisions": [
+          {
+            "action": "commission",
+            "credit": 0,
+            "block": 1,
+            "ports": [
+              97
+            ],
+            "batches": 2
+          },
+          {
+            "action": "release",
+            "credit": 8,
+            "block": 1
+          }
+        ],
+        "waitingFor": [
+          [
+            1,
+            97
+          ]
+        ],
+        "finalRecordedCredit": 2659,
+        "grants": {
+          "communication": 1026,
+          "survey": 2
+        },
+        "actualTransfers": {
+          "communication": 35893,
+          "survey": 21
+        },
+        "sourceLocalBookSHA256": "54da06ec40e2b21d4ccb51e1970d09847d93af2f18f5ae207b4ddf8f3c7ea9e0"
+      },
+      "rotated": {
+        "seed": 97,
+        "enrolledInletsAtLastDecision": [
+          97,
+          100,
+          103,
+          106,
+          109,
+          112
+        ],
+        "localDecisions": [
+          {
+            "action": "commission",
+            "credit": 0,
+            "block": 1,
+            "ports": [
+              97
+            ],
+            "batches": 2
+          },
+          {
+            "action": "release",
+            "credit": 9,
+            "block": 1
+          },
+          {
+            "action": "read",
+            "credit": 26,
+            "block": 1,
+            "lengths": [
+              1,
+              5
+            ],
+            "newPorts": []
+          },
+          {
+            "action": "commission",
+            "credit": 26,
+            "block": 2,
+            "ports": [
+              97
+            ],
+            "batches": 4
+          },
+          {
+            "action": "release",
+            "credit": 27,
+            "block": 2
+          },
+          {
+            "action": "read",
+            "credit": 36,
+            "block": 2,
+            "lengths": [
+              99,
+              4,
+              9,
+              13
+            ],
+            "newPorts": [
+              106,
+              109
+            ]
+          },
+          {
+            "action": "commission",
+            "credit": 36,
+            "block": 3,
+            "ports": [
+              97,
+              106,
+              109
+            ],
+            "batches": 8
+          },
+          {
+            "action": "release",
+            "credit": 55,
+            "block": 3
+          },
+          {
+            "action": "read",
+            "credit": 82,
+            "block": 3,
+            "lengths": [
+              43,
+              53,
+              87,
+              30,
+              77,
+              93,
+              40,
+              17
+            ],
+            "newPorts": [
+              100,
+              103,
+              112
+            ]
+          },
+          {
+            "action": "commission",
+            "credit": 82,
+            "block": 4,
+            "ports": [
+              97,
+              100,
+              103,
+              106,
+              109,
+              112
+            ],
+            "batches": 16
+          },
+          {
+            "action": "release",
+            "credit": 95,
+            "block": 4
+          },
+          {
+            "action": "read",
+            "credit": 160,
+            "block": 4,
+            "lengths": [
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114,
+              114
+            ],
+            "newPorts": []
+          },
+          {
+            "action": "certify",
+            "credit": 160,
+            "block": 4,
+            "pair": [
+              1,
+              2
+            ],
+            "length": 114,
+            "registers": 38
+          }
+        ],
+        "waitingFor": [],
+        "finalRecordedCredit": 162,
+        "grants": {
+          "communication": 39,
+          "survey": 126
+        },
+        "actualTransfers": {
+          "communication": 1341,
+          "survey": 2395
+        },
+        "sourceLocalBookSHA256": "9ddb0bd1fb7d81b0589b07960576db06fa99a8187e612a37352a42e2d62cc25f"
+      }
+    },
+    "resultsSha256": "f403ad72762f121811ffd34b2c30f9bca5c0ace2cad41cca609404cf6d029ec0"
   }
 }
