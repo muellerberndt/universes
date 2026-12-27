@@ -42,5 +42,58 @@
     }
   },
   "receiptSHA256": "0c74c3a96695f26d5db12e733d8faefc47cbb07fa6fb4aa94aa12aa6a17817b2",
-  "orderSHA256": "7cd525c5dabe42a56bff8bb9fadde60b47211146084e37e39b1d08252146f3a6"
+  "orderSHA256": "7cd525c5dabe42a56bff8bb9fadde60b47211146084e37e39b1d08252146f3a6",
+  "selectiveRelayControl": {
+    "eligible": "Continuous, both return ports open, dial 2, epochs 2 and later; intervene on every 90-before-88 source pair.",
+    "recipientRule": "At 63 both original dates qualify. At 158 the original 88 date qualifies immediately; the 90 date qualifies only on a copy stamped at Bob 58 after receiving it.",
+    "creditColumns": [
+      88,
+      90
+    ],
+    "cases": [
+      {
+        "credits63": [
+          69781,
+          69629
+        ],
+        "unrestrictedCredits158": [
+          46298,
+          46156
+        ],
+        "bobStampedCredits158": [
+          46298,
+          50692
+        ]
+      },
+      {
+        "credits63": [
+          56934,
+          56325
+        ],
+        "unrestrictedCredits158": [
+          35307,
+          34803
+        ],
+        "bobStampedCredits158": [
+          35307,
+          40546
+        ]
+      },
+      {
+        "credits63": [
+          70436,
+          70115
+        ],
+        "unrestrictedCredits158": [
+          46714,
+          46574
+        ],
+        "bobStampedCredits158": [
+          46714,
+          51072
+        ]
+      }
+    ],
+    "controlSHA256": "4c0951f19bdf777b11d3ff6e9261e39e39afb4cf28e6b8f2c0ffcda56ff414c4"
+  }
 }
