@@ -266,6 +266,166 @@
       "formula": "For the two endpoint fractions p, q, let a be the response to an equal mixture of opposite inputs. Require (p−a)²+(q−a)² ≤ min(a,1−a)² and 0 ≤ a ≤ 1. Then the middle fraction is (p+q)/√2 + (1−√2)a.",
       "scope": "Sharp conditional range for a positive affine binary qubit effect, nominal pure input directions and fixed corrected endpoint probabilities. Accepted detections only. The accepted fractions need not be affine if the total acceptance varies with preparation. The lab used its 45° input to normalize detector efficiencies, so this is a retrospective comparison, and the range is not a statistical confidence interval.",
       "sensitivity": "Shifting either endpoint by plus or minus one nominal binomial standard error gives four intervals. All include the observed middle share. The table does not supply full efficiency-calibration uncertainty."
+    },
+    "independentThreePortWalk": {
+      "source": "Zhao et al., DOI 10.1103/PhysRevA.91.042101, arXiv:1501.05096 Tables II and III",
+      "denominator": "Count rates in positions 0, 2 and 4 normalized by their sum for each heralded polarization input. These tables report conditional fractions and quoted errors, without per-row counts of offered heralds.",
+      "preparations": "Three nominal pure trine inputs on one fixed analyzer calibrate the conditional affine response. Their three opposites were withheld from the calculation. Previously published rows, held only for this comparison.",
+      "forecastOnOpposites": [
+        [
+          0.49671603394,
+          0.489384527073,
+          0.013899438986
+        ],
+        [
+          0.011132875625,
+          0.487401638784,
+          0.501465485591
+        ],
+        [
+          0.489850403872,
+          0.013966292319,
+          0.496183303809
+        ]
+      ],
+      "measuredOnOpposites": [
+        [
+          0.5018,
+          0.4977,
+          0.0005
+        ],
+        [
+          0.0151,
+          0.4897,
+          0.4952
+        ],
+        [
+          0.493250674933,
+          0.008099190081,
+          0.498650134987
+        ]
+      ],
+      "meanTotalVariation": {
+        "affine": 0.008510675605,
+        "constant": 0.325433603306,
+        "ideal": 0.008499730027
+      },
+      "lossDiagnostic": {
+        "excludedAtErrorScale": "43/20",
+        "positiveFourEffectExampleAtErrorScale": 2.153620013995,
+        "interpretation": "Post-score fit on the six nominal states allowing all losses from a fourth outcome of the same qubit instrument. Allow each of the 18 printed shares to change by k of its quoted errors plus half a last digit. No instrument works through k=2.15. An explicit positive example works at 2.154. This measures discrepancy under the stated assumptions, with no formal significance or absolute efficiency inferred."
+      },
+      "scope": "The optical walk uses its own generator and calibrated photodetectors. The triangle notebook does not produce these Earth rows.",
+      "alternativeSourceCalibration": {
+        "meaning": "After scoring, fit two in-plane polarization coordinates separately to each of the six rows. Keep one ideal three-exit detector. No row remains held for this fit. These are predictions for independent source checks.",
+        "perSource": [
+          {
+            "group": "trine",
+            "independentD": 0.50233826859,
+            "independentH": 0.99065,
+            "independentRRangeForCentralFit": [
+              0.403786123662,
+              0.596213876338
+            ],
+            "input": "1",
+            "minTraceDistanceNominal": 0.009637945839
+          },
+          {
+            "group": "trine",
+            "independentD": 0.08352838332,
+            "independentH": 0.25935,
+            "independentRRangeForCentralFit": [
+              0.363475386834,
+              0.636524613166
+            ],
+            "input": "2",
+            "minTraceDistanceNominal": 0.019000789457
+          },
+          {
+            "group": "trine",
+            "independentD": 0.908157772804,
+            "independentH": 0.26725,
+            "independentRRangeForCentralFit": [
+              0.329018509774,
+              0.670981490226
+            ],
+            "input": "3",
+            "minTraceDistanceNominal": 0.030254421165
+          },
+          {
+            "group": "opposite",
+            "independentD": 0.496449295844,
+            "independentH": 0.00075,
+            "independentRRangeForCentralFit": [
+              0.472855387275,
+              0.527144612725
+            ],
+            "input": "1",
+            "minTraceDistanceNominal": 0.003629049462
+          },
+          {
+            "group": "opposite",
+            "independentD": 0.911015656636,
+            "independentH": 0.7428,
+            "independentRRangeForCentralFit": [
+              0.351291257823,
+              0.648708742177
+            ],
+            "input": "2",
+            "minTraceDistanceNominal": 0.023145409912
+          },
+          {
+            "group": "opposite",
+            "independentD": 0.079804474084,
+            "independentH": 0.748,
+            "independentRRangeForCentralFit": [
+              0.390767587228,
+              0.609232412772
+            ],
+            "input": "3",
+            "minTraceDistanceNominal": 0.012972278135
+          }
+        ],
+        "antipodalChecks": [
+          {
+            "QSumRangeAllowingBothRoundings": [
+              -0.01745,
+              -0.017
+            ],
+            "minTraceDistanceFromOppositeCompanion": 0.008685044617,
+            "pair": 1,
+            "stokesSum": [
+              -0.0172,
+              -0.002424871131
+            ]
+          },
+          {
+            "QSumRangeAllowingBothRoundings": [
+              0.004,
+              0.0046
+            ],
+            "minTraceDistanceFromOppositeCompanion": 0.005864298765,
+            "pair": 2,
+            "stokesSum": [
+              0.0043,
+              -0.010911920088
+            ]
+          },
+          {
+            "QSumRangeAllowingBothRoundings": [
+              0.0304,
+              0.0307
+            ],
+            "minTraceDistanceFromOppositeCompanion": 0.019428587185,
+            "pair": 3,
+            "stokesSum": [
+              0.0305,
+              -0.024075506225
+            ]
+          }
+        ],
+        "rounding": "Every unit-normalized triple compatible with half a last digit lies in the allowed disk. Each pair in the reconstructed plane differs from an exact antipode under decimal rounding alone; laboratory uncertainties are larger than rounding and affect that comparison."
+      }
     }
   },
   "signedFirstClickCommission": {
@@ -2214,6 +2374,107 @@
       },
       "controls": "Withhold one neutral seal and no result reaches either subscriber by the enrolled cut. Repainting E as F moves precisely that wall’s hits. Reverse admission order and every ray retains its result.",
       "supplied": "Calibration transfer from the guard-beam books to the new slope marker, stable source, uniform illumination grid, wall geometry and colouring, funding and private reporting. The slope transfer between the two apparatuses was external."
+    },
+    "choiceAfterRayIsCommitted": {
+      "level1AndBounded202": {
+        "1": {
+          "p4": {
+            "eachFixedSettingE": 11520,
+            "thirdTurnLearnedE": 11872,
+            "oldPositionsThatChangeE": 704,
+            "newPositionsThatChangeE": 0,
+            "newSettingEFR": {
+              "E": 11520,
+              "F": 13760,
+              "R": 320
+            }
+          },
+          "p5": {
+            "eachFixedSettingE": 2880,
+            "thirdTurnLearnedE": 2966,
+            "oldPositionsThatChangeE": 172,
+            "newPositionsThatChangeE": 0,
+            "newSettingEFR": {
+              "E": 2880,
+              "F": 2240,
+              "R": 20480
+            }
+          },
+          "p6": {
+            "eachFixedSettingE": 12960,
+            "thirdTurnLearnedE": 13353,
+            "oldPositionsThatChangeE": 786,
+            "newPositionsThatChangeE": 0,
+            "newSettingEFR": {
+              "E": 12960,
+              "F": 12320,
+              "R": 320
+            }
+          },
+          "p7": {
+            "eachFixedSettingE": 1440,
+            "thirdTurnLearnedE": 1481,
+            "oldPositionsThatChangeE": 82,
+            "newPositionsThatChangeE": 0,
+            "newSettingEFR": {
+              "E": 1440,
+              "F": 3680,
+              "R": 20480
+            }
+          }
+        },
+        "202": {
+          "p4": {
+            "eachFixedSettingE": 11520,
+            "thirdTurnLearnedE": 11872,
+            "oldPositionsThatChangeE": 704,
+            "newPositionsThatChangeE": 0,
+            "newSettingEFR": {
+              "E": 11520,
+              "F": 13760,
+              "R": 320
+            }
+          },
+          "p5": {
+            "eachFixedSettingE": 2880,
+            "thirdTurnLearnedE": 2966,
+            "oldPositionsThatChangeE": 172,
+            "newPositionsThatChangeE": 0,
+            "newSettingEFR": {
+              "E": 2880,
+              "F": 2240,
+              "R": 20480
+            }
+          },
+          "p6": {
+            "eachFixedSettingE": 12960,
+            "thirdTurnLearnedE": 13353,
+            "oldPositionsThatChangeE": 786,
+            "newPositionsThatChangeE": 0,
+            "newSettingEFR": {
+              "E": 12960,
+              "F": 12320,
+              "R": 320
+            }
+          },
+          "p7": {
+            "eachFixedSettingE": 1440,
+            "thirdTurnLearnedE": 1481,
+            "oldPositionsThatChangeE": 82,
+            "newPositionsThatChangeE": 0,
+            "newSettingEFR": {
+              "E": 1440,
+              "F": 3680,
+              "R": 20480
+            }
+          }
+        }
+      },
+      "experiment": "Two working markers commit the inlet and slope before Ada receives READY and chooses among three facet arrangements. Each scored pair of settings uses the same committed ray. The original forked runs reset the opening; the separate trained observer uses a continuing, prepared periodic source on its own receipt clock.",
+      "rayPositionsPerTurn": 25600,
+      "turnsInLearnedComparison": 3,
+      "alternativeMask": "A fourth station tests a fixed 1/32 patch entirely inside the third-wall region for the enrolled disk. It exchanges those third-wall outcomes for F, while the original bright E wall remains in both settings. Reversing context never alters an individual E result. Deliberately misplacing the patch changes E on 800 rays per preparation; withholding its seal suppresses the result.",
+      "scope": "Optical slopes, uniform inlet, source cycle, illumination, hardware and private access are supplied. A three-turn notebook on this repeating source is different from an independently and randomly prepared photon. The Earth apparatus has its own loss and preparation calibration."
     }
   }
 }

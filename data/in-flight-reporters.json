@@ -178,5 +178,39 @@
     ],
     "conclusion": "The lower and upper bounds on one constant clock conversion with fixed one-way delay are incompatible. Source and observer books still allow variable signal or station delay or a varying clock rate.",
     "supplied": "A passive tag carries the route and local stamps at home 8 back to home 12. Credits count incoming local payments."
+  },
+  "witnessedWaitOnNextRoute": {
+    "mount": "Bounded Level 202. First repetition of the same twelve-door blank-bank route after 4,096 earlier admissions, at grant 4,204.",
+    "readers": [
+      "home 8 on the outbound turn",
+      "home 3 on the return leg",
+      "launcher 12"
+    ],
+    "intakeToDepartureOrEchoLocalCredits": {
+      "immediate": [
+        0,
+        0,
+        1
+      ],
+      "holdAt8": [
+        1,
+        0,
+        1
+      ],
+      "holdAt3": [
+        0,
+        2,
+        1
+      ]
+    },
+    "pilotPaidTransfersInEachWaitArm": 9,
+    "taggedRouteTransfers": 12,
+    "witness19LocalCreditOnBothRequests": 2404892,
+    "launcher12CreditsBothArms": [
+      3114861,
+      3114862
+    ],
+    "returnSignatureWithheld": "The same physical debit arrives. The enrolled probe remains at 8 in the first arm or at 3 in the second. Neither arm yields a return at home 12 by its cut.",
+    "scope": "The extra funds, tag, signed copying and deliberate waiting conditions are supplied. This locates an actual processing delay without converting local intake counts to seconds or physical distance."
   }
 }
