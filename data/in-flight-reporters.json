@@ -258,6 +258,21 @@
       }
     ],
     "originalArchiveSha256": "420def49ce0ebd9b1138fc3f58c1a0cb0aa4ed605896fef44028af4076aa3d23",
-    "scope": "Equal local event order and matching records permit these two duration assignments. The time units are inferred under a metric and have no independent calibration in seconds."
+    "scope": "Equal local event order and matching records permit these two duration assignments. The time units are inferred under a metric and have no independent calibration in seconds.",
+    "equalContactTimeControl": {
+      "condition": "Every working contact takes one reference flight time. All local handling gaps are strictly positive with no upper bound.",
+      "endpointsAt31": [
+        "send to 28 at native credit 91, entry 185",
+        "receive from 28 at native credit 95, entry 191"
+      ],
+      "strictLowerLimit": 8,
+      "allLargerSpansPossible": true,
+      "completeCalendarsAt": [
+        8.001,
+        49,
+        64
+      ],
+      "deduction": "Eight ordered flights run from the issue through 28, 15, 10, 1, 4, 17 and 18 back to 31 before the closing receipt. Positive waits make the infimum unattainable."
+    }
   }
 }

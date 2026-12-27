@@ -2667,7 +2667,25 @@
           "acceptedFraction": "4880/6561"
         },
         "controls": "A stuck donor times out. Making 10 arrive later than 01 reveals the order through a six-credit timing difference on bounded 202. The public member eventually identifies the order.",
-        "scope": "Fresh independent enrollment and equal timing of the two different orders are supplied. The balanced member is conditional on acceptance. All timeouts are counted."
+        "scope": "Fresh independent enrollment and equal timing of the two different orders are supplied. The balanced member is conditional on acceptance. All timeouts are counted.",
+        "consecutiveNativeControl": {
+          "actualPayerCycle": {
+            "whole1": [
+              43,
+              17,
+              7
+            ],
+            "bounded202": [
+              3,
+              21,
+              19
+            ]
+          },
+          "markCycle": "100",
+          "selectionAfter01": "10",
+          "selectionAfter10": "01",
+          "scope": "Derived from the verified cyclic native donor receipts read in order, continuing after the accepted pair. Each reported member on a known menu identifies the accepted order."
+        }
       },
       "onePrivateStartingPlace": {
         "ring": "00010111",
