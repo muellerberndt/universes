@@ -60,7 +60,7 @@
   el("age202-summary").innerHTML = "<b>Short answer.</b> Close, and the gap has a known cause. With the two OPH numbers fixed and the matter share copied from our textbooks, Ada’s growth model gives an age of " + now.ageGyr.toFixed(4) +
     " billion years. Earth’s Planck fit gives " + earth.ageGyr + " ± " + earth.ageUncertaintyGyr +
     " billion years. The difference is " + matched.comparison.ageResidualGyr.toFixed(3) +
-    " billion years, about " + matched.comparison.ageResidualInQuotedErrors.toFixed(1) + " of Planck’s quoted age errors. The copied share is the cause: when Ada fits the matter to her own sky, her age lands within one error bar. <a href=\"#level-202\">See both versions side by side</a>";
+    " billion years, about " + matched.comparison.ageResidualInQuotedErrors.toFixed(1) + " of Planck’s quoted age errors. The copied share is the cause: when Ada fits the matter to her own sky, her age lands within one error bar. <a href=\"#level-conclusions\">See both versions side by side</a>";
   const calibration = clocks.age202;
   el("clock202-branches").textContent = "The current comparison uses " + Number(area).toFixed(10) + " Planck areas per triangle and predicts H₀ = " + rate.toFixed(3) + " km/s/Mpc. In an earlier fixed-area experiment with a different matter fraction, the patch inferred " + fmt(calibration.prior.ageGyr,7) +
     " Gyr. Two archived tuning tests illustrate what fitting a dial can do. One took the Planck fit’s H₀ = 67.36 km/s/Mpc and matter fraction 0.3153. " +

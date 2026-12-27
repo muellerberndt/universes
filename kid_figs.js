@@ -740,11 +740,11 @@
       <div class="kf-score-head" aria-hidden="true"><span>Reading or conclusion</span><span>Level 202 OPH Universe</span><span>Our universe</span><span>How far apart</span></div>
       ${rows[key].map(r => `<a class="kf-score-row${r.miss ? " miss" : ""}" href="${r.link}"><span class="q"><b>${r.q}</b>${r.sub ? `<small>${r.sub}</small>` : ""}</span><span class="v big"><i>Level 202</i>${r.mine}</span><span class="v earth"><i>Ours</i>${r.ours}</span><span class="g">${r.how}</span></a>`).join("")}</section>` : "";
     host.innerHTML = `<h2 class="kid-h">Level 202 beside Earth, line by line</h2>
-      <p class="kid-box"><b>Short answer.</b> What Ada measures matches what we measure, because the kit sets it. What she concludes from it depends on her model, as ours does. With the matter share copied from our textbooks her age comes out 0.1 billion years above ours. <a href="#level-202">With her own fit it lands within one error bar.</a></p>
+      <p class="kid-box"><b>Short answer.</b> What Ada measures matches what we measure, because the kit sets it. What she concludes from it depends on her model, as ours does. With the matter share copied from our textbooks her age comes out 0.1 billion years above ours. <a href="#level-conclusions">With her own fit it lands within one error bar.</a></p>
       <p class="kid-lead">Start with what reached a detector. A thermometer reads the microwave glow. Clocks record intervals. To turn those readings into an age, a distance or a share of matter, a scientist has to choose a model. Each line below says which of the two it is.</p>
       ${group("current", "Measured and concluded on the fixed holographic screen", "The triangle size stays fixed. The first line is a reading. The others are conclusions that Ada draws with her model of a growing space, in the run with our textbooks’ matter share. The orange line marks the human value and the shaded band is its error bar.")}
       <p class="kid-note"><b>Could a tiny scientist tell?</b> Level ${firstResolved} is the first tested holographic screen where whole clock ticks distinguish the second wait from the atoms-only forecast. At Level 7 the fitted unseen share is ${fix(M.byLevel[7].ordinaryComparison.darkOfMatterPercent, 2)}% of all matter. What the clock measures is a wait that is too long for the atoms alone. That there is a new kind of matter is the conclusion, and no experiment on the holographic screen or on Earth has caught a piece of it. <a href="#kid-brake">Try the clock</a>.</p>
-      ${group("forecasts", "The same model against the patterns we measure", "Here the measurements are Earth’s: the pattern of the microwave sky and the spacing of galaxies. The forecasts come from the run with our textbooks’ matter share. A larger score is a worse fit, and about one point per reading is normal. <a href='#level-202'>With a sky-fitted matter share both scores drop.</a>")}
+      ${group("forecasts", "The same model against the patterns we measure", "Here the measurements are Earth’s: the pattern of the microwave sky and the spacing of galaxies. The forecasts come from the run with our textbooks’ matter share. A larger score is a worse fit, and about one point per reading is normal. <a href='#level-conclusions'>With a sky-fitted matter share both scores drop.</a>")}
       <p class="kid-note">The gaps above are counted in the error bars of the Earth values. They belong to this one way of stocking Ada’s model with matter. <a href="#area-galaxies">Compare a forecast with galaxy measurements</a>.</p>
       <details class="dive"><summary>Earlier instrument tests and comparison data</summary><div class="dive-body">
         ${group("typed", "Calibrating the instruments", "These separate preparations supply reference values, optical channels or detector laws. Compare each instrument with its own stated target.")}
@@ -758,10 +758,13 @@
   function jumps() {
     const first = $("quick-view");
     if (!first || document.querySelector("#sketch .kf-jump")) return;
-    const stops = [["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-patches", "Patch notes"], ["kid-rules", "Like the Game of Life?"], ["why-small", "Why baby universes?"], ["level-202", "Why Level 202?"],
+    const stops = [["why-small", "What is a level?"], ["level-202", "Which level is ours?"], ["kid-words", "Word list"], ["quick-view", "Seven universes"], ["kid-questions", "Ten questions"], ["kid-patches", "Patch notes"], ["kid-rules", "Like the Game of Life?"],
       ["kid-score", "The score card"], ["kit", "What we handed over"], ["kit-swaps", "What has come out"], ["tiny-press-office", "Ada’s press office"]].filter(([id]) => $(id));
-    const words = first.previousElementSibling;
-    (words && words.id === "kid-words" ? words : first).insertAdjacentHTML("beforebegin", `<nav class="kf-jump" aria-label="On this page"><span>On this page</span>${stops.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav>`);
+    // The row follows the story, so the sections on sizes and levels come right after it.
+    const story = $("kid-story"), words = first.previousElementSibling;
+    const nav = `<nav class="kf-jump" aria-label="On this page"><span>On this page</span>${stops.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav>`;
+    if (story) story.insertAdjacentHTML("afterend", nav);
+    else (words && words.id === "kid-words" ? words : first).insertAdjacentHTML("beforebegin", nav);
   }
 
   // ---- 11 · Start: words you will meet -----------------------------------------
@@ -775,7 +778,9 @@
       ["Home", "One triangle of the holographic screen: the smallest spot where something can be written down. It has a notebook, a clock and three doors, one to each neighbouring triangle, and it swaps pages through them. A home never moves."],
       ["Page", "A home’s notebook after one more swap with its three neighbours. Page 7 holds every note that could travel seven homes. Page numbers count swaps. They are no clock."],
       ["The sharing rule", "Each home swaps pages with its three neighbours and keeps every original note once. This repair rule makes copies of the same original agree."],
-      ["Level", "How finely the sphere is cut into triangles. One level up means four times as many triangles of the same size, so a holographic screen with twice the radius."],
+      ["Cell", "The processing unit of a holographic screen. A cell has twelve ports, follows one fixed rule and sits on one triangle of the ball. In our story a cell is called a home."],
+      ["Level", "How often the triangles of a holographic screen have been split into four, starting from 20. Level n has 20 × 4<sup>n</sup> cells, and no size in between exists. One level up means four times as many cells of the same size, so a holographic screen with twice the radius."],
+      ["Bit and nat", "Two units for an amount of information. A bit is one yes or no. Physicists often count in nats: one bit is 0.693 nats."],
       ["Observer", "Anyone who keeps a notebook and compares notes with others. Every home is one."],
       ["Scientist", "Ada and her friends Bea, Cal and Dee. They measure, compare notes and invent theories. We follow Ada at home 0, who has a telescope, a clock and the rest of the kit. Human-like means one thing here: measuring and reasoning the way a human scientist would. Each of them is a computation that runs on the holographic screen, and a holographic projection of the history recorded on its surface. In the baby universes one home plays one scientist. On the Level 202 holographic screen a scientist would be a pattern spread over a huge number of homes."],
       ["Companion and partner", "Two more homes with instruments. The companion at home 1 holds a stopwatch for the scientist. The partner at home 3 measures angles to the same flashes and sends the scientist’s light signal back. In the stories the partner is called Bea. Bea learns what Ada saw only when Ada’s note reaches her."],

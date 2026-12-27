@@ -89,18 +89,55 @@
       : `The holographic screen at Level ${level}. Its triangles are too small to draw.`);
   }
 
+  // One OPH cell: an icosahedron whose twelve corners are its ports.
+  function cellSvg() {
+    const {v, f} = mesh(0), W = 132, c = W / 2, r = 57;
+    const yaw = .62, tilt = .46, cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt);
+    const p = v.map(([x, y, z]) => {
+      const x1 = x * cy + z * sy, z1 = z * cy - x * sy;
+      return [x1, y * ct - z1 * st, z1 * ct + y * st];
+    });
+    const X = i => (c + r * p[i][0]).toFixed(1), Y = i => (c - r * p[i][1]).toFixed(1);
+    const key = (i, j) => i < j ? i * 12 + j : j * 12 + i;
+    const near = new Set(), all = new Map();
+    let faces = "";
+    for (const [a, b, d] of f) {
+      const facing = (p[b][0] - p[a][0]) * (p[d][1] - p[a][1]) - (p[b][1] - p[a][1]) * (p[d][0] - p[a][0]) > 0;
+      for (const [i, j] of [[a, b], [b, d], [d, a]]) { all.set(key(i, j), [i, j]); if (facing) near.add(key(i, j)); }
+      if (facing) {
+        const depth = (p[a][2] + p[b][2] + p[d][2]) / 3;
+        faces += `<path d="M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}L${X(d)} ${Y(d)}Z" fill="#0f766e" opacity="${(.08 + .16 * depth).toFixed(2)}"/>`;
+      }
+    }
+    let back = "", front = "";
+    for (const [k, [i, j]] of all) {
+      const line = `<path d="M${X(i)} ${Y(i)}L${X(j)} ${Y(j)}"/>`;
+      if (near.has(k)) front += line; else back += line;
+    }
+    const ports = p.map((q, i) => [q[2], `<circle cx="${X(i)}" cy="${Y(i)}" r="${q[2] < -.05 ? 4 : 5.6}" fill="${q[2] < -.05 ? "#a8cdc8" : "#0f766e"}" stroke="#fff" stroke-width="1.5"/>`])
+      .sort((a, b) => a[0] - b[0]).map(d => d[1]).join("");
+    return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="One cell: an icosahedron with a port at each of its twelve corners"><g fill="none" stroke="#9fc4be" stroke-width="1.1" stroke-dasharray="3 3">${back}</g>${faces}<g fill="none" stroke="#2f6f68" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${front}</g>${ports}</svg>`;
+  }
+
   // ---------- Why baby universes: the level dial ----------
   const dial = get("why-small");
   if (dial) {
     const digits = Kid.triangles(202).toString().length;
-    dial.innerHTML = `<h2 class="kid-h">Why do we build baby universes?</h2>
-      <p class="kid-lead">A level says how often the triangles of the holographic screen have been split. Level 0 is a ball of 20 triangles. For the next level, split every triangle into four and blow the ball up until each piece is as large as the old triangle was. So one level up means four times as many triangles of the same size. The holographic screen has four times the area and twice the radius. With our kit, the age that its scientist works out doubles as well, and her sky comes out cooler by a factor of about 1.4.</p>
-      <p class="kid-lead">OPH puts our universe on the Level 202 holographic screen. Its number of triangles has ${digits} digits. Everything we can see contains about 10<sup>80</sup> atoms. Turn every atom into a memory chip that holds one notebook and you are short by a factor of 10<sup>${digits - 81}</sup>. So we run small holographic screens completely. On the big holographic screen we follow the patch of triangles whose notes can reach one scientist.</p>
+    dial.innerHTML = `<h2 class="kid-h">Holographic screens come in sizes: the levels</h2>
+      <p class="kid-lead">A computer is built from processors. A holographic screen is built from <b>cells</b>, and their design is nothing like a laptop’s. Each cell has twelve ports, arranged like the twelve corners of an icosahedron, the solid with twenty triangular faces. A cell does not think. It follows one fixed rule and swaps notes with the cells next to it. One cell sits on every triangle of the ball: the cells are the homes of our story.</p>
+      <p class="kid-lead">Cells wrap around a ball only in certain numbers. Start with 20 triangles. Split every triangle into four and blow the ball up until each piece is as large as the old triangle was. That gives 80 cells, then 320, then 1,280, and never a number in between. The number of splits is the <b>level</b> of the holographic screen. One level up means four times as many cells of the same size, so four times the area and twice the radius.</p>
+      <div class="kl-fig" role="group" aria-label="One cell, and the first four sizes of a holographic screen">
+        <figure class="kl-cell">${cellSvg()}<figcaption><b>One cell</b>twelve ports</figcaption></figure>
+        ${[0, 1, 2, 3].map(k => `<figure><canvas data-kl-ball="${k}" role="img"></canvas><figcaption><b>Level ${k}</b>${Kid.grouped(Kid.triangles(k))} cells</figcaption></figure>`).join("")}
+        <figure class="kl-more"><span aria-hidden="true">…</span><figcaption><b>Level 202</b>a number of cells with ${digits} digits</figcaption></figure>
+      </div>
+      <h3 class="kid-h" id="why-baby">Why do we build baby universes?</h3>
+      <p class="kid-lead">OPH puts our universe on the holographic screen of Level 202. Its number of cells has ${digits} digits. Everything we can see contains about 10<sup>80</sup> atoms. Turn every atom into a memory chip that holds one notebook and you are short by a factor of 10<sup>${digits - 81}</sup>. So we run small holographic screens completely: the baby universes of Levels 4 to 8. On the big one we follow the patch of cells whose notes can reach one scientist.</p>
       <div class="kid-dial">
         <canvas id="kd-ball" role="img"></canvas>
         <div>
           <div class="kd-level">Level <output id="kd-n" for="kd-range"></output><small id="kd-tag"></small></div>
-          <div class="kd-count" id="kd-count"></div><p>triangles on the holographic screen</p>
+          <div class="kd-count" id="kd-count"></div><p>cells on the holographic screen</p>
           <div class="kd-read">
             <div><span>Sky temperature · measured</span><b id="kd-sky"></b></div>
             <div><span>Age · concluded</span><b id="kd-age"></b></div>
@@ -113,8 +150,9 @@
           <div class="kd-jumps" id="kd-jumps" role="group" aria-label="Jump to a level"></div>
         </div>
       </div>
-      <p class="kid-note">Slide through the levels to see what fits. A proton first fits at Level ${firstLevelFor(1.7e-15)}, you at Level ${firstLevelFor(1.7)} and the Earth at Level ${firstLevelFor(1.2742e7)}. For Levels 4 to 8 and the Level 202 patch the numbers come from our runs. For every other level they follow the doubling rule. One triangle has area P times one Planck area, about ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas, about ${Kid.sci(cal.areaPerHomeM2, 2)} m². A Planck area is the natural unit of area that comes out of the constants of nature, and it is tiny.</p>`;
+      <p class="kid-note">Slide through the levels to see what fits. With our kit, one level up doubles the age that its scientist works out and cools her sky by a factor of about 1.4. A proton first fits at Level ${firstLevelFor(1.7e-15)}, you at Level ${firstLevelFor(1.7)} and the Earth at Level ${firstLevelFor(1.2742e7)}. For Levels 4 to 8 and the Level 202 patch the numbers come from our runs. For every other level they follow the doubling rule. One triangle has area P times one Planck area, about ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas, about ${Kid.sci(cal.areaPerHomeM2, 2)} m². A Planck area is the natural unit of area that comes out of the constants of nature, and it is tiny.</p>`;
     const range = get("kd-range"), ball = get("kd-ball");
+    for (const el of dial.querySelectorAll("[data-kl-ball]")) new ResizeObserver(() => drawBall(el, Number(el.dataset.klBall))).observe(el);
     const jumps = [[0, "Level 0"], [4, "Level 4"], [8, "Level 8"],
       [firstLevelFor(1.7e-15), "Room for a proton"], [firstLevelFor(1.7), "Room for you"],
       [firstLevelFor(1.2742e7), "Room for the Earth"], [201, "201"], [202, "202 · ours"], [203, "203"]];
@@ -125,7 +163,7 @@
       get("kd-n").textContent = n;
       const tag = get("kd-tag");
       tag.textContent = n === 202 ? "the holographic screen OPH says is ours" :
-        Kid.SMALL.includes(n) ? "we run every triangle" : "from the doubling rule";
+        Kid.SMALL.includes(n) ? "we run every cell" : "from the doubling rule";
       tag.className = n === 202 ? "ours" : Kid.SMALL.includes(n) ? "run" : "";
       get("kd-count").textContent = Kid.grouped(Kid.triangles(n));
       const r = radiusAt(n), age = ageAt(n), sky = skyAt(n);
@@ -184,20 +222,62 @@
     const A = window.OPH_ACOUSTIC_SOURCE, sky = M.fixedSky;
     const angle = A && sky ? Math.abs((sky.theta100 - A.earth.theta100[0]) / A.earth.theta100[1]) : null;
     const row = (who, age, rate, matter, skyFit, cls) => `<tr${cls ? ` class="${cls}"` : ""}><th scope="row">${who}</th><td>${age}</td><td>${rate}</td><td>${matter}</td><td>${skyFit}</td></tr>`;
-    why.innerHTML = `<h2 class="kid-h">Why Level ${n}, and how close does it come?</h2>
-      <p class="kid-box"><b>Our universe.</b> The Planck satellite mapped tiny hot and cold patches in the microwave sky. For patches near the first peak in its temperature pattern, it measured <b>0.7449 ± 0.0212 μK²</b>. This measures how strongly the temperature varies on that angular scale. The number is Planck’s window-averaged temperature power (Cℓ near ℓ = 221). Can Ada forecast it? She gets three clues from our sky, the same cosmology on each holographic screen and a fixed triangle area of <b>${Number(cal.P).toFixed(3)} Planck areas</b>. She fits the amount of matter before checking the peak.</p>
+    // One table for the three neighbouring levels and Earth. Cells, entropy and capacity
+    // follow from the size alone; the cosmological constant and the horizon follow once the
+    // model takes the area of the screen for the area of its horizon (12 pi / area).
+    const cells = k => 20 * 4 ** k, nats = k => cells(k) * Number(cal.P) / 4;
+    const lambda52 = k => 12 * Math.PI / (cells(k) * cal.areaPerHomeM2) * 1e52;
+    const horizonGly = k => Math.sqrt(cells(k) * cal.areaPerHomeM2 / (4 * Math.PI)) / Kid.LIGHT_YEAR / 1e9;
+    const near = [n - 1, n, n + 1];
+    const cellsOf = k => k === n ? ` class="ours"` : "";
+    // On a phone every row becomes a small card, so each value carries the name of its column.
+    const line = (label, hint, f, earth) => `<tr${!earth || earth.includes("kl-quiet") ? ` class="kl-three"` : ""}><th scope="row">${label}<small>${hint}</small></th>${near.map(k => `<td${cellsOf(k)} data-l="Level ${k}">${f(k)}</td>`).join("")}${earth}</tr>`;
+    const earthCell = body => `<td class="earth" data-l="Our universe">${body}</td>`;
+    const about = x => "about " + Math.round(x);
+    const verdict = {[n - 1]: "too strong", [n]: "inside the measured range", [n + 1]: "too weak"};
+    const levelTable = `<div class="kid-board-wrap"><table class="kl-table">
+        <thead><tr><td></td><th scope="col">Level ${n - 1}<small>one level smaller</small></th><th scope="col" class="ours">Level ${n}<small>ours, says OPH</small></th><th scope="col">Level ${n + 1}<small>one level larger</small></th><th scope="col" class="earth">Our universe<small>measured or worked out on Earth</small></th></tr></thead>
+        <tbody>
+        <tr class="kl-group"><th colspan="5" scope="colgroup">Fixed by the size alone</th></tr>
+        ${line("Cells", "the homes of our story", k => Kid.sci(cells(k), 3), `<td rowspan="3" class="earth kl-quiet">No instrument counts cells. Their number reaches scientists as the cosmological constant below.</td>`)}
+        ${line("Entropy", "in nats", k => Kid.sci(nats(k), 3), "")}
+        ${line("Information capacity", "in bits", k => Kid.sci(nats(k) / Math.LN2, 3), "")}
+        <tr class="kl-group"><th colspan="5" scope="colgroup">What its late scientists conclude</th></tr>
+        ${line("Cosmological constant", "× 10<sup>−52</sup> per square metre", k => lambda52(k).toFixed(2), earthCell((3 / E.vacuumRadiusM ** 2 * 1e52).toFixed(2)))}
+        ${line("Distance to the horizon", "billion light-years", k => horizonGly(k).toFixed(1), earthCell((E.vacuumRadiusM / Kid.LIGHT_YEAR / 1e9).toFixed(1)))}
+        ${line("Age of the universe", "billion years", k => k === n ? FIT.age.toFixed(2) : about(ageAt(k) / Kid.YEAR / 1e9), earthCell(`${E.ageGyr}<small>± ${E.ageUncertaintyGyr}</small>`))}
+        ${line("Expansion rate today", "km/s per megaparsec", k => k === n ? FIT.h0.toFixed(1) : about(cal.h0KmPerSecondPerMpc / step(k)), earthCell(`${planck.h0KmSecMpc}<small>± ${planck.h0SigmaKmSecMpc}</small>`))}
+        <tr class="kl-group"><th colspan="5" scope="colgroup">Tested against our sky</th></tr>
+        ${line("Hot and cold patches", "strength near the first peak, μK²", k => `${peakForecast[k].toFixed(2)}<small>${verdict[k]}</small>`, earthCell(`0.745<small>± 0.021, measured by Planck</small>`))}
+        </tbody></table></div>`;
+    why.innerHTML = `<h2 class="kid-h">Which level is ours? Level ${n}</h2>
+      <p class="kid-lead">The scientists of a holographic screen are late observers, as we are: they look around long after the notes have spread. They cannot count its cells. Its size reaches them as one number in their model: the <b>cosmological constant</b>, the energy they book for empty space. One level up, the area is four times larger and that number four times smaller. Our measurements pin it down to a few percent. So one level fits, and its neighbours miss by a factor of four.</p>
+      ${levelTable}
+      <p class="kid-note"><b>How do we know that it is Level ${n}?</b> Read the row for the cosmological constant. Level ${n} gives ${lambda52(n).toFixed(2)} and our sky gives ${(3 / E.vacuumRadiusM ** 2 * 1e52).toFixed(2)}. Level ${n - 1} gives four times as much and Level ${n + 1} a quarter. Scientists on those two would call their universe about half as old as ours, or about twice as old. At Level ${n} a scientist who fits her own sky concludes what ours conclude, each number within one error bar.</p>
+      <p class="kid-note"><b>Is that a test?</b> The level is read off such measurements, so this match alone is no test. The tests are the forecasts that follow from it: the pattern of the sky in the last row, and the map of galaxies, where the fixed holographic screen misses.</p>
+      <p class="kid-note"><b>What is fixed and what is fitted?</b> Cells, entropy and capacity follow from the size alone, with every triangle at ${Number(cal.P).toFixed(3)} Planck areas. Entropy and capacity are one quantity in two units. The rule comes from black holes: a quarter of a nat for each Planck area of surface, and one bit is 0.693 nats. <a href="#related-reconstruct">Try how much fits on a surface.</a> The cosmological constant and the horizon follow once the model takes the area of the holographic screen for the area of its cosmic horizon. Age and expansion rate need the rest of the model. At Level ${n} Ada fits her matter to a sky like ours. For the two neighbours we scaled the same recipe to their size.</p>
+      <details class="dive" id="level-sky-test"><summary>How was the sky test done?</summary><div class="dive-body">
+      <p class="kid-box"><b>Short answer.</b> On each of the three holographic screens Ada gets three clues from our sky and fits the amount of matter. Then she forecasts how strong the hot and cold patches are near the first peak. Level ${n} lands inside the range that Planck measured. Level ${n - 1} forecasts patches that are too strong and Level ${n + 1} patches that are too weak.</p>
+      <p class="kid-measure"><b>Our universe.</b> The Planck satellite mapped tiny hot and cold patches in the microwave sky. For patches near the first peak in its temperature pattern, it measured <b>0.7449 ± 0.0212 μK²</b>. This measures how strongly the temperature varies on that angular scale. The number is Planck’s window-averaged temperature power (Cℓ near ℓ = 221). Can Ada forecast it? She gets three clues from our sky, the same cosmology on each holographic screen and a fixed triangle area of <b>${Number(cal.P).toFixed(3)} Planck areas</b>. She fits the amount of matter before checking the peak.</p>
       <details class="dive"><summary>See the triangle area at full precision</summary><p>P = <code style="overflow-wrap:anywhere">${cal.P}</code> Planck areas. OPH calculates this number without any astronomy data.</p></details>
       <div class="kid-three">${card(n - 1, "One level smaller")}${card(n, "The holographic screen OPH says is ours")}${card(n + 1, "One level larger")}</div>
       <p class="kid-note"><b>Which forecast comes closest?</b> Earth’s measured range is 0.7237–0.7661 μK² at one standard deviation. Level ${n} lands inside. Level ${n - 1} makes these patches too strong and Level ${n + 1} too weak. Across 613 temperature and polarization bands, the three forecasts land within one reported error bar <b>155, 423 and 199 times</b>, respectively. Nearby bands can vary together. The calculation includes those correlations. <a href="data/neighbouring-screen-sky.json">See the measured bands, forecasts and fit scores</a>.</p>
       <p class="kid-note"><b>What changed between holographic screens?</b> Ada’s model treats the holographic screen’s area as the area of a cosmic horizon. Changing that area changes which skies her model can fit. The temperature, age and expansion rate below the forecast on each card come from the kit’s separate size rule. We set the Level ${n} thermometer to ours. The fit scored above instead uses Earth’s temperature at all three levels. <a href="https://arxiv.org/abs/1808.05724">Where the three sky clues come from</a>.</p>
-      <h3 class="kid-h">What does the Level ${n} scientist conclude?</h3>
+      </div></details>
+      <details class="dive" id="level-conclusions"><summary>What does the Level ${n} scientist conclude, number by number?</summary><div class="dive-body">
+      <p class="kid-box"><b>Short answer.</b> With her matter fitted to a sky like ours: an age of ${FIT.age.toFixed(2)} billion years, an expansion rate of ${FIT.h0.toFixed(1)} km/s per megaparsec and a matter share of ${FIT.matter.toFixed(1)}%. Each lies within one error bar of the Planck team’s value. One comparison misses: the map of galaxies.</p>
       <div class="kid-board-wrap"><table class="kid-board kid-conclude"><thead><tr><th scope="col">Who</th><th scope="col"><em class="kb-kind concluded">concluded</em>Age<small>billion years</small></th><th scope="col"><em class="kb-kind concluded">concluded</em>Expansion rate<small>km/s per megaparsec</small></th><th scope="col"><em class="kb-kind concluded">concluded</em>Matter share<small>the rest is booked as dark energy</small></th><th scope="col"><em class="kb-kind concluded">compared</em>Sky pattern<small>which check?</small></th></tr></thead>
         <tbody class="kb-stars">${row(`Level ${n}, matter share copied from our textbooks<small>the boards on this site today</small>`, top.ageGyr.toFixed(2), cal.h0KmPerSecondPerMpc.toFixed(1), (100 * cal.omegaMatter).toFixed(1) + "%", angle ? `acoustic angle off by ${Math.round(angle)} error bars` : "does not match", "kb-big")}
         ${row(`Level ${n}, matter fitted by Ada to a sky like ours`, FIT.age.toFixed(2), FIT.h0.toFixed(1), FIT.matter.toFixed(1) + "%", `three sky clues, χ² = ${FIT.sky}`, "kb-big")}
         ${row("Our universe<small>the Planck team’s fit</small>", `${E.ageGyr} ± ${E.ageUncertaintyGyr}`, `${planck.h0KmSecMpc} ± ${planck.h0SigmaKmSecMpc}`, `${(100 * planck.matterFraction).toFixed(1)} ± ${(100 * planck.matterSigma).toFixed(1)}%`, "the sky itself", "kb-earth")}</tbody></table></div>
       <p class="kid-note"><b>Why are there two Level ${n} rows?</b> The fixed holographic screen settles one number in Ada’s model. Her matter is still open. In the run behind today’s boards we typed in the matter share of our textbooks, ${(100 * cal.omegaMatter).toFixed(1)}%. On a fixed holographic screen that share means 1.7% less matter in every cubic metre than in our universe, and it shifts the pattern of her sky away from ours. That, and no flaw of the holographic screen, is where the gap of ${(top.ageGyr - E.ageGyr).toFixed(2)} billion years in the age comes from. A real scientist does not copy her matter from a textbook. She measures her sky and fits. The second row does that, and every conclusion lands within one error bar of ours.</p>
       <p class="kid-measure"><b>Our universe.</b> Measured: the microwave glow has a temperature of ${E.temperatureK} ± ${E.temperatureErrorK} K, and its bright and dark patches have a pattern. Concluded: the Planck team fitted that pattern with the ΛCDM model and got an age of ${E.ageGyr} ± ${E.ageUncertaintyGyr} billion years and an expansion rate of ${planck.h0KmSecMpc} ± ${planck.h0SigmaKmSecMpc} km/s per megaparsec. <a href="${M.comparison.temperatureSource}">Sky spectrum</a> · <a href="${E.planckTable}">Planck fit</a></p>
-      <p class="kid-note"><b>What fixing the holographic screen costs.</b> One comparison gets worse: the map of galaxies. Galaxies bunch at a favourite spacing, and the DESI telescope has measured it at thirteen distances. About 13 points would be a normal score. With the holographic screen fixed and the sky fitted, Ada’s forecast scores ${FIT.galaxies.toFixed(1)}, or ${FIT.galaxiesWide.toFixed(1)} once the leeway of her fit is counted in. Luck alone does that about once in 4,000 tries, so this is a real miss. A model that may choose its dark energy freely scores ${FIT.galaxiesFree.toFixed(1)}. Its fit has ten times the leeway, and counting that in brings it down to ${FIT.galaxiesFreeWide.toFixed(1)}. So the galaxies are where a fixed holographic screen can be caught out. On the microwave sky the two tie: over all 613 measured bands the fixed holographic screen scores ${FIT.bands} and the free model ${FIT.bandsFree}. <a href="#area-galaxies">Read the galaxy test</a> or <a href="data/fixed-screen-sky-scores.json">open the measured-band and galaxy fit scores</a>.</p>`;
+      <p class="kid-note"><b>What fixing the holographic screen costs.</b> One comparison gets worse: the map of galaxies. Galaxies bunch at a favourite spacing, and the DESI telescope has measured it at thirteen distances. About 13 points would be a normal score. With the holographic screen fixed and the sky fitted, Ada’s forecast scores ${FIT.galaxies.toFixed(1)}, or ${FIT.galaxiesWide.toFixed(1)} once the leeway of her fit is counted in. Luck alone does that about once in 4,000 tries, so this is a real miss. A model that may choose its dark energy freely scores ${FIT.galaxiesFree.toFixed(1)}. Its fit has ten times the leeway, and counting that in brings it down to ${FIT.galaxiesFreeWide.toFixed(1)}. So the galaxies are where a fixed holographic screen can be caught out. On the microwave sky the two tie: over all 613 measured bands the fixed holographic screen scores ${FIT.bands} and the free model ${FIT.bandsFree}. <a href="#area-galaxies">Read the galaxy test</a> or <a href="data/fixed-screen-sky-scores.json">open the measured-band and galaxy fit scores</a>.</p>
+      </div></details>`;
+    // A link into one of these folds arrived before they existed. Ask the tabs once more.
+    let wanted = null;
+    try { wanted = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (error) { wanted = null; }
+    if (wanted && wanted !== why && why.contains(wanted)) window.dispatchEvent(new Event("hashchange"));
   }
 
   if (document.readyState === "complete") showReferenceLevels();
