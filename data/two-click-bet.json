@@ -1,0 +1,253 @@
+{
+  "screen": "Bounded Level 202. Four hidden, independently enrolled controls: two starting hands and two door offsets of the source authors. Each allowed combination gets one appointment.",
+  "key": "R or 0 repeats the sign of the prepared input. C or 1 changes it. Pair counts are in the order RR, RC, CR, CC.",
+  "inputs": {
+    "rosterSha256": "5fdf9e33c37156a5b1da048ec1242d3daae4fec2e6def1af879f8bdd835a851c",
+    "comparisonSha256": "21a5f4b22290d19e6b4aeb3a8705862a8e5cac06d2addee241def959ed321024",
+    "fundedArchiveSha256": "b47cd1f7a59abed1ae063bfcc7cf5ea052e86f4517192fff584b59c6e1c697d0"
+  },
+  "commonPositionComparisons": [
+    {
+      "stops": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "marginals": [
+        8,
+        15
+      ],
+      "counts": [
+        0,
+        8,
+        1,
+        7
+      ]
+    },
+    {
+      "stops": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "marginals": [
+        16,
+        14
+      ],
+      "counts": [
+        0,
+        0,
+        2,
+        14
+      ]
+    },
+    {
+      "stops": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "marginals": [
+        12,
+        12
+      ],
+      "counts": [
+        1,
+        3,
+        3,
+        9
+      ]
+    }
+  ],
+  "trials": {
+    "unfunded": {
+      "alignedPairCounts": [
+        16,
+        0,
+        0,
+        0
+      ],
+      "tiltedPairCounts": [
+        1,
+        3,
+        3,
+        9
+      ],
+      "firstAndSecondClick": "First click retrieved, then Bob requests the second. Groups are defined by the whole four-home book at the named cut.",
+      "tiltedNotebookGroups": {
+        "firstBook": [
+          {
+            "key": "08f35438f43b633ef92e1b27cead7ef0bbfb55ac74a9e8ebf3ea0dc6a9a36e36",
+            "appointments": 8,
+            "secondChanges": 6,
+            "missing": 0
+          },
+          {
+            "key": "4b96f5d91e63adc57b841a0609e93664a5de885a2bbb3f5e0e530b60acb6faf7",
+            "appointments": 4,
+            "secondChanges": 3,
+            "missing": 0
+          },
+          {
+            "key": "f9955b462ea1dd435029c0fc2b0501e956d7f64df51157b344e304be5cf6c6e2",
+            "appointments": 4,
+            "secondChanges": 3,
+            "missing": 0
+          }
+        ],
+        "secondNoticeBook": [
+          {
+            "key": "1a829d8a1df7d39c45659c9d36de6a31f1be83dbfa8ff34c603f952adcada6d3",
+            "appointments": 2,
+            "secondChanges": 2,
+            "missing": 0
+          },
+          {
+            "key": "83c07c5b66be9f68ba9ecc59ead4d79bb46343b34047220f2cc1c57cccbe198d",
+            "appointments": 2,
+            "secondChanges": 1,
+            "missing": 0
+          },
+          {
+            "key": "9b97c1e076c423e37dbf18ae1a4eb0a69a75ddbb11b9af07d2217e9238f2bee0",
+            "appointments": 3,
+            "secondChanges": 2,
+            "missing": 0
+          },
+          {
+            "key": "a498049cd30821a51044d62b0165256e723a3ae57e973ec52aa1418e3381c9a0",
+            "appointments": 6,
+            "secondChanges": 4,
+            "missing": 0
+          },
+          {
+            "key": "b39fe0d80a6032d41f948f5b531943a0733447cf602d357b74ace67e2ea02bc7",
+            "appointments": 2,
+            "secondChanges": 2,
+            "missing": 0
+          },
+          {
+            "key": "d71764d7f73e3b5b991f5219fc6c5e7e7697060ca7a3b4aa02b7c5309f457f9e",
+            "appointments": 1,
+            "secondChanges": 1,
+            "missing": 0
+          }
+        ]
+      }
+    },
+    "funded": {
+      "alignedPairCounts": [
+        16,
+        0,
+        0,
+        0
+      ],
+      "tiltedPairCounts": [
+        1,
+        3,
+        3,
+        9
+      ],
+      "firstAndSecondClick": "First click retrieved, then Bob requests the second. Groups are defined by the whole four-home book at the named cut.",
+      "tiltedNotebookGroups": {
+        "firstBook": [
+          {
+            "key": "36befffb189a79583fa53c041fbb6abff9d3396442a94ec13e8145abb3c916a5",
+            "appointments": 8,
+            "secondChanges": 6,
+            "missing": 0
+          },
+          {
+            "key": "7e54a2e031a3e0465574bfecd3b0fa35120f237dfd42635dab1ae1ac2d5ff76c",
+            "appointments": 4,
+            "secondChanges": 3,
+            "missing": 0
+          },
+          {
+            "key": "ad123cdaabfe42953bd4650711cf6d527aef563946f283fb3b912f37cc76da04",
+            "appointments": 4,
+            "secondChanges": 3,
+            "missing": 0
+          }
+        ],
+        "secondNoticeBook": [
+          {
+            "key": "116dc54ef99e6b3d19e4d840bcc346ac7a2f584b8ae0f6ce65e8d70ef02d7b63",
+            "appointments": 2,
+            "secondChanges": 1,
+            "missing": 0
+          },
+          {
+            "key": "4a008960a2898ab422764665d47e1e10c3593a5f532e56bb959564d5c1ceb7c3",
+            "appointments": 2,
+            "secondChanges": 2,
+            "missing": 0
+          },
+          {
+            "key": "79ca6bb2efe954a0cc28ad55aa6d11165cbb5963bf6612395f8d47e2779fc04e",
+            "appointments": 3,
+            "secondChanges": 2,
+            "missing": 0
+          },
+          {
+            "key": "970d791acf90f685a2f52aab11ec613ff2ebdabdf48659fb6279bfe8276beb48",
+            "appointments": 2,
+            "secondChanges": 2,
+            "missing": 0
+          },
+          {
+            "key": "ccc1b66ee74a438fac3c2c0810e6831ec5e4015bc3b761d4a04b85e48c406d1a",
+            "appointments": 6,
+            "secondChanges": 4,
+            "missing": 0
+          },
+          {
+            "key": "fd6dbd6a0b2e7f3497d268f86dcba1667516f8bae870eea1b5a46bbbd6aabe7a",
+            "appointments": 1,
+            "secondChanges": 1,
+            "missing": 0
+          }
+        ]
+      }
+    }
+  }
+}

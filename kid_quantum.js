@@ -165,6 +165,10 @@
         </tbody></table></div>
         <p>On the patch Bob received that same first ticket on credit 69,407 and the same second notice on 107,477. Two different starts for the helpers gave him R on 117,898 or C on 120,046. Nothing in the four notebooks before the answer told him which it would be.</p>
         <p>Across nine choices of helper settings, both mixed pairs, R C and C R, appeared. Each fixed setting produced at most three of the four possible pairs across its nine tested starts. The census tells Bob which outcomes occurred. To turn those possibilities into odds he needs an independent account of how often each preparation occurs. <a href="data/bobs-second-ticket.json">Compare the signed results</a>.</p>
+        <h4>Can one bet predict two clicks?</h4>
+        <p>On the Level 202 patch we mixed the helper settings. All four hidden knobs had the same two allowed positions. We used each combination once. Of the three possible pairs of positions, only 1 and 2 gave the first click its expected ¾ chance of C. At that setting of the stops, the tilted detector gave <b>1 R R, 3 R C, 3 C R and 9 C C</b> in 16 pairs. Those fractions match the quantum prediction for two fresh, independent trials in an ideal Earth experiment.</p>
+        <p>We then gave Bob one extra unit and repeated the 16 combinations with those same stops. The counts matched again. In each set of 16, grouping the trials by the entire notebook Bob held just after his first ticket gave 6 of 8, 3 of 4 and 3 of 4 second clicks marked C. His best bet at that moment was ¾ whichever notebook he held.</p>
+        <p>Bob could learn more by waiting. When his next notice arrived, one notebook gave C in 1 of 2 trials and another gave C in 2 of 2. The rule produced those tickets. We supplied the tilted detector and gave all 16 knob combinations equal turns. Whether ordinary repairs produce that mix on their own is still open. <a href="data/two-click-bet.json">Read the counts before and after the extra unit</a>.</p>
       </div></details>`;
     const part = key => host.querySelector(`[data-part="${key}"]`), fig = key => host.querySelector(`[data-fig="${key}"]`);
 
