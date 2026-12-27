@@ -59,7 +59,7 @@
       no ambient particle abundance or individual survival history.</p>
       <p>The table registers conditional response addresses. The separate late example shows a
       particular copy history under those responses.</p>
-      <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>ESPRESSO compared quasar absorption lines at redshift 1.1508 with laboratory standards, finding Δα/α = 1.3 ± 1.3 (statistical) ± 0.4 (systematic) parts per million. This checks one electromagnetic number in light that astronomers date to an earlier epoch. Uniform particle response throughout all three displayed epochs is a model input. <a href="https://www.aanda.org/articles/aa/pdf/2022/02/aa42257-21.pdf">ESPRESSO spectroscopy ↗</a></p></div>
+      <div class="our-universe"><span class="comparison-label">OUR UNIVERSE</span><p>ESPRESSO compared quasar absorption lines at redshift 1.1508 with laboratory standards, finding Δα/α = 1.3 ± 1.3 (statistical) ± 0.4 (systematic) parts per million. This checks one electromagnetic number in light that scientists date to an earlier epoch. Uniform particle response throughout all three displayed epochs is a model input. <a href="https://www.aanda.org/articles/aa/pdf/2022/02/aa42257-21.pdf">ESPRESSO spectroscopy ↗</a></p></div>
       <a href="data/particle_history.js">Inspect the effective response dictionary ↗</a>
     </details>`;
 

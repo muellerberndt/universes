@@ -88,7 +88,7 @@
     const [a,b] = r.shapeEnvelopeMsPerDay;
     get("orbit-shape").textContent = radius.selectedIndex === 0
       ? "Both clocks sit at the innermost ring, so neither gains on the other."
-      : "Astronomers measured speeds only at the rings. If the speed between two rings can be anything between their two measured values, the gain lies in the range " +
+      : "Scientists measured speeds only at the rings. If the speed between two rings can be anything between their two measured values, the gain lies in the range " +
         a.toFixed(3) + "–" + b.toFixed(3) + " milliseconds per day of the inner clock. Measurement errors come on top.";
   }
   radius.addEventListener("change", paintOrbit);

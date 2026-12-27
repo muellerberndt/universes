@@ -29,7 +29,7 @@
     const h = window.OPH_GALAXY_RESOLUTION.human;
     return [
       h.name + " gave " + measure(h.observedKmS, 1) + " ± " + measure(h.observedErrorKmS, 1) + " km/s.",
-      "At " + measure(h.testRadiusKpc) + " kpc, astronomers inferred this circular speed from the galaxy’s rotation. The gas and light-based stellar mass model gives " + measure(h.baryonKmS, 1) + " km/s at the same radius. Their difference in radial acceleration, (v² − vᵦ²)/r, is " + measure(h.excessAccelerationMS2, 2) + " m/s². The quoted velocity uncertainty is the catalogue’s random error. Inclination, distance and stellar mass calibration also matter. A local excess pull alone cannot give a cosmic dark-matter percentage.",
+      "At " + measure(h.testRadiusKpc) + " kpc, scientists inferred this circular speed from the galaxy’s rotation. The gas and light-based stellar mass model gives " + measure(h.baryonKmS, 1) + " km/s at the same radius. Their difference in radial acceleration, (v² − vᵦ²)/r, is " + measure(h.excessAccelerationMS2, 2) + " m/s². The quoted velocity uncertainty is the catalogue’s random error. Inclination, distance and stellar mass calibration also matter. A local excess pull alone cannot give a cosmic dark-matter percentage.",
       link(h.name + " in the SPARC mass models", h.sourceUrl) + " · " + link("Galaxy acceleration comparison", "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.117.201101"),
     ];
   }

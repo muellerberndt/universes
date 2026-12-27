@@ -94,8 +94,8 @@
   if (dial) {
     const digits = Kid.triangles(202).toString().length;
     dial.innerHTML = `<h2 class="kid-h">Why do we build baby universes?</h2>
-      <p class="kid-lead">A level says how often the triangles of the holographic screen have been split. Level 0 is a ball of 20 triangles. For the next level, split every triangle into four and blow the ball up until each piece is as large as the old triangle was. So one level up means four times as many triangles of the same size. The holographic screen has four times the area and twice the radius. With our kit, the age that its astronomer works out doubles as well, and her sky comes out cooler by a factor of about 1.4.</p>
-      <p class="kid-lead">OPH puts our universe on the Level 202 holographic screen. Its number of triangles has ${digits} digits. Everything we can see contains about 10<sup>80</sup> atoms. Turn every atom into a memory chip that holds one notebook and you are short by a factor of 10<sup>${digits - 81}</sup>. So we run small holographic screens completely. On the big holographic screen we follow the patch of triangles whose notes can reach one astronomer.</p>
+      <p class="kid-lead">A level says how often the triangles of the holographic screen have been split. Level 0 is a ball of 20 triangles. For the next level, split every triangle into four and blow the ball up until each piece is as large as the old triangle was. So one level up means four times as many triangles of the same size. The holographic screen has four times the area and twice the radius. With our kit, the age that its scientist works out doubles as well, and her sky comes out cooler by a factor of about 1.4.</p>
+      <p class="kid-lead">OPH puts our universe on the Level 202 holographic screen. Its number of triangles has ${digits} digits. Everything we can see contains about 10<sup>80</sup> atoms. Turn every atom into a memory chip that holds one notebook and you are short by a factor of 10<sup>${digits - 81}</sup>. So we run small holographic screens completely. On the big holographic screen we follow the patch of triangles whose notes can reach one scientist.</p>
       <div class="kid-dial">
         <canvas id="kd-ball" role="img"></canvas>
         <div>
@@ -134,14 +134,14 @@
       get("kd-sky").innerHTML = Kid.kelvin(sky);
       const fits = things.filter(([w]) => w <= 2 * r).at(-1), next = things.find(([w]) => w > 2 * r);
       const ticks = age / Kid.TICK;
-      let text = n === 202 ? "<b>This is the one.</b> Its astronomer measures the sky temperature we measure and concludes an age close to the one in our textbooks. <a href=\"#level-202\">How close?</a>" :
+      let text = n === 202 ? "<b>This is the one.</b> Its scientist measures the sky temperature we measure and concludes an age close to the one in our textbooks. <a href=\"#level-202\">How close?</a>" :
         (fits ? `Wide enough to hold <b>${fits[1]}</b>.` : "Too small to hold a single proton.") +
         (next && fits ? ` Too small for ${next[1]}.` : "");
-      if (n < 4) text = "Too few triangles for an astronomer with a telescope. Our runs start at Level 4.";
-      else if (ticks < 1e4) text += ` Its astronomer works out an age of <b>${Math.round(ticks).toLocaleString("en-US")} clock ticks</b>.`;
-      else if (n === 201) text += ` Its astronomer would measure a sky of ${sky.toFixed(2)} K and conclude that her universe is half as old as ours. We measure 2.725 K.`;
-      else if (n === 203) text += ` Its astronomer would measure a sky of ${sky.toFixed(2)} K and conclude that her universe is twice as old as ours. We measure 2.725 K.`;
-      else if (n > 203) text = "Its astronomer would measure a cooler sky still, and conclude that her universe is older and larger.";
+      if (n < 4) text = "Too few triangles for a scientist with a telescope. Our runs start at Level 4.";
+      else if (ticks < 1e4) text += ` Its scientist works out an age of <b>${Math.round(ticks).toLocaleString("en-US")} clock ticks</b>.`;
+      else if (n === 201) text += ` Its scientist would measure a sky of ${sky.toFixed(2)} K and conclude that her universe is half as old as ours. We measure 2.725 K.`;
+      else if (n === 203) text += ` Its scientist would measure a sky of ${sky.toFixed(2)} K and conclude that her universe is twice as old as ours. We measure 2.725 K.`;
+      else if (n > 203) text = "Its scientist would measure a cooler sky still, and conclude that her universe is older and larger.";
       get("kd-fits").innerHTML = text;
       for (const b of get("kd-jumps").children) b.setAttribute("aria-pressed", String(Number(b.dataset.jump) === n));
       drawBall(ball, n);
@@ -190,12 +190,12 @@
       <div class="kid-three">${card(n - 1, "One level smaller")}${card(n, "The holographic screen OPH says is ours")}${card(n + 1, "One level larger")}</div>
       <p class="kid-note"><b>Which forecast comes closest?</b> Earth’s measured range is 0.7237–0.7661 μK² at one standard deviation. Level ${n} lands inside. Level ${n - 1} makes these patches too strong and Level ${n + 1} too weak. Across 613 temperature and polarization bands, the three forecasts land within one reported error bar <b>155, 423 and 199 times</b>, respectively. Nearby bands can vary together. The calculation includes those correlations. <a href="data/neighbouring-screen-sky.json">See the measured bands, forecasts and fit scores</a>.</p>
       <p class="kid-note"><b>What changed between holographic screens?</b> Ada’s model treats the holographic screen’s area as the area of a cosmic horizon. Changing that area changes which skies her model can fit. The temperature, age and expansion rate below the forecast on each card come from the kit’s separate size rule. We set the Level ${n} thermometer to ours. The fit scored above instead uses Earth’s temperature at all three levels. <a href="https://arxiv.org/abs/1808.05724">Where the three sky clues come from</a>.</p>
-      <h3 class="kid-h">What does the Level ${n} astronomer conclude?</h3>
+      <h3 class="kid-h">What does the Level ${n} scientist conclude?</h3>
       <div class="kid-board-wrap"><table class="kid-board kid-conclude"><thead><tr><th scope="col">Who</th><th scope="col"><em class="kb-kind concluded">concluded</em>Age<small>billion years</small></th><th scope="col"><em class="kb-kind concluded">concluded</em>Expansion rate<small>km/s per megaparsec</small></th><th scope="col"><em class="kb-kind concluded">concluded</em>Matter share<small>the rest is booked as dark energy</small></th><th scope="col"><em class="kb-kind concluded">compared</em>Sky pattern<small>which check?</small></th></tr></thead>
         <tbody class="kb-stars">${row(`Level ${n}, matter share copied from our textbooks<small>the boards on this site today</small>`, top.ageGyr.toFixed(2), cal.h0KmPerSecondPerMpc.toFixed(1), (100 * cal.omegaMatter).toFixed(1) + "%", angle ? `acoustic angle off by ${Math.round(angle)} error bars` : "does not match", "kb-big")}
         ${row(`Level ${n}, matter fitted by Ada to a sky like ours`, FIT.age.toFixed(2), FIT.h0.toFixed(1), FIT.matter.toFixed(1) + "%", `three sky clues, χ² = ${FIT.sky}`, "kb-big")}
         ${row("Our universe<small>the Planck team’s fit</small>", `${E.ageGyr} ± ${E.ageUncertaintyGyr}`, `${planck.h0KmSecMpc} ± ${planck.h0SigmaKmSecMpc}`, `${(100 * planck.matterFraction).toFixed(1)} ± ${(100 * planck.matterSigma).toFixed(1)}%`, "the sky itself", "kb-earth")}</tbody></table></div>
-      <p class="kid-note"><b>Why are there two Level ${n} rows?</b> The fixed holographic screen settles one number in Ada’s model. Her matter is still open. In the run behind today’s boards we typed in the matter share of our textbooks, ${(100 * cal.omegaMatter).toFixed(1)}%. On a fixed holographic screen that share means 1.7% less matter in every cubic metre than in our universe, and it shifts the pattern of her sky away from ours. That, and no flaw of the holographic screen, is where the gap of ${(top.ageGyr - E.ageGyr).toFixed(2)} billion years in the age comes from. A real astronomer does not copy her matter from a textbook. She measures her sky and fits. The second row does that, and every conclusion lands within one error bar of ours.</p>
+      <p class="kid-note"><b>Why are there two Level ${n} rows?</b> The fixed holographic screen settles one number in Ada’s model. Her matter is still open. In the run behind today’s boards we typed in the matter share of our textbooks, ${(100 * cal.omegaMatter).toFixed(1)}%. On a fixed holographic screen that share means 1.7% less matter in every cubic metre than in our universe, and it shifts the pattern of her sky away from ours. That, and no flaw of the holographic screen, is where the gap of ${(top.ageGyr - E.ageGyr).toFixed(2)} billion years in the age comes from. A real scientist does not copy her matter from a textbook. She measures her sky and fits. The second row does that, and every conclusion lands within one error bar of ours.</p>
       <p class="kid-measure"><b>Our universe.</b> Measured: the microwave glow has a temperature of ${E.temperatureK} ± ${E.temperatureErrorK} K, and its bright and dark patches have a pattern. Concluded: the Planck team fitted that pattern with the ΛCDM model and got an age of ${E.ageGyr} ± ${E.ageUncertaintyGyr} billion years and an expansion rate of ${planck.h0KmSecMpc} ± ${planck.h0SigmaKmSecMpc} km/s per megaparsec. <a href="${M.comparison.temperatureSource}">Sky spectrum</a> · <a href="${E.planckTable}">Planck fit</a></p>
       <p class="kid-note"><b>What fixing the holographic screen costs.</b> One comparison gets worse: the map of galaxies. Galaxies bunch at a favourite spacing, and the DESI telescope has measured it at thirteen distances. About 13 points would be a normal score. With the holographic screen fixed and the sky fitted, Ada’s forecast scores ${FIT.galaxies.toFixed(1)}, or ${FIT.galaxiesWide.toFixed(1)} once the leeway of her fit is counted in. Luck alone does that about once in 4,000 tries, so this is a real miss. A model that may choose its dark energy freely scores ${FIT.galaxiesFree.toFixed(1)}. Its fit has ten times the leeway, and counting that in brings it down to ${FIT.galaxiesFreeWide.toFixed(1)}. So the galaxies are where a fixed holographic screen can be caught out. On the microwave sky the two tie: over all 613 measured bands the fixed holographic screen scores ${FIT.bands} and the free model ${FIT.bandsFree}. <a href="#area-galaxies">Read the galaxy test</a> or <a href="data/fixed-screen-sky-scores.json">open the measured-band and galaxy fit scores</a>.</p>`;
   }
@@ -223,9 +223,9 @@
       ["The size of a triangle", icon('<path d="M4 20h18M4 20V8M4 20l6-10 5 6 3-4 4 8"/>'),
         `Each triangle covers P ≈ ${Number(cal.P).toFixed(3)} Planck areas, on every holographic screen. OPH calculates this number before anybody looks at the sky, and we may not adjust it. The level of our holographic screen, 202, is fixed in the same way.`, "fixed by OPH"]
     ];
-    kit.innerHTML = `<h2 class="kid-h">What we handed the astronomers</h2>
-      <p class="kid-lead">Nobody can do astronomy with a notebook alone. So we cheat. We hand the astronomers a starter kit: clocks, light, detectors, a glowing sky and even the textbook model that prepares their signals. In the starting kit we enter Earth measurements as targets. Once we replace an input, the Level 202 forecast can miss. Bea’s lamp got close to two galaxy wavelengths and missed the depths of two other lines. The plan is to take the kit away piece by piece. Each time, Ada and Bea must get the same reading out of their own notes, or we record that the forecast missed.</p>
-      <p class="kid-lead">What can the sketch test already? Whether the notes an astronomer needs arrive. Whether different observers end up with the same record of each event. And whether an astronomer in a tiny, young universe would reach the conclusions that we reached, right or wrong.</p>
+    kit.innerHTML = `<h2 class="kid-h">What we handed the scientists</h2>
+      <p class="kid-lead">Nobody can do science with a notebook alone. So we cheat. We hand the scientists a starter kit: clocks, light, detectors, a glowing sky and even the textbook model that prepares their signals. In the starting kit we enter Earth measurements as targets. Once we replace an input, the Level 202 forecast can miss. Bea’s lamp got close to two galaxy wavelengths and missed the depths of two other lines. The plan is to take the kit away piece by piece. Each time, Ada and Bea must get the same reading out of their own notes, or we record that the forecast missed.</p>
+      <p class="kid-lead">What can the sketch test already? Whether the notes a scientist needs arrive. Whether different observers end up with the same record of each event. And whether a scientist in a tiny, young universe would reach the conclusions that we reached, right or wrong.</p>
       <div class="kid-cards">${cards.map(([title, picture, text, tag, law]) =>
         `<article class="kid-card"><h4>${picture}${title}</h4><p>${text}</p><span class="tag${law ? " law" : ""}">${tag}</span></article>`).join("")}</div>
       <p class="kid-note">The research plan is to take the pieces of the kit away one at a time and see how much the sharing rule produces by itself. Each piece that goes turns a number we supplied into a prediction that can fail.</p>`;
@@ -247,8 +247,8 @@
       ["bulk", "When does everyone agree?", "How many pages a note needs to reach every home."],
       ["laboratory", "Watch the sharing rule at work", "Open the notebooks of a Level 3 holographic screen."]
     ];
-    questions.innerHTML = '<h2 class="kid-h">Pick a question for the astronomers</h2><div class="kid-qs">' +
-      cards.map(([id, q, t]) => `<a href="#${id}"><b>${q}</b><span>${t}</span></a>`).join("") + "</div>";
+    questions.innerHTML = '<h2 class="kid-h">Pick a question for the scientists</h2><div class="kid-qs">' +
+      cards.map(([id, q, t], i) => `<a href="#${id}">${i < 9 ? `<small>Ada’s story · part ${i + 1}</small>` : ""}<b>${q}</b><span>${t}</span></a>`).join("") + "</div>";
   }
 
   // ---------- A path through the tabs ----------
@@ -278,7 +278,7 @@
     ["sky", "The glow from everywhere",
       "A faint microwave glow from every direction, speckled with slightly warmer and cooler spots.",
       "The oldest light there is, from a hot beginning. A burst of growth called inflation explains why far sides of the sky agree.",
-      "OPH bets that today’s sky traces back to repairs of the whole holographic screen, made before any astronomer existed. In this sketch the glow and its pattern come from the kit."],
+      "OPH bets that today’s sky traces back to repairs of the whole holographic screen, made before any scientist existed. In this sketch the glow and its pattern come from the kit."],
     ["growth", "The space that grows",
       "Echo times between four beacons, taken three times.",
       "Every distance doubles, so space grows. To make the growth curve fit, empty space gets an energy of its own: dark energy.",

@@ -71,7 +71,7 @@
   compare("#readings", "observer", ["readings", "home-title"], () => {
     const tab = lab.querySelector("[data-tab][aria-pressed=true]")?.dataset.tab;
     if (tab === "field") return [
-      "Astronomers read the same kind of ratio in our sky. Spectral lines of the PKS 1830−211 absorber arrive at 0.53027 of their laboratory frequency, a measured redshift of 0.88582. Laboratories work out the wiggle direction of single photons from filter counts. Those are separate experiments on other light, and neither measured the pulse selected here.",
+      "Scientists read the same kind of ratio in our sky. Spectral lines of the PKS 1830−211 absorber arrive at 0.53027 of their laboratory frequency, a measured redshift of 0.88582. Laboratories work out the wiggle direction of single photons from filter counts. Those are separate experiments on other light, and neither measured the pulse selected here.",
       ["line", "polarimeter"]];
     if (tab === "gravity") return [
       "The Planck satellite measured microwave brightness and polarization across the sky. Fitting flat ΛCDM gives an expansion-rate parameter of 67.4 ± 0.5 km/s per megaparsec. The LISA Pathfinder spacecraft measured how little two free-falling test masses jitter against each other. The growth rate on this page is counted in the sphere’s own clock units. Nothing translates those into seconds, so the two rates cannot be set side by side. The curvature number also depends on the assumed history of matter, which here is empty space.",
@@ -93,7 +93,7 @@
   });
 
   compare("#volume-edges", "volume", ["volume-readout", "edges"], () => [
-    "Sphere epoch " + textOf("epoch-label") + ". MMS located four spacecraft about 7.2 km apart in 2016. Their six separations constrain a volume in km³. Maneuvers change it. Astronomers measure a redshift of 0.88582 for one absorber. With their model of growing space (FLRW) they conclude that a region riding along with space now has 6.707 times the volume it had then. The sphere uses its own six measured edges and epochs.", ["formation", "line"]]);
+    "Sphere epoch " + textOf("epoch-label") + ". MMS located four spacecraft about 7.2 km apart in 2016. Their six separations constrain a volume in km³. Maneuvers change it. Scientists measure a redshift of 0.88582 for one absorber. With their model of growing space (FLRW) they conclude that a region riding along with space now has 6.707 times the volume it had then. The sphere uses its own six measured edges and epochs.", ["formation", "line"]]);
 
   compare("#optical-result", "pilot", ["optical-result"], () => [
     selected("optical-campaign") + ". GRACE Follow-On tracked laser phase between spacecraft roughly 220 km apart, with range noise around 1 nm/√Hz above 100 mHz. Its apparatus measured biased range changes and required instrumental calibration. It gives no one-way distance to set beside the sphere’s held-back echo, its gain error or its test with 50 against 48 cycles.", ["grace"]]);
@@ -102,7 +102,7 @@
     selected("phase-campaign") + ". Polarimeters calibrate optical elements and count real analyzer outputs. One single-photon experiment obtained 99.9% mean fidelity for pure-state reconstruction. The displayed coefficient pair, count forecast and drifting-dial contrast refer to a registered sphere dial; its finite batch and publication pages have no matching experimental sample.", ["polarimeter"]]);
 
   compare("#bulk-tide", "bulk", ["bulk-forecast", "bulk-tide"], () => [
-    selected("bulk-choice") + ". DESI measures how galaxies cluster across and along the line of sight. With their model, astronomers turn this into lengths in units of the sound horizon: at z = 0.510, D_M/r_d = 13.62 ± 0.25 and D_H/r_d = 20.98 ± 0.61. The table below compares these observations with two cosmologies. The echo, cubic clock-length volumes and coasting residual here refer to a different four-beacon test. LISA Pathfinder measures the independent free-fall observable of differential acceleration.", ["desi", "fall"]]);
+    selected("bulk-choice") + ". DESI measures how galaxies cluster across and along the line of sight. With their model, scientists turn this into lengths in units of the sound horizon: at z = 0.510, D_M/r_d = 13.62 ± 0.25 and D_H/r_d = 20.98 ± 0.61. The table below compares these observations with two cosmologies. The echo, cubic clock-length volumes and coasting residual here refer to a different four-beacon test. LISA Pathfinder measures the independent free-fall observable of differential acceleration.", ["desi", "fall"]]);
 
   compare("#joint-forecast", "joint", ["joint-forecast"], () => [
     "Measured spectral redshifts constrain ratios of photon frequencies. Laboratory polarimeters use joint setting-and-count records. Neither cited experiment implements the sphere's programmable echo hold conditioned on the sign of that same photon. Our count of choices, the 250-ticket batches and the exact pairs of sign and time are numbers of this simulation. A real run would need a time tag on every photon and fresh exposures.", ["line", "polarimeter"]]);

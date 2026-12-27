@@ -42,7 +42,7 @@
     "2.72548 ± 0.00057 K gives a 160 GHz occupation of " + fmt(earth.occupation160, 7) +
     " (temperature-only range " + fmt(earth.occupation160Interval[0],5) + "–" +
     fmt(earth.occupation160Interval[1],5) + "). At 2.5 × 10⁴⁰ Hz the blackbody extrapolation is unresolved. "+
-    "From their data, human astronomers work out a redshift of 1089.92 ± 0.25 for the glow. The sketch instead measures the ratio of two frequencies of a light we prepared.";
+    "From their data, human scientists work out a redshift of 1089.92 ± 0.25 for the glow. The sketch instead measures the ratio of two frequencies of a light we prepared.";
   const footer = el("earth-age-row").insertRow();
   const title = document.createElement("th");
   title.scope = "row";
@@ -70,7 +70,7 @@
     fmt(calibration.exactTargetFit.cellAreaPlanckSquared,7) + " Planck areas. A second modular-clock interval checked each archived preparation.";
   el("clock202-earth").textContent = "The human CMB fit gives 13.797 ± 0.023 Gyr and H₀ = 67.36 ± 0.54 km/s/Mpc. "+
     "Those two estimates use the same Planck observations. The independent local distance ladder gives 73.04 ± 1.04 km/s/Mpc. "+
-    "The fixed-area result lies below that ladder value. From Planck’s expansion rate, human astronomers work out a Hubble radius (the speed of light divided by the expansion rate) of about "+
+    "The fixed-area result lies below that ladder value. From Planck’s expansion rate, human scientists work out a Hubble radius (the speed of light divided by the expansion rate) of about "+
     fmt(earth.hubbleRadiusM) + " m. The horizon sizes in the age table come from the textbook curve with matter, light and dark energy.";
   el("earth-survey").textContent = "Planck’s late fit gives a matter-to-vacuum ratio of about " +
     fmt(earth.omegaM/earth.omegaLambda) + ". A human using the textbook model also works out that a region grows 8-fold in volume while its distances double.";

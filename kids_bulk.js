@@ -19,7 +19,7 @@
 
   host.innerHTML = `<h3>Build a map of space from echoes</h3>
     <p class="kid-box"><b>Short answer.</b> Six timed echoes give Ada a pyramid. Turning its size into cubic metres takes a ruler, and the ruler comes from the fixed triangle area that we chose.</p>
-    <p>Four beacons on Level 7 trade flashes. The astronomer at home 0 reads their replies and works out how much space fits between them.</p>
+    <p>Four beacons on Level 7 trade flashes. The scientist at home 0 reads their replies and works out how much space fits between them.</p>
     <div class="echo-steps" role="group" aria-label="Build the four-beacon survey"></div>
     <div class="echo-layout"><figure><svg viewBox="0 0 380 225" role="img" aria-labelledby="echo-title echo-description"></svg><figcaption></figcaption></figure>
     <div class="echo-status"><div aria-live="polite" aria-atomic="true"></div><div class="echo-surveys" role="group" aria-label="Choose a measured survey"></div></div></div>
@@ -80,12 +80,12 @@
         `One way: ${((local-wait)/2).toLocaleString("en-US")} phase steps on this calibrated route.`],
       ["Six lengths pin down four corners.",
         `From home ${homes[0]}, three lines reach the other beacons. The three distances between those beacons fix the angles between the lines. All four corners cannot lie on one flat sheet within the measured errors.`,
-        `The astronomer has ${row.stampCount} time stamps: four per distance.`],
+        `The scientist has ${row.stampCount} time stamps: four per distance.`],
       ["How tiny is this pyramid?",
         `The last survey encloses <strong>${power(surveys[2].volumeM3)} m³</strong>. Picture a cube one centimetre along each edge on your kitchen table. That cube has about ${power(1e-6/surveys[2].volumeM3,3)} times the surveyed volume.`,
         "Both numbers describe a small region. Four beacons cannot tell us the volume of a whole universe."],
       [corners[survey] + ": " + power(row.volumeM3) + " m³",
-        `Home 1 reads each of the three reference flashes on its own clock. The astronomer later compares the six distances from each survey. The late pyramid encloses about ${run.volume.lateToEarlyRatio.toFixed(0)} times the space of the early one.`,
+        `Home 1 reads each of the three reference flashes on its own clock. The scientist later compares the six distances from each survey. The late pyramid encloses about ${run.volume.lateToEarlyRatio.toFixed(0)} times the space of the early one.`,
         `The clock recorded three appointments. The curve of continuous expansion between them belongs to the fitted model.`]
     ][step];
     status.innerHTML = `<h4>${content[0]}</h4><p>${content[1]}</p><p class="echo-result">${content[2]}</p>`;

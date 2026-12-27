@@ -68,7 +68,7 @@
       <nav class="kf-jump" aria-label="On this page"><span>On this page</span><a href="#s-plate">The plate</a><a href="#s-six">Six pixels</a><a href="#s-why">Why stripes?</a><a href="#s-which">Which slit?</a><a href="#s-later">A later choice</a><a href="#s-rule">Which rule?</a></nav>
       <p class="hint ksl-quick">New here? <a href="#q-quick">Quick words</a> explains holographic screen, home, page, the kit and the sharing rule in one line each.</p>
       <h3 class="kid-h" id="s-plate">Two plates, 6,235 electrons each</h3>
-      <p class="kid-lead">In 2013 Roger Bach and colleagues fired electrons one at a time at a wall with two slits, each 62 nanometres wide. A camera behind the wall recorded where every electron landed. We give the astronomers of the Level 202 OPH Universe the same gun, the same slits and the same camera. Press play and watch both plates fill.</p>
+      <p class="kid-lead">In 2013 Roger Bach and colleagues fired electrons one at a time at a wall with two slits, each 62 nanometres wide. A camera behind the wall recorded where every electron landed. We give the scientists of the Level 202 OPH Universe the same gun, the same slits and the same camera. Press play and watch both plates fill.</p>
       <div class="ksl-plates">
         <figure class="ksl-big"><h4>Level 202 OPH Universe</h4><div class="ksl-frame"><canvas class="kid-canvas" width="960" height="434" role="img"></canvas></div><figcaption data-out="big"></figcaption></figure>
         <figure class="ksl-earth"><h4>Our universe</h4><div class="ksl-frame"><img alt="" hidden><span>The first photograph shows 2 electrons</span></div><figcaption data-out="earth"></figcaption></figure>
@@ -182,11 +182,11 @@
     const big = bank(202, "coherent"), oneA = bank(202, "oneA"), oneB = bank(202, "oneB");
     const real = photoPixels(), realTop = Math.max(...real), realShare = real.map(v => Math.round(100 * v / realTop));
     host.innerHTML = `<h3 class="kid-h" id="s-six">A baby universe gets six pixels</h3>
-      <p class="kid-lead">A baby universe is far smaller than an atom, so no electron gun fits inside. Its astronomer gets a perfect miniature of the experiment: a steady beam and a camera with six large pixels. Together the six pixels cover one bright stripe and the dark gap beside it. Every universe fires 384 particles. This run is in the OPH archive for all six holographic screens.</p>
+      <p class="kid-lead">A baby universe is far smaller than an atom, so no electron gun fits inside. Its scientist gets a perfect miniature of the experiment: a steady beam and a camera with six large pixels. Together the six pixels cover one bright stripe and the dark gap beside it. Every universe fires 384 particles. This run is in the OPH archive for all six holographic screens.</p>
       <div data-part="strip"></div>
       <p class="kq-take"><b>Every universe photographs the same stripe.</b> One pixel is brightest, its neighbours are dimmer, and one pixel stays black. In all six universes the black pixel caught 0 of 384 particles.</p>
       <p class="kq-take"><b>Now close one slit.</b> The black pixel lights up. In the Level 202 OPH Universe it catches ${oneA[3]} particles with only slit A open and ${oneB[3]} with only slit B open. With both slits open it catches none. Two open doors let fewer through than one. That is the whole puzzle of the two slits.</p>
-      <p class="kq-take"><b>Why is the real gap grey?</b> No real beam is perfectly steady and no real camera is perfectly sharp, so some electrons land in the gap. Give the Level 202 astronomers that same blurry camera and they get the plate at the top of this page, grey gaps included.</p>`;
+      <p class="kq-take"><b>Why is the real gap grey?</b> No real beam is perfectly steady and no real camera is perfectly sharp, so some electrons land in the gap. Give the Level 202 scientists that same blurry camera and they get the plate at the top of this page, grey gaps included.</p>`;
     const pixels = (values, label) => {
       const top = Math.max(...values);
       return `<div class="ksl-six" role="img" aria-label="${label}">${values.map(value => {

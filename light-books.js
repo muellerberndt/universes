@@ -27,7 +27,7 @@
   }
   const earth = document.createElement("article");
   earth.className = "light-card";
-  earth.innerHTML = '<h4>Our universe</h4><p><b>How twisted is the light from a black hole?</b></p><p>Light can twist like a corkscrew as it travels. Astronomers call that circular polarisation and measure it with brightness differences of the same kind as Ada’s. For the black hole M87* the Event Horizon Telescope team found the twisted share to be below 3.7% on average across the image. That is a property of the light. How far away the galaxy is takes a different observation.</p><p><a href="https://arxiv.org/abs/2311.10976">Read the telescope team’s measurement ↗</a></p>';
+  earth.innerHTML = '<h4>Our universe</h4><p><b>How twisted is the light from a black hole?</b></p><p>Light can twist like a corkscrew as it travels. Scientists call that circular polarisation and measure it with brightness differences of the same kind as Ada’s. For the black hole M87* the Event Horizon Telescope team found the twisted share to be below 3.7% on average across the image. That is a property of the light. How far away the galaxy is takes a different observation.</p><p><a href="https://arxiv.org/abs/2311.10976">Read the telescope team’s measurement ↗</a></p>';
   mount.append(earth);
 
   function draw(canvas, shape, color) {

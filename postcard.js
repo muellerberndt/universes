@@ -4,7 +4,7 @@
   const host = document.getElementById("cosmic-postcard");
   const data = window.OPH_POSTCARD;
   host.innerHTML = `<header><h3 id="postcard-heading">Wish you were here. Bring a smaller ruler.</h3>
-    <p>Four beacons mark the corners of the astronomer’s survey. Make a postcard with its longest edge ten centimetres across. Then print it again using the scale of a real NASA space map.</p></header>
+    <p>Four beacons mark the corners of the scientist’s survey. Make a postcard with its longest edge ten centimetres across. Then print it again using the scale of a real NASA space map.</p></header>
     <div class="postcard-controls"><label>Observing book <select id="postcard-level"></select></label>
     <label>Which survey? <select id="postcard-epoch"><option>First</option><option>Middle</option><option selected>Late</option></select></label>
     <button type="button" id="postcard-play" aria-pressed="false">Play the three surveys</button></div>

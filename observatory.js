@@ -169,7 +169,7 @@
     const count=integer(book.known[edition-1]);
     get("globe-count").textContent="Home 0 has heard from "+count+" of 1,280 homes";
     get("globe-page").textContent="Page "+edition;
-    globe.setAttribute("aria-label",`Page ${edition}. Home 0, the astronomer, has notes from ${count} homes, with the newest ones in gold.`);
+    globe.setAttribute("aria-label",`Page ${edition}. Home 0, the scientist, has notes from ${count} homes, with the newest ones in gold.`);
   }
   wirePlayer(get("globe-play"),get("globe-step"),showGlobe,"sketch",7200);
   new ResizeObserver(showGlobe).observe(globe);
@@ -194,19 +194,19 @@
       columns:[
         {kind:"measured",label:"Redshift of a line",short:"Redshift",hint:"one colour, sent and received",cell:redshiftCell},
         {kind:"measured",label:"Sky temperature",short:"Sky",hint:"a thermometer for the glow of the sky",cell:skyCell},
-        {kind:"concluded",label:"Age of the universe",short:"Age",hint:"what each astronomer works out with her model",cell:ageCell}],
+        {kind:"concluded",label:"Age of the universe",short:"Age",hint:"what each scientist works out with her model",cell:ageCell}],
       gap:"Every holographic screen gets the same test line from the kit. Earth’s row is a real galaxy.",
-      note:`<b>How to read the board.</b> A spectral line is a colour of light that atoms always send at the same frequency. Divide the frequency it was sent at by the frequency that arrives, subtract one, and you have its redshift. That is a measurement. On our holographic screens the kit sets it. On Earth the ALMA telescope caught an oxygen line at ${oxygen.skyGHz} ± ${oxygen.quotedErrorGHz} GHz that atoms send near 3,393 GHz. The sky temperature is a measurement too. The age is a conclusion: each astronomer feeds her readings into the model of a growing space and reads off where the film would start. <a href="https://doi.org/10.3847/1538-4357/adbf1b">ALMA observation</a> · <a href="#kit">What the kit supplies</a>`});
+      note:`<b>How to read the board.</b> A spectral line is a colour of light that atoms always send at the same frequency. Divide the frequency it was sent at by the frequency that arrives, subtract one, and you have its redshift. That is a measurement. On our holographic screens the kit sets it. On Earth the ALMA telescope caught an oxygen line at ${oxygen.skyGHz} ± ${oxygen.quotedErrorGHz} GHz that atoms send near 3,393 GHz. The sky temperature is a measurement too. The age is a conclusion: each scientist feeds her readings into the model of a growing space and reads off where the film would start. <a href="https://doi.org/10.3847/1538-4357/adbf1b">ALMA observation</a> · <a href="#kit">What the kit supplies</a>`});
     Kid.board(get("age-comparison"),{
       columns:[
         {kind:"measured",label:"First wait on a clock",short:"Clock reading",hint:"timed by the companion at home 1",cell:n=>n==="earth"?{html:"A different instrument",sub:"the Planck satellite mapped the microwave sky"}:{html:(n===202?Kid.sci(Number(smallBooks[n].receipts.calibratedGapsTicks[0])):Kid.num(Number(smallBooks[n].receipts.calibratedGapsTicks[0])))+" ticks",sub:"between the first two signals that reach home 1"}},
         {kind:"concluded",label:"Age of the universe",short:"Age",hint:"where her growth curve starts",cell:ageCell},
         {kind:"concluded",label:"How far she thinks she can see",short:"Horizon",hint:"the horizon in her model",cell:sizeCell}],
-      gap:"With the triangle size fixed, each level up has four times as many triangles, so the whole holographic screen has four times the area. In the astronomers’ round-horizon model that doubles the radius.",
-      who:["We hand over the textbook growth curve (astronomers call it flat ΛCDM), its matter share and the rule that one tick is one Planck time.","The companion at home 1 dates two waits and sends its records to home 0.","The astronomer finds the age and horizon radius in the model that fits those records."],
-      note:`A clock can time the gap between two arrivals. To infer a Big Bang age, the astronomer extends a fitted history back before either signal was sent. A horizon radius describes how far a signal could have travelled in that history. Each triangle on the holographic screen covers ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas. How big is the horizon in Ada’s curve, next to something you know? <a href="#fit-lab">Hold a familiar length up to it.</a> Or ask her:`});
+      gap:"With the triangle size fixed, each level up has four times as many triangles, so the whole holographic screen has four times the area. In the scientists’ round-horizon model that doubles the radius.",
+      who:["We hand over the textbook growth curve (scientists call it flat ΛCDM), its matter share and the rule that one tick is one Planck time.","The companion at home 1 dates two waits and sends its records to home 0.","The scientist finds the age and horizon radius in the model that fits those records."],
+      note:`A clock can time the gap between two arrivals. To infer a Big Bang age, the scientist extends a fitted history back before either signal was sent. A horizon radius describes how far a signal could have travelled in that history. Each triangle on the holographic screen covers ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas. How big is the horizon in Ada’s curve, next to something you know? <a href="#fit-lab">Hold a familiar length up to it.</a> Or ask her:`});
     get("age-comparison").insertAdjacentHTML("beforeend",Kid.say(level,
-      `<p>“A proton from your lab is <b>${number(8.4e-16/row.particleHorizonM)} times wider than the horizon in my fit</b>. Good thing nobody asked me to pack one.”</p><p class="kb-sub">The Level ${level} astronomer’s inferred age is ${Math.round(row.ageSeconds/Kid.TICK)} local ticks.</p>`));
+      `<p>“A proton from your lab is <b>${number(8.4e-16/row.particleHorizonM)} times wider than the horizon in my fit</b>. Good thing nobody asked me to pack one.”</p><p class="kb-sub">The Level ${level} scientist’s inferred age is ${Math.round(row.ageSeconds/Kid.TICK)} local ticks.</p>`));
 
     const glyPerGpc=3.2615638;
     function gauge(name,value,centre,error,digits,unit) {
@@ -218,8 +218,8 @@
         <p>Earth fit · ${centre.toFixed(digits)} ± ${error.toFixed(digits)} ${unit}</p>
         <b>${Math.abs(z).toFixed(2)} Planck fit uncertainties ${z<0?"below":"above"} its centre</b></section>`;
     }
-    get("match-test").innerHTML=`<div class="intro-row"><h3>What ages do the two astronomers infer?</h3></div>
-      <p class="kid-box"><b>Short answer.</b> Ada at Level 202 works out ${endpoint.ageGyr.toFixed(2)} billion years. Human astronomers work out ${earth.ageGyr.toFixed(3)} billion years. Both are ages read off a fitted curve.</p>
+    get("match-test").innerHTML=`<div class="intro-row"><h3>What ages do the two scientists infer?</h3></div>
+      <p class="kid-box"><b>Short answer.</b> Ada at Level 202 works out ${endpoint.ageGyr.toFixed(2)} billion years. Human scientists work out ${earth.ageGyr.toFixed(3)} billion years. Both are ages read off a fitted curve.</p>
       <p class="plain">Ada, at home 0, draws a growth curve through her timed signals. On Earth the Planck team matched the textbook curve (flat ΛCDM) to the spots and the polarisation of the microwave sky. Both ages come from models. The shaded band on each ruler is the uncertainty quoted for the Earth fit.</p>
       <div class="sigma-pair">${gauge("Age · Level 202 fit",endpoint.ageGyr,earth.ageGyr,earth.ageUncertaintyGyr,3,"billion years")}
       ${gauge("Present distance to last scattering · Level 202 fit",ref.sourceComovingDistanceGpc*glyPerGpc,ref.planckComovingDistanceGpc*glyPerGpc,ref.planckComovingDistanceErrorGpc*glyPerGpc,2,"billion light-years")}</div>
@@ -297,9 +297,9 @@
     selected.value=Math.round(4+198*(e.offsetX-50)/(graph.clientWidth-73));
     drawTrend();
   });
-  get("trend-explanation").innerHTML=`<p class="kid-box"><b>Short answer.</b> The ranges held: all 582 later readings landed inside them. The single best guess did worse: at 174 levels it misses the narrower range the astronomer’s own clock gives.</p>
+  get("trend-explanation").innerHTML=`<p class="kid-box"><b>Short answer.</b> The ranges held: all 582 later readings landed inside them. The single best guess did worse: at 174 levels it misses the narrower range the scientist’s own clock gives.</p>
   <p>We fitted a straight line to the logarithm of each reading at Levels 4 through 8. Then we opened the other 194 receiver books. Each uses all 76 homes that can contribute to observer 0’s eighth page. You can select every integer level. The chart marks a sample of the points so you can see the line.</p>
-  <p>The projected ranges include all 582 later readings. The single best guess for the age misses the astronomers’ own, tighter ranges at 174 levels. The wide ranges come from how finely the clocks and instruments read, with the ruler we chose. Changing the area rule can change all three trends.</p>
+  <p>The projected ranges include all 582 later readings. The single best guess for the age misses the scientists’ own, tighter ranges at 174 levels. The wide ranges come from how finely the clocks and instruments read, with the ruler we chose. Changing the area rule can change all three trends.</p>
   <p>The same supplied Einstein family, source and detector laws apply across the series. We use a modular clock resolving 1/64 tick and assign one Planck time to a tick. The Level 202 microwave source was set from our sky temperature. Agreement on that number is a calibration check.</p>
   <p><a href="data/level_forecast.js">All 199 receiver checks</a> · <a href="#bulk">Full-sphere runs</a> · <a href="#sky">Compare the sky</a></p>`;
   new ResizeObserver(drawTrend).observe(graph);
@@ -448,9 +448,9 @@
         {label:"G, the strength of gravity",short:"G",hint:"watch two masses pull on each other",cell:pull}],
       gap:"The light and gravity experiments need a lab about a metre wide. No baby universe has the room.",
       who:["The speed of light, 1/α and G, the lab instruments and the size of each dial.",
-        "It carries the readings that the astronomer did not take herself to home 0. The electric check from home 3 arrives on page 2, the last gravity reading on page 8.",
+        "It carries the readings that the scientist did not take herself to home 0. The electric check from home 3 arrives on page 2, the last gravity reading on page 8.",
         "A range for each constant, as wide as her instruments allow."],
-      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the Level 8 horizon that our fitted map gives, so the two experiments that need a metre-wide lab stay shut in every baby universe. The area of one triangle is fixed, so each level up gives the holographic screen four times the area. <a href="#fit-lab">Try other laboratory lengths.</a> The electric measurement compares two resistances. It needs no ruler, so it runs everywhere. Its answer appears on a dial, a readout with a fixed number of binary digits, the 0s and 1s of a computer. Each larger universe got a dial with more digits, which narrows its answer. Handing out the dials was our choice, and the chart below shows what the extra digits buy. ${allInside?"The Level 202 astronomer has room for all three labs, and each human value lies inside her range. Her G comes from a lab bench, where a 2 kg ball pulls on a small probe. The force law and the value of G are typed in. In a control run we typed in half that value, and her answer came out half as large. ":""}The light and gravity labs were run earlier, with a triangle 1.7% larger in area than the one on the rest of the site. That matters only for whether a lab fits, and it changes none of the verdicts. <a href="${alpha.earth.source}">The constants as humans measure them</a>`});
+      note:`One metre is ${number(1/smallBooks[8].particleHorizonM,2)} times the Level 8 horizon that our fitted map gives, so the two experiments that need a metre-wide lab stay shut in every baby universe. The area of one triangle is fixed, so each level up gives the holographic screen four times the area. <a href="#fit-lab">Try other laboratory lengths.</a> The electric measurement compares two resistances. It needs no ruler, so it runs everywhere. Its answer appears on a dial, a readout with a fixed number of binary digits, the 0s and 1s of a computer. Each larger universe got a dial with more digits, which narrows its answer. Handing out the dials was our choice, and the chart below shows what the extra digits buy. ${allInside?"The Level 202 scientist has room for all three labs, and each human value lies inside her range. Her G comes from a lab bench, where a 2 kg ball pulls on a small probe. The force law and the value of G are typed in. In a control run we typed in half that value, and her answer came out half as large. ":""}The light and gravity labs were run earlier, with a triangle 1.7% larger in area than the one on the rest of the site. That matters only for whether a lab fits, and it changes none of the verdicts. <a href="${alpha.earth.source}">The constants as humans measure them</a>`});
   }
 
   const delivery=get("delivery-compare");
@@ -461,9 +461,9 @@
     <figcaption>Share of homes that hold the complete survey, page by page, with one curve per holographic screen. The page axis is stretched so that every doubling takes the same width. The black line follows the slider.</figcaption></figure>
     <div class="kid-runs" id="whole-pair"></div>
     <div class="anim-controls"><button id="whole-play" type="button">Play the pages</button><input id="whole-progress" type="range" min="0" max="1000" value="700" aria-label="Page of the seven runs"><output id="whole-edition"></output></div>
-    <p class="hint">The astronomer lives at home 0, among the instruments, and holds the complete survey by page 8 on every holographic screen. She works with the notes that reach her own home, and those arrive early. <b>Pages and ticks are two separate counters.</b> A tick is one step of a home’s clock, and a page counts swaps of notes. In our computation every instrument first writes down its readings, each stamped with the time on its own home’s clock. Only then do the swaps begin, and they move finished notes. So the two waits of Level 7, which took ${Math.round(smallBooks[7].ordinaryComparison.fractional.trainingGapTicks+smallBooks[7].ordinaryComparison.fractional.observedGapTicks)} ticks in all on the clock of the companion at home 1, reach home 0 on page 3. There is no exchange rate between pages and ticks, and the ${Kid.sci(96*2**198,2)} pages of the Level 202 OPH Universe are no age.</p>
+    <p class="hint">The scientist lives at home 0, among the instruments, and holds the complete survey by page 8 on every holographic screen. She works with the notes that reach her own home, and those arrive early. <b>Pages and ticks are two separate counters.</b> A tick is one step of a home’s clock, and a page counts swaps of notes. In our computation every instrument first writes down its readings, each stamped with the time on its own home’s clock. Only then do the swaps begin, and they move finished notes. So the two waits of Level 7, which took ${Math.round(smallBooks[7].ordinaryComparison.fractional.trainingGapTicks+smallBooks[7].ordinaryComparison.fractional.observedGapTicks)} ticks in all on the clock of the companion at home 1, reach home 0 on page 3. There is no exchange rate between pages and ticks, and the ${Kid.sci(96*2**198,2)} pages of the Level 202 OPH Universe are no age.</p>
     <div class="intro-row"><h3>Four homes in the Level 202 OPH Universe</h3></div>
-    <p class="plain">The whole Level 202 holographic screen is too large to run, so we follow the ${integer(deep.exploredHomes)} homes around the instruments. Four of them are shown: the astronomer at home 0 and three readers further out. A note moves one home per page, so a reader ${deep.rows[2].distanceFromZero} steps away waits about ${deep.rows[2].distanceFromZero} pages. Agreement means one simple thing here: two homes that hold the same notes work out the same numbers. The line under the bars gives an example.</p>
+    <p class="plain">The whole Level 202 holographic screen is too large to run, so we follow the ${integer(deep.exploredHomes)} homes around the instruments. Four of them are shown: the scientist at home 0 and three readers further out. A note moves one home per page, so a reader ${deep.rows[2].distanceFromZero} steps away waits about ${deep.rows[2].distanceFromZero} pages. Agreement means one simple thing here: two homes that hold the same notes work out the same numbers. The line under the bars gives an example.</p>
     <div id="deep-bars"></div>
     <div class="anim-controls"><button id="deep-play" type="button">Play the Level 202 pages</button><input id="deep-progress" type="range" min="1" max="${deep.lastEdition}" value="${deep.cut}" aria-label="Page in the Level 202 patch"><output id="deep-edition"></output></div>
     <p class="hint" id="delivered-notes"></p>
@@ -482,7 +482,7 @@
     [1,10,100,1000].map(k=>`<text x="${px(k)}" y="${plot.h-plot.b+16}" text-anchor="middle">${integer(k)}</text>`).join("")+
     `<text x="${(plot.l+plot.w-plot.r)/2}" y="${plot.h-5}" text-anchor="middle">Page (one swap of notes per page)</text>
     <path d="M${px(8)} ${py(0)}V${py(1)}" stroke="#7157bf" stroke-width="1.4" stroke-dasharray="4 4"/>
-    <text x="${px(8)+6}" y="${py(.78)}" style="fill:#7157bf;font-weight:600">page 8: the astronomer</text>
+    <text x="${px(8)+6}" y="${py(.78)}" style="fill:#7157bf;font-weight:600">page 8: the scientist</text>
     <text x="${px(8)+6}" y="${py(.78)+15}" style="fill:#7157bf">(home 0) has its survey</text>`+
     runs.full.map((r,i)=>{
       const points=[];
@@ -521,15 +521,15 @@
     get("deep-edition").textContent="Page "+k;
     get("deep-bars").innerHTML=deep.rows.map(row=>{
       const count=row.surveyAtEdition[k-1];
-      const where=row.distanceFromZero?row.distanceFromZero+" steps away":"the astronomer";
+      const where=row.distanceFromZero?row.distanceFromZero+" steps away":"the scientist";
       return `<div><span>Home ${row.home}<small>${where}</small></span><div class="distribution"><i style="width:${100*count/83}%"></i></div>
       <b>${count} / 83</b><span>${k>=row.growthEdition?"Can measure how space grows":k>=row.warmBandEdition?"Can read the sky temperature":"No readings"}</span></div>`;
     }).join("");
     const r=deep.rows[2], got=r.surveyAtEdition[k-1];
     get("delivered-notes").textContent=k<r.warmBandEdition ?
-      "On page "+k+" no reading has reached home "+r.home+". It sits "+r.distanceFromZero+" steps from the astronomer, and a note moves one home per page." :
-      k<r.growthEdition ? "On page "+k+" home "+r.home+" holds "+got+" of the 83 readings. They are enough to work out the sky temperature, "+r.atCutBandFitK.toFixed(5)+" K. The astronomer at home 0 worked out "+deep.rows[0].atCutBandFitK.toFixed(5)+" K from her own notes. The last echo timings arrive one page later." :
-      "Home "+r.home+" holds "+(got===83?"all 83":got+" of the 83")+" readings. From the echo timings it works out that the pyramid between the four beacons grew to eight times its volume. The astronomer reached the same answer on page "+deep.rows[0].growthEdition+". Its two readings of the sky’s glow give one temperature.";
+      "On page "+k+" no reading has reached home "+r.home+". It sits "+r.distanceFromZero+" steps from the scientist, and a note moves one home per page." :
+      k<r.growthEdition ? "On page "+k+" home "+r.home+" holds "+got+" of the 83 readings. They are enough to work out the sky temperature, "+r.atCutBandFitK.toFixed(5)+" K. The scientist at home 0 worked out "+deep.rows[0].atCutBandFitK.toFixed(5)+" K from her own notes. The last echo timings arrive one page later." :
+      "Home "+r.home+" holds "+(got===83?"all 83":got+" of the 83")+" readings. From the echo timings it works out that the pyramid between the four beacons grew to eight times its volume. The scientist reached the same answer on page "+deep.rows[0].growthEdition+". Its two readings of the sky’s glow give one temperature.";
   }
   wirePlayer(get("whole-play"),page,showCoverage,"bulk",9300);
   wirePlayer(get("deep-play"),cut,showDeep,"bulk",9200);

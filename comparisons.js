@@ -56,7 +56,7 @@
       camera.heldOut.predictedPPM.toFixed(5) + " ppm at the seventh direction and reads " +
       camera.heldOut.observedPPM.toFixed(5) + " ppm. At this level that difference is " +
       value(camera.angularContrastK) + " K. Home " + camera.copyReader + " holds all seven original readings by page 2.";
-    el("history-field-check").textContent = "The astronomer reads " + value(t.fit.TfitK) +
+    el("history-field-check").textContent = "The scientist reads " + value(t.fit.TfitK) +
       " K in a band tuned to her own sky. If we bend the high band by 20%, the two bands stop agreeing, so the test can fail. " +
       "A separate detector at 2.5 × 10⁴⁰ Hz listens at the same colour on all five levels.";
     el("age-metrics").replaceChildren(metric("Lookback from the original fine optical clock", value(age.estimateSeconds) + " s"),

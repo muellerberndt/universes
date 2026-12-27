@@ -105,7 +105,7 @@
         : ` class="kb-${k}"`;
       return `<tr${attrs}><th scope="row">${name(n)}<small>${rowNote[k](n)}</small></th>${cells}</tr>`;
     };
-    const who = spec.who ? '<dl class="kb-who">' + ["Typed in by us", "Done by the sharing rule", "Worked out by the astronomer"]
+    const who = spec.who ? '<dl class="kb-who">' + ["Typed in by us", "Done by the sharing rule", "Worked out by the scientist"]
       .map((t, i) => `<div><dt>${t}</dt><dd>${spec.who[i]}</dd></div>`).join("") + "</dl>" : "";
     host.innerHTML = tabs + `<div class="kid-board-wrap"><table class="kid-board" data-show="${show}">
       <thead><tr><th scope="col">Universe</th>${head}</tr></thead>

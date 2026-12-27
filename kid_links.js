@@ -577,7 +577,7 @@
   // 3. How much fits inside a ball: every smallest cube, or its surface?
   function surfaceDemo(host) {
     const LP = 1.616255e-35, screen = M ? M.byLevel[202].radiusM : 1.66e26;
-    const things = [["a proton", 8.4e-16, "a proton"], ["an apple", .04, "an apple"], ["the Earth", 6.371e6, "the Earth"], ["the Sun", 6.957e8, "the Sun"], ["the horizon astronomers infer", screen, "everything inside the horizon astronomers infer"]];
+    const things = [["a proton", 8.4e-16, "a proton"], ["an apple", .04, "an apple"], ["the Earth", 6.371e6, "the Earth"], ["the Sun", 6.957e8, "the Sun"], ["the horizon scientists infer", screen, "everything inside the horizon scientists infer"]];
     let sel = 1;
     host.innerHTML = `<div class="kd-jumps kr-buttons" role="group" aria-label="Choose a ball">${things.map((t, i) => `<button type="button" data-ball="${i}" aria-pressed="${i === sel}">${t[0]}</button>`).join("")}</div>
       <div class="kr-fig" data-fig></div><p class="kf-verdict" data-out aria-live="polite"></p>`;
@@ -714,7 +714,7 @@
       icon: icon('<circle cx="13" cy="13" r="9.500"/><path d="M3.500 13h19M13 3.500c-5.500 3-5.500 16 0 19M13 3.500c5.500 3 5.500 16 0 19"/>'),
       what: `A black hole can hold only as much information as fits on its surface. Gerard ’t Hooft and Leonard Susskind proposed in the 1990s that this is true of every region: all that happens inside can be written on its boundary. In 1997 Juan Maldacena found an exact example, known as AdS/CFT. It became one of the most cited results in physics.`,
       meets: "OPH takes the idea literally. The universe is written on a spherical holographic screen, and the three-dimensional world is the observers’ reading of it. In Maldacena’s example the inside turned out to be protected like a message in an error-correcting code, the trick that lets a scratched QR code still scan. That is close to what repair does.",
-      differs: `Maldacena’s universe is shaped like a tin can with the holographic screen on its wall. In the history astronomers fit to our sky, the expansion speeds up late on, and each observer then has a ${tip("horizon", "horizon")} around it. Holography for such a universe is an open problem. OPH puts the holographic screen at that horizon.`},
+      differs: `Maldacena’s universe is shaped like a tin can with the holographic screen on its wall. In the history scientists fit to our sky, the expansion speeds up late on, and each observer then has a ${tip("horizon", "horizon")} around it. Holography for such a universe is an open problem. OPH puts the holographic screen at that horizon.`},
     "heat-gravity": {
       title: "Gravity from heat", tag: "Einstein’s equations as a summary",
       icon: icon('<path d="M13 3c3 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.500 2.500-5 .5 2 1.500 3 2.500 3 0-3-1-5 1-9z"/>'),
@@ -756,7 +756,7 @@
       demo: ["sand", "Try it: does the order matter?", "<b>Short answer.</b> No. Both boards end with the same pile, whatever the order of the topples. Both boards get the same grains. A square with four grains topples and hands one to each of its four neighbours. Grains that leave the board are gone. Board A topples row by row. Board B picks at random."],
       cards: ["automata", "wolfram", "sandpiles", "settling"]},
     {id: "reconstruct", n: "3", step: "Reconstruct", short: "Observers work out a world.", title: "From a surface to a world with gravity",
-      lead: "The notes sit on a two-dimensional holographic screen. The astronomers describe a three-dimensional universe with gravity. These fields study that step.",
+      lead: "The notes sit on a two-dimensional holographic screen. The scientists describe a three-dimensional universe with gravity. These fields study that step.",
       demo: ["surface", "Try it: how much fits inside?", `You might expect the room for information to grow with the volume of a ball. Black holes say otherwise: the limit grows with the surface, at about one bit for every three squares a ${tip("planck", "Planck length")} wide. Sharp readers will do the sum: a home on our holographic screens covers 1.6 such squares, so it gets about half a bit, and no notebook fits into half a bit. In our sketch storage is free and a home keeps as many pages as we like. Whether a real holographic screen can afford such notebooks is something the sketch has not shown.`],
       cards: ["holography", "heat-gravity", "fermion-systems"]},
     {id: "compute", n: "", step: "On a computer", short: "Someone has to run it.", title: "Running a universe on a machine",
