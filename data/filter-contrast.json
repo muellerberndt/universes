@@ -1,0 +1,153 @@
+{
+  "question": "Which filter setting wins?",
+  "panels": [
+    {
+      "title": "Level 4",
+      "unit": "captures per 20 grants",
+      "meaning": "Difference between the two exit counts in one complete set of 20 captures.",
+      "firstContrast": 16,
+      "rows": [
+        {
+          "angle": 60,
+          "partner": 150,
+          "forecast": -8,
+          "observed": -8,
+          "rawCounts": [
+            6,
+            14
+          ]
+        },
+        {
+          "angle": 180,
+          "partner": 270,
+          "forecast": 16,
+          "observed": 16,
+          "rawCounts": [
+            18,
+            2
+          ]
+        },
+        {
+          "angle": 210,
+          "partner": 300,
+          "forecast": 8,
+          "observed": 8,
+          "rawCounts": [
+            14,
+            6
+          ]
+        },
+        {
+          "angle": 240,
+          "partner": 330,
+          "forecast": -8,
+          "observed": -8,
+          "rawCounts": [
+            6,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Level 202 patch",
+      "unit": "captures per 20 grants",
+      "meaning": "Difference between the two exit counts in one complete set of 20 captures.",
+      "firstContrast": 16,
+      "rows": [
+        {
+          "angle": 60,
+          "partner": 150,
+          "forecast": -8,
+          "observed": -8,
+          "rawCounts": [
+            6,
+            14
+          ]
+        },
+        {
+          "angle": 180,
+          "partner": 270,
+          "forecast": 16,
+          "observed": 16,
+          "rawCounts": [
+            18,
+            2
+          ]
+        },
+        {
+          "angle": 210,
+          "partner": 300,
+          "forecast": 8,
+          "observed": 8,
+          "rawCounts": [
+            14,
+            6
+          ]
+        },
+        {
+          "angle": 240,
+          "partner": 330,
+          "forecast": -8,
+          "observed": -8,
+          "rawCounts": [
+            6,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Our universe",
+      "unit": "coincidences per second",
+      "meaning": "Difference between one detector’s coincidence rates in two separate exposures.",
+      "firstContrast": 16844,
+      "rows": [
+        {
+          "angle": 60,
+          "partner": 150,
+          "forecast": -7797,
+          "observed": -7964,
+          "rawRatesHz": [
+            4636,
+            12600
+          ]
+        },
+        {
+          "angle": 180,
+          "partner": 270,
+          "forecast": 16844,
+          "observed": 17130,
+          "rawRatesHz": [
+            17202,
+            72
+          ]
+        },
+        {
+          "angle": 210,
+          "partner": 300,
+          "forecast": 9047,
+          "observed": 8842,
+          "rawRatesHz": [
+            13031,
+            4189
+          ]
+        },
+        {
+          "angle": 240,
+          "partner": 330,
+          "forecast": -7797,
+          "observed": -8450,
+          "rawRatesHz": [
+            4491,
+            12941
+          ]
+        }
+      ]
+    }
+  ],
+  "model": "Two measured contrasts and one calibrated turn predict the next contrast.",
+  "earthSource": "https://www.quantumlab.nat.fau.de/english/basis/datas_Malus_law.txt",
+  "earthSourceSHA256": "4f72435b1d7595462818fd47680706ee1a35033cb3a1377b63d0b80504f4497e",
+  "caution": "The screen and laboratory have different sources and detectors. The laboratory supplied rates without exposure durations. Absolute rate errors remain in the historical reference."
+}

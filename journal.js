@@ -75,6 +75,8 @@
     <p class="kf-p"><b>Why ${first.returnMCount}?</b> After the click, Ada’s arrow lies on the H line or on the V line. The shadow of the H arrow on the slanted line is 3/5 long, so light that clicked H says “slanted” with a chance of 3/5 × 3/5 = 36%. That gives ${returned("H")} of the ${first.firstCounts.H} H clicks. For light that clicked V the shadow is 4/5 and the chance 64%. That gives ${returned("V")} of the ${first.firstCounts.V} V clicks. Together: ${returned("H") + returned("V")}.</p>
     <p class="hint">Reading a note is different. Notes can be read in any order and as often as you like, and they never change. Physicists say that such readings <b>commute</b>: the order makes no difference. For the H/V question and the “slanted?” question the order matters. Ask “slanted?” first and the answer is always yes.</p>
 
+    <div id="kid-between"></div>
+
     <div id="kid-pair"></div>
 
     <h3 class="kid-h" id="q-sizes">Do the quantum rules depend on the size of the universe?</h3>

@@ -98,6 +98,7 @@
   // One triangle of the holographic screen with the three triangles across its sides.
   // labels: the text in each neighbour. go: home numbers, which turn the neighbours into buttons.
   function addressSvg({labels, go}) {
+    const mid = "kc-door-" + (addressSvg.n = (addressSvg.n || 0) + 1);
     const A = [150, 71], B = [90, 175], D = [210, 175], G = [150, 140.3];
     const across = (p, q, r) => [p[0] + q[0] - r[0], p[1] + q[1] - r[1]];
     const path = (...pts) => "M" + pts.map(p => `${f1(p[0])} ${f1(p[1])}`).join("L") + "Z";
@@ -114,7 +115,7 @@
       const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, len = Math.hypot(mx - G[0], my - G[1]);
       const ux = (mx - G[0]) / len, uy = (my - G[1]) / len, sx = (q[0] - p[0]) / 120, sy = (q[1] - p[1]) / 120;
       doors += `<path d="M${f1(mx - 9 * sx)} ${f1(my - 9 * sy)}L${f1(mx + 9 * sx)} ${f1(my + 9 * sy)}" stroke="#fffaf0" stroke-width="5" pointer-events="none"/>
-        <path d="M${f1(mx - 13 * ux)} ${f1(my - 13 * uy)}L${f1(mx + 13 * ux)} ${f1(my + 13 * uy)}" stroke="${TEAL}" stroke-width="2.2" fill="none" pointer-events="none" marker-start="url(#kc-door)" marker-end="url(#kc-door)"/>`;
+        <path d="M${f1(mx - 13 * ux)} ${f1(my - 13 * uy)}L${f1(mx + 13 * ux)} ${f1(my + 13 * uy)}" stroke="${TEAL}" stroke-width="2.2" fill="none" pointer-events="none" marker-start="url(#${mid})" marker-end="url(#${mid})"/>`;
     });
     // the cell that sits at the address, drawn small
     // (a hexagon, the front face inside it, and the edges from that face to the rim)
@@ -123,7 +124,7 @@
     const spokes = inner.map((q, j) => [2 * j, 2 * j + 1, 2 * j + 5].map(k => `M${f1(q[0])} ${f1(q[1])}L${f1(hex[k % 6][0])} ${f1(hex[k % 6][1])}`).join("")).join("");
     const label = go ? `The selected home and the three homes across its sides: ${go.join(", ")}.` : "One triangle of the holographic screen with a small cell on it. A door in each of its three sides leads to a neighbouring triangle.";
     return `<svg viewBox="0 38 300 252" role="${go ? "group" : "img"}" aria-label="${label}">
-      <defs><marker id="kc-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${TEAL}"/></marker></defs>
+      <defs><marker id="${mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${TEAL}"/></marker></defs>
       <g fill="#f4f9f8" stroke="#c9dcd8" stroke-width="1" stroke-linejoin="round">${far}</g>${nearby}
       <path d="${path(A, B, D)}" fill="#fffaf0" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>${doors}
       <path d="${path(...hex)}" fill="#fff" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>
@@ -162,7 +163,7 @@
         <li><b>Pass on.</b> The new page stands at the gateways, where the neighbours find it on their next step.</li>
       </ol>
       <p class="kid-lead">Before such a step a neighbour knew something that this cell did not. After it their notebooks agree on that point. A disagreement has been repaired, and that is why OPH calls its rule a repair. A cell cannot think. It knows nothing beyond its own notebook and its three gateways. No master clock tells the cells when to act. A cell acts when the pages it waits for have arrived, and the computer behind this site runs the cells one at a time.</p>
-      <p class="kid-note"><b>And the ports?</b> While the cells of our baby universes swap notes, no port is pushed. A cell only notes which gateway a note used. The ports are tested on a bench of their own. <a href="#cell-status">See what that means for the forces Ada measures.</a></p>
+      <p class="kid-note"><b>And the ports?</b> While the cells of our baby universes swap plain notes, no port is pushed. A cell only notes which gateway a note used. The ports are tested on benches of their own. On one of them Ada has two push-buttons, each wired to a gateway, and a button works only when a real payment goes through its door. <a href="#cell-status">See what that means for the forces Ada measures.</a></p>
       <h3 class="kc-sub" id="cell-compute">How can so simple a machine compute anything?</h3>
       <p class="kid-lead">A cell can remember, compare, copy and count, and nothing more. A transistor in a phone can do less: it switches on or off. A phone plays films because billions of transistors switch billions of times a second. A holographic screen works by the same trick of sheer numbers. The largest baby universe on this site has ${Kid.grouped(Kid.triangles(8))} cells, and the holographic screen of our universe has a number of cells with ${String(Kid.triangles(202)).length} digits. Space, time and particles are what the scientists read out of all those notebooks together.</p>
       <details class="dive" id="cell-twelve"><summary>Why twelve ports?</summary><div class="dive-body">
@@ -176,6 +177,7 @@
           <li>Each of the sixty ways to turn the whole cell can be made with pushes.</li>
         </ol>
         <p>Then the pushes split into three families of 1, 3 and 8, with the same mathematical pattern as the forces of the Standard Model. No other pattern is possible.</p>
+        <p>The numbers 1, 3 and 8 count kinds of push. Physicists call them the generators of a symmetry. Calling one of them a photon or a gluon takes more: matter that feels the push and a detector that clicks. On the holographic screen that link is open.</p>
       </div></details>
       <details class="dive" id="cell-wiring"><summary>Is there special wiring inside a cell?</summary><div class="dive-body">
         <p class="kid-box"><b>Short answer.</b> Yes. Every port is wired to two rings of five other ports, and one number in that wiring is the golden ratio.</p>
@@ -185,10 +187,11 @@
         <p>The three gateways are ports 0, 1 and 7, the corners of one face. When the page opens, that face looks straight at you.</p>
       </div></details>
       <details class="dive" id="cell-status"><summary>What do the ports do in the baby universes?</summary><div class="dive-body">
-        <p class="kid-box"><b>Short answer.</b> They are installed and tested, and during note swapping nobody pushes them. So the forces that Ada measures come out of the starter kit.</p>
+        <p class="kid-box"><b>Short answer.</b> They are installed and tested. During plain note swapping nobody pushes them, and on a test bench a payment through a gateway can push one. The forces that Ada measures come out of the starter kit.</p>
         <p><b>Tested on a bench.</b> The cell of our kit has the wiring of the picture, and it meets all four demands of the theorem. Its twelve pushes are all different. Each can be undone. All 144 pairs of pushes combine as demand 3 asks. All sixty turns of the cell can be made from pushes. The pushes split into families of 1, 3 and 8. Two gateways are enough to reach all twelve kinds of push, provided they can deliver fine pulses and their reverses. The test can fail: two ports on opposite sides of the cell reach two kinds only.</p>
+        <p><b>Three gateways, twelve ports.</b> A cell meets its neighbours through three ports only. Could a fault at one of the other nine go unnoticed? A port can be wired like any of the eleven others, which makes 132 possible mix-ups. A test through one face of the cell leaves 99 of them untested. Mounting the same cell on four well-chosen faces tests all 132. On the bench we do the remounting and supply a steady reference signal. No holographic screen has run the four mountings.</p>
         <p><b>Elsewhere on this site.</b> In one workshop two neighbours point at nearby ports and compare signs. They agree 72.36% of the time, which is the quantum rule for two directions as far apart as two neighbouring ports. <a href="#clock-counter">Try it with a counter.</a></p>
-        <p><b>Open.</b> While the cells of a baby universe swap notes, no port is pushed, so the theorem has no grip on Ada’s detectors. The forces she measures are handed over in the <a href="#kit">starter kit</a>. The theorem fixes the pattern of the forces. Their strengths, the charges of the particles and the link between a push and the matter that Ada detects are open questions.</p>
+        <p><b>Open.</b> While the cells of a baby universe swap plain notes, no port is pushed, so the theorem has no grip on Ada’s detectors there. On the benches the pushes act on a probe that we mounted. The forces she measures are handed over in the <a href="#kit">starter kit</a>. The theorem fixes the pattern of the forces. Their strengths, the charges of the particles and the link between a push and the matter that Ada detects are open questions.</p>
       </div></details>`;
 
     const stage = host.querySelector("[data-kc-cell]"), out = host.querySelector("[data-kc-out]");

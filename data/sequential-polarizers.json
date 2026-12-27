@@ -1,0 +1,163 @@
+{
+  "question": "Where does the next click land when an extra filter is inserted?",
+  "columns": {
+    "level4": "Level 4 • whole screen, mounted detectors",
+    "level202": "Level 202 • bounded patch, mounted detectors",
+    "earth": "Our universe • laboratory"
+  },
+  "reading": "Positive clicks divided by all registered clicks in the same preparation. Each count shows its own denominator.",
+  "diagonal": {
+    "preparation": "Diagonal input. Count clicks in the diagonal exit of a final diagonal/antidiagonal analyzer.",
+    "bypass": "Bypass the horizontal/vertical splitter.",
+    "insert": "Insert the horizontal/vertical splitter and retain the path label.",
+    "measurements": {
+      "level4": {
+        "bypass": {
+          "positive": 8,
+          "total": 8
+        },
+        "insert": {
+          "positive": 4,
+          "total": 8
+        }
+      },
+      "level202": {
+        "bypass": {
+          "positive": 8,
+          "total": 8
+        },
+        "insert": {
+          "positive": 4,
+          "total": 8
+        }
+      },
+      "earth": {
+        "insert": {
+          "positive": 4841,
+          "total": 10001
+        },
+        "bypass": {
+          "positive": 9972,
+          "total": 10000
+        }
+      }
+    },
+    "interpretation": "The screen detector keeps or erases a path label. In the laboratory the detector address identifies the path when the splitter is in place. An earlier separate detector click was not part of this preparation.",
+    "historicalRecord": "Ada and Bea can independently read all six published blocks supplied to their archive. The counts in the Level 202 column come from the fresh eight-serial screen acquisition."
+  },
+  "sequential": [
+    {
+      "id": "twoPlus",
+      "preparation": "Equal coherent arms at relative phase 120° (2+).",
+      "measurements": {
+        "earth": {
+          "bypass": null,
+          "insert": null,
+          "status": "No measured counts for this preparation in the cited Earth experiment."
+        },
+        "level4": {
+          "bypass": {
+            "positive": 24,
+            "total": 32
+          },
+          "insert": {
+            "positive": 12,
+            "total": 32,
+            "joint": [
+              6,
+              2,
+              6,
+              18
+            ]
+          }
+        },
+        "level202": {
+          "bypass": {
+            "positive": 24,
+            "total": 32
+          },
+          "insert": {
+            "positive": 12,
+            "total": 32,
+            "joint": [
+              6,
+              2,
+              6,
+              18
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "unequalArms",
+      "preparation": "Two reference units on one arm and one on the other, at relative phase 120°.",
+      "measurements": {
+        "earth": {
+          "bypass": null,
+          "insert": null,
+          "status": "No measured counts for this preparation in the cited Earth experiment."
+        },
+        "level4": {
+          "bypass": {
+            "positive": 56,
+            "total": 80
+          },
+          "insert": {
+            "positive": 32,
+            "total": 80,
+            "joint": [
+              18,
+              6,
+              14,
+              42
+            ]
+          }
+        },
+        "level202": {
+          "bypass": {
+            "positive": 56,
+            "total": 80
+          },
+          "insert": {
+            "positive": 32,
+            "total": 80,
+            "joint": [
+              18,
+              6,
+              14,
+              42
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sequentialSettings": {
+    "bypass": "Send the original input straight to filter 1 (30°).",
+    "insert": "Read filter 0 (0°), split its recorded output, then read filter 1 (30°) on the same grant.",
+    "positive": "Bea receives the final capture. Dee receives the other outcome.",
+    "jointOrder": [
+      "++",
+      "+−",
+      "−+",
+      "−−"
+    ]
+  },
+  "supplied": "The coherent paths, phase plates, equal-response readout, source grants and cyclic scan are mounted. The two-filter experiment also supplies the reciprocal splitter and storage of the first output.",
+  "measured": "Ada compares Bea’s and Dee’s paid capture records. Counts are exact over each complete screen census. Individual repeated Earth preparations need not give identical finite counts.",
+  "laboratory": {
+    "authors": "Junghee Ryu et al.",
+    "year": 2019,
+    "table": 1,
+    "doi": "10.1038/s41598-019-53121-5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6910950/#Tab1",
+    "denominator": "Reported detector counts for heralded photons under the authors’ efficiency procedure. The number of missed photons is unavailable."
+  },
+  "receiptSHA256": {
+    "records.json": "d3e0b5c4fc3bc35f123ea3edcabb3340a249fda71a7eb0cd44a54b3907f1dfc9",
+    "earth/observations.json": "0eca4bfee2bdc537b8c92fe9afaa498a4403549ceeeb3f1bbe6004bf8a13f75a",
+    "earth/table1.csv": "994840e484eb1ac195bc44b26ef8f59a60ab3fdc95e8abf9621b666f38d9a63e",
+    "earth/archive/records.json": "56040d97c3d7f1cc9d72ac906200115f9f060455b614fdc592b2d0be545d4f07"
+  }
+}

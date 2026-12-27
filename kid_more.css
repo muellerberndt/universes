@@ -498,3 +498,51 @@ aside.kst-thread>p b{margin-right:10px;font:700 .68rem/1.4 var(--sans);letter-sp
 .kc-lab-fig{flex:0 0 200px;max-width:100%}
 .kc-lab>div:last-child{flex:1 1 300px;min-width:0}
 .kc-lab .kc-sub{margin-top:0}
+/* benches with less typed in (kid_bench.js) and the kit cards */
+.kid-card .kit-out{display:block;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink)}
+.kn-h{font:680 1.08rem/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink);margin:26px 0 6px}
+.kn-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px;margin:14px 0 8px}
+.kn-col{min-width:0;border:1px solid var(--line);border-top:3px solid #087c72;border-radius:0 0 12px 12px;padding:11px 14px 13px;background:#fff}
+.kn-col.kn-big{border-top-color:#7157bf}
+.kn-col.kn-earth{border-top-color:var(--earth);background:var(--earth-soft)}
+.kn-col h5{margin:0 0 4px;font:680 .98rem/1.25 var(--sans);color:var(--ink)}
+.kn-col h5 small{display:block;font:500 .8rem/1.3 var(--sans);color:var(--muted)}
+.kn-row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:baseline;margin-top:10px;font:.86rem/1.3 var(--sans);color:var(--muted)}
+.kn-row i{grid-column:1/-1;display:block;height:12px;border-radius:4px;background:#e6edf1;overflow:hidden}
+.kn-row s{display:block;height:100%;background:#087c72;text-decoration:none}
+.kn-big .kn-row s,.kn-big .kn-div s{background:#7157bf}
+.kn-earth .kn-row s,.kn-earth .kn-div s{background:var(--earth)}
+.kn-earth .kn-row i,.kn-earth .kn-div{background-color:#eadfce}
+.kn-row b{font:700 .95rem/1.2 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.kn-unit{margin:0;font:.8rem/1.3 var(--sans);color:var(--muted)}
+.kn-fc{display:grid;gap:1px;margin-top:10px;font:.84rem/1.35 var(--sans);color:var(--muted)}
+.kn-fc>span:first-child{font-weight:650;color:var(--ink)}
+.kn-fc b{color:var(--ink);font-variant-numeric:tabular-nums}
+.kn-div{position:relative;height:12px;margin-top:3px;border-radius:4px;background:#e6edf1 linear-gradient(#9fb2bf,#9fb2bf) center/1px 100% no-repeat}
+.kn-div s{position:absolute;top:2px;bottom:2px;background:#087c72;border-radius:2px;text-decoration:none}
+.kn-div u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);text-decoration:none}
+.kn-lab{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px 12px;margin:14px 0 12px;max-width:760px}
+.kn-pick,.kn-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.kn-bar{margin:12px 0 0}
+.kn-btn{display:inline-flex;align-items:center;border:1.5px solid #b9c8d2;border-radius:9px;padding:7px 12px;background:#fff;color:var(--ink);font:650 .86rem/1.3 var(--sans);cursor:pointer}
+.kn-btn[aria-pressed="true"]{background:#e3f2ef;border-color:#087c72}
+.kn-btn:disabled{opacity:.45;cursor:default}
+.kn-btn:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.kn-out{margin:10px 0 0;font:.92rem/1.5 var(--sans);color:var(--ink);min-height:4.4em}
+.kn-wrap{overflow-x:auto;margin:10px 0}
+.kn-table{border-collapse:collapse;font:.9rem/1.4 var(--sans);color:var(--ink)}
+.kn-table th,.kn-table td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.kn-table thead th{font-weight:650;color:var(--muted);font-size:.82rem;vertical-align:bottom}
+.kn-table tbody th{font-weight:500;max-width:22rem}
+.kn-table td{font-variant-numeric:tabular-nums}
+.kn-joint td,.kn-joint th{text-align:center}
+.kn-doors{width:100%;table-layout:fixed}
+.ring-grid section.clock-earth:nth-child(n){background:#fcf6ed;border-color:#ad642b}
+.kn-doors th,.kn-doors td{padding:5px 2px;text-align:center;vertical-align:bottom}
+.kn-doors thead th:first-child,.kn-doors tbody th{width:5.6rem;text-align:left;font:500 .8rem/1.25 var(--sans);color:var(--muted)}
+.kn-doors td{font-weight:650}
+.kn-doors td.kn-off{color:#9fb0bc;font-weight:400}
+.kn-doors td.kn-from{background:#fde9e2;border-radius:6px}
+.kn-doors td.kn-to{background:#dff1e4;border-radius:6px}
+.kn-doors .kn-sum td i{display:block;width:60%;max-width:22px;margin:0 auto 3px;border-radius:3px 3px 0 0;background:#087c72}
+@media (max-width:520px){.kn-doors thead th:first-child,.kn-doors tbody th{width:4.1rem;font-size:.72rem}.kn-doors td{font-size:.82rem}.kn-lab{padding:12px 10px}}

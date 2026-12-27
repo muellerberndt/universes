@@ -645,6 +645,11 @@
     if (!host) return;
     // The first four cards stay open. The rest sit in a fold.
     const items = [
+      ["The two numbers of the wave rule", "How a signal spreads from home to home was typed in as two numbers.", "Each door of a home offers to send back what came in, and doors that disagree even out. The numbers 2 and −1 follow.", "#s-less", "Try nine doors"],
+      ["The reset after a click", "After the first filter the bench set the light afresh by hand, as the textbook says.", "The exit that caught the light passes it on to the next filter.", "#q-two-filters", "See two filters in a row"],
+      ["A table of detector yields", "How many catches each of 36 signals gives was listed entry by entry.", "A referee says only “same” or “different”. Those answers and one measured count pin down all 36 yields.", "#squares-from-yes-no", "See four forecasts"],
+      ["A brightness curve for a turning filter", "How bright each of six filter settings is was typed in.", "Two measured differences forecast the next ones, on the bench and on count rates from a laboratory on Earth.", "#two-readings", "See the forecasts"],
+      ["The positron’s charge", "Typed in as one plus unit.", "Worked out from two measurements: an antihydrogen atom has no net charge, and the charge of its antiproton is known.", "#positron-charge", "See the sum"],
       ["Matter share in a flat expansion fit", "The original four-flash forecast supplied the matter share of the total cosmic density.", "The scientist and a partner measure the angles to four flashes and compare their colours.", "#kid-weigh", "See the four flashes"],
       ["Lamps of equal brightness", "Needed to judge a distance by how faint a lamp looks.", "A triangle gives the distance, whatever the brightness of the flash.", "#kid-weigh", "See the triangles"],
       ["A clock that ran steadily through two long waits", "Needed for the age.", "One late echo between the scientist and a partner, timed on the scientist’s own clock.", "#kid-weigh", "See the echo"],
@@ -663,11 +668,11 @@
     ];
     const cardOf = ([what, before, after, link, word]) => `<article><h4>${what}</h4><p class="was"><span>Old way</span>${before}</p><p class="is"><span>New way</span>${after}</p><a href="${link}">${word} →</a></article>`;
     host.innerHTML = `<h2 class="kid-h">What has come out of the kit so far</h2>
-      <p class="kid-lead">The plan is to take kit pieces away. A first step: wherever a scientist used to look a number up in the kit, give it an instrument and let it measure the number. Each card is one such swap, tested on one instrument.</p>
+      <p class="kid-lead">The plan is to take kit pieces away. Wherever a scientist used to look a number up in the kit, we give it an instrument and let it measure the number. Each card is one such swap, tested on one instrument. The first four come from the light benches. The fold holds the swaps in the model behind the beacons and the sky.</p>
       <p class="kid-lead">For each instrument below, the test is whether the supplied preparation produces informative readings. A second preparation or an inaccurate forecast can make the comparison fail.</p>
       <div class="kf-swaps">${items.slice(0, 4).map(cardOf).join("")}</div>
       <details class="dive" data-current><summary>More swaps</summary><div class="dive-body"><div class="kf-swaps">${items.slice(4).map(cardOf).join("")}</div></div></details>
-      <p class="kid-note">Every swap leans on kit pieces that remain: flat expanding space, light that travels in straight lines, calibrated meters and clocks. How much the oldest light got stretched is computed from a recipe for how atoms form, and that recipe is in the kit too.</p>`;
+      <p class="kid-note">Every swap leans on other pieces of the kit: flat expanding space, light that travels in straight lines, calibrated meters and clocks. How much the oldest light got stretched is computed from a recipe for how atoms form, and that recipe is in the kit too. The bench swaps lean on signals that carry a plus or a minus sign, on the detector that we mounted and on our list of the signals that count.</p>`;
   }
 
   // ---- 9 · Start: Level 202 against our universe ------------------------------
