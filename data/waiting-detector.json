@@ -1,0 +1,230 @@
+{
+  "experiment": "Two helpers wait for named incoming payments before replying, then Bob reads his detector at 120 degrees.",
+  "legend": {
+    "R": "Same sign as the prepared input",
+    "C": "Different sign from the prepared input",
+    "noticeCredit": "Number of credits received at Bob's home",
+    "priorGroup": "A shared label means the four resident homes have identical local payment and message histories through the first notice."
+  },
+  "supplied": "Source preparation, detector, clockwise waiting instruction, nine possible starting choices, fixed service order. No weights are assigned to the choices.",
+  "screens": {
+    "4": {
+      "domain": "whole sphere",
+      "sourceDigest": "b3530c43f461e92e4c89eeec2f60442116165dd24d7e4837386ebfc7d8200713",
+      "priorRecordDigest": "b443737fe412f9506b5b029ab6132714cd8da11f61864761744bc4a5fce25bd7",
+      "cases": [
+        {
+          "helperDoors": [
+            0,
+            0
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 20691,
+          "firstFour": "CCCC",
+          "changesIn64": 64
+        },
+        {
+          "helperDoors": [
+            0,
+            1
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 20691,
+          "firstFour": "CCCC",
+          "changesIn64": 64
+        },
+        {
+          "helperDoors": [
+            0,
+            2
+          ],
+          "priorGroup": "B",
+          "noticeCredit": 22230,
+          "firstFour": "CCCC",
+          "changesIn64": 38
+        },
+        {
+          "helperDoors": [
+            1,
+            0
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 20691,
+          "firstFour": "CCCC",
+          "changesIn64": 64
+        },
+        {
+          "helperDoors": [
+            1,
+            1
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 20691,
+          "firstFour": "CCCC",
+          "changesIn64": 64
+        },
+        {
+          "helperDoors": [
+            1,
+            2
+          ],
+          "priorGroup": "B",
+          "noticeCredit": 22230,
+          "firstFour": "CRRC",
+          "changesIn64": 35
+        },
+        {
+          "helperDoors": [
+            2,
+            0
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 20691,
+          "firstFour": "CCCC",
+          "changesIn64": 64
+        },
+        {
+          "helperDoors": [
+            2,
+            1
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 20691,
+          "firstFour": "CCCC",
+          "changesIn64": 64
+        },
+        {
+          "helperDoors": [
+            2,
+            2
+          ],
+          "priorGroup": "B",
+          "noticeCredit": 22230,
+          "firstFour": "CCCC",
+          "changesIn64": 40
+        }
+      ]
+    },
+    "202": {
+      "domain": "bounded patch",
+      "sourceDigest": "2004d1c7dd3646dcbf2af2eac5a67cb6ecc421615f353eef654b676093e63f2e",
+      "priorRecordDigest": "1f207bfd0078615e3159606f3eb7fb4b8db1bb1634389627575c692135cdfb63",
+      "cases": [
+        {
+          "helperDoors": [
+            0,
+            0
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 46100,
+          "firstFour": "CCCC",
+          "changesIn64": 31
+        },
+        {
+          "helperDoors": [
+            0,
+            1
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 46100,
+          "firstFour": "RRRR",
+          "changesIn64": 24
+        },
+        {
+          "helperDoors": [
+            0,
+            2
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 46100,
+          "firstFour": "CCCC",
+          "changesIn64": 35
+        },
+        {
+          "helperDoors": [
+            1,
+            0
+          ],
+          "priorGroup": "B",
+          "noticeCredit": 42514,
+          "firstFour": "CCCC",
+          "changesIn64": 53
+        },
+        {
+          "helperDoors": [
+            1,
+            1
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 46100,
+          "firstFour": "RRRR",
+          "changesIn64": 34
+        },
+        {
+          "helperDoors": [
+            1,
+            2
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 46100,
+          "firstFour": "CCCC",
+          "changesIn64": 44
+        },
+        {
+          "helperDoors": [
+            2,
+            0
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 46100,
+          "firstFour": "CCCC",
+          "changesIn64": 64
+        },
+        {
+          "helperDoors": [
+            2,
+            1
+          ],
+          "priorGroup": "B",
+          "noticeCredit": 42514,
+          "firstFour": "CCCC",
+          "changesIn64": 64
+        },
+        {
+          "helperDoors": [
+            2,
+            2
+          ],
+          "priorGroup": "A",
+          "noticeCredit": 46100,
+          "firstFour": "CCCC",
+          "changesIn64": 62
+        }
+      ]
+    }
+  },
+  "separateGrantTest": {
+    "domain": "bounded Level 202 patch, immediate-return source",
+    "removedUnits": 48,
+    "sourceDigest": "d676c0191072625c9962b3523f3cedb6a6ad81ae1825c8ef5a36f87d1b844b8a",
+    "testedReducedOpenings": 11,
+    "allTrialsCompleted": true,
+    "standardOpening": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "fundedChanges": 63,
+    "reducedChanges": 63,
+    "firstDifferentNotice": 5,
+    "differentTickets": [
+      11,
+      13,
+      15
+    ],
+    "creditsBeforeService": {
+      "40": 245
+    }
+  }
+}

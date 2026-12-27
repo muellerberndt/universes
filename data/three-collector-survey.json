@@ -1,0 +1,563 @@
+{
+  "ruler": "Squared distance in the calibrated square-root-resistance ruler",
+  "scale": 100000000,
+  "intervals": "Divide both ends of each integer interval by scale for payment-response units.",
+  "screens": {
+    "4": {
+      "domain": "whole sphere",
+      "gates": [
+        513,
+        7,
+        1025
+      ],
+      "homes": [
+        1536,
+        2,
+        1030,
+        272,
+        0
+      ],
+      "sourceSHA256": "79f11412d2e39851c6bad07457ad5ae05515bb5522aa35aa28bf220727f62924",
+      "pairs": [
+        {
+          "homes": [
+            1536,
+            2
+          ],
+          "forecastAfterOpening": [
+            134441960,
+            136288722
+          ],
+          "measuredAfterOpening": [
+            135175316,
+            135551445
+          ],
+          "forecastChange": [
+            27433217,
+            29013713
+          ],
+          "measuredChange": [
+            27900306,
+            28542702
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -267184,
+            265349
+          ]
+        },
+        {
+          "homes": [
+            1536,
+            1030
+          ],
+          "forecastAfterOpening": [
+            150006564,
+            152261835
+          ],
+          "measuredAfterOpening": [
+            150945977,
+            151321089
+          ],
+          "forecastChange": [
+            39305066,
+            41294072
+          ],
+          "measuredChange": [
+            39978213,
+            40619592
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -267707,
+            264826
+          ]
+        },
+        {
+          "homes": [
+            1536,
+            272
+          ],
+          "forecastAfterOpening": [
+            162340749,
+            163624868
+          ],
+          "measuredAfterOpening": [
+            162833546,
+            163128295
+          ],
+          "forecastChange": [
+            48745168,
+            49759969
+          ],
+          "measuredChange": [
+            48968647,
+            49532714
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -270515,
+            268121
+          ]
+        },
+        {
+          "homes": [
+            1536,
+            0
+          ],
+          "forecastAfterOpening": [
+            109574152,
+            111123283
+          ],
+          "measuredAfterOpening": [
+            110161551,
+            110534374
+          ],
+          "forecastChange": [
+            18511479,
+            19837832
+          ],
+          "measuredChange": [
+            18876099,
+            19471702
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -223381,
+            222177
+          ]
+        },
+        {
+          "homes": [
+            2,
+            1030
+          ],
+          "forecastAfterOpening": [
+            132418274,
+            134442870
+          ],
+          "measuredAfterOpening": [
+            133237966,
+            133619435
+          ],
+          "forecastChange": [
+            27672409,
+            29432774
+          ],
+          "measuredChange": [
+            28227869,
+            28873571
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -264632,
+            263578
+          ]
+        },
+        {
+          "homes": [
+            2,
+            272
+          ],
+          "forecastAfterOpening": [
+            167817749,
+            169275052
+          ],
+          "measuredAfterOpening": [
+            168396370,
+            168693917
+          ],
+          "forecastChange": [
+            57602371,
+            58794171
+          ],
+          "measuredChange": [
+            57915489,
+            58478540
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -265670,
+            265337
+          ]
+        },
+        {
+          "homes": [
+            2,
+            0
+          ],
+          "forecastAfterOpening": [
+            98581376,
+            99879364
+          ],
+          "measuredAfterOpening": [
+            99040734,
+            99416863
+          ],
+          "forecastChange": [
+            10465811,
+            11542800
+          ],
+          "measuredChange": [
+            10704170,
+            11301299
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -221081,
+            220917
+          ]
+        },
+        {
+          "homes": [
+            1030,
+            272
+          ],
+          "forecastAfterOpening": [
+            165888200,
+            167300282
+          ],
+          "measuredAfterOpening": [
+            166444016,
+            166740545
+          ],
+          "forecastChange": [
+            55535366,
+            56681945
+          ],
+          "measuredChange": [
+            55825679,
+            56387711
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -266687,
+            264319
+          ]
+        },
+        {
+          "homes": [
+            1030,
+            0
+          ],
+          "forecastAfterOpening": [
+            101036536,
+            102361415
+          ],
+          "measuredAfterOpening": [
+            101510614,
+            101885725
+          ],
+          "forecastChange": [
+            12849128,
+            13953009
+          ],
+          "measuredChange": [
+            13102207,
+            13698317
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -221335,
+            220662
+          ]
+        },
+        {
+          "homes": [
+            272,
+            0
+          ],
+          "forecastAfterOpening": [
+            161430297,
+            163113787
+          ],
+          "measuredAfterOpening": [
+            162123379,
+            162418128
+          ],
+          "forecastChange": [
+            71896809,
+            73358284
+          ],
+          "measuredChange": [
+            72367875,
+            72884641
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -222104,
+            221929
+          ]
+        }
+      ]
+    },
+    "202": {
+      "domain": "bounded patch",
+      "gates": [
+        3,
+        5,
+        7
+      ],
+      "homes": [
+        8,
+        12,
+        16,
+        228,
+        0
+      ],
+      "sourceSHA256": "df57510dacf7d472dc6593bf05eba187c45b0bdd1973e312237f62474e9252e1",
+      "pairs": [
+        {
+          "homes": [
+            8,
+            12
+          ],
+          "forecastAfterOpening": [
+            133343902,
+            134743782
+          ],
+          "measuredAfterOpening": [
+            133862938,
+            134225334
+          ],
+          "forecastChange": [
+            26901133,
+            28036018
+          ],
+          "measuredChange": [
+            27155174,
+            27782565
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -264765,
+            265224
+          ]
+        },
+        {
+          "homes": [
+            8,
+            16
+          ],
+          "forecastAfterOpening": [
+            148455027,
+            150153561
+          ],
+          "measuredAfterOpening": [
+            149123322,
+            149484700
+          ],
+          "forecastChange": [
+            38598993,
+            40032533
+          ],
+          "measuredChange": [
+            39002294,
+            39628667
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -264778,
+            265211
+          ]
+        },
+        {
+          "homes": [
+            8,
+            228
+          ],
+          "forecastAfterOpening": [
+            147714055,
+            148644928
+          ],
+          "measuredAfterOpening": [
+            148030797,
+            148324528
+          ],
+          "forecastChange": [
+            38336257,
+            38997304
+          ],
+          "measuredChange": [
+            38383173,
+            38946731
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -269990,
+            269663
+          ]
+        },
+        {
+          "homes": [
+            8,
+            0
+          ],
+          "forecastAfterOpening": [
+            108972789,
+            110156430
+          ],
+          "measuredAfterOpening": [
+            109385263,
+            109743845
+          ],
+          "forecastChange": [
+            18731548,
+            19692919
+          ],
+          "measuredChange": [
+            18921751,
+            19502604
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -222361,
+            222180
+          ]
+        },
+        {
+          "homes": [
+            12,
+            16
+          ],
+          "forecastAfterOpening": [
+            132363123,
+            133901674
+          ],
+          "measuredAfterOpening": [
+            132949957,
+            133316168
+          ],
+          "forecastChange": [
+            27714660,
+            28990506
+          ],
+          "measuredChange": [
+            28038788,
+            28667706
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -262851,
+            262561
+          ]
+        },
+        {
+          "homes": [
+            12,
+            228
+          ],
+          "forecastAfterOpening": [
+            157466952,
+            158520946
+          ],
+          "measuredAfterOpening": [
+            157846357,
+            158142377
+          ],
+          "forecastChange": [
+            46414757,
+            47203503
+          ],
+          "measuredChange": [
+            46528913,
+            47090182
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -264783,
+            265715
+          ]
+        },
+        {
+          "homes": [
+            12,
+            0
+          ],
+          "forecastAfterOpening": [
+            98572031,
+            99573175
+          ],
+          "measuredAfterOpening": [
+            98892979,
+            99253849
+          ],
+          "forecastChange": [
+            10898335,
+            11678735
+          ],
+          "measuredChange": [
+            10998539,
+            11580154
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -220443,
+            221046
+          ]
+        },
+        {
+          "homes": [
+            16,
+            228
+          ],
+          "forecastAfterOpening": [
+            154495554,
+            155542248
+          ],
+          "measuredAfterOpening": [
+            154870014,
+            155165017
+          ],
+          "forecastChange": [
+            43804610,
+            44586056
+          ],
+          "measuredChange": [
+            43913821,
+            44474074
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -265545,
+            264953
+          ]
+        },
+        {
+          "homes": [
+            16,
+            0
+          ],
+          "forecastAfterOpening": [
+            100952343,
+            101977580
+          ],
+          "measuredAfterOpening": [
+            101285166,
+            101645019
+          ],
+          "forecastChange": [
+            13360409,
+            14164902
+          ],
+          "measuredChange": [
+            13472487,
+            14053085
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -220952,
+            220537
+          ]
+        },
+        {
+          "homes": [
+            228,
+            0
+          ],
+          "forecastAfterOpening": [
+            149836616,
+            151074434
+          ],
+          "measuredAfterOpening": [
+            150307654,
+            150600877
+          ],
+          "forecastChange": [
+            59305966,
+            60321261
+          ],
+          "measuredChange": [
+            59554480,
+            60070228
+          ],
+          "measuredChangeWithCollectorsKeptClosed": [
+            -222616,
+            222433
+          ]
+        }
+      ]
+    }
+  }
+}
