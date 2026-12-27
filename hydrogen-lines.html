@@ -6,7 +6,7 @@
   <title>The hydrogen line hunt · Universes</title>
   <meta name="description" content="Count pulses with a tiny simulated receiver, then check where hydrogen's fingerprint shows up in real galaxy light.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hydrogen-lines.css"><script defer src="hydrogen-lines.js"></script><script defer src="dipole-lines.js"></script><script defer src="resident-source.js"></script>
+  <link rel="stylesheet" href="hydrogen-lines.css"><script defer src="hydrogen-lines.js"></script><script defer src="dipole-lines.js"></script><script defer src="resident-source.js"></script><script defer src="closed-lamp.js"></script>
 </head>
 <body>
   <a href="#dipole" class="skip">Skip to the experiment</a>
@@ -20,6 +20,33 @@
         <div class="scale"><span>Shorter wavelength</span><span>Longer →</span></div>
         <p>The red line, Hα, is our starting mark. Each other line comes from a different jump between hydrogen energy levels.</p>
       </figure>
+    </section>
+    <section id="closed-lamp" aria-labelledby="cl-title">
+      <p class="eyebrow">Inside a closed screen</p><h2 id="cl-title">Can a tiny universe finish a lamp experiment?</h2>
+      <p class="cl-lede">Ada needs to get 131,072 light readings to Bea. The screen starts with one pile of spare counters. Each home keeps one and sends its extras through three doors in turn. Each arrival gives its receiver one new clock mark. Will the counters run out before Bea can send back her receipt?</p>
+      <div class="cl-worlds">
+        <article><h3>Small screens</h3><p>Level 6 is the smallest that finishes with this one-pile setup. Even filled to capacity, Level 5 managed at most 28,937 deliveries. Level 6 made over 132,000. Levels 7 and 8 finished too.</p></article>
+        <article><h3>Level 202</h3><p>We checked every door used by the Level 8 lamp against its address on Level 202. The same prepared neighbourhood makes the same deliveries when the surrounding homes start at rest.</p></article>
+        <article><h3>Our universe</h3><p>A telescope measured a galaxy’s Hβ line at <b>534.9916 ± 0.0051 nm</b>. With its red Hα line as a ruler, this lamp’s pattern puts Hβ at <b>534.9970 nm</b>. <a href="#retained-payment">See the pixels</a>.</p></article>
+      </div>
+      <p id="cl-status" role="status">Opening Ada’s and Bea’s notebooks…</p>
+      <div id="cl-exhibit" hidden>
+        <div class="cl-selects">
+          <label>Screen <select id="cl-screen"><option value="6">Level 6 · smallest that finishes</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="202">Level 202 · checked neighbourhood</option></select></label>
+          <label>Source <select id="cl-field"><option value="1">Attractive field</option><option value="2">Zero field</option></select></label>
+          <label>When Ada sends <select id="cl-order"><option value="postponed">Let readings pile up</option><option value="serial">Follow each counter</option></select></label>
+        </div>
+        <p id="cl-pile"></p>
+        <div class="cl-plots">
+          <figure><figcaption>Send each saved reading</figcaption><svg role="img" id="cl-saved" viewBox="0 0 305 108"></svg><span class="fine">Selected value </span><output id="cl-saved-code"></output></figure>
+          <figure><figcaption>Read the lamp when sending</figcaption><svg role="img" id="cl-live" viewBox="0 0 305 108"></svg><span class="fine">Selected value </span><output id="cl-live-code"></output></figure>
+        </div>
+        <label class="cl-step" for="cl-step">Follow one of the first twelve readings <input type="range" id="cl-step" min="1" max="12" value="4"></label>
+        <p id="cl-caption" aria-live="polite"></p><p id="cl-outcome"></p>
+        <div class="cl-threshold"><strong>Can Bea tell if the field is on using just her own clock?</strong><div class="cl-meter" aria-hidden="true"><span id="cl-meter-fill"></span></div><p id="cl-field-verdict"></p></div><p id="cl-bea"></p>
+      </div>
+      <details class="dipole-why"><summary>What did the repair rule contribute?</summary><p>The rule supplied every payment, each receiver’s arrival marks and the way back for Bea’s receipt. Ada’s first incoming door selected a lamp setting. Bea can cover up Ada’s timestamps and still recover the line ratios by reading the values from that one door in order. We supplied the link from that door to an electric field, the model atom, its pace on Ada’s clock, and the ability to store and send samples in order. Turning those counts into seconds needs another measurement.</p><p>Bea’s saved sequence describes what the lamp did on Ada’s clock. A traffic jam can change the rhythm of deliveries on Bea’s clock. A redshift measurement would need an independent calibration of how light travels between the two observers.</p></details>
+      <a class="download" href="data/closed-lamp.json" download>Download both clock comparisons <span>JSON ↓</span></a>
     </section>
     <section id="dipole" class="dipole" aria-labelledby="dipole-title">
       <div class="dipole-heading"><p class="eyebrow">One source · one probe</p><h2 id="dipole-title">What if nobody picks the lines?</h2>
@@ -88,9 +115,9 @@
       <div class="compare"><section class="panel lamp"><h3>Bea opens empty</h3><strong>Credit 2</strong><p>She keeps the first arrival. Ada and Cal each receive a copy of her first payment page on their own first credit. The whole sphere comes to rest after 13 payments.</p></section><section class="panel lamp"><h3>Bea opens occupied</h3><strong>Credit 1</strong><p>Her first arrival lets her pay at once. The same two readers each receive her page. The whole sphere comes to rest after 16 payments.</p></section></div>
       <p><b>Did they know the other reader had seen it?</b> In a second experiment we set the readers’ first doors to point back toward Bea and left more empty stations nearby. Six starting surplus counters again sufficed. Cal had both signed receipts on Cal’s first credit. Ada had both on Ada’s second. Both could tell the other reader had received exactly the same original page, while payments were still happening.</p>
       <p><b>Can both readers agree and still guess the opening wrong?</b> Yes. Five surplus counters were enough on the return-door setup. In one run Bea started empty and the sphere stopped after 16 payments. In another she started full. A legal order of service gave every participating reader the very same first 16 payments, including both acknowledgements. Only then did two more payments occur. The readers knew exactly what Bea wrote. At that point her book alone could still have come from either opening.</p>
-      <p>Those counts held on every complete sphere from Level 4 to Level 8 when each surplus was followed to a vacancy. The order of service matters. In a seven-counter control, letting Bea’s arrivals pile up made <b>both openings report credit 3</b>. Level 202 has only the separate funded-patch test on this page. Our universe supplies the telescope data above. The closed-sphere run tested delivery of a record and had no optical lamp. <a href="data/closed-source.json">Read the witness pages and the schedule controls</a>.</p></details>
-    <details class="dipole-why" id="lamp-capacity"><summary>Could the whole lamp experiment fit in a Level 7 universe?</summary>
-      <p>The little lamp has a generous neighbour outside the experiment. By the time both notebooks were delivered, its outlet had caught <strong>1,747,706 counters</strong>. Suppose every one had to stay somewhere on a closed screen. Add the six occupied lamp stations and you need <strong>1,747,712 places</strong>.</p>
+      <p>Those counts held on every complete sphere from Level 4 to Level 8 when each surplus was followed to a vacancy. The order of service matters. In a seven-counter control, letting Bea’s arrivals pile up made <b>both openings report credit 3</b>. This short source experiment used complete small spheres. The closed lamp above uses a different opening and has its own Level 202 check. Our universe supplies the telescope data above. The closed-sphere run tested delivery of a record and had no optical lamp. <a href="data/closed-source.json">Read the witness pages and the schedule controls</a>.</p></details>
+    <details class="dipole-why" id="lamp-capacity"><summary>Why was the earlier outlet too big for Level 7?</summary>
+      <p>The earlier lamp received a fresh grant from outside on each round. By the time both notebooks were delivered, its outlet had caught <strong>1,747,706 counters</strong>. Suppose every one had to stay somewhere on a closed screen. Add the six occupied lamp stations and you need <strong>1,747,712 places</strong>.</p>
       <div class="compare"><section class="panel lamp"><h3>Level 7</h3><strong>655,360 places</strong><p>Even using both registers on every triangle, a Level 7 screen has room for about 38% of that total.</p></section><section class="panel lamp"><h3>Level 8</h3><strong>2,621,440 places</strong><p>This is the first two-register screen that clears the storage count. The counters still need routes to those places before the lamp can finish.</p></section></div>
       <p><b>Level 202</b> clears the same count. The local 202 patch used the supplied outlet. <b>Our universe</b> supplies telescope pixels, with no measured count of screen registers behind them. The storage bound belongs to this particular experiment and its decision to keep every counter. <a href="data/lamp-capacity.json">Check the count at each level</a>.</p>
     </details>

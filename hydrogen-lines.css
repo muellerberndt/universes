@@ -63,3 +63,20 @@
 .resident-earth figure figcaption {color:var(--muted);font-size:.8rem}
 .resident-data {font-size:.85rem;margin-top:.65rem}
 @media(max-width:660px){.resident-pair,.resident-earth{grid-template-columns:minmax(0,1fr)}.resident-pair{gap:.65rem}.resident-card figure{max-width:27rem}.resident-earth figure{max-width:25rem}}
+
+#closed-lamp{border-top:1px solid var(--line);padding:2rem 0;scroll-margin-top:1rem}
+#closed-lamp h2{margin:.4rem 0 .7rem}#closed-lamp .cl-lede{max-width:74ch;color:var(--body)}
+.cl-selects,.cl-step{display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.cl-selects label,.cl-step{font-size:.88rem;font-weight:650}
+.cl-selects select{display:block;max-width:100%;margin-top:.22rem;padding:.4rem;border-radius:4px}
+.cl-plots,.cl-worlds{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cl-plots figure,.cl-worlds article{min-width:0;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.6rem;background:white}
+.cl-plots figcaption,.cl-worlds h3{font:700 1rem/1.3 system-ui;letter-spacing:normal;margin:0 0 .45rem}
+.cl-plots svg{width:100%;max-height:106px;display:block;color:var(--teal)}.cl-plots figure+figure svg{color:var(--rust)}
+.cl-plots output{font-variant-numeric:tabular-nums;font-weight:700}.cl-step input{width:min(220px,90%);accent-color:var(--teal)}
+.cl-worlds{grid-template-columns:repeat(3,minmax(0,1fr));margin:1.2rem 0 .8rem}
+.cl-worlds p,#cl-caption,#cl-pile,#cl-bea{font-size:.9rem;color:var(--body)}
+#cl-pile,#cl-outcome{margin:.6rem 0}.cl-worlds article:last-child{background:#fbf3e9}
+@media (max-width:650px){.cl-worlds{grid-template-columns:1fr}.cl-plots{gap:.4rem}.cl-plots figure{padding:.55rem}.cl-plots svg{min-height:46px}}
+
+.cl-threshold{padding:.7rem .9rem;margin:.8rem 0;background:#edf4f1;border-radius:.45rem;max-width:66ch}.cl-threshold strong{font-size:.94rem}.cl-threshold p{color:var(--body);font-size:.88rem}.cl-meter{position:relative;height:.62rem;border-radius:.25rem;background:#d4dedb;margin:.6rem 0}.cl-meter span{display:block;height:100%;background:var(--teal);border-radius:.25rem}.cl-meter:after{content:"";position:absolute;left:10%;width:2px;top:-.15rem;bottom:-.15rem;background:var(--ink)}

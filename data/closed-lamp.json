@@ -1,0 +1,1967 @@
+{
+  "samples": 131072,
+  "columns": [
+    "Ada acquisition",
+    "Ada send",
+    "Bea receipt",
+    "queued code",
+    "instantaneous code"
+  ],
+  "caseKey": "native level and incoming door; D1 selects unit field, D2 selects zero field",
+  "cases": {
+    "L7-D1": {
+      "openingSurplus": 131072,
+      "field": 1,
+      "allAdaToBea": 211035,
+      "allNativePayments": 4304907315,
+      "occupied": 131075,
+      "sourceClock": {
+        "totalPeaks": 38,
+        "redCandidates": 1,
+        "redBandMax": 0.2992210436537629,
+        "ratios": [
+          1.0,
+          1.3499567678602977,
+          1.5119343960822895,
+          1.599922033065949
+        ]
+      },
+      "schedules": {
+        "serial": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            1,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            352451
+          ],
+          "acknowledgement": {
+            "Bea": 352452,
+            "Ada": 393215,
+            "sharedPageSeal": "3e11351176ef445e0c3c3b84c19422171c451b54c51d8305e3eca7b801501021"
+          },
+          "peakWaiting": 1,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 0,
+          "firstSendBatch": 1,
+          "firstSendCredit": 1,
+          "firstTwelve": [
+            [
+              1,
+              1,
+              1,
+              32767,
+              32767
+            ],
+            [
+              4,
+              4,
+              2,
+              30212,
+              30212
+            ],
+            [
+              7,
+              7,
+              3,
+              26057,
+              26057
+            ],
+            [
+              10,
+              10,
+              4,
+              23019,
+              23019
+            ],
+            [
+              13,
+              13,
+              5,
+              18332,
+              18332
+            ],
+            [
+              16,
+              16,
+              6,
+              12225,
+              12225
+            ],
+            [
+              19,
+              19,
+              8,
+              8867,
+              8867
+            ],
+            [
+              22,
+              22,
+              9,
+              7517,
+              7517
+            ],
+            [
+              25,
+              25,
+              11,
+              5012,
+              5012
+            ],
+            [
+              28,
+              28,
+              13,
+              3698,
+              3698
+            ],
+            [
+              31,
+              31,
+              14,
+              5926,
+              5926
+            ],
+            [
+              34,
+              34,
+              17,
+              8280,
+              8280
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.019720997654593696,
+            "frequencyBin": 3.76068504638805e-06,
+            "redCandidates": 12,
+            "redBandMax": 0.08310695528090034,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        },
+        "postponed": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            43691,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            352451
+          ],
+          "acknowledgement": {
+            "Bea": 352452,
+            "Ada": 393215,
+            "sharedPageSeal": "3e11351176ef445e0c3c3b84c19422171c451b54c51d8305e3eca7b801501021"
+          },
+          "peakWaiting": 14564,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 35310,
+          "firstSendBatch": 14564,
+          "firstSendCredit": 43691,
+          "firstTwelve": [
+            [
+              1,
+              43691,
+              1,
+              32767,
+              -22820
+            ],
+            [
+              4,
+              43691,
+              2,
+              30212,
+              -22820
+            ],
+            [
+              7,
+              43691,
+              3,
+              26057,
+              -22820
+            ],
+            [
+              10,
+              43691,
+              4,
+              23019,
+              -22820
+            ],
+            [
+              13,
+              43691,
+              5,
+              18332,
+              -22820
+            ],
+            [
+              16,
+              43691,
+              6,
+              12225,
+              -22820
+            ],
+            [
+              19,
+              43691,
+              7,
+              8867,
+              -22820
+            ],
+            [
+              22,
+              43691,
+              8,
+              7517,
+              -22820
+            ],
+            [
+              25,
+              43691,
+              9,
+              5012,
+              -22820
+            ],
+            [
+              28,
+              43691,
+              10,
+              3698,
+              -22820
+            ],
+            [
+              31,
+              43691,
+              11,
+              5926,
+              -22820
+            ],
+            [
+              34,
+              43691,
+              12,
+              8280,
+              -22820
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.019720997654593696,
+            "frequencyBin": 3.76068504638805e-06,
+            "redCandidates": 12,
+            "redBandMax": 0.08310695528090034,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        }
+      }
+    },
+    "L7-D2": {
+      "openingSurplus": 131072,
+      "field": 0,
+      "allAdaToBea": 214444,
+      "allNativePayments": 4305281141,
+      "occupied": 131075,
+      "sourceClock": {
+        "totalPeaks": 3,
+        "redCandidates": 0,
+        "redBandMax": 1.4957943549722113e-07,
+        "ratios": []
+      },
+      "schedules": {
+        "serial": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            1,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            358147
+          ],
+          "acknowledgement": {
+            "Bea": 358149,
+            "Ada": 393215,
+            "sharedPageSeal": "2be8881f9c9ec2249bb9362c4053a24f91c421f7c4abd8ad2db6d4766fc86392"
+          },
+          "peakWaiting": 1,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 0,
+          "firstSendBatch": 1,
+          "firstSendCredit": 1,
+          "firstTwelve": [
+            [
+              1,
+              1,
+              1,
+              32767,
+              32767
+            ],
+            [
+              4,
+              4,
+              2,
+              32767,
+              32767
+            ],
+            [
+              7,
+              7,
+              3,
+              32767,
+              32767
+            ],
+            [
+              10,
+              10,
+              4,
+              32767,
+              32767
+            ],
+            [
+              13,
+              13,
+              6,
+              32767,
+              32767
+            ],
+            [
+              16,
+              16,
+              7,
+              32767,
+              32767
+            ],
+            [
+              19,
+              19,
+              9,
+              32767,
+              32767
+            ],
+            [
+              22,
+              22,
+              11,
+              32767,
+              32767
+            ],
+            [
+              25,
+              25,
+              13,
+              32767,
+              32767
+            ],
+            [
+              28,
+              28,
+              15,
+              32767,
+              32767
+            ],
+            [
+              31,
+              31,
+              18,
+              32767,
+              32767
+            ],
+            [
+              34,
+              34,
+              19,
+              32766,
+              32766
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.01934894976396363,
+            "frequencyBin": 3.704513208441845e-06,
+            "redCandidates": 11,
+            "redBandMax": 0.0009891603599351346,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        },
+        "postponed": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            43691,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            358147
+          ],
+          "acknowledgement": {
+            "Bea": 358149,
+            "Ada": 393215,
+            "sharedPageSeal": "2be8881f9c9ec2249bb9362c4053a24f91c421f7c4abd8ad2db6d4766fc86392"
+          },
+          "peakWaiting": 14564,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 35300,
+          "firstSendBatch": 14564,
+          "firstSendCredit": 43691,
+          "firstTwelve": [
+            [
+              1,
+              43691,
+              1,
+              32767,
+              17658
+            ],
+            [
+              4,
+              43691,
+              2,
+              32767,
+              17658
+            ],
+            [
+              7,
+              43691,
+              3,
+              32767,
+              17658
+            ],
+            [
+              10,
+              43691,
+              4,
+              32767,
+              17658
+            ],
+            [
+              13,
+              43691,
+              5,
+              32767,
+              17658
+            ],
+            [
+              16,
+              43691,
+              6,
+              32767,
+              17658
+            ],
+            [
+              19,
+              43691,
+              7,
+              32767,
+              17658
+            ],
+            [
+              22,
+              43691,
+              8,
+              32767,
+              17658
+            ],
+            [
+              25,
+              43691,
+              9,
+              32767,
+              17658
+            ],
+            [
+              28,
+              43691,
+              10,
+              32767,
+              17658
+            ],
+            [
+              31,
+              43691,
+              11,
+              32767,
+              17658
+            ],
+            [
+              34,
+              43691,
+              12,
+              32766,
+              17658
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.01934894976396363,
+            "frequencyBin": 3.704513208441845e-06,
+            "redCandidates": 11,
+            "redBandMax": 0.0009891603599351346,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        }
+      }
+    },
+    "L8-D1": {
+      "openingSurplus": 131072,
+      "field": 1,
+      "allAdaToBea": 210909,
+      "allNativePayments": 4261751722,
+      "occupied": 131075,
+      "sourceClock": {
+        "totalPeaks": 38,
+        "redCandidates": 1,
+        "redBandMax": 0.2992210436537629,
+        "ratios": [
+          1.0,
+          1.3499567678602977,
+          1.5119343960822895,
+          1.599922033065949
+        ]
+      },
+      "schedules": {
+        "serial": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            1,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            352451
+          ],
+          "acknowledgement": {
+            "Bea": 352452,
+            "Ada": 393215,
+            "sharedPageSeal": "3e11351176ef445e0c3c3b84c19422171c451b54c51d8305e3eca7b801501021"
+          },
+          "peakWaiting": 1,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 0,
+          "firstSendBatch": 1,
+          "firstSendCredit": 1,
+          "firstTwelve": [
+            [
+              1,
+              1,
+              1,
+              32767,
+              32767
+            ],
+            [
+              4,
+              4,
+              2,
+              30212,
+              30212
+            ],
+            [
+              7,
+              7,
+              3,
+              26057,
+              26057
+            ],
+            [
+              10,
+              10,
+              4,
+              23019,
+              23019
+            ],
+            [
+              13,
+              13,
+              5,
+              18332,
+              18332
+            ],
+            [
+              16,
+              16,
+              6,
+              12225,
+              12225
+            ],
+            [
+              19,
+              19,
+              8,
+              8867,
+              8867
+            ],
+            [
+              22,
+              22,
+              9,
+              7517,
+              7517
+            ],
+            [
+              25,
+              25,
+              11,
+              5012,
+              5012
+            ],
+            [
+              28,
+              28,
+              13,
+              3698,
+              3698
+            ],
+            [
+              31,
+              31,
+              14,
+              5926,
+              5926
+            ],
+            [
+              34,
+              34,
+              17,
+              8280,
+              8280
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.019720997654593696,
+            "frequencyBin": 3.76068504638805e-06,
+            "redCandidates": 12,
+            "redBandMax": 0.08310695528090034,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        },
+        "postponed": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            43691,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            352451
+          ],
+          "acknowledgement": {
+            "Bea": 352452,
+            "Ada": 393215,
+            "sharedPageSeal": "3e11351176ef445e0c3c3b84c19422171c451b54c51d8305e3eca7b801501021"
+          },
+          "peakWaiting": 14564,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 35310,
+          "firstSendBatch": 14564,
+          "firstSendCredit": 43691,
+          "firstTwelve": [
+            [
+              1,
+              43691,
+              1,
+              32767,
+              -22820
+            ],
+            [
+              4,
+              43691,
+              2,
+              30212,
+              -22820
+            ],
+            [
+              7,
+              43691,
+              3,
+              26057,
+              -22820
+            ],
+            [
+              10,
+              43691,
+              4,
+              23019,
+              -22820
+            ],
+            [
+              13,
+              43691,
+              5,
+              18332,
+              -22820
+            ],
+            [
+              16,
+              43691,
+              6,
+              12225,
+              -22820
+            ],
+            [
+              19,
+              43691,
+              7,
+              8867,
+              -22820
+            ],
+            [
+              22,
+              43691,
+              8,
+              7517,
+              -22820
+            ],
+            [
+              25,
+              43691,
+              9,
+              5012,
+              -22820
+            ],
+            [
+              28,
+              43691,
+              10,
+              3698,
+              -22820
+            ],
+            [
+              31,
+              43691,
+              11,
+              5926,
+              -22820
+            ],
+            [
+              34,
+              43691,
+              12,
+              8280,
+              -22820
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.019720997654593696,
+            "frequencyBin": 3.76068504638805e-06,
+            "redCandidates": 12,
+            "redBandMax": 0.08310695528090034,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        }
+      }
+    },
+    "L8-D2": {
+      "openingSurplus": 131072,
+      "field": 0,
+      "allAdaToBea": 214318,
+      "allNativePayments": 4262200616,
+      "occupied": 131075,
+      "sourceClock": {
+        "totalPeaks": 3,
+        "redCandidates": 0,
+        "redBandMax": 1.4957943549722113e-07,
+        "ratios": []
+      },
+      "schedules": {
+        "serial": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            1,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            358147
+          ],
+          "acknowledgement": {
+            "Bea": 358149,
+            "Ada": 393215,
+            "sharedPageSeal": "2be8881f9c9ec2249bb9362c4053a24f91c421f7c4abd8ad2db6d4766fc86392"
+          },
+          "peakWaiting": 1,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 0,
+          "firstSendBatch": 1,
+          "firstSendCredit": 1,
+          "firstTwelve": [
+            [
+              1,
+              1,
+              1,
+              32767,
+              32767
+            ],
+            [
+              4,
+              4,
+              2,
+              32767,
+              32767
+            ],
+            [
+              7,
+              7,
+              3,
+              32767,
+              32767
+            ],
+            [
+              10,
+              10,
+              4,
+              32767,
+              32767
+            ],
+            [
+              13,
+              13,
+              6,
+              32767,
+              32767
+            ],
+            [
+              16,
+              16,
+              7,
+              32767,
+              32767
+            ],
+            [
+              19,
+              19,
+              9,
+              32767,
+              32767
+            ],
+            [
+              22,
+              22,
+              11,
+              32767,
+              32767
+            ],
+            [
+              25,
+              25,
+              13,
+              32767,
+              32767
+            ],
+            [
+              28,
+              28,
+              15,
+              32767,
+              32767
+            ],
+            [
+              31,
+              31,
+              18,
+              32767,
+              32767
+            ],
+            [
+              34,
+              34,
+              19,
+              32766,
+              32766
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.01934894976396363,
+            "frequencyBin": 3.704513208441845e-06,
+            "redCandidates": 11,
+            "redBandMax": 0.0009891603599351346,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        },
+        "postponed": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            43691,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            358147
+          ],
+          "acknowledgement": {
+            "Bea": 358149,
+            "Ada": 393215,
+            "sharedPageSeal": "2be8881f9c9ec2249bb9362c4053a24f91c421f7c4abd8ad2db6d4766fc86392"
+          },
+          "peakWaiting": 14564,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 35300,
+          "firstSendBatch": 14564,
+          "firstSendCredit": 43691,
+          "firstTwelve": [
+            [
+              1,
+              43691,
+              1,
+              32767,
+              17658
+            ],
+            [
+              4,
+              43691,
+              2,
+              32767,
+              17658
+            ],
+            [
+              7,
+              43691,
+              3,
+              32767,
+              17658
+            ],
+            [
+              10,
+              43691,
+              4,
+              32767,
+              17658
+            ],
+            [
+              13,
+              43691,
+              5,
+              32767,
+              17658
+            ],
+            [
+              16,
+              43691,
+              6,
+              32767,
+              17658
+            ],
+            [
+              19,
+              43691,
+              7,
+              32767,
+              17658
+            ],
+            [
+              22,
+              43691,
+              8,
+              32767,
+              17658
+            ],
+            [
+              25,
+              43691,
+              9,
+              32767,
+              17658
+            ],
+            [
+              28,
+              43691,
+              10,
+              32767,
+              17658
+            ],
+            [
+              31,
+              43691,
+              11,
+              32767,
+              17658
+            ],
+            [
+              34,
+              43691,
+              12,
+              32766,
+              17658
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.01934894976396363,
+            "frequencyBin": 3.704513208441845e-06,
+            "redCandidates": 11,
+            "redBandMax": 0.0009891603599351346,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        }
+      }
+    },
+    "L6-D1": {
+      "openingSurplus": 81917,
+      "field": 1,
+      "allAdaToBea": 132404,
+      "allNativePayments": 2829551335,
+      "occupied": 81920,
+      "sourceClock": {
+        "totalPeaks": 38,
+        "redCandidates": 1,
+        "redBandMax": 0.2992210436537629,
+        "ratios": [
+          1.0,
+          1.3499567678602977,
+          1.5119343960822895,
+          1.599922033065949
+        ]
+      },
+      "schedules": {
+        "serial": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            1,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            354286
+          ],
+          "acknowledgement": {
+            "Bea": 354288,
+            "Ada": 393217,
+            "sharedPageSeal": "3e11351176ef445e0c3c3b84c19422171c451b54c51d8305e3eca7b801501021"
+          },
+          "peakWaiting": 1,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 0,
+          "firstSendBatch": 1,
+          "firstSendCredit": 1,
+          "firstTwelve": [
+            [
+              1,
+              1,
+              1,
+              32767,
+              32767
+            ],
+            [
+              4,
+              4,
+              2,
+              30212,
+              30212
+            ],
+            [
+              7,
+              7,
+              3,
+              26057,
+              26057
+            ],
+            [
+              10,
+              10,
+              4,
+              23019,
+              23019
+            ],
+            [
+              13,
+              13,
+              5,
+              18332,
+              18332
+            ],
+            [
+              16,
+              16,
+              6,
+              12225,
+              12225
+            ],
+            [
+              19,
+              19,
+              8,
+              8867,
+              8867
+            ],
+            [
+              22,
+              22,
+              9,
+              7517,
+              7517
+            ],
+            [
+              25,
+              25,
+              11,
+              5012,
+              5012
+            ],
+            [
+              28,
+              28,
+              13,
+              3698,
+              3698
+            ],
+            [
+              31,
+              31,
+              14,
+              5926,
+              5926
+            ],
+            [
+              34,
+              34,
+              17,
+              8280,
+              8280
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.019720997654593696,
+            "frequencyBin": 3.7349109597227203e-06,
+            "redCandidates": 18,
+            "redBandMax": 0.05692155765377252,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        },
+        "postponed": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            27306,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            354286
+          ],
+          "acknowledgement": {
+            "Bea": 354288,
+            "Ada": 393217,
+            "sharedPageSeal": "3e11351176ef445e0c3c3b84c19422171c451b54c51d8305e3eca7b801501021"
+          },
+          "peakWaiting": 9102,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 21834,
+          "firstSendBatch": 9102,
+          "firstSendCredit": 27306,
+          "firstTwelve": [
+            [
+              1,
+              27306,
+              1,
+              32767,
+              6073
+            ],
+            [
+              4,
+              27306,
+              2,
+              30212,
+              6073
+            ],
+            [
+              7,
+              27306,
+              3,
+              26057,
+              6073
+            ],
+            [
+              10,
+              27306,
+              4,
+              23019,
+              6073
+            ],
+            [
+              13,
+              27306,
+              5,
+              18332,
+              6073
+            ],
+            [
+              16,
+              27306,
+              6,
+              12225,
+              6073
+            ],
+            [
+              19,
+              27306,
+              7,
+              8867,
+              6073
+            ],
+            [
+              22,
+              27306,
+              8,
+              7517,
+              6073
+            ],
+            [
+              25,
+              27306,
+              9,
+              5012,
+              6073
+            ],
+            [
+              28,
+              27306,
+              10,
+              3698,
+              6073
+            ],
+            [
+              31,
+              27306,
+              11,
+              5926,
+              6073
+            ],
+            [
+              34,
+              27306,
+              12,
+              8280,
+              6073
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.019720997654593696,
+            "frequencyBin": 3.7349109597227203e-06,
+            "redCandidates": 18,
+            "redBandMax": 0.05692155765377252,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        }
+      }
+    },
+    "L6-D2": {
+      "openingSurplus": 81917,
+      "field": 0,
+      "allAdaToBea": 134536,
+      "allNativePayments": 2830234400,
+      "occupied": 81920,
+      "sourceClock": {
+        "totalPeaks": 3,
+        "redCandidates": 0,
+        "redBandMax": 1.4957943549722113e-07,
+        "ratios": []
+      },
+      "schedules": {
+        "serial": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            1,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            359598
+          ],
+          "acknowledgement": {
+            "Bea": 359598,
+            "Ada": 393215,
+            "sharedPageSeal": "2be8881f9c9ec2249bb9362c4053a24f91c421f7c4abd8ad2db6d4766fc86392"
+          },
+          "peakWaiting": 1,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 0,
+          "firstSendBatch": 1,
+          "firstSendCredit": 1,
+          "firstTwelve": [
+            [
+              1,
+              1,
+              1,
+              32767,
+              32767
+            ],
+            [
+              4,
+              4,
+              2,
+              32767,
+              32767
+            ],
+            [
+              7,
+              7,
+              3,
+              32767,
+              32767
+            ],
+            [
+              10,
+              10,
+              4,
+              32767,
+              32767
+            ],
+            [
+              13,
+              13,
+              6,
+              32767,
+              32767
+            ],
+            [
+              16,
+              16,
+              7,
+              32767,
+              32767
+            ],
+            [
+              19,
+              19,
+              9,
+              32767,
+              32767
+            ],
+            [
+              22,
+              22,
+              11,
+              32767,
+              32767
+            ],
+            [
+              25,
+              25,
+              13,
+              32767,
+              32767
+            ],
+            [
+              28,
+              28,
+              15,
+              32767,
+              32767
+            ],
+            [
+              31,
+              31,
+              18,
+              32767,
+              32767
+            ],
+            [
+              34,
+              34,
+              19,
+              32766,
+              32766
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.01934894976396363,
+            "frequencyBin": 3.684706992099988e-06,
+            "redCandidates": 19,
+            "redBandMax": 0.001086323076454822,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        },
+        "postponed": {
+          "acquiredFirstLast": [
+            1,
+            393214
+          ],
+          "sentFirstLast": [
+            27306,
+            393214
+          ],
+          "receivedFirstLast": [
+            1,
+            359598
+          ],
+          "acknowledgement": {
+            "Bea": 359598,
+            "Ada": 393215,
+            "sharedPageSeal": "2be8881f9c9ec2249bb9362c4053a24f91c421f7c4abd8ad2db6d4766fc86392"
+          },
+          "peakWaiting": 9102,
+          "knownLiveCodes": 131072,
+          "liveCodesChanged": 21835,
+          "firstSendBatch": 9102,
+          "firstSendCredit": 27306,
+          "firstTwelve": [
+            [
+              1,
+              27306,
+              1,
+              32767,
+              -15149
+            ],
+            [
+              4,
+              27306,
+              2,
+              32767,
+              -15149
+            ],
+            [
+              7,
+              27306,
+              3,
+              32767,
+              -15149
+            ],
+            [
+              10,
+              27306,
+              4,
+              32767,
+              -15149
+            ],
+            [
+              13,
+              27306,
+              5,
+              32767,
+              -15149
+            ],
+            [
+              16,
+              27306,
+              6,
+              32767,
+              -15149
+            ],
+            [
+              19,
+              27306,
+              7,
+              32767,
+              -15149
+            ],
+            [
+              22,
+              27306,
+              8,
+              32767,
+              -15149
+            ],
+            [
+              25,
+              27306,
+              9,
+              32767,
+              -15149
+            ],
+            [
+              28,
+              27306,
+              10,
+              32767,
+              -15149
+            ],
+            [
+              31,
+              27306,
+              11,
+              32767,
+              -15149
+            ],
+            [
+              34,
+              27306,
+              12,
+              32766,
+              -15149
+            ]
+          ],
+          "receiverClock": {
+            "forecastCyclesPerBeaCredit": 0.01934894976396363,
+            "frequencyBin": 3.684706992099988e-06,
+            "redCandidates": 19,
+            "redBandMax": 0.001086323076454822,
+            "fourLinePattern": false,
+            "matchedBins": []
+          }
+        }
+      }
+    }
+  },
+  "earth": {
+    "instrument": "Sloan galaxy H\u03b2 centroid, as already measured in resident-source.json",
+    "wavelengthNm": 534.9916,
+    "oneSigmaNm": 0.0051,
+    "forecastUsingGalaxyHalphaNm": 534.997
+  },
+  "level202Certificate": {
+    "sourceGraphSHA256": "97b8d03de6ca38d9b42b9b726b5ff0a3846df98b0c78010d7a5c6f620f2d4345",
+    "arms": {
+      "1": {
+        "sourceLevel": 8,
+        "targetLevel": 202,
+        "comparedPaidDarts": 390320,
+        "paidDartsAcrossBaseFaces": 1466,
+        "countsByBaseFacePair": {
+          "0/0": 78234,
+          "0/1": 147,
+          "0/2": 147,
+          "1/0": 147,
+          "1/1": 77897,
+          "1/3": 147,
+          "2/0": 147,
+          "2/2": 77877,
+          "2/4": 146,
+          "3/1": 146,
+          "3/3": 77430,
+          "3/4": 146,
+          "4/2": 147,
+          "4/3": 146,
+          "4/4": 77416
+        },
+        "countsByReciprocalPortPair": {
+          "0/1": 32601,
+          "0/2": 97822,
+          "1/0": 32518,
+          "1/1": 65041,
+          "1/2": 32528,
+          "2/0": 97371,
+          "2/1": 32439
+        },
+        "parentFanDoors": [
+          [
+            0,
+            0,
+            1,
+            2,
+            true
+          ],
+          [
+            0,
+            1,
+            5,
+            2,
+            false
+          ],
+          [
+            0,
+            2,
+            2,
+            0,
+            true
+          ],
+          [
+            1,
+            0,
+            3,
+            2,
+            true
+          ],
+          [
+            1,
+            1,
+            6,
+            0,
+            false
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            true
+          ],
+          [
+            2,
+            0,
+            0,
+            2,
+            true
+          ],
+          [
+            2,
+            1,
+            8,
+            2,
+            false
+          ],
+          [
+            2,
+            2,
+            4,
+            0,
+            true
+          ],
+          [
+            3,
+            0,
+            4,
+            2,
+            true
+          ],
+          [
+            3,
+            1,
+            10,
+            0,
+            false
+          ],
+          [
+            3,
+            2,
+            1,
+            0,
+            true
+          ],
+          [
+            4,
+            0,
+            2,
+            2,
+            true
+          ],
+          [
+            4,
+            1,
+            12,
+            2,
+            false
+          ],
+          [
+            4,
+            2,
+            3,
+            0,
+            true
+          ]
+        ],
+        "outsideCounterexample": {
+          "home": 16384,
+          "side": 0,
+          "peer": 327680,
+          "baseBack": 2,
+          "mappedExpectedPeer": "206579990246952687172473533760240949946376463426337881026452748523251809761347295570371628262411026514872253757819799470080",
+          "mappedActualPeer": "196608",
+          "actualBack": 2
+        },
+        "donorSide": 1,
+        "declaredSurplus": 131072,
+        "donorLow": 3,
+        "donorHigh": "3",
+        "beaLow": 65536,
+        "beaHigh": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+        "adaToBeaPayments": 210909,
+        "beaToAdaPayments": 190012,
+        "totalPayments": 4261751722,
+        "firedHomes": 130423,
+        "firedAndReceivedHomes": 131075,
+        "terminalResidents": 131075,
+        "maximumContactDistanceFromAda": 340,
+        "closestFiveFaceOuterDoorDistance": 510,
+        "lastExitForestRoots": 387,
+        "odometerSHA256": "58f8dd2266b09046c80fe7966b205fe8b8d18f420240a70778c2cf6bcfbe85a2",
+        "paidDartsSHA256": "4e7ad7e14fa7a7b6b3001423287e1d19d19a1dd56a6768d91f08266a65e20223",
+        "checkpointSHA256": "934ca6b5500ab422f7dde647862ba9416420168dcae59d7eed897c158519ec4f"
+      },
+      "2": {
+        "sourceLevel": 8,
+        "targetLevel": 202,
+        "comparedPaidDarts": 390201,
+        "paidDartsAcrossBaseFaces": 1467,
+        "countsByBaseFacePair": {
+          "0/0": 77803,
+          "0/1": 147,
+          "0/2": 147,
+          "1/0": 146,
+          "1/1": 77595,
+          "1/3": 147,
+          "2/0": 147,
+          "2/2": 77924,
+          "2/4": 147,
+          "3/1": 146,
+          "3/3": 77597,
+          "3/4": 147,
+          "4/2": 147,
+          "4/3": 146,
+          "4/4": 77815
+        },
+        "countsByReciprocalPortPair": {
+          "0/1": 32592,
+          "0/2": 97809,
+          "1/0": 32485,
+          "1/1": 65007,
+          "1/2": 32543,
+          "2/0": 97327,
+          "2/1": 32438
+        },
+        "parentFanDoors": [
+          [
+            0,
+            0,
+            1,
+            2,
+            true
+          ],
+          [
+            0,
+            1,
+            5,
+            2,
+            false
+          ],
+          [
+            0,
+            2,
+            2,
+            0,
+            true
+          ],
+          [
+            1,
+            0,
+            3,
+            2,
+            true
+          ],
+          [
+            1,
+            1,
+            6,
+            0,
+            false
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            true
+          ],
+          [
+            2,
+            0,
+            0,
+            2,
+            true
+          ],
+          [
+            2,
+            1,
+            8,
+            2,
+            false
+          ],
+          [
+            2,
+            2,
+            4,
+            0,
+            true
+          ],
+          [
+            3,
+            0,
+            4,
+            2,
+            true
+          ],
+          [
+            3,
+            1,
+            10,
+            0,
+            false
+          ],
+          [
+            3,
+            2,
+            1,
+            0,
+            true
+          ],
+          [
+            4,
+            0,
+            2,
+            2,
+            true
+          ],
+          [
+            4,
+            1,
+            12,
+            2,
+            false
+          ],
+          [
+            4,
+            2,
+            3,
+            0,
+            true
+          ]
+        ],
+        "outsideCounterexample": {
+          "home": 16384,
+          "side": 0,
+          "peer": 327680,
+          "baseBack": 2,
+          "mappedExpectedPeer": "206579990246952687172473533760240949946376463426337881026452748523251809761347295570371628262411026514872253757819799470080",
+          "mappedActualPeer": "196608",
+          "actualBack": 2
+        },
+        "donorSide": 2,
+        "declaredSurplus": 131072,
+        "donorLow": 131072,
+        "donorHigh": "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+        "beaLow": 65536,
+        "beaHigh": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+        "adaToBeaPayments": 214318,
+        "beaToAdaPayments": 196067,
+        "totalPayments": 4262200616,
+        "firedHomes": 130401,
+        "firedAndReceivedHomes": 131075,
+        "terminalResidents": 131075,
+        "maximumContactDistanceFromAda": 341,
+        "closestFiveFaceOuterDoorDistance": 510,
+        "lastExitForestRoots": 413,
+        "odometerSHA256": "e768e035f364fd3f0ad43ac1b3eba70efb04dc9c3d804d505f8f7cd1b928a888",
+        "paidDartsSHA256": "69550c2f6630f753068f2f1451feba8afcfb50060e5c6d251f9abcafb265f2c4",
+        "checkpointSHA256": "3ec1a0fffa90dc839d6734a45b84fcb8c351eb91adead4699aad22bb9e3ae8b7"
+      }
+    }
+  },
+  "lowerScreenCapacity": {
+    "0": {
+      "maxSurplus": 17,
+      "arms": {
+        "1": {
+          "adaToBea": 6,
+          "nativePayments": 125
+        },
+        "2": {
+          "adaToBea": 6,
+          "nativePayments": 138
+        }
+      }
+    },
+    "1": {
+      "maxSurplus": 77,
+      "arms": {
+        "1": {
+          "adaToBea": 38,
+          "nativePayments": 2489
+        },
+        "2": {
+          "adaToBea": 38,
+          "nativePayments": 2422
+        }
+      }
+    },
+    "2": {
+      "maxSurplus": 317,
+      "arms": {
+        "1": {
+          "adaToBea": 223,
+          "nativePayments": 40836
+        },
+        "2": {
+          "adaToBea": 230,
+          "nativePayments": 41631
+        }
+      }
+    },
+    "3": {
+      "maxSurplus": 1277,
+      "arms": {
+        "1": {
+          "adaToBea": 1188,
+          "nativePayments": 680199
+        },
+        "2": {
+          "adaToBea": 1220,
+          "nativePayments": 685800
+        }
+      }
+    },
+    "4": {
+      "maxSurplus": 5117,
+      "arms": {
+        "1": {
+          "adaToBea": 5928,
+          "nativePayments": 11032608
+        },
+        "2": {
+          "adaToBea": 6061,
+          "nativePayments": 11038167
+        }
+      }
+    },
+    "5": {
+      "maxSurplus": 20477,
+      "arms": {
+        "1": {
+          "adaToBea": 28405,
+          "nativePayments": 176738346
+        },
+        "2": {
+          "adaToBea": 28937,
+          "nativePayments": 176782772
+        }
+      }
+    }
+  },
+  "fieldHoldout": {
+    "level": 6,
+    "amplitudeThreshold": 0.01,
+    "heldSamples": 98304,
+    "reference": "earlier Level 7 and 8 receiver scores",
+    "changedHeldArrivalStamps": [
+      93475,
+      92443
+    ]
+  }
+}
