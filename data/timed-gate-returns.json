@@ -1,0 +1,63 @@
+{
+  "scope": "Single surplus with a far-end marker. The sender's credit intervals average only the grants that returned.",
+  "rows": [
+    {
+      "level": 4,
+      "boxes": "open",
+      "sender": 1536,
+      "farHome": 2,
+      "grants": 262147,
+      "markedReturns": 68819,
+      "meanSenderCreditsAmongReturns": "167681/68819"
+    },
+    {
+      "level": 4,
+      "boxes": "closed",
+      "sender": 1536,
+      "farHome": 2,
+      "grants": 262147,
+      "markedReturns": 1831,
+      "meanSenderCreditsAmongReturns": "2647/1831"
+    },
+    {
+      "level": 4,
+      "boxes": "reclosed",
+      "sender": 1536,
+      "farHome": 2,
+      "grants": 262147,
+      "markedReturns": 1870,
+      "meanSenderCreditsAmongReturns": "547/374"
+    },
+    {
+      "level": 202,
+      "boxes": "open",
+      "sender": 8,
+      "farHome": 12,
+      "grants": 262147,
+      "markedReturns": 57473,
+      "meanSenderCreditsAmongReturns": "138018/57473"
+    },
+    {
+      "level": 202,
+      "boxes": "closed",
+      "sender": 8,
+      "farHome": 12,
+      "grants": 262147,
+      "markedReturns": 1533,
+      "meanSenderCreditsAmongReturns": "106/73"
+    },
+    {
+      "level": 202,
+      "boxes": "reclosed",
+      "sender": 8,
+      "farHome": 12,
+      "grants": 262147,
+      "markedReturns": 1546,
+      "meanSenderCreditsAmongReturns": "2241/1546"
+    }
+  ],
+  "trialArchiveSHA256": {
+    "4": "c727796d04c79b75d30481a5c7ea462cf04e73402cea9cd654a5532910e9adc5",
+    "202": "bd77cb88db3a88b7856935a834120aba47c79990f6cab681a43b2672d3166c27"
+  }
+}

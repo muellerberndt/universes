@@ -1,0 +1,147 @@
+{
+  "scope": "Two separate simulated detector preparations on bounded Level 202 and an Earth measurement with a heralded splitter.",
+  "olderInstrument": {
+    "targetChangeFraction": "3/4",
+    "minimumMeanAbsoluteGapAtLaterWait": "5/32",
+    "preserved": "Earlier notebook frequencies and the three-quarter change rate at each first result book; reweighting the original sixteen settings.",
+    "sourceSHA256": "8f01ecfe51d601b393d9ecee9fd7ae6cd17cebcbabaa71fc4c1310f76153ed79"
+  },
+  "laterPreparation": {
+    "menu": "One author varies its late setting; the four supplied choices are given equal exposure at each of four calibrated openings.",
+    "conditions": {
+      "funded": {
+        "jointCounts": {
+          "00": 1,
+          "01": 3,
+          "10": 3,
+          "11": 9
+        },
+        "noticeBooks": [
+          {
+            "trials": 8,
+            "changes": 6
+          },
+          {
+            "trials": 4,
+            "changes": 3
+          },
+          {
+            "trials": 4,
+            "changes": 3
+          }
+        ],
+        "arrivedWithin33000Credits": {
+          "repeats": 4,
+          "changes": 0
+        },
+        "stillPendingAfter33000Credits": {
+          "repeats": 0,
+          "changes": 12
+        }
+      },
+      "unfunded": {
+        "jointCounts": {
+          "00": 1,
+          "01": 3,
+          "10": 3,
+          "11": 9
+        },
+        "noticeBooks": [
+          {
+            "trials": 4,
+            "changes": 3
+          },
+          {
+            "trials": 4,
+            "changes": 3
+          },
+          {
+            "trials": 8,
+            "changes": 6
+          }
+        ],
+        "arrivedWithin33000Credits": {
+          "repeats": 4,
+          "changes": 0
+        },
+        "stillPendingAfter33000Credits": {
+          "repeats": 0,
+          "changes": 12
+        }
+      }
+    },
+    "sourceSHA256": "e6f630746fb5bdc9f34ebc4996c07feb916a9d95954fb8c40aa8da6593d6ef1c"
+  },
+  "bristol": {
+    "source": "https://doi.org/10.5523/bris.250jeya5avudl2pdsgf6tmq7cj",
+    "earlierNotice": "H after the first signed window, at least 42 ns before the next eligible H. Both output windows of that later herald strictly follow the notice.",
+    "shortBelowMicroseconds": 5,
+    "clock": "All three channels on one electronic time tagger",
+    "uncertainty": "One temporal-block jackknife standard error from eight blocks in a run",
+    "sourceAnalysisSHA256": "3e8ec29de01dee679581226ddb664d58d1a1045f9f31ebda2211c88f2997336a",
+    "runs": [
+      {
+        "run": "0",
+        "attenuationDB": "6.01",
+        "tapeSHA256": "5368d10c8ad6e06f4a1cb7c95292f1d3a60be1713b4d6ef9d033b38e70a32ef5",
+        "byFirstArm": {
+          "B": {
+            "Short": {
+              "B": 8757,
+              "D": 5994
+            },
+            "Long": {
+              "B": 14416,
+              "D": 9702
+            },
+            "shortMinusLongPercentagePoints": -0.407,
+            "blockSEPercentagePoints": 0.426
+          },
+          "D": {
+            "Short": {
+              "B": 5753,
+              "D": 3927
+            },
+            "Long": {
+              "B": 9543,
+              "D": 6439
+            },
+            "shortMinusLongPercentagePoints": -0.279,
+            "blockSEPercentagePoints": 0.468
+          }
+        }
+      },
+      {
+        "run": "1",
+        "attenuationDB": "9.619",
+        "tapeSHA256": "f08ed3a61e32876c222ef59d91f443bd264e3f09188d247c0de70f83d55cadcb",
+        "byFirstArm": {
+          "B": {
+            "Short": {
+              "B": 1416,
+              "D": 956
+            },
+            "Long": {
+              "B": 11362,
+              "D": 7692
+            },
+            "shortMinusLongPercentagePoints": 0.066,
+            "blockSEPercentagePoints": 0.906
+          },
+          "D": {
+            "Short": {
+              "B": 919,
+              "D": 604
+            },
+            "Long": {
+              "B": 7531,
+              "D": 5271
+            },
+            "shortMinusLongPercentagePoints": 1.515,
+            "blockSEPercentagePoints": 1.592
+          }
+        }
+      }
+    ]
+  }
+}
