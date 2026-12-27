@@ -322,7 +322,75 @@
           ]
         }
       },
-      "futureReading": "At 18, measure elapsed handling divided by the elapsed separation of the two receptions, with independently justified relative clock durations. Equal native intake counts on these two intervals do not calibrate their elapsed-time ratio."
+      "futureReading": "At 18, measure elapsed handling divided by the elapsed separation of the two receptions, with independently justified relative clock durations. Equal native intake counts on these two intervals do not calibrate their elapsed-time ratio.",
+      "twoNewMarkers": {
+        "recordedWholeLevel0": {
+          "priorIntake": {
+            "station": 18,
+            "entry": 234,
+            "credit": 116,
+            "ticket": 2023218
+          },
+          "priorSend": {
+            "station": 31,
+            "entry": 189,
+            "credit": 93,
+            "ticket": 2023218
+          },
+          "reply": {
+            "station": 18,
+            "entry": 239,
+            "credit": 118,
+            "ticket": 1360830
+          },
+          "replyReceived": {
+            "station": 31,
+            "entry": 190,
+            "credit": 94,
+            "ticket": 1360830
+          },
+          "nextIntake": {
+            "station": 18,
+            "entry": 242,
+            "credit": 120,
+            "ticket": 2023221
+          },
+          "nextSend": {
+            "station": 31,
+            "entry": 195,
+            "credit": 96,
+            "ticket": 2023221
+          }
+        },
+        "forecastOnly": {
+          "unit": "One calibrated 31 to 28 reference flight, with the historical comparison interval set to 64 such units on one common calendar.",
+          "centralEchoUnits": "37616213/1000000",
+          "twoNewLaunchDelays": [
+            "35",
+            "177/5"
+          ],
+          "arrivalRelativeTo18Reply": {
+            "equalContact": [
+              "before",
+              "before"
+            ],
+            "euclidean": [
+              "after",
+              "after"
+            ],
+            "terminalGram": [
+              "before",
+              "after"
+            ]
+          },
+          "combinedWorstCaseErrorMustBeStrictlyBelow": "97634413137/500000000000"
+        },
+        "scope": "Both new pulses are absent from the original run. Matched reply identity and bounded flight, launch and handling differences must be checked in a new trial. With unconstrained outward times all candidates admit before/after.",
+        "evidenceSha256": {
+          "results.json": "0e71de27b19fbf5b18de8c805fcdbf22c29f80bc723182a7c0aece0cf5581a5d",
+          "evidence.json": "2d54943bb2c691c22913e270c50f9f720a26b25d99cdb04d817512ba78d25050"
+        }
+      }
     }
   }
 }

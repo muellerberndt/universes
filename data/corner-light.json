@@ -3291,6 +3291,305 @@
           "L202.json.gz": "1bb4356596c7f33e5fe01bf33364545b32dacd5e2252dda71948d5d549455685",
           "checked.json": "6d4b6e67016d11a13fcff09c853ec1135995ec83df06309652ad25dfd9b92ab7"
         }
+      },
+      "newRearWallRelay": {
+        "preparation": "Originally an R hit ended the path. Here the source p4 is followed through first E or F and then R. R occurred in 5/32 of either group. Two local sightings and a calibrated filter set the next ray direction.",
+        "conditionalDenominator": "Given first E or F and then R, count the final E, F, or R at setting K. Aperture counts use equally weighted positions. Both mounts deliver single-ray records covering each possible outcome. The native run total differs from the population of aperture positions.",
+        "continuumForecastForLastE": {
+          "ER": "9(6+sqrt(34))/320",
+          "FR": "9(6-sqrt(34))/320",
+          "eitherWhenTransverseDirectionErased": "27/160"
+        },
+        "coarse32": {
+          "ER": {
+            "positive": {
+              "E": 337,
+              "R": 656,
+              "F": 31
+            },
+            "dephased": {
+              "F": 177,
+              "E": 175,
+              "R": 672
+            }
+          },
+          "FR": {
+            "positive": {
+              "F": 342,
+              "E": 28,
+              "R": 654
+            },
+            "dephased": {
+              "F": 177,
+              "E": 175,
+              "R": 672
+            }
+          }
+        },
+        "fine128": {
+          "ER": {
+            "positive": {
+              "F": 128,
+              "E": 5460,
+              "R": 10796
+            },
+            "dephased": {
+              "F": 2769,
+              "E": 2768,
+              "R": 10847
+            }
+          },
+          "FR": {
+            "positive": {
+              "F": 5462,
+              "E": 127,
+              "R": 10795
+            },
+            "dephased": {
+              "F": 2769,
+              "E": 2768,
+              "R": 10847
+            }
+          }
+        },
+        "matchedSingleAdmission": {
+          "1": {
+            "positive": {
+              "clicks": "ERE",
+              "observerCredits": [
+                [
+                  4324,
+                  4402,
+                  4492
+                ],
+                [
+                  4473,
+                  4551,
+                  4641
+                ]
+              ]
+            },
+            "dephased": {
+              "clicks": "ERR",
+              "observerCredits": [
+                [
+                  4324,
+                  4402,
+                  4492
+                ],
+                [
+                  4473,
+                  4551,
+                  4641
+                ]
+              ]
+            },
+            "withheld": {
+              "clicks": "ER",
+              "observerCredits": [
+                [
+                  4324,
+                  4402
+                ],
+                [
+                  4473,
+                  4551
+                ]
+              ]
+            },
+            "reversed": {
+              "clicks": "ER",
+              "observerCredits": [
+                [
+                  4324,
+                  4402
+                ],
+                [
+                  4473,
+                  4551
+                ]
+              ]
+            }
+          },
+          "202": {
+            "positive": {
+              "clicks": "ERE",
+              "observerCredits": [
+                [
+                  8650,
+                  8707,
+                  8794
+                ],
+                [
+                  8638,
+                  8695,
+                  8782
+                ]
+              ]
+            },
+            "dephased": {
+              "clicks": "ERR",
+              "observerCredits": [
+                [
+                  8650,
+                  8707,
+                  8794
+                ],
+                [
+                  8638,
+                  8695,
+                  8782
+                ]
+              ]
+            },
+            "withheld": {
+              "clicks": "ER",
+              "observerCredits": [
+                [
+                  8650,
+                  8707
+                ],
+                [
+                  8638,
+                  8695
+                ]
+              ]
+            },
+            "reversed": {
+              "clicks": "ER",
+              "observerCredits": [
+                [
+                  8650,
+                  8707
+                ],
+                [
+                  8638,
+                  8695
+                ]
+              ]
+            }
+          }
+        },
+        "scope": "Both initially compared first-wall histories pass the fine-grid tolerance. Further directly commissioned preparations exclude an exact common quantum instrument for this finite apparatus and input calibration.",
+        "evidenceSha256": {
+          "counts.json": "87cf5459ce85e8a0ed5c1740dde871f26d793d85403d0110ca9219d8c728b303",
+          "fine-counts.json": "5c632c756f368173ef044b960c10fb2977b73dc2fa51084f82c0950c7b01d4d3",
+          "fine-L1.json.gz": "d1da69ca76785f980b9e7f040c2f0c093b5f667d0ec87b7df0f2b51491a9021a",
+          "fine-L202.json.gz": "a0ae22c4ade4ab531118f61410934837bc3b3b28e34900aac17c6167ecb65522"
+        },
+        "additionalPreparations": {
+          "directions": "+/- (697,696)/985 and the positive x and y axes, independently prepared on an aligned entrance grid with the commissioned positive rear-wall relay.",
+          "lowDirection": {
+            "firstR": "1253/31520",
+            "secondGivenR": {
+              "F": 7809,
+              "E": 7928,
+              "R": 647
+            },
+            "idealMinimum": "(14 - 9 sqrt(2))/32",
+            "secondRConditional": "647/16384"
+          },
+          "mixtures": {
+            "firstSourceWeights": {
+              "x": "697/1393",
+              "y": "696/1393"
+            },
+            "otherSourceWeights": {
+              "h": "1189/1393",
+              "-h": "204/1393"
+            },
+            "firstProbabilityDifferencesEFR": [
+              "0",
+              "0",
+              "0"
+            ],
+            "jointProbabilityDifferencesRE_RF_RR": [
+              "1118263/5620142080",
+              "34285813/102768312320",
+              "-76627671/143875637248"
+            ],
+            "absoluteJointRRDifferencePercentagePoints": 0.05325966,
+            "denominator": "All original admissions. Private source weights are stipulated."
+          },
+          "inferentialLimit": "The two stipulated mixtures have the same qubit density matrix under the stated input calibration. Any common quantum instrument must give identical joint outcome probabilities. The finite aperture violates this prediction. The rows are deterministic finite geometry frequencies supported by paid individual branches, with uniform illumination and the installed filter.",
+          "paidSpecimens": {
+            "1": {
+              "readers": [
+                0,
+                2
+              ],
+              "recordedBranches": [
+                "high:E",
+                "high:F",
+                "high:R",
+                "high:withheld",
+                "low:E",
+                "low:F",
+                "low:R",
+                "low:withheld",
+                "x:E",
+                "x:F",
+                "x:R",
+                "x:withheld",
+                "y:E",
+                "y:F",
+                "y:R",
+                "y:withheld"
+              ],
+              "lowDirectionCreditsAtRR": [
+                [
+                  4324,
+                  4414
+                ],
+                [
+                  4473,
+                  4563
+                ]
+              ]
+            },
+            "202": {
+              "readers": [
+                0,
+                4
+              ],
+              "recordedBranches": [
+                "high:E",
+                "high:F",
+                "high:R",
+                "high:withheld",
+                "low:E",
+                "low:F",
+                "low:R",
+                "low:withheld",
+                "x:E",
+                "x:F",
+                "x:R",
+                "x:withheld",
+                "y:E",
+                "y:F",
+                "y:R",
+                "y:withheld"
+              ],
+              "lowDirectionCreditsAtRR": [
+                [
+                  8650,
+                  8737
+                ],
+                [
+                  8638,
+                  8725
+                ]
+              ]
+            }
+          },
+          "sha256": {
+            "r_instrument_bound/axes.json": "4e0935f0724c7050a1b98db7d455923f102061c71bf8b59671e71de7bb8e48ef",
+            "r_instrument_bound/mixtures.json": "34bb59bd3d744a027da5a00115c0854705c8e41654a35e4cc1c54572977bb795",
+            "r_eigenrays/counts.json": "a81569e7adb68f71f60df98a90c4c65d903c4e07a15fa3c83a6fc9e0555bf34c",
+            "r_eigenrays/L1.json.gz": "5635dde8245cb4ff7370a4c09a4cfd054645e93567726c23786b939cbebcf14d",
+            "r_eigenrays/L202.json.gz": "5654006e9333b3a033d5e316f0d1e344b9bf26d8085d2ec9a73cf6aa3a8e86fd"
+          }
+        }
       }
     }
   }
