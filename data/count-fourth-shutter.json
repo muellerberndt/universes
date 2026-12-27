@@ -1,0 +1,586 @@
+{
+  "outcomeOrder": [
+    "neither",
+    "Bea only",
+    "Dee only",
+    "both"
+  ],
+  "shutters": {
+    "L4-parity": {
+      "gates": 1533,
+      "bothMasked": [
+        0,
+        1533,
+        0,
+        0
+      ],
+      "onlyBeaPrimaryEnabled": [
+        0,
+        1533,
+        0,
+        0
+      ],
+      "onlyDeePrimaryEnabled": [
+        0,
+        1022,
+        0,
+        511
+      ],
+      "beforeRevealForecast": [
+        0,
+        1022,
+        0,
+        511
+      ],
+      "bothEnabledReading": [
+        0,
+        1022,
+        0,
+        511
+      ]
+    },
+    "L4-fifo": {
+      "gates": 1533,
+      "bothMasked": [
+        567,
+        510,
+        165,
+        291
+      ],
+      "onlyBeaPrimaryEnabled": [
+        378,
+        699,
+        110,
+        346
+      ],
+      "onlyDeePrimaryEnabled": [
+        378,
+        340,
+        354,
+        461
+      ],
+      "beforeRevealForecast": [
+        189,
+        529,
+        299,
+        516
+      ],
+      "bothEnabledReading": [
+        189,
+        529,
+        299,
+        516
+      ]
+    },
+    "L5-parity": {
+      "gates": 1533,
+      "bothMasked": [
+        0,
+        1533,
+        0,
+        0
+      ],
+      "onlyBeaPrimaryEnabled": [
+        0,
+        1533,
+        0,
+        0
+      ],
+      "onlyDeePrimaryEnabled": [
+        0,
+        1022,
+        0,
+        511
+      ],
+      "beforeRevealForecast": [
+        0,
+        1022,
+        0,
+        511
+      ],
+      "bothEnabledReading": [
+        0,
+        1022,
+        0,
+        511
+      ]
+    },
+    "L5-fifo": {
+      "gates": 1533,
+      "bothMasked": [
+        279,
+        1215,
+        0,
+        39
+      ],
+      "onlyBeaPrimaryEnabled": [
+        186,
+        1308,
+        0,
+        39
+      ],
+      "onlyDeePrimaryEnabled": [
+        186,
+        810,
+        93,
+        444
+      ],
+      "beforeRevealForecast": [
+        93,
+        903,
+        93,
+        444
+      ],
+      "bothEnabledReading": [
+        93,
+        903,
+        93,
+        444
+      ]
+    },
+    "L202-parity": {
+      "gates": 1533,
+      "bothMasked": [
+        1257,
+        0,
+        276,
+        0
+      ],
+      "onlyBeaPrimaryEnabled": [
+        838,
+        419,
+        184,
+        92
+      ],
+      "onlyDeePrimaryEnabled": [
+        838,
+        0,
+        695,
+        0
+      ],
+      "beforeRevealForecast": [
+        419,
+        419,
+        603,
+        92
+      ],
+      "bothEnabledReading": [
+        419,
+        419,
+        603,
+        92
+      ]
+    },
+    "L202-fifo": {
+      "gates": 1533,
+      "bothMasked": [
+        1467,
+        3,
+        63,
+        0
+      ],
+      "onlyBeaPrimaryEnabled": [
+        978,
+        492,
+        42,
+        21
+      ],
+      "onlyDeePrimaryEnabled": [
+        978,
+        2,
+        552,
+        1
+      ],
+      "beforeRevealForecast": [
+        489,
+        491,
+        531,
+        22
+      ],
+      "bothEnabledReading": [
+        489,
+        491,
+        531,
+        22
+      ]
+    }
+  },
+  "bounded202Cal": {
+    "parity": {
+      "commonReturnedIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "present": {
+        "primaryOnReturned": {
+          "neither": 32,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 0
+        },
+        "backgroundOnReturned": {
+          "neither": 0,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 32
+        },
+        "retrospectiveOpeningPrimary": {
+          "neither": 0,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 32
+        }
+      },
+      "absent": {
+        "primaryOnReturned": {
+          "neither": 32,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 0
+        },
+        "backgroundOnReturned": {
+          "neither": 12,
+          "BeaOnly": 0,
+          "DeeOnly": 18,
+          "both": 2
+        },
+        "retrospectiveOpeningPrimary": {
+          "neither": 32,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 0
+        }
+      },
+      "sourceOnGate1": {
+        "id": 1,
+        "CalIssued": {
+          "credit": 3,
+          "debit": 3
+        },
+        "Bea": {
+          "opened": {
+            "credit": 7,
+            "debit": 6,
+            "payor": 0,
+            "payorDebit": 7,
+            "paidDoor": 1
+          },
+          "closed": {
+            "credit": 8,
+            "debit": 6,
+            "payor": 12,
+            "payorDebit": 8,
+            "paidDoor": 1
+          },
+          "primary": false,
+          "background": true,
+          "openingPrimary": true,
+          "openingBackground": false,
+          "returnedToCal": {
+            "credit": 10,
+            "debit": 9
+          }
+        },
+        "Dee": {
+          "opened": {
+            "credit": 7,
+            "debit": 6,
+            "payor": 0,
+            "payorDebit": 8,
+            "paidDoor": 2
+          },
+          "closed": {
+            "credit": 8,
+            "debit": 6,
+            "payor": 16,
+            "payorDebit": 7,
+            "paidDoor": 2
+          },
+          "primary": false,
+          "background": true,
+          "openingPrimary": true,
+          "openingBackground": false,
+          "returnedToCal": {
+            "credit": 10,
+            "debit": 9
+          }
+        }
+      },
+      "bothBackgroundsOffExample": {
+        "id": 12,
+        "CalIssued": {
+          "credit": 34,
+          "debit": 36
+        },
+        "Bea": {
+          "opened": {
+            "credit": 38,
+            "debit": 40,
+            "payor": 12,
+            "payorDebit": 56,
+            "paidDoor": 1
+          },
+          "closed": {
+            "credit": 39,
+            "debit": 41,
+            "payor": 12,
+            "payorDebit": 59,
+            "paidDoor": 1
+          },
+          "primary": false,
+          "background": true,
+          "openingPrimary": false,
+          "openingBackground": true,
+          "returnedToCal": {
+            "credit": 44,
+            "debit": 46
+          }
+        },
+        "Dee": {
+          "opened": {
+            "credit": 42,
+            "debit": 44,
+            "payor": 18,
+            "payorDebit": 62,
+            "paidDoor": 0
+          },
+          "closed": {
+            "credit": 43,
+            "debit": 45,
+            "payor": 16,
+            "payorDebit": 64,
+            "paidDoor": 2
+          },
+          "primary": false,
+          "background": true,
+          "openingPrimary": false,
+          "openingBackground": false,
+          "returnedToCal": {
+            "credit": 50,
+            "debit": 52
+          }
+        }
+      }
+    },
+    "fifo": {
+      "commonReturnedIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "present": {
+        "primaryOnReturned": {
+          "neither": 32,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 0
+        },
+        "backgroundOnReturned": {
+          "neither": 0,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 32
+        },
+        "retrospectiveOpeningPrimary": {
+          "neither": 0,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 32
+        }
+      },
+      "absent": {
+        "primaryOnReturned": {
+          "neither": 32,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 0
+        },
+        "backgroundOnReturned": {
+          "neither": 12,
+          "BeaOnly": 0,
+          "DeeOnly": 18,
+          "both": 2
+        },
+        "retrospectiveOpeningPrimary": {
+          "neither": 32,
+          "BeaOnly": 0,
+          "DeeOnly": 0,
+          "both": 0
+        }
+      },
+      "sourceOnGate1": {
+        "id": 1,
+        "CalIssued": {
+          "credit": 3,
+          "debit": 3
+        },
+        "Bea": {
+          "opened": {
+            "credit": 7,
+            "debit": 6,
+            "payor": 0,
+            "payorDebit": 7,
+            "paidDoor": 1
+          },
+          "closed": {
+            "credit": 8,
+            "debit": 6,
+            "payor": 12,
+            "payorDebit": 8,
+            "paidDoor": 1
+          },
+          "primary": false,
+          "background": true,
+          "openingPrimary": true,
+          "openingBackground": false,
+          "returnedToCal": {
+            "credit": 10,
+            "debit": 9
+          }
+        },
+        "Dee": {
+          "opened": {
+            "credit": 7,
+            "debit": 6,
+            "payor": 0,
+            "payorDebit": 8,
+            "paidDoor": 2
+          },
+          "closed": {
+            "credit": 8,
+            "debit": 6,
+            "payor": 16,
+            "payorDebit": 7,
+            "paidDoor": 2
+          },
+          "primary": false,
+          "background": true,
+          "openingPrimary": true,
+          "openingBackground": false,
+          "returnedToCal": {
+            "credit": 10,
+            "debit": 9
+          }
+        }
+      },
+      "bothBackgroundsOffExample": {
+        "id": 12,
+        "CalIssued": {
+          "credit": 34,
+          "debit": 36
+        },
+        "Bea": {
+          "opened": {
+            "credit": 38,
+            "debit": 40,
+            "payor": 12,
+            "payorDebit": 56,
+            "paidDoor": 1
+          },
+          "closed": {
+            "credit": 39,
+            "debit": 41,
+            "payor": 12,
+            "payorDebit": 59,
+            "paidDoor": 1
+          },
+          "primary": false,
+          "background": true,
+          "openingPrimary": false,
+          "openingBackground": true,
+          "returnedToCal": {
+            "credit": 44,
+            "debit": 46
+          }
+        },
+        "Dee": {
+          "opened": {
+            "credit": 42,
+            "debit": 44,
+            "payor": 18,
+            "payorDebit": 62,
+            "paidDoor": 0
+          },
+          "closed": {
+            "credit": 43,
+            "debit": 45,
+            "payor": 16,
+            "payorDebit": 64,
+            "paidDoor": 2
+          },
+          "primary": false,
+          "background": true,
+          "openingPrimary": false,
+          "openingBackground": false,
+          "returnedToCal": {
+            "credit": 50,
+            "debit": 52
+          }
+        }
+      }
+    }
+  },
+  "earth": {
+    "source": "https://www.cpt.univ-mrs.fr/~verga/pdfs/Grangier-1986.pdf#page=4",
+    "fiveHourDoubleClicks": 9
+  }
+}

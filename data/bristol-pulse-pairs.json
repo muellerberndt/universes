@@ -1,0 +1,147 @@
+{
+  "archive": "https://data.bris.ac.uk/data/dataset/250jeya5avudl2pdsgf6tmq7cj",
+  "sidePulses": {
+    "attenuationDb": 6.239,
+    "raw": "https://data.bris.ac.uk/datasets/250jeya5avudl2pdsgf6tmq7cj/gh%282%29s/99.5%25%20Purity%20Heralded%20g%282%29%20%28Run%200%29/Attenuation%206.239dB.out",
+    "sha256": "4b20f4045d028b98f0f8c5d349f49beaa13a505e9f07896910f957548ada5822",
+    "windowWidthPs": 500,
+    "offsetsInPumpPeriods": [
+      [
+        -29,
+        -10
+      ],
+      [
+        10,
+        29
+      ]
+    ],
+    "rightLabelControl": "Rotate the right output by one slot circularly for each herald within each signed set of 20 pulses.",
+    "counts": {
+      "heralds": 2936055,
+      "gates": 117442200,
+      "b": 109116,
+      "d": 73623,
+      "jointSame": 125,
+      "jointRotated": 64
+    },
+    "independentExpected": 68.40341264043079,
+    "blocks": [
+      {
+        "heralds": 367324,
+        "gates": 14692960,
+        "b": 13646,
+        "d": 9112,
+        "jointSame": 17,
+        "jointRotated": 7
+      },
+      {
+        "heralds": 367316,
+        "gates": 14692640,
+        "b": 13550,
+        "d": 9147,
+        "jointSame": 14,
+        "jointRotated": 10
+      },
+      {
+        "heralds": 366777,
+        "gates": 14671080,
+        "b": 13667,
+        "d": 9269,
+        "jointSame": 15,
+        "jointRotated": 7
+      },
+      {
+        "heralds": 366259,
+        "gates": 14650360,
+        "b": 13822,
+        "d": 9037,
+        "jointSame": 21,
+        "jointRotated": 8
+      },
+      {
+        "heralds": 366950,
+        "gates": 14678000,
+        "b": 13665,
+        "d": 9281,
+        "jointSame": 16,
+        "jointRotated": 7
+      },
+      {
+        "heralds": 367586,
+        "gates": 14703440,
+        "b": 13676,
+        "d": 9284,
+        "jointSame": 15,
+        "jointRotated": 6
+      },
+      {
+        "heralds": 366940,
+        "gates": 14677600,
+        "b": 13725,
+        "d": 9209,
+        "jointSame": 12,
+        "jointRotated": 11
+      },
+      {
+        "heralds": 366903,
+        "gates": 14676120,
+        "b": 13365,
+        "d": 9284,
+        "jointSame": 15,
+        "jointRotated": 8
+      }
+    ],
+    "blocksWithMoreSame": 8
+  },
+  "promptHoldout": {
+    "attenuationDb": 6.01,
+    "raw": "https://data.bris.ac.uk/datasets/250jeya5avudl2pdsgf6tmq7cj/gh%282%29s/99.5%25%20Purity%20Heralded%20g%282%29%20%28Run%200%29/Attenuation%206.01dB.out",
+    "sha256": "5368d10c8ad6e06f4a1cb7c95292f1d3a60be1713b4d6ef9d033b38e70a32ef5",
+    "splitTimePs": 19950998113864,
+    "trainingCounts": {
+      "prompt": {
+        "gates": 1889157,
+        "b": 39343,
+        "d": 26235,
+        "joint": 97
+      },
+      "plus10": {
+        "gates": 1889157,
+        "b": 2008,
+        "d": 1280,
+        "joint": 4
+      },
+      "minus10": {
+        "gates": 1889157,
+        "b": 2060,
+        "d": 1409,
+        "joint": 2
+      }
+    },
+    "heldCounts": {
+      "prompt": {
+        "gates": 1891864,
+        "b": 39476,
+        "d": 26535,
+        "joint": 82
+      },
+      "plus10": {
+        "gates": 1891864,
+        "b": 1974,
+        "d": 1312,
+        "joint": 5
+      },
+      "minus10": {
+        "gates": 1891864,
+        "b": 2101,
+        "d": 1355,
+        "joint": 1
+      }
+    },
+    "forecast": 55.8139835270804,
+    "predictiveInterval95": [
+      33,
+      89
+    ]
+  }
+}

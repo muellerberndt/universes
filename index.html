@@ -1403,6 +1403,36 @@
     </div>
     <p><strong>Why the gate matters.</strong> On the tested Level 202 patch, Ada sent 1,916 numbered payments. Bea received 639, Dee received 639, and a third neighbor received 638. No single payment went to both Bea and Dee. Now group departures made between two incoming ticks on Ada’s clock. At tick 153, payment 154 went to Bea and payment 155 to Dee. Each sent back a receipt. With this wider gate, both got paid in <strong>502 of 1,914 windows</strong> under one service order and <strong>464 of 1,914</strong> under the other.</p>
     <p><strong>What did we supply?</strong> We treated one direct payment as the signal selected by an Earth trigger. We used the lab’s calibration for each detector, treated unrelated clicks in the two arms as independent, and set the lab’s timing and collection correction to about one. These choices gave the same 0.21 forecast on Levels 4 and 5 and the bounded Level 202 patch. Mapping a payment to a nine-nanosecond gate is still an assumption. <a href="https://www.cpt.univ-mrs.fr/~verga/pdfs/Grangier-1986.pdf#page=4">Grangier, Roger and Aspect, Figure 2 and the five-hour count on the next page</a> · <a href="data/two-counter-readings.json">Forecasts, gates and receipts</a></p>
+    <details id="count-fourth-shutter">
+      <summary>Can three shutter settings predict the fourth?</summary>
+      <p>On the Level 202 patch, Ada has 1,533 numbered payments and a receipt for each one. Each payment can reach only one neighbor. Bea’s background light comes on if her last receipt beat a third neighbor’s receipt back to Ada. Dee has the same rule. A shutter lets Ada hide the payment signal on one side while keeping the background lights. She replays the same payments each time.</p>
+      <div class="kid-three" aria-label="Three shutter settings on the same 1,533 payments">
+        <article><h4>Bea open</h4><p><strong>21 double clicks</strong> with Dee’s payment signal hidden.</p></article>
+        <article><h4>Dee open</h4><p><strong>1 double click</strong> with Bea’s payment signal hidden.</p></article>
+        <article><h4>Both closed</h4><p><strong>0 double clicks</strong> from background alone.</p></article>
+      </div>
+      <p>What if both shutters open? Add the first two counts. Any background-only double was counted twice, so subtract it once.</p>
+      <details id="reveal-fourth-shutter"><summary>Reveal the fourth count</summary>
+        <p class="kid-box"><strong>21 + 1 − 0 = 22.</strong> Ada predicted 22 doubles. The both-open book contained <strong>22 of 1,533</strong>. Here homes served payments in queue order. Changing to the other tested order changed which replies arrived first. The same calculation then predicted <strong>92</strong>, and the book contained <strong>92</strong>.</p>
+      </details>
+      <p><strong>What if Ada really stops paying?</strong> In a separate test Cal sent 32 signals to open gates at Bea and Dee. With Ada present, both gates opened on payments from Ada. One local receipt later, when the counters took their reading, neither saw an Ada payment. Even with Ada’s signals masked, both saw background on <strong>32 of 32</strong> gates. Physically removing Ada changed the traffic. Both still received Cal’s 32 signals, but both saw background on only <strong>2 of 32</strong>.</p>
+      <p><strong>Our universe.</strong> The Earth lab counted nine double clicks in five hours. The published run gives no corresponding three shutter settings for Bea and Dee’s test, so a fourth-count forecast for that Earth run remains open. <a href="https://www.cpt.univ-mrs.fr/~verga/pdfs/Grangier-1986.pdf#page=5">The laboratory count</a> · <a href="data/count-fourth-shutter.json">Shutter counts and Cal’s signed receipts</a></p>
+    </details>
+    <details id="bristol-pulse-pairs">
+      <summary>What changes if you move just one detector’s pulse labels?</summary>
+      <p><strong>125 double clicks fell to 64.</strong> A Bristol chip made pairs of photons in a train of light pulses. We took 40 pulses around each herald and compared the two output detectors’ notebooks. The left notebook had 109,116 clicks and the right had 73,623. Every click stayed in the comparison.</p>
+      <div class="kid-three" aria-label="Three comparisons of the same Bristol detector totals">
+        <article><h4>Match pulse labels</h4><p><strong>125 doubles</strong> when both detectors clicked on the same pulse.</p></article>
+        <article><h4>Shift the right labels</h4><p><strong>64 doubles</strong> when each right-hand entry was paired with a different pulse in the same group.</p></article>
+        <article><h4>Multiply the click rates</h4><p><strong>68.4 expected</strong> if the two detectors clicked independently.</p></article>
+      </div>
+      <p>Before opening this recording, we predicted that matching the pulse labels would give more doubles. It did in <strong>all eight time blocks</strong>. The single-detector totals alone missed something the notebooks recorded together.</p>
+      <details id="bristol-prompt-forecast"><summary>Could a background measurement predict the clicks on the herald’s own pulse?</summary>
+        <p>On a separate Bristol recording, we used the first half to set the detector windows and count the background on other illuminated pulses. For the second half, the forecast was <strong>55.8 doubles</strong> on the heralds’ own pulses. The detectors recorded <strong>82</strong>.</p>
+        <p>The forecast assumes that each herald selects at most one primary detection, that the measured background carries over to the original pulse, and that it is independent of the primary. Allowing for the limited calibration counts gives a conservative <strong>95% prediction range of 33–89</strong> under fixed windows and independent heralds with stable rates. The 82 falls inside that range. Which background clicks actually accompanied each primary remains open.</p>
+      </details>
+      <p>These records come from the Bristol chip. The nine-count result above came from the 1986 experiment with calcium atoms. <a href="https://data.bris.ac.uk/data/dataset/250jeya5avudl2pdsgf6tmq7cj">Bristol’s public data archive</a> · <a href="data/bristol-pulse-pairs.json">Eight blocks, forecasts and raw recording links</a></p>
+    </details>
   </div>
 </details>
 <details class="dive"><summary>What would happen on the next trial?</summary>

@@ -1,0 +1,281 @@
+{
+  "level": 202,
+  "preparation": "Vacant exterior with first exterior door 1. FIFO continuation; no payments crossed the final guard. This is the specified sparse complete Level 202 opening.",
+  "confirmedThroughIncomingCredits": {
+    "Ada": 2089,
+    "Bea": 2071,
+    "Dee": 2081
+  },
+  "creditWindows": [
+    {
+      "outerOverInnerGainAtLeast": "2",
+      "signedPages": [
+        {
+          "author": "Ada",
+          "visit": 751,
+          "credit": 1876,
+          "latestReceivedOthers": {
+            "Bea": 1855,
+            "Dee": 1870
+          },
+          "debitAtIncome": 1878,
+          "paidDoors": [
+            626,
+            626,
+            626
+          ]
+        },
+        {
+          "author": "Bea",
+          "visit": 717,
+          "credit": 1857,
+          "latestReceivedOthers": {
+            "Ada": 1876,
+            "Dee": 1870
+          },
+          "debitAtIncome": 1859,
+          "paidDoors": [
+            620,
+            619,
+            620
+          ]
+        },
+        {
+          "author": "Bea",
+          "visit": 718,
+          "credit": 1859,
+          "latestReceivedOthers": {
+            "Ada": 1876,
+            "Dee": 1870
+          },
+          "debitAtIncome": 1860,
+          "paidDoors": [
+            620,
+            620,
+            620
+          ]
+        },
+        {
+          "author": "Ada",
+          "visit": 752,
+          "credit": 1877,
+          "latestReceivedOthers": {
+            "Bea": 1859,
+            "Dee": 1870
+          },
+          "debitAtIncome": 1879,
+          "paidDoors": [
+            626,
+            627,
+            626
+          ]
+        }
+      ]
+    },
+    {
+      "outerOverInnerGainAtLeast": "2",
+      "signedPages": [
+        {
+          "author": "Bea",
+          "visit": 718,
+          "credit": 1859,
+          "latestReceivedOthers": {
+            "Ada": 1876,
+            "Dee": 1870
+          },
+          "debitAtIncome": 1860,
+          "paidDoors": [
+            620,
+            620,
+            620
+          ]
+        },
+        {
+          "author": "Ada",
+          "visit": 752,
+          "credit": 1877,
+          "latestReceivedOthers": {
+            "Bea": 1859,
+            "Dee": 1870
+          },
+          "debitAtIncome": 1879,
+          "paidDoors": [
+            626,
+            627,
+            626
+          ]
+        },
+        {
+          "author": "Ada",
+          "visit": 753,
+          "credit": 1879,
+          "latestReceivedOthers": {
+            "Bea": 1859,
+            "Dee": 1874
+          },
+          "debitAtIncome": 1880,
+          "paidDoors": [
+            626,
+            627,
+            627
+          ]
+        },
+        {
+          "author": "Bea",
+          "visit": 719,
+          "credit": 1860,
+          "latestReceivedOthers": {
+            "Ada": 1879,
+            "Dee": 1874
+          },
+          "debitAtIncome": 1862,
+          "paidDoors": [
+            621,
+            620,
+            621
+          ]
+        }
+      ]
+    }
+  ],
+  "fullTurnWindows": [
+    {
+      "outerOverInnerGainAtLeast": "1",
+      "outerTurns": 4,
+      "innerTurns": 4,
+      "signedPages": [
+        {
+          "author": "Bea",
+          "visit": 816,
+          "credit": 1972,
+          "latestReceivedOthers": {
+            "Ada": 1990,
+            "Dee": 1984
+          },
+          "debitAtIncome": 1974,
+          "paidDoors": [
+            658,
+            658,
+            658
+          ]
+        },
+        {
+          "author": "Dee",
+          "visit": 815,
+          "credit": 1986,
+          "latestReceivedOthers": {
+            "Ada": 1992,
+            "Bea": 1972
+          },
+          "debitAtIncome": 1987,
+          "paidDoors": [
+            663,
+            662,
+            662
+          ]
+        },
+        {
+          "author": "Dee",
+          "visit": 825,
+          "credit": 1997,
+          "latestReceivedOthers": {
+            "Ada": 2003,
+            "Bea": 1981
+          },
+          "debitAtIncome": 1999,
+          "paidDoors": [
+            667,
+            666,
+            666
+          ]
+        },
+        {
+          "author": "Bea",
+          "visit": 828,
+          "credit": 1984,
+          "latestReceivedOthers": {
+            "Ada": 2003,
+            "Dee": 1997
+          },
+          "debitAtIncome": 1986,
+          "paidDoors": [
+            662,
+            662,
+            662
+          ]
+        }
+      ]
+    },
+    {
+      "outerOverInnerGainAtLeast": "7/6",
+      "outerTurns": 6,
+      "innerTurns": 7,
+      "signedPages": [
+        {
+          "author": "Dee",
+          "visit": 880,
+          "credit": 2052,
+          "latestReceivedOthers": {
+            "Ada": 2057,
+            "Bea": 2037
+          },
+          "debitAtIncome": 2054,
+          "paidDoors": [
+            685,
+            685,
+            684
+          ]
+        },
+        {
+          "author": "Bea",
+          "visit": 882,
+          "credit": 2039,
+          "latestReceivedOthers": {
+            "Ada": 2057,
+            "Dee": 2052
+          },
+          "debitAtIncome": 2040,
+          "paidDoors": [
+            680,
+            680,
+            680
+          ]
+        },
+        {
+          "author": "Bea",
+          "visit": 902,
+          "credit": 2059,
+          "latestReceivedOthers": {
+            "Ada": 2077,
+            "Dee": 2069
+          },
+          "debitAtIncome": 2061,
+          "paidDoors": [
+            687,
+            687,
+            687
+          ]
+        },
+        {
+          "author": "Dee",
+          "visit": 898,
+          "credit": 2070,
+          "latestReceivedOthers": {
+            "Ada": 2078,
+            "Bea": 2059
+          },
+          "debitAtIncome": 2072,
+          "paidDoors": [
+            691,
+            691,
+            690
+          ]
+        }
+      ]
+    }
+  ],
+  "readingKey": "Each four-page list runs from the outer opening to the inner opening, inner close and outer close. Each cross-home page contains the previous page or a later cumulative copy. All stamps refer to the named local book.",
+  "conditions": "A coasting observer in unwrapped flat spacetime has the longest proper duration along the paths between its two endpoints. The credit test assumes one constant positive duration per credit at each station. The turn test permits three separate fixed positive door durations per station.",
+  "pulseReportSHA256": "43e913c4236901124e45ea678bb745fe192a813ea34505de3c4059a47e676d78",
+  "researchScoreSHA256": "3468d6319169a5632685e7531a98b226285d1be117ad3b9ec9df422db7091d25"
+}

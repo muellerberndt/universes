@@ -18,6 +18,14 @@
     .visit-path .shared-mark { border: 2px solid #86511c; background: #fff1dc; color: #643c15; }
     #three-visits .apart { border-top: 1px dashed var(--line); padding-top: .6rem; }
     @media(max-width:700px){ #three-visits .pair { grid-template-columns: 1fr; } }
+    .coast-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin: 1rem 0; }
+    .coast-cards figure { margin: 0; min-width: 0; }
+    .coast-cards figcaption { color: var(--ink); font-weight: 700; margin-bottom: .35rem; }
+    .coast-window { background: #f1f6f3; border: 1px solid #9db8a9; border-radius: .6rem; padding: .65rem .75rem .8rem; }
+    .coast-span { display: flex; align-items: center; justify-content: space-between; gap: .2rem; font: 650 .88rem/1.4 ui-monospace, monospace; font-variant-numeric: tabular-nums; color: #204c41; }
+    .coast-span b { font: 700 .88rem/1.35 system-ui, sans-serif; text-align: center; }
+    .coast-span.inner { border: 1px solid #b79769; background: #fff6e8; color: #604019; border-radius: .35rem; padding: .38rem .45rem; margin: .6rem 6% 0; }
+    @media(max-width:700px){ .coast-cards { grid-template-columns: 1fr; } }
   </style>
   <script defer src="shared-reality.js"></script>
   <script defer src="shared-more.js"></script>
@@ -217,6 +225,36 @@
       <p>Could the stations and signal routes stay fixed if their clocks ran unevenly? Imagine sliding the intervals to the same start. Whichever lasts longer would have room for the other’s return as well. That conflicts with the books <em>if</em> every possible connection must appear in the payment history. A possible route that carried no message would change the answer.</p>
       <p class="caption"><strong>Our universe.</strong> At Apache Point, astronomers measured a laser pulse’s round trip to a lunar reflector at about 2.52 seconds. That takes a calibrated clock. Here the three notebooks establish the order of the receipts. <a href="https://www.apo.nmsu.edu/mainpage/apollo/firstrange/">Read the observatory’s measurement</a>.</p>
       <p class="source"><a href="data/three-station-visits.json" download>Download the seven signed-page summaries and the preparation</a></p>
+    </section>
+
+    <section class="explain" id="coasting-clocks" aria-labelledby="coasting-title">
+      <h2 id="coasting-title">Whose tick lasts longer?</h2>
+      <p>Later on that same Level 202 screen, Ada and Bea compare six signed pages. Each receipt adds one mark to its owner’s notebook. The smaller box shows what happened between the two outside receipts. Read each observer’s numbers on her own clock.</p>
+      <div class="coast-cards">
+        <figure>
+          <figcaption>Ada’s window</figcaption>
+          <div class="coast-window" role="img" aria-label="Between Ada’s receipts 1,876 and 1,877, Bea goes from 1,857 to 1,859. One Ada mark surrounds two Bea marks.">
+            <div class="coast-span"><span>1,876</span><b>1 Ada mark</b><span>1,877</span></div>
+            <div class="coast-span inner"><span>1,857</span><b>2 Bea marks</b><span>1,859</span></div>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Bea’s window</figcaption>
+          <div class="coast-window" role="img" aria-label="Between Bea’s receipts 1,859 and 1,860, Ada goes from 1,877 to 1,879. One Bea mark surrounds two Ada marks.">
+            <div class="coast-span"><span>1,859</span><b>1 Bea mark</b><span>1,860</span></div>
+            <div class="coast-span inner"><span>1,877</span><b>2 Ada marks</b><span>1,879</span></div>
+          </div>
+        </figure>
+      </div>
+      <p>Suppose both astronomers coast in straight lines in flat spacetime. A straight, coasting trip gives the most elapsed time between its endpoints. Bea’s time inside Ada’s window must fit inside Ada’s time. So <strong>one Ada mark must last at least as long as two Bea marks.</strong> Bea’s window gives the reverse. Can you choose a steady tick length for each that makes both work?</p>
+      <p class="callout"><strong>No pair of steady rates fits.</strong> The argument uses only messages that actually arrived. An observer might have accelerated, or the time between payments might vary. The notebooks alone leave both explanations open.</p>
+      <details>
+        <summary>What if they count full turns of a clock hand?</summary>
+        <p>Each observer pays through three doors in turn. On these same six pages, counting outgoing steps gives a different answer. Ada’s one step surrounds one Bea step, and Bea’s two steps surround one Ada step. Equal step lengths fit those two windows.</p>
+        <p>Two other exchanges on the same screen test whole turns. <strong>Four Bea turns surround four Dee turns. Six Dee turns surround seven Bea turns.</strong> The first comparison requires a Bea turn to last at least as long as a Dee turn. The second requires a Dee turn to last longer. Each turn visits all three doors, so assigning each door its own fixed tick length still leaves the puzzle.</p>
+      </details>
+      <p class="caption"><strong>Our universe.</strong> An Earth clock experiment compared the frequencies of two aluminum-ion clocks after one was raised 33 centimetres. That independent height measurement is one ingredient the notebook experiment lacks. <a href="#pulse-books">See both clock comparisons</a>.</p>
+      <p class="source"><a href="data/coasting-clocks.json" download>Download the signed receipts for the two clock tests</a></p>
     </section>
 
     <section class="explain" id="maps" aria-labelledby="map-title">
