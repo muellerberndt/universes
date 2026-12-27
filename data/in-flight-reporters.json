@@ -389,6 +389,95 @@
         "evidenceSha256": {
           "results.json": "0e71de27b19fbf5b18de8c805fcdbf22c29f80bc723182a7c0aece0cf5581a5d",
           "evidence.json": "2d54943bb2c691c22913e270c50f9f720a26b25d99cdb04d817512ba78d25050"
+        },
+        "directLinkControl": {
+          "original": "Delivery from 31 to 18 completes within the 31 half-service, while the reverse transfer completes within 18’s half-service. Opposite direct payments cannot cross in flight.",
+          "returnsExamined": 143640,
+          "reply11At31": {
+            "open": [
+              31,
+              1,
+              18,
+              190,
+              94,
+              31,
+              7
+            ],
+            "withheld18": [
+              31,
+              1,
+              18,
+              190,
+              94,
+              31,
+              -1
+            ],
+            "stale18": [
+              31,
+              1,
+              18,
+              190,
+              94,
+              31,
+              6
+            ]
+          },
+          "quoteFields": [
+            "receiver",
+            "direction0Send1Receive",
+            "remote",
+            "localEntry",
+            "localCredit",
+            "nativeMask",
+            "quotedMarkerOrdinalOrMissing"
+          ],
+          "oneGap": {
+            "selectedWholeLevelZero": "31’s consecutive receipts from 18 at own credits 83 and 84, local entries 168 and 170. The reference unit is one calibrated 31 to 28 flight. Actual duration unknown.",
+            "modelTests": {
+              "equalContact": {
+                "infeasible": "399/100",
+                "feasible": "401/100",
+                "hypotheticalCalibrations": {
+                  "14": true,
+                  "25": true,
+                  "50": true
+                }
+              },
+              "terminalGram": {
+                "infeasible": "891/50",
+                "feasible": "1783/100",
+                "hypotheticalCalibrations": {
+                  "14": false,
+                  "25": true,
+                  "50": true
+                }
+              },
+              "euclidean": {
+                "infeasible": "1911/50",
+                "feasible": "3823/100",
+                "hypotheticalCalibrations": {
+                  "14": false,
+                  "25": false,
+                  "50": true
+                }
+              }
+            },
+            "returnedWitnessSlips": {
+              "complete": 10,
+              "withOneMissing": 9,
+              "completeAtLocalCredit": 86,
+              "edgeWeights": {
+                "0-11": 2,
+                "11-14": 2
+              }
+            }
+          },
+          "scope": "A direct copied ordinal verifies which mark has already been received. It supplies neither an independent travelling marker nor elapsed time. Unconstrained handling and clocks are allowed in the single-gap feasibility test. The selected gap was identified retrospectively.",
+          "digests": {
+            "paid.json": "90184c63c133b85eba8c6fb52774b1c5c908b81054eef2b7c489488796c0642a",
+            "single_gap.json": "9a7d1b4c31934bd672b6c472f0588e40e5b24afda5ad63c443adf5c337d34762",
+            "delivered.json": "4e66bfd6b6dd737f4a1a822ad63f64fbf60ac5fe6d9c871f2d787fe33e3a3229"
+          }
         }
       }
     }

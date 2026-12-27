@@ -655,7 +655,89 @@
         "unmeasuredRegisteredAngleDegrees": 0
       },
       "condition": "Separately acquired runs compare matching nominal H/V directions. Position 6 has half the ideal horizontal response, while the earlier trine’s aligned outlet has two thirds. The transfer presumes that normalized effects and the preparation carry over. Absolute throughput and per-row lost heralds are unavailable.",
-      "registration": "Four-port forecast written before opening either four-output table; all four exits for H and V in the score. The sign-exchange test was specified before either discrimination table was used."
+      "registration": "Four-port forecast written before opening either four-output table; all four exits for H and V in the score. The sign-exchange test was specified before either discrimination table was used.",
+      "plateAndAcceptance": {
+        "source": "Zhao et al., arXiv:1501.05096v1, Eq. (6), §III.A, Table I, Tables IV–VII",
+        "result": {
+          "nonHIndependentPreparations": {
+            "scoresNominalAndOpposite": {
+              "2": [
+                "12269/26000",
+                "15341/32500"
+              ],
+              "3": [
+                "85421/130000",
+                "209/650"
+              ],
+              "4": [
+                "63301/130000",
+                "7861/16250"
+              ]
+            },
+            "scoreGivenPorts0246": [
+              "1",
+              "6/13",
+              "6/13",
+              "0"
+            ],
+            "pair2versus4CentralGap": "381/32500",
+            "gapIncludingRoundingAndOneWidth": "447/65000",
+            "gapIncludingRoundingAndTwoWidths": "277/130000",
+            "necessaryWidthScaleIncludingRounding": "1511/617"
+          },
+          "centralHAcceptance": {
+            "idealPortGainInferredH": [
+              "4953/5000",
+              "4749/5000"
+            ],
+            "minimumCommonMaxOverMinEfficiency": 1.049877492746,
+            "onePrintedWidthAndRoundingSensitivity": [
+              1.03847664096,
+              1.061424928469
+            ],
+            "ifBothSpreadsAtMost1p05_commonHInterval": [
+              "49530/50849",
+              "199458/204749"
+            ],
+            "sameHExample": [
+              "10141728906/10411281901",
+              "6026363469347/5740218560796",
+              "8453880820184/8875703080901"
+            ],
+            "trineSpread1p05_minimumRequiredSICSpread": 1.049793766056
+          },
+          "uniquePathWaveplateAlternatives": {
+            "equation6": {
+              "baseDegrees": 17.632194841377,
+              "trineFarCoefficient": 0.666666666667,
+              "forecastSICFarShare": 0.4953,
+              "observedMinusForecast": -0.0204,
+              "residualInPrintedErrorBoxWidths": 4.539106145251,
+              "prospectivePlus5OverMinus5PerHerald": 0.605720431501
+            },
+            "printedTrineSetting": {
+              "baseDegrees": 17.32,
+              "trineFarCoefficient": 0.676900676902,
+              "forecastSICFarShare": 0.48781159669,
+              "observedMinusForecast": -0.01291159669,
+              "residualInPrintedErrorBoxWidths": 2.88411676962,
+              "prospectivePlus5OverMinus5PerHerald": 0.612798784592
+            },
+            "fittedAngleOnly": {
+              "baseDegrees": 16.751907398766,
+              "trineFarCoefficient": 0.695304274584,
+              "forecastSICFarShare": 0.4749,
+              "observedMinusForecast": -0.0,
+              "residualInPrintedErrorBoxWidths": 0,
+              "prospectivePlus5OverMinus5PerHerald": 0.625603408346
+            }
+          }
+        },
+        "terms": "The original H forecast was fixed before the H row was opened. The printed-angle and fixed-score checks are retrospective. Pairs 2 and 4 in the four-port experiment are independent preparations from H. Their reported values condition on detected photons. The ±5° measurement is a proposal.",
+        "witness": "Score ports 0, 2, 4, 6 as 1, 6/13, 6/13, 0. Any common underlying mixture must have an accepted score inside the intervals of both component pairs, even with arbitrary losses in a stable measurement. Their intervals are disjoint.",
+        "uncertainty": "Adversarial error boxes include cell rounding. They do not imply joint statistical significance.",
+        "inventorySha256": "c3b5bd6022d840cb8dc4006a063ee26f4b3818066cb9be5b6263480548596a00"
+      }
     }
   },
   "signedFirstClickCommission": {
@@ -3753,6 +3835,152 @@
             "paid/checked.json": "9830ade47da08be8b05fd50ca59facff3f1f5ee8a9e5d2fc044d65f5549be13e",
             "paid/L1.json.gz": "9bc246fabf20b7e20b4c125596129206d9536f247f6682954dd13c869d1ae2f2",
             "paid/L202.json.gz": "91eea359a8f5129cbd187231b14a42875f82908eb79e8026a6a01212ac86a7cf"
+          }
+        },
+        "calibrationAtFirstSetting": {
+          "cohorts": "First N, then final K following R. Four axial input beams calibrate each setting. The comparison uses the four enrolled incident populations and mixture weights of the earlier exact-position exhibit.",
+          "change": "Choose which setting’s calibration controls the filter after the first R. Mixture equality in the uniform-area model fixes the gain magnitude within the reversible real positive filter family.",
+          "finiteEnumeration": {
+            "N,K,positive": {
+              "signedJointDifferencesOfRE_RF_RRPerOriginalAdmission": [
+                "-469137643122293/11337400215142400",
+                "-467523210842809/11337400215142400",
+                "66904346711793/809814301081600"
+              ],
+              "absoluteRRPercentagePoints": 8.26168994823067
+            },
+            "N,N,positive": {
+              "signedJointDifferencesOfRE_RF_RRPerOriginalAdmission": [
+                "-219/3239257204326400",
+                "4703/2267480043028480",
+                "-45497/22674800430284800"
+              ],
+              "absoluteRRPercentagePoints": 2.006500570529103e-10
+            }
+          },
+          "paidExampleByMount": {
+            "1": {
+              "source": "x",
+              "sameEntrance": [
+                2779646,
+                807067,
+                1
+              ],
+              "recordsByGainCalibration": {
+                "K": "RR",
+                "N": "RF"
+              }
+            },
+            "202": {
+              "source": "x",
+              "sameEntrance": [
+                2779646,
+                807067,
+                1
+              ],
+              "recordsByGainCalibration": {
+                "K": "RR",
+                "N": "RF"
+              }
+            }
+          },
+          "scope": "Finite counts plus individual paid examples. Uniform source illumination, protected coordinates and the family and sign of the filter are supplied.",
+          "sourceSha256": {
+            "counts.json": "877d36f400d3803da0fe78406b32797bbf381ed2a44309fd2ece33481db71b96",
+            "L1.json.gz": "863de93b0b7ca2965628ed10e720a0e7662d4503dd72cfdd3a318bb80ced1431",
+            "L202.json.gz": "11d54f04d092f1d83addf62e0105e35ab85cf95a93ec4d696f7c5ff01876ee63"
+          }
+        },
+        "serialExactHit": {
+          "sourceRows": {
+            "1": {
+              "costs": {
+                "frameSymbols": 673,
+                "symbolHops": 4096,
+                "remainingDetectorAndAuthorizationHops": 295,
+                "finalReportCopyAndAckHops": 29,
+                "serialCredits": [
+                  [
+                    4324,
+                    5398
+                  ],
+                  [
+                    4473,
+                    5547
+                  ]
+                ],
+                "previousAtomicCredits": [
+                  [
+                    4324,
+                    4414
+                  ],
+                  [
+                    4473,
+                    4563
+                  ]
+                ]
+              },
+              "failureArms": {
+                "drop": {
+                  "marker": 39,
+                  "localCredit": 4695,
+                  "observed": "R"
+                },
+                "swap": {
+                  "marker": 39,
+                  "localCredit": 4695,
+                  "observed": "R"
+                }
+              }
+            },
+            "202": {
+              "costs": {
+                "frameSymbols": 673,
+                "symbolHops": 4797,
+                "remainingDetectorAndAuthorizationHops": 279,
+                "finalReportCopyAndAckHops": 13,
+                "serialCredits": [
+                  [
+                    8650,
+                    10135
+                  ],
+                  [
+                    8638,
+                    10123
+                  ]
+                ],
+                "previousAtomicCredits": [
+                  [
+                    8650,
+                    8737
+                  ],
+                  [
+                    8638,
+                    8725
+                  ]
+                ]
+              },
+              "failureArms": {
+                "drop": {
+                  "marker": 13,
+                  "localCredit": 8794,
+                  "observed": "R"
+                },
+                "swap": {
+                  "marker": 13,
+                  "localCredit": 8794,
+                  "observed": "R"
+                }
+              }
+            }
+          },
+          "matchedAdmissionsPerMount": 16,
+          "incompletePerMount": 2,
+          "scope": "One-byte physical payload transfers for the optical return. Missing or swapped symbols prevented the second report. Source and control infrastructure are supplied. Private recipients can recover the position and one of four beam directions. Ada and Bea see the public sign and longer elapsed receipt count.",
+          "sourceSha256": {
+            "checked.json": "4eb63fb3aac34347592604a9a3f05995697e4715cd6048a8f4609be9d6e23326",
+            "L1.json.gz": "16ab98b5f710a05f8c85a756b76dcfdfab976bb57f3f4e5bc8230a89e9e95a74",
+            "L202.json.gz": "b237d2bcfbd8700835022d7fccff5a30715d50301d58e5191e0fdb93372134a3"
           }
         }
       }
