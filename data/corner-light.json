@@ -941,5 +941,772 @@
         }
       }
     }
+  },
+  "sharedCrossingMixtures": {
+    "scope": "Bounded Level 202, physical subscribers 0/0 and 3/0. An exact reweighting of physical trials under supplied mixture proportions; not a newly drawn random source or an Earth measurement. Two openings and one read per responding trial. The two-pulse control compares records acquired after the copy acknowledgement.",
+    "sourceOrder": [
+      "H",
+      "D",
+      "M",
+      "V"
+    ],
+    "mixtureWeights": [
+      [
+        493,
+        696,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        985,
+        204
+      ]
+    ],
+    "commonBlochCoordinates": [
+      "493/1189",
+      "696/1189"
+    ],
+    "pairProbabilities": {
+      "H/V": [
+        {
+          "phase": 0,
+          "sign": 0,
+          "probabilityUnderEitherRecipe": "6/41"
+        },
+        {
+          "phase": 0,
+          "sign": 1,
+          "probabilityUnderEitherRecipe": "29/82"
+        },
+        {
+          "phase": 1,
+          "sign": 0,
+          "probabilityUnderEitherRecipe": "6/41"
+        },
+        {
+          "phase": 1,
+          "sign": 1,
+          "probabilityUnderEitherRecipe": "29/82"
+        }
+      ],
+      "D/A": [
+        {
+          "phase": 0,
+          "sign": 0,
+          "probabilityUnderEitherRecipe": "17/164"
+        },
+        {
+          "phase": 0,
+          "sign": 1,
+          "probabilityUnderEitherRecipe": "65/164"
+        },
+        {
+          "phase": 1,
+          "sign": 0,
+          "probabilityUnderEitherRecipe": "17/164"
+        },
+        {
+          "phase": 1,
+          "sign": 1,
+          "probabilityUnderEitherRecipe": "65/164"
+        }
+      ]
+    },
+    "extractFromBothBooks": {
+      "chosenAxis": "H/V",
+      "sign": 1,
+      "tellerPayment": [
+        3,
+        8683,
+        2,
+        0,
+        8681
+      ],
+      "copiedPaymentChain": [
+        [
+          0,
+          8685,
+          2,
+          7,
+          8681
+        ],
+        [
+          7,
+          8684,
+          2,
+          18,
+          8678
+        ],
+        [
+          18,
+          8682,
+          2,
+          9,
+          8677
+        ],
+        [
+          9,
+          8680,
+          2,
+          2,
+          8679
+        ],
+        [
+          2,
+          8684,
+          2,
+          1,
+          8683
+        ],
+        [
+          1,
+          8686,
+          1,
+          4,
+          8677
+        ]
+      ],
+      "acknowledgedAcrossBothBooks": true
+    },
+    "TV": {
+      "protected": {
+        "H/V": {
+          "Ada": "0",
+          "Bea": "0",
+          "pair": "0"
+        },
+        "D/A": {
+          "Ada": "0",
+          "Bea": "0",
+          "pair": "0"
+        }
+      },
+      "naive": {
+        "H/V": {
+          "Ada": "0",
+          "Bea": "1",
+          "pair": "1"
+        },
+        "D/A": {
+          "Ada": "0",
+          "Bea": "1",
+          "pair": "1"
+        }
+      },
+      "parity": {
+        "H/V": {
+          "Ada": "0",
+          "Bea": "0",
+          "pair": "204/1189"
+        },
+        "D/A": {
+          "Ada": "0",
+          "Bea": "0",
+          "pair": "204/1189"
+        }
+      },
+      "withheld": {
+        "H/V": {
+          "Ada": "0",
+          "Bea": "0",
+          "pair": "0"
+        },
+        "D/A": {
+          "Ada": "0",
+          "Bea": "0",
+          "pair": "0"
+        }
+      }
+    },
+    "agreedCopy": "Both readers acquired matching receipt IDs in the protected, source-issuer and two-pulse versions. Withholding the copy leaves no acknowledged common result."
+  },
+  "waitForSixTerminals": {
+    "scope": "Separate single-subscriber benchmark on whole Level 1 and a bounded Level 202 patch. A chosen setting starts six routed work items, one active. The teller answers on its first qualifying paid return contact after all six terminal seals. Routes, funded lanes, source measure, six-member roster and reporting policy are supplied.",
+    "byMount": {
+      "1": {
+        "complete": [
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "D": [
+                  4274,
+                  4277
+                ],
+                "V": [
+                  4274,
+                  4277
+                ],
+                "middle": [
+                  4274,
+                  4277
+                ]
+              },
+              "1": {
+                "D": [
+                  4274,
+                  4277
+                ],
+                "H": [
+                  4274,
+                  4277
+                ],
+                "middle": [
+                  4274,
+                  4277
+                ]
+              }
+            }
+          },
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "H": [
+                  4274,
+                  4277
+                ],
+                "V": [
+                  4274,
+                  4277
+                ],
+                "middle": [
+                  4274,
+                  4277
+                ]
+              },
+              "1": {
+                "D": [
+                  4274,
+                  4277
+                ],
+                "H": [
+                  4274,
+                  4277
+                ],
+                "V": [
+                  4274,
+                  4277
+                ],
+                "middle": [
+                  4274,
+                  4277
+                ]
+              }
+            }
+          }
+        ],
+        "delay": [
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "D": [
+                  4370,
+                  4373
+                ],
+                "V": [
+                  4370,
+                  4373
+                ],
+                "middle": [
+                  4370,
+                  4373
+                ]
+              },
+              "1": {
+                "D": [
+                  4370,
+                  4373
+                ],
+                "H": [
+                  4370,
+                  4373
+                ],
+                "middle": [
+                  4370,
+                  4373
+                ]
+              }
+            }
+          },
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "H": [
+                  4370,
+                  4373
+                ],
+                "V": [
+                  4370,
+                  4373
+                ],
+                "middle": [
+                  4370,
+                  4373
+                ]
+              },
+              "1": {
+                "D": [
+                  4370,
+                  4373
+                ],
+                "H": [
+                  4370,
+                  4373
+                ],
+                "V": [
+                  4370,
+                  4373
+                ],
+                "middle": [
+                  4370,
+                  4373
+                ]
+              }
+            }
+          }
+        ],
+        "first": [
+          {
+            "maxConditionalTVBySign": {
+              "0": "841/985",
+              "1": "1/2"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "D": [
+                  4265,
+                  4268,
+                  4271
+                ],
+                "V": [
+                  4265,
+                  4268,
+                  4271,
+                  4274
+                ],
+                "middle": [
+                  4268,
+                  4271
+                ]
+              },
+              "1": {
+                "D": [
+                  4271,
+                  4274
+                ],
+                "H": [
+                  4265,
+                  4268,
+                  4271,
+                  4274
+                ],
+                "middle": [
+                  4265,
+                  4268,
+                  4271,
+                  4274
+                ]
+              }
+            }
+          },
+          {
+            "maxConditionalTVBySign": {
+              "0": "1",
+              "1": "1"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "H": [
+                  4265,
+                  4268,
+                  4271
+                ],
+                "V": [
+                  4271,
+                  4274
+                ],
+                "middle": [
+                  4265,
+                  4268
+                ]
+              },
+              "1": {
+                "D": [
+                  4265,
+                  4268,
+                  4271,
+                  4274
+                ],
+                "H": [
+                  4271,
+                  4274
+                ],
+                "V": [
+                  4265,
+                  4268,
+                  4271
+                ],
+                "middle": [
+                  4268,
+                  4271,
+                  4274
+                ]
+              }
+            }
+          }
+        ],
+        "missing": [
+          {
+            "maxConditionalTVBySign": {
+              "None": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "None": {
+                "D": [
+                  null
+                ],
+                "H": [
+                  null
+                ],
+                "V": [
+                  null
+                ],
+                "middle": [
+                  null
+                ]
+              }
+            }
+          },
+          {
+            "maxConditionalTVBySign": {
+              "None": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "None": {
+                "D": [
+                  null
+                ],
+                "H": [
+                  null
+                ],
+                "V": [
+                  null
+                ],
+                "middle": [
+                  null
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "202": {
+        "complete": [
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "D": [
+                  8621,
+                  8624
+                ],
+                "V": [
+                  8621,
+                  8624
+                ],
+                "middle": [
+                  8621,
+                  8624
+                ]
+              },
+              "1": {
+                "D": [
+                  8621,
+                  8624
+                ],
+                "H": [
+                  8621,
+                  8624
+                ],
+                "middle": [
+                  8621,
+                  8624
+                ]
+              }
+            }
+          },
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "H": [
+                  8621,
+                  8624
+                ],
+                "V": [
+                  8621,
+                  8624
+                ],
+                "middle": [
+                  8621,
+                  8624
+                ]
+              },
+              "1": {
+                "D": [
+                  8621,
+                  8624
+                ],
+                "H": [
+                  8621,
+                  8624
+                ],
+                "V": [
+                  8621,
+                  8624
+                ],
+                "middle": [
+                  8621,
+                  8624
+                ]
+              }
+            }
+          }
+        ],
+        "delay": [
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "D": [
+                  8711,
+                  8714
+                ],
+                "V": [
+                  8711,
+                  8714
+                ],
+                "middle": [
+                  8711,
+                  8714
+                ]
+              },
+              "1": {
+                "D": [
+                  8711,
+                  8714
+                ],
+                "H": [
+                  8711,
+                  8714
+                ],
+                "middle": [
+                  8711,
+                  8714
+                ]
+              }
+            }
+          },
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "H": [
+                  8711,
+                  8714
+                ],
+                "V": [
+                  8711,
+                  8714
+                ],
+                "middle": [
+                  8711,
+                  8714
+                ]
+              },
+              "1": {
+                "D": [
+                  8711,
+                  8714
+                ],
+                "H": [
+                  8711,
+                  8714
+                ],
+                "V": [
+                  8711,
+                  8714
+                ],
+                "middle": [
+                  8711,
+                  8714
+                ]
+              }
+            }
+          }
+        ],
+        "first": [
+          {
+            "maxConditionalTVBySign": {
+              "0": "0",
+              "1": "1/2"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "D": [
+                  8615,
+                  8618
+                ],
+                "V": [
+                  8615,
+                  8618
+                ],
+                "middle": [
+                  8615,
+                  8618
+                ]
+              },
+              "1": {
+                "D": [
+                  8612,
+                  8615
+                ],
+                "H": [
+                  8606,
+                  8609,
+                  8612,
+                  8615,
+                  8618,
+                  8621
+                ],
+                "middle": [
+                  8612,
+                  8615,
+                  8618,
+                  8621
+                ]
+              }
+            }
+          },
+          {
+            "maxConditionalTVBySign": {
+              "0": "1",
+              "1": "1"
+            },
+            "releaseCreditsBySignAndSource": {
+              "0": {
+                "H": [
+                  8606,
+                  8609,
+                  8618,
+                  8621
+                ],
+                "V": [
+                  8615,
+                  8618
+                ],
+                "middle": [
+                  8618,
+                  8621
+                ]
+              },
+              "1": {
+                "D": [
+                  8612,
+                  8615,
+                  8618
+                ],
+                "H": [
+                  8612,
+                  8615
+                ],
+                "V": [
+                  8615,
+                  8618
+                ],
+                "middle": [
+                  8612,
+                  8615,
+                  8618
+                ]
+              }
+            }
+          }
+        ],
+        "missing": [
+          {
+            "maxConditionalTVBySign": {
+              "None": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "None": {
+                "D": [
+                  null
+                ],
+                "H": [
+                  null
+                ],
+                "V": [
+                  null
+                ],
+                "middle": [
+                  null
+                ]
+              }
+            }
+          },
+          {
+            "maxConditionalTVBySign": {
+              "None": "0"
+            },
+            "releaseCreditsBySignAndSource": {
+              "None": {
+                "D": [
+                  null
+                ],
+                "H": [
+                  null
+                ],
+                "V": [
+                  null
+                ],
+                "middle": [
+                  null
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
   }
 }
