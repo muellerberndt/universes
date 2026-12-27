@@ -212,5 +212,52 @@
     ],
     "returnSignatureWithheld": "The same physical debit arrives. The enrolled probe remains at 8 in the first arm or at 3 in the second. Neither arm yields a return at home 12 by its cut.",
     "scope": "The extra funds, tag, signed copying and deliberate waiting conditions are supplied. This locates an actual processing delay without converting local intake counts to seconds or physical distance."
+  },
+  "originalWholeZeroDischarge": {
+    "preparation": "Original whole Level 0 settlement, seed 1541, single release of 64,800 units at home 0. No installed witness or pilot hardware.",
+    "agreedRecords": "Cross-match actual sending and receiving entries in the books of 31, 28, 15 and 35. A return means a paid contact back after the outward contact, with no tracking of a unique mobile unit.",
+    "nativeCredits": {
+      "31SendsThenReceives": [
+        91,
+        95
+      ],
+      "28ReceivesThenSends": [
+        91,
+        94
+      ],
+      "15ReceivesThenSends": [
+        111,
+        111
+      ],
+      "35ReceivesThenSends": [
+        63,
+        64
+      ]
+    },
+    "repliesInOrderAt28": [
+      15,
+      35
+    ],
+    "referenceUnit": "A common one-way duration between 28 and 31 in a stationary-clock reconstruction.",
+    "sameTerminalGramMetric": [
+      {
+        "checkedConsecutiveLocalPairs": 4471162,
+        "anchorSpacing": "48",
+        "spans": {
+          "31": "49",
+          "28": "47"
+        }
+      },
+      {
+        "checkedConsecutiveLocalPairs": 4471162,
+        "anchorSpacing": "63",
+        "spans": {
+          "31": "64",
+          "28": "62"
+        }
+      }
+    ],
+    "originalArchiveSha256": "420def49ce0ebd9b1138fc3f58c1a0cb0aa4ed605896fef44028af4076aa3d23",
+    "scope": "Equal local event order and matching records permit these two duration assignments. The time units are inferred under a metric and have no independent calibration in seconds."
   }
 }
