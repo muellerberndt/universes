@@ -10,6 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="shared-reality.css">
   <script defer src="shared-reality.js"></script>
+  <script defer src="long-echo.js"></script>
 </head>
 <body>
   <a class="skip" href="#notebooks">Skip to the notebooks</a>
@@ -28,7 +29,7 @@
       </div>
         <label for="record-level">Screen <select id="record-level"><option value="4" selected>Whole Level 4</option><option value="5">Whole Level 5</option><option value="202">Bounded Level 202</option></select></label>
       </div>
-      <p>Each incoming payment adds one mark to its receiver’s notebook. At mark 6 Ada opens separate tickets for Bea and Cal. Each signs the first ticket that reaches them. Find Bea’s signature in both books.</p>
+      <p>Each incoming payment adds one mark to its receiver’s notebook. At mark 6 Ada opens separate tickets for Bea and Cal. Each signs the first ticket that reaches them. Find Bea’s signature in both books. The simulator delivers individual payments in a chosen order. In this early example the replies at Ada 7 and 8 belong to the same intake before her next outgoing payment. Grouping that intake gives one delivery with two signed replies.</p>
       <div class="controls" role="group" aria-label="Show the experiment">
           <button type="button" data-mode="books" aria-pressed="true" aria-controls="open-books">Open the books</button>
           <button type="button" data-mode="match" aria-pressed="false" aria-controls="matching">Match the copies</button>
@@ -91,9 +92,34 @@
       <div class="section-head"><h2 id="gravity-title">Can the notebooks tell when space curves?</h2></div><p>A flat map and a map with a gravitational wave describe physically different possibilities. A gravitational tide changes the relative motion of freely falling objects. Changing the origin of a map cannot make that effect disappear.</p>
       <div class="worlds">
         <article><h3>Whole Levels 4 and 5</h3><strong>36 Ada marks, twice</strong><p>Ada sent twelve tickets to Dee and waited for each reply. She repeated the series later. Recalibrating the other stations on early readings gave a flat map that also predicted the later order in which Ada paid her three neighbours.</p></article>
-        <article><h3>Bounded Level 202</h3><strong>36 Ada marks, twice</strong><p>Both a flat map and a weak gravitational wave still fit. In the tested wave, the endpoints would have to spend about <strong>0.024 of an Ada mark less</strong> waiting across the twelve later trips, given the fitted arm and clock rates. In the flat map their total wait would stay the same. Ada’s whole-mark counter cannot resolve that difference.</p></article>
+        <article><h3>Bounded Level 202</h3><strong>36 Ada marks, twice</strong><p>Through the first 150 marks, a flat map and a weak gravitational wave both fit the tested records. In the tested wave, the endpoints would have to spend about <strong>0.024 of an Ada mark less</strong> waiting across the twelve later trips, given the fitted arm and clock rates. In the flat map their total wait would stay the same. Ada’s whole-mark counter cannot resolve that small difference within these two short series. She can keep sending tickets.</p></article>
         <article class="earth"><h3>Our universe</h3><strong>About 7 milliseconds apart</strong><p>For event GW150914, two laser detectors recorded a matching disturbance. It reached Livingston, Louisiana, first and Hanford, Washington, about 7 ms later. Each site compared light returning along its own arms. The arrival delay helped narrow the direction of the source. <a href="https://ligo.org/detections/gw150914/">LIGO’s measurements</a>.</p></article>
       </div>
+      <section id="long-echo" aria-labelledby="long-title">
+        <h3 id="long-title">Can the reply beat the map?</h3>
+        <p>Pick one of Ada’s tickets. She writes down when it leaves and when Dee’s signature gets back. Each map gives a shortest possible trip. If the real ticket comes home sooner, the map with those settings fails.</p>
+        <div class="echo-picks">
+          <label>Notebook <select id="echo-book"><option value="202-parity">Bounded 202</option><option value="4-parity">Whole 4</option><option value="5-parity">Whole 5</option><option value="202-fifo">Bounded 202 · alternate order</option><option value="4-fifo">Whole 4 · alternate order</option><option value="5-fifo">Whole 5 · alternate order</option></select></label>
+          <label>Ticket <select id="echo-case"><option value="early">Opening ticket</option><option value="wave" selected>Flat map fits, wave misses</option><option value="flat">Both maps miss</option><option value="oneMark">Home in one mark</option></select></label>
+        </div>
+        <div class="echo-card" aria-live="polite">
+          <strong id="echo-slip">Ada sent at 711 · Dee signed · Ada received at 714</strong>
+          <p id="echo-clock">Ada waited 3 marks.</p>
+          <div class="echo-figure" role="group" aria-label="Recorded wait and minimum predicted waits in Ada marks">
+            <div><span>Recorded wait</span><i><b id="echo-observed-bar"></b></i><output id="echo-observed">3 marks</output></div>
+            <div><span>Flat minimum</span><i><b id="echo-flat-bar"></b></i><output id="echo-flat">About 2.923 marks</output></div>
+            <div><span>Wave minimum</span><i><b id="echo-wave-bar"></b></i><output id="echo-wave">About 3.00024 marks</output></div>
+          </div>
+          <p id="echo-verdict">The flat map allows this ticket. The wave misses the deadline by just over 0.00024 of a mark.</p>
+        </div>
+        <p class="caption">All bars start at zero and use the same scale. A return can take longer than the minimum. The distances, direction of the wave and conversion from Ada’s marks to time were fixed before the later replies. On whole Levels 4 and 5 these original settings also missed an early test of the order of payments.</p>
+        <details><summary>Could a different distance rescue a stationary map?</summary>
+          <p>At Ada 7 and Ada 8, the latest Dee mark in Ada’s book was 6. At Dee 7, the latest Ada mark in Dee’s book was also 6. Every payment carried the latest marks. No payment chain runs from Ada 7 to Dee 7 or from Dee 7 to Ada 8.</p>
+          <p>Much later, on every tested screen, a signed ticket went to Dee and back in one Ada mark. Imagine sliding that whole trip along a timeline so that its signature lands at Dee 7. To respect those two missing arrows, the shifted trip must start <em>before</em> Ada 7 and end <em>after</em> Ada 8. The early interval would have to be shorter than the late one.</p>
+          <p>This comparison counts each incoming payment as its own mark. Grouping the early intake into one visit removes the distinction between Ada 7 and 8 used in this argument. On the individual-payment clock it rules out three assumptions taken together. Both stations and the available routes stay fixed under a shift in time. Each Ada mark lasts equally long under that shift. And the map reproduces every recorded connection and every missing connection. A moving reflector, unequal mark lengths or a possible signal route that carried no record can change the answer. Measuring gravity requires a way to tell these possibilities apart.</p>
+        </details>
+        <p class="source"><a href="data/long-echo.json" download>Download the six comparisons and signed examples</a></p>
+      </section>
       <p class="source"><a href="index.html#twelve-echoes">Explore Ada’s twelve echoes</a></p>
       <details><summary>How could an entropy result become a gravity prediction?</summary>
         <p>Entropy measures uncertainty about possible readings. One OPH route asks observers to vary a preparation while holding the surveyed volume fixed. They must measure the same source in each comparison and establish how the calibrated boundary area and uncertainty respond at equilibrium. The five tickets establish none of those quantities.</p>

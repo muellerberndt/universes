@@ -1,0 +1,452 @@
+[
+  {
+    "level": 4,
+    "schedule": "parity",
+    "completedDee": 1138,
+    "flatAllowedWeakWaveRejected": 607,
+    "examples": [
+      {
+        "kind": "early",
+        "ticket": 1,
+        "adaOpens": 6,
+        "deeSigns": 7,
+        "adaReads": 9,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          2.805275,
+          2.805276
+        ]
+      },
+      {
+        "kind": "wave",
+        "ticket": 446,
+        "adaOpens": 1341,
+        "deeSigns": 1342,
+        "adaReads": 1344,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.000692,
+          3.000693
+        ]
+      },
+      {
+        "kind": "flat",
+        "ticket": 811,
+        "adaOpens": 2436,
+        "deeSigns": 2436,
+        "adaReads": 2438,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.501042,
+          3.501043
+        ]
+      },
+      {
+        "kind": "oneMark",
+        "ticket": 890,
+        "adaOpens": 2674,
+        "deeSigns": 2672,
+        "adaReads": 2675,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.661299,
+          3.6613
+        ]
+      }
+    ],
+    "rangeBoundsBCD": [
+      null,
+      {
+        "inverse": 13202,
+        "ticket": 1055,
+        "release": 3184,
+        "return": 3186
+      },
+      {
+        "inverse": 20916,
+        "ticket": 1136,
+        "release": 3423,
+        "return": 3426
+      }
+    ],
+    "oneCreditConsensusWitnessCount": 10,
+    "oneMarkNextSignature": 2675,
+    "oneMarkNextReceipt": 2678,
+    "lastAdaCredit": 3429
+  },
+  {
+    "level": 4,
+    "schedule": "fifo",
+    "completedDee": 894,
+    "flatAllowedWeakWaveRejected": 306,
+    "examples": [
+      {
+        "kind": "early",
+        "ticket": 1,
+        "adaOpens": 6,
+        "deeSigns": 7,
+        "adaReads": 9,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          2.805275,
+          2.805276
+        ]
+      },
+      {
+        "kind": "wave",
+        "ticket": 319,
+        "adaOpens": 1497,
+        "deeSigns": 1499,
+        "adaReads": 1500,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.050876,
+          3.050877
+        ]
+      },
+      {
+        "kind": "flat",
+        "ticket": 186,
+        "adaOpens": 821,
+        "deeSigns": 823,
+        "adaReads": 823,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          2.876988,
+          2.876989
+        ]
+      },
+      {
+        "kind": "oneMark",
+        "ticket": 333,
+        "adaOpens": 1560,
+        "deeSigns": 1563,
+        "adaReads": 1561,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.072964,
+          3.072965
+        ]
+      }
+    ],
+    "rangeBoundsBCD": [
+      null,
+      {
+        "inverse": 14015,
+        "ticket": 886,
+        "release": 3380,
+        "return": 3382
+      },
+      {
+        "inverse": 20916,
+        "ticket": 892,
+        "release": 3423,
+        "return": 3426
+      }
+    ],
+    "oneCreditConsensusWitnessCount": 21,
+    "oneMarkNextSignature": 1567,
+    "oneMarkNextReceipt": 1567,
+    "lastAdaCredit": 3429
+  },
+  {
+    "level": 5,
+    "schedule": "parity",
+    "completedDee": 865,
+    "flatAllowedWeakWaveRejected": 333,
+    "examples": [
+      {
+        "kind": "early",
+        "ticket": 1,
+        "adaOpens": 6,
+        "deeSigns": 7,
+        "adaReads": 9,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          2.805275,
+          2.805276
+        ]
+      },
+      {
+        "kind": "wave",
+        "ticket": 446,
+        "adaOpens": 1341,
+        "deeSigns": 1342,
+        "adaReads": 1344,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.000692,
+          3.000693
+        ]
+      },
+      {
+        "kind": "flat",
+        "ticket": 586,
+        "adaOpens": 1763,
+        "deeSigns": 1761,
+        "adaReads": 1765,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.15155,
+          3.151551
+        ]
+      },
+      {
+        "kind": "oneMark",
+        "ticket": 667,
+        "adaOpens": 2040,
+        "deeSigns": 2030,
+        "adaReads": 2041,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.278039,
+          3.27804
+        ]
+      }
+    ],
+    "rangeBoundsBCD": [
+      null,
+      {
+        "inverse": 10980,
+        "ticket": 878,
+        "release": 2648,
+        "return": 2650
+      },
+      {
+        "inverse": 16150,
+        "ticket": 863,
+        "release": 2643,
+        "return": 2646
+      }
+    ],
+    "oneCreditConsensusWitnessCount": 3,
+    "oneMarkNextSignature": 2033,
+    "oneMarkNextReceipt": 2045,
+    "lastAdaCredit": 2650
+  },
+  {
+    "level": 5,
+    "schedule": "fifo",
+    "completedDee": 742,
+    "flatAllowedWeakWaveRejected": 220,
+    "examples": [
+      {
+        "kind": "early",
+        "ticket": 1,
+        "adaOpens": 6,
+        "deeSigns": 7,
+        "adaReads": 9,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          2.805275,
+          2.805276
+        ]
+      },
+      {
+        "kind": "wave",
+        "ticket": 344,
+        "adaOpens": 1348,
+        "deeSigns": 1342,
+        "adaReads": 1351,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.002809,
+          3.00281
+        ]
+      },
+      {
+        "kind": "flat",
+        "ticket": 281,
+        "adaOpens": 1088,
+        "deeSigns": 1085,
+        "adaReads": 1090,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          2.932408,
+          2.932409
+        ]
+      },
+      {
+        "kind": "oneMark",
+        "ticket": 487,
+        "adaOpens": 1841,
+        "deeSigns": 1833,
+        "adaReads": 1842,
+        "flatMinimum": 2.805269028542539,
+        "waveMinimum": [
+          3.184858,
+          3.184859
+        ]
+      }
+    ],
+    "rangeBoundsBCD": [
+      null,
+      {
+        "inverse": 10980,
+        "ticket": 767,
+        "release": 2648,
+        "return": 2650
+      },
+      {
+        "inverse": 16150,
+        "ticket": 740,
+        "release": 2643,
+        "return": 2646
+      }
+    ],
+    "oneCreditConsensusWitnessCount": 7,
+    "oneMarkNextSignature": 1838,
+    "oneMarkNextReceipt": 1849,
+    "lastAdaCredit": 2650
+  },
+  {
+    "level": 202,
+    "schedule": "parity",
+    "completedDee": 612,
+    "flatAllowedWeakWaveRejected": 282,
+    "examples": [
+      {
+        "kind": "early",
+        "ticket": 1,
+        "adaOpens": 6,
+        "deeSigns": 7,
+        "adaReads": 9,
+        "flatMinimum": 2.923383139446487,
+        "waveMinimum": [
+          2.923392,
+          2.923393
+        ]
+      },
+      {
+        "kind": "wave",
+        "ticket": 236,
+        "adaOpens": 711,
+        "deeSigns": 712,
+        "adaReads": 714,
+        "flatMinimum": 2.923383139446487,
+        "waveMinimum": [
+          3.000241,
+          3.000242
+        ]
+      },
+      {
+        "kind": "flat",
+        "ticket": 256,
+        "adaOpens": 771,
+        "deeSigns": 771,
+        "adaReads": 773,
+        "flatMinimum": 2.923383139446487,
+        "waveMinimum": [
+          3.013838,
+          3.013839
+        ]
+      },
+      {
+        "kind": "oneMark",
+        "ticket": 480,
+        "adaOpens": 1529,
+        "deeSigns": 1527,
+        "adaReads": 1530,
+        "flatMinimum": 2.923383139446487,
+        "waveMinimum": [
+          3.286874,
+          3.286875
+        ]
+      }
+    ],
+    "rangeBoundsBCD": [
+      null,
+      {
+        "inverse": 3931,
+        "ticket": 633,
+        "release": 1912,
+        "return": 1913
+      },
+      {
+        "inverse": 21928,
+        "ticket": 609,
+        "release": 1905,
+        "return": 1908
+      }
+    ],
+    "oneCreditConsensusWitnessCount": 7,
+    "oneMarkNextSignature": 1530,
+    "oneMarkNextReceipt": 1533,
+    "lastAdaCredit": 1913
+  },
+  {
+    "level": 202,
+    "schedule": "fifo",
+    "completedDee": 581,
+    "flatAllowedWeakWaveRejected": 220,
+    "examples": [
+      {
+        "kind": "early",
+        "ticket": 1,
+        "adaOpens": 6,
+        "deeSigns": 7,
+        "adaReads": 9,
+        "flatMinimum": 2.923383139446487,
+        "waveMinimum": [
+          2.923392,
+          2.923393
+        ]
+      },
+      {
+        "kind": "wave",
+        "ticket": 202,
+        "adaOpens": 710,
+        "deeSigns": 710,
+        "adaReads": 713,
+        "flatMinimum": 2.923383139446487,
+        "waveMinimum": [
+          3.000024,
+          3.000025
+        ]
+      },
+      {
+        "kind": "flat",
+        "ticket": 173,
+        "adaOpens": 585,
+        "deeSigns": 586,
+        "adaReads": 587,
+        "flatMinimum": 2.923383139446487,
+        "waveMinimum": [
+          2.975349,
+          2.97535
+        ]
+      },
+      {
+        "kind": "oneMark",
+        "ticket": 318,
+        "adaOpens": 1127,
+        "deeSigns": 1127,
+        "adaReads": 1128,
+        "flatMinimum": 2.923383139446487,
+        "waveMinimum": [
+          3.118194,
+          3.118195
+        ]
+      }
+    ],
+    "rangeBoundsBCD": [
+      null,
+      {
+        "inverse": 3931,
+        "ticket": 574,
+        "release": 1912,
+        "return": 1913
+      },
+      {
+        "inverse": 21928,
+        "ticket": 578,
+        "release": 1905,
+        "return": 1908
+      }
+    ],
+    "oneCreditConsensusWitnessCount": 18,
+    "oneMarkNextSignature": 1130,
+    "oneMarkNextReceipt": 1131,
+    "lastAdaCredit": 1913
+  }
+]
