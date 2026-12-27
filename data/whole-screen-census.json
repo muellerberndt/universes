@@ -1,0 +1,231 @@
+{
+  "preparation": "Whole closed screens, one resident per register, a single surplus at observer 0 lane 0, and starting door pointers set by local address. Each triangle has two registers. Standard transfers cross to the opposite lane. The changed control stays in its current lane.",
+  "clock": "One return credit per arrival of the marked traveller at observer 0. Three returns finish each round. The carried step tally counts individual transfers since the round began.",
+  "lengthReader": "Stop on the first pair of consecutive equal third-return lengths. Three times the number of reachable stations equals either length.",
+  "markedReader": "Each register marks its third departure in a round. At the third return stop if the carried length equals three times the number of marks.",
+  "rows": [
+    {
+      "level": 0,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 120,
+        "reachableStations": 40,
+        "lastReturnUsingMarks": 12,
+        "totalStepsThroughMarksCertificate": 320,
+        "lastReturnUsingLengthsOnly": 15,
+        "totalStepsThroughRepeatedLength": 440
+      },
+      "trianglesOnConnectedTwoLaneScreen": 20,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 60,
+        "reachableStations": 20,
+        "lastReturnUsingMarks": 6,
+        "totalStepsThroughMarksCertificate": 102,
+        "lastReturnUsingLengthsOnly": 9,
+        "totalStepsThroughRepeatedLength": 162
+      },
+      "markedSourceSHA256": "87502d492d01f34aec8a145a258fcc82f5665458ec1335777cba452b68b9bafe",
+      "bareCounterSourceSHA256": "e01e4af0d4f924501e90dc17ed91658cb60c45e6897691b95d296224b9852df1"
+    },
+    {
+      "level": 1,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 480,
+        "reachableStations": 160,
+        "lastReturnUsingMarks": 15,
+        "totalStepsThroughMarksCertificate": 1642,
+        "lastReturnUsingLengthsOnly": 18,
+        "totalStepsThroughRepeatedLength": 2122
+      },
+      "trianglesOnConnectedTwoLaneScreen": 80,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 240,
+        "reachableStations": 80,
+        "lastReturnUsingMarks": 9,
+        "totalStepsThroughMarksCertificate": 504,
+        "lastReturnUsingLengthsOnly": 12,
+        "totalStepsThroughRepeatedLength": 744
+      },
+      "markedSourceSHA256": "eab305e5fc7637555a7ab0f748057870f3fa4be7d2575e29fe2884efb9273f8b",
+      "bareCounterSourceSHA256": "98fe9c3048686e75c3f7e7e06c78c19b085d01ffdd6f4366ef329e2dc6075d30"
+    },
+    {
+      "level": 2,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 1920,
+        "reachableStations": 640,
+        "lastReturnUsingMarks": 18,
+        "totalStepsThroughMarksCertificate": 6008,
+        "lastReturnUsingLengthsOnly": 21,
+        "totalStepsThroughRepeatedLength": 7928
+      },
+      "trianglesOnConnectedTwoLaneScreen": 320,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 960,
+        "reachableStations": 320,
+        "lastReturnUsingMarks": 21,
+        "totalStepsThroughMarksCertificate": 4144,
+        "lastReturnUsingLengthsOnly": 24,
+        "totalStepsThroughRepeatedLength": 5104
+      },
+      "markedSourceSHA256": "960042c088aab165ca070c999b29dfe17de10130a23594a734b95738e1c26176",
+      "bareCounterSourceSHA256": "4a33a4fae6f3b338fc55766cd098b8f60f097bf9c39231711adbd784cde0cc19"
+    },
+    {
+      "level": 3,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 7680,
+        "reachableStations": 2560,
+        "lastReturnUsingMarks": 30,
+        "totalStepsThroughMarksCertificate": 40322,
+        "lastReturnUsingLengthsOnly": 33,
+        "totalStepsThroughRepeatedLength": 48002
+      },
+      "trianglesOnConnectedTwoLaneScreen": 1280,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 3840,
+        "reachableStations": 1280,
+        "lastReturnUsingMarks": 39,
+        "totalStepsThroughMarksCertificate": 27450,
+        "lastReturnUsingLengthsOnly": 42,
+        "totalStepsThroughRepeatedLength": 31290
+      },
+      "markedSourceSHA256": "c20d341017435ffab33cd36ebd1f00106c5977454a08635f0f6c6266cbabef00",
+      "bareCounterSourceSHA256": "3d0d38832932953e6eeed67c871df81ca9e106dc24aea59ae2bd19d973092fce"
+    },
+    {
+      "level": 4,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 30720,
+        "reachableStations": 10240,
+        "lastReturnUsingMarks": 45,
+        "totalStepsThroughMarksCertificate": 222952,
+        "lastReturnUsingLengthsOnly": 48,
+        "totalStepsThroughRepeatedLength": 253672
+      },
+      "trianglesOnConnectedTwoLaneScreen": 5120,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 15360,
+        "reachableStations": 5120,
+        "lastReturnUsingMarks": 72,
+        "totalStepsThroughMarksCertificate": 192748,
+        "lastReturnUsingLengthsOnly": 75,
+        "totalStepsThroughRepeatedLength": 208108
+      },
+      "markedSourceSHA256": "a3b38614c1441ac951fa927216fc4d22919c641a760e7fa86843a02695ed73ac",
+      "bareCounterSourceSHA256": "7dd0d881b7237719efd46417c5bfaa09c835afb7a3f155a98882fad11c0e58b3"
+    },
+    {
+      "level": 5,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 122880,
+        "reachableStations": 40960,
+        "lastReturnUsingMarks": 75,
+        "totalStepsThroughMarksCertificate": 1471704,
+        "lastReturnUsingLengthsOnly": 78,
+        "totalStepsThroughRepeatedLength": 1594584
+      },
+      "trianglesOnConnectedTwoLaneScreen": 20480,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 61440,
+        "reachableStations": 20480,
+        "lastReturnUsingMarks": 132,
+        "totalStepsThroughMarksCertificate": 1301766,
+        "lastReturnUsingLengthsOnly": 135,
+        "totalStepsThroughRepeatedLength": 1363206
+      },
+      "markedSourceSHA256": "465ee8ce0760b433e65f632d6416f11123b58ed865bb33be854056cb1d159192",
+      "bareCounterSourceSHA256": "80f815289ce740507440523f7b23a8e9263352f22c09486f821b0c933b39b400"
+    },
+    {
+      "level": 6,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 491520,
+        "reachableStations": 163840,
+        "lastReturnUsingMarks": 129,
+        "totalStepsThroughMarksCertificate": 9921486,
+        "lastReturnUsingLengthsOnly": 132,
+        "totalStepsThroughRepeatedLength": 10413006
+      },
+      "trianglesOnConnectedTwoLaneScreen": 81920,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 245760,
+        "reachableStations": 81920,
+        "lastReturnUsingMarks": 258,
+        "totalStepsThroughMarksCertificate": 10092562,
+        "lastReturnUsingLengthsOnly": 261,
+        "totalStepsThroughRepeatedLength": 10338322
+      },
+      "markedSourceSHA256": "87d1d6c1dadc832b8d00b1f048d1260c04b62deb38d93fad62a78f5b64a384f4",
+      "bareCounterSourceSHA256": "acef58fc0100034aaadec08f6bd097d64a61e0c642d621df8dbabb932a7f50bd"
+    },
+    {
+      "level": 7,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 1966080,
+        "reachableStations": 655360,
+        "lastReturnUsingMarks": 228,
+        "totalStepsThroughMarksCertificate": 67830962,
+        "lastReturnUsingLengthsOnly": 231,
+        "totalStepsThroughRepeatedLength": 69797042
+      },
+      "trianglesOnConnectedTwoLaneScreen": 327680,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 983040,
+        "reachableStations": 327680,
+        "lastReturnUsingMarks": 507,
+        "totalStepsThroughMarksCertificate": 78929992,
+        "lastReturnUsingLengthsOnly": 510,
+        "totalStepsThroughRepeatedLength": 79913032
+      },
+      "markedSourceSHA256": "f98f8ee6f56599126c6830332a3192860b2e17b12d844134114011149cd9c0b4",
+      "bareCounterSourceSHA256": "08a7b71f4fd8b8180e3a189a07cd71f13e4924af800ad9d76c98f8e05939bcca"
+    },
+    {
+      "level": 8,
+      "oppositeLane": {
+        "stepsInEachOfTwoMatchingRounds": 7864320,
+        "reachableStations": 2621440,
+        "lastReturnUsingMarks": 417,
+        "totalStepsThroughMarksCertificate": 483626024,
+        "lastReturnUsingLengthsOnly": 420,
+        "totalStepsThroughRepeatedLength": 491490344
+      },
+      "trianglesOnConnectedTwoLaneScreen": 1310720,
+      "sameLaneControl": {
+        "stepsInEachOfTwoMatchingRounds": 3932160,
+        "reachableStations": 1310720,
+        "lastReturnUsingMarks": 999,
+        "totalStepsThroughMarksCertificate": 619220648,
+        "lastReturnUsingLengthsOnly": 1002,
+        "totalStepsThroughRepeatedLength": 623152808
+      },
+      "markedSourceSHA256": "c006d19b70041e92d0cabb7800f2ba3876e157f215ea1ceaaea1a8169df33c0e",
+      "bareCounterSourceSHA256": "afd73602d3ba34d470ad75e3d6efee2651f68334ceb7c545805cf1244ea296bd"
+    }
+  ],
+  "lastLevel8RoundsReturnAndLength": [
+    [
+      411,
+      7864164
+    ],
+    [
+      414,
+      7864308
+    ],
+    [
+      417,
+      7864320
+    ],
+    [
+      420,
+      7864320
+    ]
+  ],
+  "conditionalWhole202": {
+    "premises": "Complete closed connected opposite-lane screen with the same two-register dictionary, preparation and working doors. No closed Level 202 run.",
+    "triangles": "20 * 4^202",
+    "areaPerTriangleInPlanckAreas": "1.631",
+    "screenAreaInPlanckAreas": "1.631 * 20 * 4^202",
+    "scope": "This construction counts screen area. The bounded aperture, terrestrial sky maps and any reconstructed three-dimensional volume require distinct readings."
+  }
+}
