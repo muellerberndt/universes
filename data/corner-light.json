@@ -425,6 +425,106 @@
           }
         ],
         "rounding": "Every unit-normalized triple compatible with half a last digit lies in the allowed disk. Each pair in the reconstructed plane differs from an exact antipode under decimal rounding alone; laboratory uncertainties are larger than rounding and affect that comparison."
+      },
+      "fixedAxisContrastCalibration": {
+        "setting": "Same ideal three-exit detector and six intended linear directions. One fitted visibility per beam.",
+        "calibration": "Read the aligned port in each row. The other two ports should receive half the remainder apiece.",
+        "otherPortsHeld": 12,
+        "independentWithinRowContrasts": 6,
+        "scope": "Model chosen after the public data and earlier analyses. Conditional on registered coincidences at three outputs. An independently calibrated source polarizer could test these fitted contrasts.",
+        "worstOtherPortErrorPercentagePoints": 0.275,
+        "sourceRows": [
+          {
+            "alignedPort": 4,
+            "calibratedVisibility": "2453/2500",
+            "group": "trine",
+            "maxCrossError": "7/5000",
+            "maxCrossQuotedWidthsAfterRounding": "27/40",
+            "measured": [
+              "421/2500",
+              "1711/10000",
+              "1651/2500"
+            ],
+            "member": "1",
+            "otherPortForecast": "849/5000",
+            "requiredAllPortWidths": "2/3"
+          },
+          {
+            "alignedPort": 0,
+            "calibratedVisibility": "481/500",
+            "group": "trine",
+            "maxCrossError": "1/10000",
+            "maxCrossQuotedWidthsAfterRounding": "1/40",
+            "measured": [
+              "327/500",
+              "1731/10000",
+              "1729/10000"
+            ],
+            "member": "2",
+            "otherPortForecast": "173/1000",
+            "requiredAllPortWidths": "1/41"
+          },
+          {
+            "alignedPort": 2,
+            "calibratedVisibility": "4699/5000",
+            "group": "trine",
+            "maxCrossError": "3/2000",
+            "maxCrossQuotedWidthsAfterRounding": "29/42",
+            "measured": [
+              "1753/10000",
+              "3233/5000",
+              "891/5000"
+            ],
+            "member": "3",
+            "otherPortForecast": "1767/10000",
+            "requiredAllPortWidths": "2/3"
+          },
+          {
+            "alignedPort": 4,
+            "calibratedVisibility": "1997/2000",
+            "group": "opposite",
+            "maxCrossError": "41/20000",
+            "maxCrossQuotedWidthsAfterRounding": "20/27",
+            "measured": [
+              "2509/5000",
+              "4977/10000",
+              "1/2000"
+            ],
+            "member": "1",
+            "otherPortForecast": "1999/4000",
+            "requiredAllPortWidths": "20/27"
+          },
+          {
+            "alignedPort": 0,
+            "calibratedVisibility": "9547/10000",
+            "group": "opposite",
+            "maxCrossError": "11/4000",
+            "maxCrossQuotedWidthsAfterRounding": "27/26",
+            "measured": [
+              "151/10000",
+              "4897/10000",
+              "619/1250"
+            ],
+            "member": "2",
+            "otherPortForecast": "9849/20000",
+            "requiredAllPortWidths": "54/53"
+          },
+          {
+            "alignedPort": 2,
+            "calibratedVisibility": "9757/10000",
+            "group": "opposite",
+            "maxCrossError": "11/4000",
+            "maxCrossQuotedWidthsAfterRounding": "27/25",
+            "measured": [
+              "4933/10000",
+              "81/10000",
+              "4987/10000"
+            ],
+            "member": "3",
+            "otherPortForecast": "9919/20000",
+            "requiredAllPortWidths": "53/50"
+          }
+        ]
       }
     }
   },
@@ -2543,7 +2643,124 @@
         "B": 12000,
         "C": 320
       },
-      "scope": "The mount supplies the privately enrolled fair bit and directed reporting. A fresh independent switch kept both next members possible after the first result. Reusing its bit made the next member certain. An intrinsic fresh source and the general Born rule have not been derived here."
+      "scope": "The mount supplies the privately enrolled fair bit and directed reporting. A fresh independent switch kept both next members possible after the first result. Reusing its bit made the next member certain. An intrinsic fresh source and the general Born rule have not been derived here.",
+      "privatePairFromBiasedReceipts": {
+        "mounts": [
+          "whole Level 1",
+          "bounded Level 202"
+        ],
+        "rule": "Independently select two of three earlier receipts with replacement. One reference encodes 1 and two encode 0. The 01 and 10 orders choose opposite menu members. On equal digits both readers see the pair and one last attempt is allowed.",
+        "oneThirdRawOne": {
+          "admittedPerSourceSubsetMenuPilot": 82944,
+          "accepted": 57344,
+          "timedOut": 25600,
+          "acceptedFraction": "56/81",
+          "timeoutFraction": "25/81",
+          "eachOrientationCountByHistory": {
+            "firstPairAccepted": 18432,
+            "after00": 8192,
+            "after11": 2048
+          }
+        },
+        "additionalBiasedEnrollment": {
+          "rawOne": "5/9",
+          "acceptedFraction": "4880/6561"
+        },
+        "controls": "A stuck donor times out. Making 10 arrive later than 01 reveals the order through a six-credit timing difference on bounded 202. The public member eventually identifies the order.",
+        "scope": "Fresh independent enrollment and equal timing of the two different orders are supplied. The balanced member is conditional on acceptance. All timeouts are counted."
+      },
+      "onePrivateStartingPlace": {
+        "ring": "00010111",
+        "commissionedReceipts": 8,
+        "resultsByMount": {
+          "1": {
+            "alternating": {
+              "eightOnce": [
+                "1/2",
+                "1",
+                "1",
+                "1"
+              ],
+              "oneKnown": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "oneTwice": [
+                "5/9",
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "eightMarks": {
+              "eightOnce": [
+                "1/2",
+                "1/2",
+                "1/2",
+                "1"
+              ],
+              "oneKnown": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "oneTwice": [
+                "5/9",
+                "5/9",
+                "5/9",
+                "1"
+              ]
+            }
+          },
+          "202": {
+            "alternating": {
+              "eightOnce": [
+                "1/2",
+                "1",
+                "1",
+                "1"
+              ],
+              "oneKnown": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "oneTwice": [
+                "5/9",
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "eightMarks": {
+              "eightOnce": [
+                "1/2",
+                "1/2",
+                "1/2",
+                "1"
+              ],
+              "oneKnown": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "oneTwice": [
+                "5/9",
+                "5/9",
+                "5/9",
+                "1"
+              ]
+            }
+          }
+        },
+        "comparison": "The complete local records before each result support the same success probabilities for Ada, Bea and their pooled record. Ada chooses her next menu after each preceding report. One privately selected earlier receipt sets the initial offset and the donor advances on its local working credits.",
+        "scope": "The initial uniform enrollment, mounted cyclic source, fixed optical specimen and consistent reporting schedule are supplied. Each length-three cyclic word appears once, so three selected members with their menus reveal the phase. There are no further fresh choices of the initial index."
+      }
     }
   }
 }
