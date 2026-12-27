@@ -1,0 +1,695 @@
+{
+  "heldScale": 100000000,
+  "levels": {
+    "4": [
+      {
+        "homes": [
+          1536,
+          2
+        ],
+        "counts": [
+          [
+            168061,
+            9993,
+            11241,
+            72849
+          ],
+          [
+            45174,
+            158740,
+            9178,
+            49052
+          ]
+        ],
+        "namedBits": 0.32787419,
+        "pooledBits": 0.0083703,
+        "minimumResponseInformationBits": "110028228245/481036337152",
+        "minimumSquaredRangeLossFromInformation": "12106211010733815780025/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "22005645649/206158430208",
+        "strongestGateSubset": [
+          7
+        ],
+        "minimumSquaredRangeLossFromSubset": "22005645649/206158430208",
+        "heldSquaredRangeLoss": [
+          27901225,
+          28543618
+        ]
+      },
+      {
+        "homes": [
+          1536,
+          1030
+        ],
+        "counts": [
+          [
+            168061,
+            9993,
+            11241,
+            72849
+          ],
+          [
+            5872,
+            44282,
+            160467,
+            51523
+          ]
+        ],
+        "namedBits": 0.5116505,
+        "pooledBits": 0.00662156,
+        "minimumResponseInformationBits": "130871931125/481036337152",
+        "minimumSquaredRangeLossFromInformation": "17127462356386743765625/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "26174386225/206158430208",
+        "strongestGateSubset": [
+          513
+        ],
+        "minimumSquaredRangeLossFromSubset": "26174386225/206158430208",
+        "heldSquaredRangeLoss": [
+          39979655,
+          40621031
+        ]
+      },
+      {
+        "homes": [
+          1536,
+          272
+        ],
+        "counts": [
+          [
+            168061,
+            9993,
+            11241,
+            72849
+          ],
+          [
+            1338,
+            2433,
+            1694,
+            256679
+          ]
+        ],
+        "namedBits": 0.46877188,
+        "pooledBits": 0.45242745,
+        "minimumResponseInformationBits": "138310048805/481036337152",
+        "minimumSquaredRangeLossFromInformation": "19129669600441481928025/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "27662009761/206158430208",
+        "strongestGateSubset": [
+          513
+        ],
+        "minimumSquaredRangeLossFromSubset": "27662009761/206158430208",
+        "heldSquaredRangeLoss": [
+          48969844,
+          49533910
+        ]
+      },
+      {
+        "homes": [
+          1536,
+          0
+        ],
+        "counts": [
+          [
+            168061,
+            9993,
+            11241,
+            72849
+          ],
+          [
+            87381,
+            87381,
+            87382,
+            0
+          ]
+        ],
+        "namedBits": 0.36353614,
+        "pooledBits": 0.15519358,
+        "minimumResponseInformationBits": "287689115/4294967296",
+        "minimumSquaredRangeLossFromInformation": "82765026889483225/166020696663385964544",
+        "minimumSquaredRangeLossFromGateGap": "402764761/12884901888",
+        "strongestGateSubset": [
+          7,
+          1025
+        ],
+        "minimumSquaredRangeLossFromSubset": "7774567947/137438953472",
+        "heldSquaredRangeLoss": [
+          18876703,
+          19472303
+        ]
+      },
+      {
+        "homes": [
+          2,
+          1030
+        ],
+        "counts": [
+          [
+            45174,
+            158740,
+            9178,
+            49052
+          ],
+          [
+            5872,
+            44282,
+            160467,
+            51523
+          ]
+        ],
+        "namedBits": 0.36686859,
+        "pooledBits": 0.00010336,
+        "minimumResponseInformationBits": "16261630875/68719476736",
+        "minimumSquaredRangeLossFromInformation": "29382293190528140625/4722366482869645213696",
+        "minimumSquaredRangeLossFromGateGap": "7588761075/68719476736",
+        "strongestGateSubset": [
+          1025
+        ],
+        "minimumSquaredRangeLossFromSubset": "7588761075/68719476736",
+        "heldSquaredRangeLoss": [
+          28228524,
+          28873970
+        ]
+      },
+      {
+        "homes": [
+          2,
+          272
+        ],
+        "counts": [
+          [
+            45174,
+            158740,
+            9178,
+            49052
+          ],
+          [
+            1338,
+            2433,
+            1694,
+            256679
+          ]
+        ],
+        "namedBits": 0.56514038,
+        "pooledBits": 0.55917636,
+        "minimumResponseInformationBits": "121528727045/481036337152",
+        "minimumSquaredRangeLossFromInformation": "14769231497178114432025/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "24305745409/206158430208",
+        "strongestGateSubset": [
+          7
+        ],
+        "minimumSquaredRangeLossFromSubset": "24305745409/206158430208",
+        "heldSquaredRangeLoss": [
+          57915657,
+          58478705
+        ]
+      },
+      {
+        "homes": [
+          2,
+          0
+        ],
+        "counts": [
+          [
+            45174,
+            158740,
+            9178,
+            49052
+          ],
+          [
+            87381,
+            87381,
+            87382,
+            0
+          ]
+        ],
+        "namedBits": 0.241978,
+        "pooledBits": 0.10053761,
+        "minimumResponseInformationBits": "472878125/7516192768",
+        "minimumSquaredRangeLossFromInformation": "223613721103515625/508438383531619516416",
+        "minimumSquaredRangeLossFromGateGap": "94575625/3221225472",
+        "strongestGateSubset": [
+          513,
+          1025
+        ],
+        "minimumSquaredRangeLossFromSubset": "14304877609/412316860416",
+        "heldSquaredRangeLoss": [
+          10704254,
+          11301380
+        ]
+      },
+      {
+        "homes": [
+          1030,
+          272
+        ],
+        "counts": [
+          [
+            5872,
+            44282,
+            160467,
+            51523
+          ],
+          [
+            1338,
+            2433,
+            1694,
+            256679
+          ]
+        ],
+        "namedBits": 0.55547635,
+        "pooledBits": 0.54704869,
+        "minimumResponseInformationBits": "125403700805/481036337152",
+        "minimumSquaredRangeLossFromInformation": "15726088175589957648025/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "25080740161/206158430208",
+        "strongestGateSubset": [
+          1025
+        ],
+        "minimumSquaredRangeLossFromSubset": "25080740161/206158430208",
+        "heldSquaredRangeLoss": [
+          55826864,
+          56388895
+        ]
+      },
+      {
+        "homes": [
+          1030,
+          0
+        ],
+        "counts": [
+          [
+            5872,
+            44282,
+            160467,
+            51523
+          ],
+          [
+            87381,
+            87381,
+            87382,
+            0
+          ]
+        ],
+        "namedBits": 0.26569082,
+        "pooledBits": 0.10601328,
+        "minimumResponseInformationBits": "32890105125/481036337152",
+        "minimumSquaredRangeLossFromInformation": "120195446125950140625/231395957660612615471104",
+        "minimumSquaredRangeLossFromGateGap": "2192673675/68719476736",
+        "strongestGateSubset": [
+          513,
+          7
+        ],
+        "minimumSquaredRangeLossFromSubset": "239475625/6442450944",
+        "heldSquaredRangeLoss": [
+          13102545,
+          13698653
+        ]
+      },
+      {
+        "homes": [
+          272,
+          0
+        ],
+        "counts": [
+          [
+            1338,
+            2433,
+            1694,
+            256679
+          ],
+          [
+            87381,
+            87381,
+            87382,
+            0
+          ]
+        ],
+        "namedBits": 0.92705342,
+        "pooledBits": 0.9266005,
+        "minimumResponseInformationBits": "36670191605/481036337152",
+        "minimumSquaredRangeLossFromInformation": "1344702952347412476025/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "7334038321/206158430208",
+        "strongestGateSubset": [
+          513,
+          7,
+          1025
+        ],
+        "minimumSquaredRangeLossFromSubset": "65263388089/618475290624",
+        "heldSquaredRangeLoss": [
+          72367964,
+          72884727
+        ]
+      }
+    ],
+    "202": [
+      {
+        "homes": [
+          8,
+          12
+        ],
+        "counts": [
+          [
+            164692,
+            8331,
+            9086,
+            80035
+          ],
+          [
+            43338,
+            156043,
+            7110,
+            55653
+          ]
+        ],
+        "namedBits": 0.33306412,
+        "pooledBits": 0.00816703,
+        "minimumResponseInformationBits": "27154765125/120259084288",
+        "minimumSquaredRangeLossFromInformation": "81931252110435140625/14462247353788288466944",
+        "minimumSquaredRangeLossFromGateGap": "1810317675/17179869184",
+        "strongestGateSubset": [
+          5
+        ],
+        "minimumSquaredRangeLossFromSubset": "1810317675/17179869184",
+        "heldSquaredRangeLoss": [
+          27154946,
+          27782335
+        ]
+      },
+      {
+        "homes": [
+          8,
+          16
+        ],
+        "counts": [
+          [
+            164692,
+            8331,
+            9086,
+            80035
+          ],
+          [
+            4309,
+            41221,
+            157636,
+            58978
+          ]
+        ],
+        "namedBits": 0.52523906,
+        "pooledBits": 0.00598961,
+        "minimumResponseInformationBits": "128097618605/481036337152",
+        "minimumSquaredRangeLossFromInformation": "16408999892272042146025/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "25619523721/206158430208",
+        "strongestGateSubset": [
+          3
+        ],
+        "minimumSquaredRangeLossFromSubset": "25619523721/206158430208",
+        "heldSquaredRangeLoss": [
+          39002079,
+          39628450
+        ]
+      },
+      {
+        "homes": [
+          8,
+          228
+        ],
+        "counts": [
+          [
+            164692,
+            8331,
+            9086,
+            80035
+          ],
+          [
+            7772,
+            1365,
+            6265,
+            246742
+          ]
+        ],
+        "namedBits": 0.37283417,
+        "pooledBits": 0.35061264,
+        "minimumResponseInformationBits": "30653667005/120259084288",
+        "minimumSquaredRangeLossFromInformation": "939647300853425670025/130160226184094596202496",
+        "minimumSquaredRangeLossFromGateGap": "6130733401/51539607552",
+        "strongestGateSubset": [
+          3
+        ],
+        "minimumSquaredRangeLossFromSubset": "6130733401/51539607552",
+        "heldSquaredRangeLoss": [
+          38383337,
+          38946894
+        ]
+      },
+      {
+        "homes": [
+          8,
+          0
+        ],
+        "counts": [
+          [
+            164692,
+            8331,
+            9086,
+            80035
+          ],
+          [
+            87381,
+            87382,
+            87381,
+            0
+          ]
+        ],
+        "namedBits": 0.39164747,
+        "pooledBits": 0.17260167,
+        "minimumResponseInformationBits": "4427325315/68719476736",
+        "minimumSquaredRangeLossFromInformation": "2177912160537761025/4722366482869645213696",
+        "minimumSquaredRangeLossFromGateGap": "2066085147/68719476736",
+        "strongestGateSubset": [
+          5,
+          7
+        ],
+        "minimumSquaredRangeLossFromSubset": "2046293067/34359738368",
+        "heldSquaredRangeLoss": [
+          18921843,
+          19502693
+        ]
+      },
+      {
+        "homes": [
+          12,
+          16
+        ],
+        "counts": [
+          [
+            43338,
+            156043,
+            7110,
+            55653
+          ],
+          [
+            4309,
+            41221,
+            157636,
+            58978
+          ]
+        ],
+        "namedBits": 0.3828301,
+        "pooledBits": 0.00016985,
+        "minimumResponseInformationBits": "7050388005/30064771072",
+        "minimumSquaredRangeLossFromInformation": "5523107891227542225/903890459611768029184",
+        "minimumSquaredRangeLossFromGateGap": "470025867/4294967296",
+        "strongestGateSubset": [
+          7
+        ],
+        "minimumSquaredRangeLossFromSubset": "470025867/4294967296",
+        "heldSquaredRangeLoss": [
+          28038935,
+          28667850
+        ]
+      },
+      {
+        "homes": [
+          12,
+          228
+        ],
+        "counts": [
+          [
+            43338,
+            156043,
+            7110,
+            55653
+          ],
+          [
+            7772,
+            1365,
+            6265,
+            246742
+          ]
+        ],
+        "namedBits": 0.49573633,
+        "pooledBits": 0.44875913,
+        "minimumResponseInformationBits": "7445554605/30064771072",
+        "minimumSquaredRangeLossFromInformation": "6159587041781856225/903890459611768029184",
+        "minimumSquaredRangeLossFromGateGap": "496370307/4294967296",
+        "strongestGateSubset": [
+          5
+        ],
+        "minimumSquaredRangeLossFromSubset": "496370307/4294967296",
+        "heldSquaredRangeLoss": [
+          46528447,
+          47089715
+        ]
+      },
+      {
+        "homes": [
+          12,
+          0
+        ],
+        "counts": [
+          [
+            43338,
+            156043,
+            7110,
+            55653
+          ],
+          [
+            87381,
+            87382,
+            87381,
+            0
+          ]
+        ],
+        "namedBits": 0.26478623,
+        "pooledBits": 0.11526438,
+        "minimumResponseInformationBits": "31959213005/481036337152",
+        "minimumSquaredRangeLossFromInformation": "1021391295898961130025/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "6391842601/206158430208",
+        "strongestGateSubset": [
+          3,
+          7
+        ],
+        "minimumSquaredRangeLossFromSubset": "3823567225/103079215104",
+        "heldSquaredRangeLoss": [
+          10998238,
+          11579851
+        ]
+      },
+      {
+        "homes": [
+          16,
+          228
+        ],
+        "counts": [
+          [
+            4309,
+            41221,
+            157636,
+            58978
+          ],
+          [
+            7772,
+            1365,
+            6265,
+            246742
+          ]
+        ],
+        "namedBits": 0.47597323,
+        "pooledBits": 0.43415402,
+        "minimumResponseInformationBits": "114079002005/481036337152",
+        "minimumSquaredRangeLossFromInformation": "13014018698456794020025/2082563618945513539239936",
+        "minimumSquaredRangeLossFromGateGap": "22815800401/206158430208",
+        "strongestGateSubset": [
+          7
+        ],
+        "minimumSquaredRangeLossFromSubset": "22815800401/206158430208",
+        "heldSquaredRangeLoss": [
+          43914118,
+          44474369
+        ]
+      },
+      {
+        "homes": [
+          16,
+          0
+        ],
+        "counts": [
+          [
+            4309,
+            41221,
+            157636,
+            58978
+          ],
+          [
+            87381,
+            87382,
+            87381,
+            0
+          ]
+        ],
+        "namedBits": 0.29096901,
+        "pooledBits": 0.12280452,
+        "minimumResponseInformationBits": "8559453125/120259084288",
+        "minimumSquaredRangeLossFromInformation": "73264237799072265625/130160226184094596202496",
+        "minimumSquaredRangeLossFromGateGap": "1711890625/51539607552",
+        "strongestGateSubset": [
+          3,
+          5
+        ],
+        "minimumSquaredRangeLossFromSubset": "5511710307/137438953472",
+        "heldSquaredRangeLoss": [
+          13472696,
+          14053292
+        ]
+      },
+      {
+        "homes": [
+          228,
+          0
+        ],
+        "counts": [
+          [
+            7772,
+            1365,
+            6265,
+            246742
+          ],
+          [
+            87381,
+            87382,
+            87381,
+            0
+          ]
+        ],
+        "namedBits": 0.84325775,
+        "pooledBits": 0.83626913,
+        "minimumResponseInformationBits": "36718165125/481036337152",
+        "minimumSquaredRangeLossFromInformation": "149802627794085140625/231395957660612615471104",
+        "minimumSquaredRangeLossFromGateGap": "2447877675/68719476736",
+        "strongestGateSubset": [
+          3,
+          5,
+          7
+        ],
+        "minimumSquaredRangeLossFromSubset": "235960321/2415919104",
+        "heldSquaredRangeLoss": [
+          59554572,
+          60070318
+        ]
+      }
+    ]
+  },
+  "singlePaymentControl": {
+    "observedCounts": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "namedBits": 1,
+    "responseHitFraction": "1/3",
+    "openSquaredRange": "2/3",
+    "closedSquaredRange": "2/3"
+  }
+}
