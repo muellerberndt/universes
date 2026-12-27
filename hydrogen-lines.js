@@ -11,8 +11,9 @@ const wave = value => value.toLocaleString('en-US', {minimumFractionDigits: 2, m
 const svgNS = 'http://www.w3.org/2000/svg';
 let source;
 
-function drawSpectrum(label, score, forecast) {
-  const svg = byId('sky');
+function drawSpectrum(label, score, forecast, target = 'sky') {
+  const svg = byId(target);
+  const prefix = target === 'sky' ? 'chart' : target;
   const w = Math.max(240, Math.floor(svg.parentElement.clientWidth));
   const h = 168, left = 36, right = w - 9, top = 26, bottom = h - 42;
   const pixels = score.pixels;
@@ -24,7 +25,7 @@ function drawSpectrum(label, score, forecast) {
   const x = wavelength => left + (right - left) * (wavelength - x0) / (x1 - x0);
   const y = flux => bottom - (bottom - top) * (flux - y0) / (y1 - y0);
   svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-  svg.setAttribute('aria-labelledby', 'chart-title chart-desc');
+  svg.setAttribute('aria-labelledby', prefix+'-title '+prefix+'-desc');
   svg.replaceChildren();
   function add(tag, attributes, value) {
     const el = document.createElementNS(svgNS, tag);
@@ -36,8 +37,8 @@ function drawSpectrum(label, score, forecast) {
   const labelText = (xp, yp, value, anchor = 'start') => add('text', {
     x: xp, y: yp, 'text-anchor': anchor, 'font-size': 11, 'fill':'#4c636a'
   }, value);
-  add('title', {id:'chart-title'}, label + ' galaxy spectrum');
-  add('desc', {id:'chart-desc'}, pixels.length + ' measured brightness values near the sealed forecast of ' +
+  add('title', {id:prefix+'-title'}, label + ' galaxy spectrum');
+  add('desc', {id:prefix+'-desc'}, pixels.length + ' measured brightness values near the sealed forecast of ' +
     wave(forecast.center) + '. ' + (score.detected ? 'The signal passes the detection threshold.' : 'The signal falls below the detection threshold.'));
   labelText(left, 12, 'Brightness (flux)');
   for (let v = y0; v <= y1; v += unit) {

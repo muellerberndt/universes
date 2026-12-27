@@ -1,0 +1,648 @@
+{
+  "scope": "Local six-home mounts on Level 4 and bounded 202. Prepared quantum apparatus. Static charge attachment and three-dimensional shell areas are supplied. Native payments settle and carry the comparison.",
+  "sourceSHA256": {
+    "opening/readings.json": "5d3db920ae6b06b6b18a9664365c4cd1ac88f09985c8517a3da9346f948783e8",
+    "radial_field/comparison.json": "d586b7925cc4b83b5cd64a5d02364d004e2ee681fea032dde0e19da123330dda",
+    "radial_field/refined.json": "8e2e7d9bbc294faa5127177464a16c46bcb1eb990611f914fef6531d8b0e066f",
+    "opening/relative_clock/score.json": "336627b4201c97e542da1802d414291926f52474776bde9f90fdf221c7531ede"
+  },
+  "opening": [
+    {
+      "level": 4,
+      "preparation": "aligned",
+      "signedCodes": [
+        -32767,
+        32137,
+        6393
+      ],
+      "calibrationAda": [
+        1,
+        2
+      ],
+      "openingReachedBea": 13,
+      "predictionReachedAda": 6,
+      "beaFirst": 28,
+      "beaLast": 917524,
+      "prediction": {
+        "redCandidates": 1
+      },
+      "observedRed": [
+        {
+          "bin": 6828,
+          "frequency": 0.052090490444401484,
+          "amplitude": 0.2992216248352969
+        }
+      ],
+      "signedBook": "9cf0940bbb9b5bbcc3fe6f5bab35863aaa776f1abb1624b7032d180f707aa1ea"
+    },
+    {
+      "level": 4,
+      "preparation": "isotropic",
+      "signedCodes": [
+        32767,
+        23187,
+        23152
+      ],
+      "calibrationAda": [
+        1,
+        2
+      ],
+      "openingReachedBea": 13,
+      "predictionReachedAda": 6,
+      "beaFirst": 28,
+      "beaLast": 917524,
+      "prediction": {
+        "redCandidates": 0
+      },
+      "observedRed": [],
+      "signedBook": "0a168afa53758a8f1c210ac89eedfb9e8795fc31bf132fddfbba47994d869844"
+    },
+    {
+      "level": 4,
+      "preparation": "evenNodal",
+      "signedCodes": [
+        32767,
+        32138,
+        6391
+      ],
+      "calibrationAda": [
+        1,
+        2
+      ],
+      "openingReachedBea": 13,
+      "predictionReachedAda": 6,
+      "beaFirst": 28,
+      "beaLast": 917524,
+      "prediction": {
+        "redCandidates": 1
+      },
+      "observedRed": [
+        {
+          "bin": 6823,
+          "frequency": 0.05205704611569595,
+          "amplitude": 0.21792214013261765
+        }
+      ],
+      "signedBook": "0bdf35b16e3ab829f7d1d29b5628c06fdd048f55c8d61edd848f03790f72adf9"
+    },
+    {
+      "level": 202,
+      "preparation": "aligned",
+      "signedCodes": [
+        -32767,
+        32137,
+        6393
+      ],
+      "calibrationAda": [
+        1,
+        2
+      ],
+      "openingReachedBea": 13,
+      "predictionReachedAda": 6,
+      "beaFirst": 28,
+      "beaLast": 917524,
+      "prediction": {
+        "redCandidates": 1
+      },
+      "observedRed": [
+        {
+          "bin": 6828,
+          "frequency": 0.052090490444401484,
+          "amplitude": 0.2992216248352969
+        }
+      ],
+      "signedBook": "9cf0940bbb9b5bbcc3fe6f5bab35863aaa776f1abb1624b7032d180f707aa1ea"
+    },
+    {
+      "level": 202,
+      "preparation": "isotropic",
+      "signedCodes": [
+        32767,
+        23187,
+        23152
+      ],
+      "calibrationAda": [
+        1,
+        2
+      ],
+      "openingReachedBea": 13,
+      "predictionReachedAda": 6,
+      "beaFirst": 28,
+      "beaLast": 917524,
+      "prediction": {
+        "redCandidates": 0
+      },
+      "observedRed": [],
+      "signedBook": "0a168afa53758a8f1c210ac89eedfb9e8795fc31bf132fddfbba47994d869844"
+    },
+    {
+      "level": 202,
+      "preparation": "evenNodal",
+      "signedCodes": [
+        32767,
+        32138,
+        6391
+      ],
+      "calibrationAda": [
+        1,
+        2
+      ],
+      "openingReachedBea": 13,
+      "predictionReachedAda": 6,
+      "beaFirst": 28,
+      "beaLast": 917524,
+      "prediction": {
+        "redCandidates": 1
+      },
+      "observedRed": [
+        {
+          "bin": 6823,
+          "frequency": 0.05205704611569595,
+          "amplitude": 0.21792214013261765
+        }
+      ],
+      "signedBook": "0bdf35b16e3ab829f7d1d29b5628c06fdd048f55c8d61edd848f03790f72adf9"
+    }
+  ],
+  "radialField": {
+    "4": {
+      "netFlux": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "outletCount": 1,
+      "coarseSpherical": 2,
+      "cylindrical": 0,
+      "subcells": 1024,
+      "frequencyBinBound": "3/4",
+      "refined": {
+        "peaks": 38,
+        "red": [
+          {
+            "bin": 6828,
+            "frequency": 0.05209049042940266,
+            "amplitude": 0.2992210436537629
+          }
+        ],
+        "firstFour": [
+          1.0,
+          1.3499567678602977,
+          1.5119343960822895,
+          1.599922033065949
+        ],
+        "extraOptical": [
+          1.6529774603509713,
+          1.6874131499495486,
+          1.7110235508733567,
+          1.727947885297975,
+          1.7414308990886047,
+          1.7558864836271575,
+          1.7735620651041073,
+          1.7944046907819609,
+          1.8181525607586124,
+          1.8446398859779902,
+          1.8737456752570394,
+          1.9053907728679351,
+          1.939516474589813,
+          1.976074007459498,
+          2.0150351871196106,
+          2.0563694495395666,
+          2.1000501717534865,
+          2.146056204562605,
+          2.194374540811146
+        ],
+        "firstFourWavelength": [
+          7222.227833325995,
+          5349.969721455108,
+          4776.812970218923,
+          4514.112365516935
+        ],
+        "firstFourWavelengthChangeAngstrom": [
+          0.0,
+          -1.3603795951208512e-06,
+          -1.6368363835889155e-07,
+          9.168450288334656e-07
+        ]
+      }
+    },
+    "202": {
+      "netFlux": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "outletCount": 1,
+      "coarseSpherical": 2,
+      "cylindrical": 0,
+      "subcells": 1024,
+      "frequencyBinBound": "3/4",
+      "refined": {
+        "peaks": 38,
+        "red": [
+          {
+            "bin": 6828,
+            "frequency": 0.05209049042940266,
+            "amplitude": 0.2992210436537629
+          }
+        ],
+        "firstFour": [
+          1.0,
+          1.3499567678602977,
+          1.5119343960822895,
+          1.599922033065949
+        ],
+        "extraOptical": [
+          1.6529774603509713,
+          1.6874131499495486,
+          1.7110235508733567,
+          1.727947885297975,
+          1.7414308990886047,
+          1.7558864836271575,
+          1.7735620651041073,
+          1.7944046907819609,
+          1.8181525607586124,
+          1.8446398859779902,
+          1.8737456752570394,
+          1.9053907728679351,
+          1.939516474589813,
+          1.976074007459498,
+          2.0150351871196106,
+          2.0563694495395666,
+          2.1000501717534865,
+          2.146056204562605,
+          2.194374540811146
+        ],
+        "firstFourWavelength": [
+          7222.227833325995,
+          5349.969721455108,
+          4776.812970218923,
+          4514.112365516935
+        ],
+        "firstFourWavelengthChangeAngstrom": [
+          0.0,
+          -1.3603795951208512e-06,
+          -1.6368363835889155e-07,
+          9.168450288334656e-07
+        ]
+      }
+    }
+  },
+  "relativeClock": {
+    "originalBooksSHA256": "5d3db920ae6b06b6b18a9664365c4cd1ac88f09985c8517a3da9346f948783e8",
+    "newPaidReferenceSHA256": "484f71f090a965f46821e2eeb0dee0de885da32dbe3eb413cc37e6b1a2a6ad03",
+    "scope": "Retrospective target and held exposures. Independent new paid aligned reference; matched phase origin and equal local coupling supplied.",
+    "cases": [
+      {
+        "level": 4,
+        "targetAfterScoring": "aligned",
+        "targetParityAndQuadratures": [
+          -32767,
+          32137,
+          6393
+        ],
+        "referenceQuadratures": [
+          32137,
+          6393
+        ],
+        "openingSeenAtBea": 13,
+        "referenceSeenAtBea": 13,
+        "heldBeaCredits": [
+          28,
+          917524
+        ],
+        "decision": {
+          "relativePhase": 0.0,
+          "redCandidates": 1,
+          "magnitudes": [
+            0.9999911187920966,
+            0.9999911187920966
+          ]
+        },
+        "uniformADCGuarantee": {
+          "phaseErrorBound": 8.63210780586671e-05,
+          "worstDecisionMargin": 0.19991367892194134,
+          "minimumFutureMagnitude": 0.9999479591020922
+        },
+        "heldRed": [
+          {
+            "bin": 6828,
+            "frequency": 0.052090490444401484,
+            "amplitude": 0.2992216248352969
+          }
+        ],
+        "swappedMeasuredGroundReference": {
+          "relativePhase": -0.5882767593137608,
+          "redCandidates": null,
+          "magnitudes": [
+            0.9999911187920966,
+            0.9999887227943872
+          ]
+        },
+        "computedReferenceOffsetRadians": 0.59,
+        "detunedReferenceQuadratures": [
+          23147,
+          23192
+        ],
+        "detunedResult": {
+          "relativePhase": -0.5900031664265324,
+          "redCandidates": null,
+          "magnitudes": [
+            0.9999911187920966,
+            0.9999889090723547
+          ]
+        }
+      },
+      {
+        "level": 4,
+        "targetAfterScoring": "isotropic",
+        "targetParityAndQuadratures": [
+          32767,
+          23187,
+          23152
+        ],
+        "referenceQuadratures": [
+          32137,
+          6393
+        ],
+        "openingSeenAtBea": 13,
+        "referenceSeenAtBea": 13,
+        "heldBeaCredits": [
+          28,
+          917524
+        ],
+        "decision": {
+          "relativePhase": 0.5882767593137608,
+          "redCandidates": 0,
+          "magnitudes": [
+            0.9999887227943872,
+            0.9999911187920966
+          ]
+        },
+        "uniformADCGuarantee": {
+          "phaseErrorBound": 8.632118147350185e-05,
+          "worstDecisionMargin": 0.21163691950476576,
+          "minimumFutureMagnitude": 0.9999455631043829
+        },
+        "heldRed": [],
+        "swappedMeasuredGroundReference": {
+          "relativePhase": 0.0,
+          "redCandidates": 1,
+          "magnitudes": [
+            0.9999887227943872,
+            0.9999887227943872
+          ]
+        },
+        "computedReferenceOffsetRadians": 0.59,
+        "detunedReferenceQuadratures": [
+          23147,
+          23192
+        ],
+        "detunedResult": {
+          "relativePhase": -0.0017264071127715789,
+          "redCandidates": 1,
+          "magnitudes": [
+            0.9999887227943872,
+            0.9999889090723547
+          ]
+        }
+      },
+      {
+        "level": 4,
+        "targetAfterScoring": "evenNodal",
+        "targetParityAndQuadratures": [
+          32767,
+          32138,
+          6391
+        ],
+        "referenceQuadratures": [
+          32137,
+          6393
+        ],
+        "openingSeenAtBea": 13,
+        "referenceSeenAtBea": 13,
+        "heldBeaCredits": [
+          28,
+          917524
+        ],
+        "decision": {
+          "relativePhase": -6.581777225871205e-05,
+          "redCandidates": 1,
+          "magnitudes": [
+            1.0000091442413432,
+            0.9999911187920966
+          ]
+        },
+        "uniformADCGuarantee": {
+          "phaseErrorBound": 8.632030006928074e-05,
+          "worstDecisionMargin": 0.199847861927672,
+          "minimumFutureMagnitude": 0.9999479591020922
+        },
+        "heldRed": [
+          {
+            "bin": 6823,
+            "frequency": 0.05205704611569595,
+            "amplitude": 0.21792214013261765
+          }
+        ],
+        "swappedMeasuredGroundReference": {
+          "relativePhase": -0.5883425770860194,
+          "redCandidates": null,
+          "magnitudes": [
+            1.0000091442413432,
+            0.9999887227943872
+          ]
+        },
+        "computedReferenceOffsetRadians": 0.59,
+        "detunedReferenceQuadratures": [
+          23147,
+          23192
+        ],
+        "detunedResult": {
+          "relativePhase": -0.5900689841987911,
+          "redCandidates": null,
+          "magnitudes": [
+            1.0000091442413432,
+            0.9999889090723547
+          ]
+        }
+      },
+      {
+        "level": 202,
+        "targetAfterScoring": "aligned",
+        "targetParityAndQuadratures": [
+          -32767,
+          32137,
+          6393
+        ],
+        "referenceQuadratures": [
+          32137,
+          6393
+        ],
+        "openingSeenAtBea": 13,
+        "referenceSeenAtBea": 13,
+        "heldBeaCredits": [
+          28,
+          917524
+        ],
+        "decision": {
+          "relativePhase": 0.0,
+          "redCandidates": 1,
+          "magnitudes": [
+            0.9999911187920966,
+            0.9999911187920966
+          ]
+        },
+        "uniformADCGuarantee": {
+          "phaseErrorBound": 8.63210780586671e-05,
+          "worstDecisionMargin": 0.19991367892194134,
+          "minimumFutureMagnitude": 0.9999479591020922
+        },
+        "heldRed": [
+          {
+            "bin": 6828,
+            "frequency": 0.052090490444401484,
+            "amplitude": 0.2992216248352969
+          }
+        ],
+        "swappedMeasuredGroundReference": {
+          "relativePhase": -0.5882767593137608,
+          "redCandidates": null,
+          "magnitudes": [
+            0.9999911187920966,
+            0.9999887227943872
+          ]
+        },
+        "computedReferenceOffsetRadians": 0.59,
+        "detunedReferenceQuadratures": [
+          23147,
+          23192
+        ],
+        "detunedResult": {
+          "relativePhase": -0.5900031664265324,
+          "redCandidates": null,
+          "magnitudes": [
+            0.9999911187920966,
+            0.9999889090723547
+          ]
+        }
+      },
+      {
+        "level": 202,
+        "targetAfterScoring": "isotropic",
+        "targetParityAndQuadratures": [
+          32767,
+          23187,
+          23152
+        ],
+        "referenceQuadratures": [
+          32137,
+          6393
+        ],
+        "openingSeenAtBea": 13,
+        "referenceSeenAtBea": 13,
+        "heldBeaCredits": [
+          28,
+          917524
+        ],
+        "decision": {
+          "relativePhase": 0.5882767593137608,
+          "redCandidates": 0,
+          "magnitudes": [
+            0.9999887227943872,
+            0.9999911187920966
+          ]
+        },
+        "uniformADCGuarantee": {
+          "phaseErrorBound": 8.632118147350185e-05,
+          "worstDecisionMargin": 0.21163691950476576,
+          "minimumFutureMagnitude": 0.9999455631043829
+        },
+        "heldRed": [],
+        "swappedMeasuredGroundReference": {
+          "relativePhase": 0.0,
+          "redCandidates": 1,
+          "magnitudes": [
+            0.9999887227943872,
+            0.9999887227943872
+          ]
+        },
+        "computedReferenceOffsetRadians": 0.59,
+        "detunedReferenceQuadratures": [
+          23147,
+          23192
+        ],
+        "detunedResult": {
+          "relativePhase": -0.0017264071127715789,
+          "redCandidates": 1,
+          "magnitudes": [
+            0.9999887227943872,
+            0.9999889090723547
+          ]
+        }
+      },
+      {
+        "level": 202,
+        "targetAfterScoring": "evenNodal",
+        "targetParityAndQuadratures": [
+          32767,
+          32138,
+          6391
+        ],
+        "referenceQuadratures": [
+          32137,
+          6393
+        ],
+        "openingSeenAtBea": 13,
+        "referenceSeenAtBea": 13,
+        "heldBeaCredits": [
+          28,
+          917524
+        ],
+        "decision": {
+          "relativePhase": -6.581777225871205e-05,
+          "redCandidates": 1,
+          "magnitudes": [
+            1.0000091442413432,
+            0.9999911187920966
+          ]
+        },
+        "uniformADCGuarantee": {
+          "phaseErrorBound": 8.632030006928074e-05,
+          "worstDecisionMargin": 0.199847861927672,
+          "minimumFutureMagnitude": 0.9999479591020922
+        },
+        "heldRed": [
+          {
+            "bin": 6823,
+            "frequency": 0.05205704611569595,
+            "amplitude": 0.21792214013261765
+          }
+        ],
+        "swappedMeasuredGroundReference": {
+          "relativePhase": -0.5883425770860194,
+          "redCandidates": null,
+          "magnitudes": [
+            1.0000091442413432,
+            0.9999887227943872
+          ]
+        },
+        "computedReferenceOffsetRadians": 0.59,
+        "detunedReferenceQuadratures": [
+          23147,
+          23192
+        ],
+        "detunedResult": {
+          "relativePhase": -0.5900689841987911,
+          "redCandidates": null,
+          "magnitudes": [
+            1.0000091442413432,
+            0.9999889090723547
+          ]
+        }
+      }
+    ]
+  }
+}

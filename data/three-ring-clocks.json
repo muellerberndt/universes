@@ -1,0 +1,83 @@
+{
+  "recordSHA256": "fb3a85135f8ec2af78b65b52760dcd2343647bd7d18da4e975dbb6830ac72a5a",
+  "archiveSHA256": "d5ccfe081d5976b9e94adbd412b30cf0888fc785fb4510c0f40e1a52aba97458",
+  "scope": "Equal radial spacing and a common clock rate are inputs of the mounted optical geometry. Counts are rounded local optical-clock readings. 202 is a bounded patch. Large integers are encoded as decimal strings.",
+  "fineClock": {
+    "4": {
+      "threeLocalLaps": [
+        "540",
+        "614",
+        "695"
+      ],
+      "focusingCeiling": "690",
+      "minAffineGapRatio": "16/15"
+    },
+    "5": {
+      "threeLocalLaps": [
+        "1081",
+        "1227",
+        "1389"
+      ],
+      "focusingCeiling": "1375",
+      "minAffineGapRatio": "23/21"
+    },
+    "6": {
+      "threeLocalLaps": [
+        "2140",
+        "2430",
+        "2752"
+      ],
+      "focusingCeiling": "2722",
+      "minAffineGapRatio": "107/97"
+    },
+    "7": {
+      "threeLocalLaps": [
+        "4281",
+        "4861",
+        "5504"
+      ],
+      "focusingCeiling": "5443",
+      "minAffineGapRatio": "642/581"
+    },
+    "8": {
+      "threeLocalLaps": [
+        "8561",
+        "9722",
+        "11009"
+      ],
+      "focusingCeiling": "10885",
+      "minAffineGapRatio": "643/581"
+    },
+    "202": {
+      "threeLocalLaps": [
+        "215189623434498307469445293701669529140916728245121442062361421",
+        "244367586311009227254954065606640272070063036640802635305717469",
+        "276719080272355909459082161248737197981791548140267113334720148"
+      ],
+      "focusingCeiling": "273545549187520147040462837511611014999209345036483828549073519",
+      "minAffineGapRatio": "32351493961346682204128095642096925911728511499464478029002678/29177962876510919785508771904970742929146308395681193243356049"
+    }
+  },
+  "unmeasuredClockTransfer": {
+    "stationRadii": [
+      "3/4",
+      "19/20"
+    ],
+    "unitLapsePeriodRatioSquared": "1",
+    "zeroNullRicciPeriodRatioSquared": "13340812765070884477/8888023236635874805"
+  },
+  "earth": {
+    "source": "https://arxiv.org/abs/0801.1555",
+    "type": "angular image radii measured on the sky (arcseconds)",
+    "angles": [
+      [
+        1.43,
+        0.01
+      ],
+      [
+        2.07,
+        0.02
+      ]
+    ]
+  }
+}

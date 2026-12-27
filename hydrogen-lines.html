@@ -6,23 +6,56 @@
   <title>The hydrogen line hunt · Universes</title>
   <meta name="description" content="Count pulses with a tiny simulated receiver, then check where hydrogen's fingerprint shows up in real galaxy light.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hydrogen-lines.css"><script defer src="hydrogen-lines.js"></script>
+  <link rel="stylesheet" href="hydrogen-lines.css"><script defer src="hydrogen-lines.js"></script><script defer src="dipole-lines.js"></script>
 </head>
 <body>
-  <a href="#experiment" class="skip">Skip to the experiment</a>
+  <a href="#dipole" class="skip">Skip to the experiment</a>
   <header><nav class="wrap" aria-label="Breadcrumb"><a href="index.html#particles"><span aria-hidden="true">←</span> Universes</a><span class="divider" aria-hidden="true">/</span><span>Particles &amp; light</span></nav></header>
   <main class="wrap">
     <section class="intro">
       <div><p class="eyebrow">Spectroscopy lab</p><h1>The hydrogen <br>line hunt<span>.</span></h1>
-      <p class="lede">A telescope finds one bright red line in a galaxy. Can Bea, a receiver on a tiny simulated screen, tell us where to look for three more?</p></div>
+      <p class="lede">A telescope finds one bright red line in a galaxy. Can Bea, a receiver on a tiny simulated screen, tell us where to look for the next lines?</p></div>
       <figure class="ruler"><figcaption>Hydrogen’s fingerprint <span>Forecast positions in this galaxy</span></figcaption>
         <div class="spectrum" aria-hidden="true"><i style="--at:10.1%"><b>Hδ</b></i><i style="--at:17.6%"><b>Hγ</b></i><i style="--at:34%"><b>Hβ</b></i><i style="--at:87.5%"><b>Hα</b></i></div>
         <div class="scale"><span>Shorter wavelength</span><span>Longer →</span></div>
         <p>The red line, Hα, is our starting mark. Each other line comes from a different jump between hydrogen energy levels.</p>
       </figure>
     </section>
+    <section id="dipole" class="dipole" aria-labelledby="dipole-title">
+      <div class="dipole-heading"><p class="eyebrow">One source · one probe</p><h2 id="dipole-title">What if nobody picks the lines?</h2>
+      <p>Give a model hydrogen atom a gentle electric nudge. At each of 131,072 direct contacts, Ada sends Bea a signed reading that records the size and direction of the response. Bea searches the whole recording for repeating rhythms.</p></div>
+      <p id="dipole-load" role="status">Opening the new spectra…</p>
+      <div id="dipole-live" hidden class="compare">
+        <section class="panel lamp"><p class="eyebrow"><span class="dot"></span> Small screens &amp; bounded Level 202</p><h3>Bea’s frequencies</h3>
+          <label class="dipole-select" for="dipole-arm">Source <select id="dipole-arm"><option value="ordinary">Aligned p mode</option><option value="groundS">Lowest s mode</option><option value="disconnected">Disconnect the probe</option></select></label>
+          <figure class="chart"><svg role="img" id="dipole-spikes"></svg><figcaption><span><i class="dip-key early"></i> Earlier four</span><span><i class="dip-key next"></i> Two new forecasts</span><span><i class="dip-key other"></i> Other peaks</span></figcaption></figure>
+          <p class="fine" id="dipole-legend"></p>
+          <dl class="dipole-levels"><div><dt id="dipole-small-name">Levels 4–8</dt><dd id="dipole-small"></dd></div><div><dt>Level 202 · local patch</dt><dd id="dipole-large"></dd></div></dl>
+          <p class="fine" id="dipole-control" aria-live="polite"></p>
+        </section>
+        <section class="panel earth"><p class="eyebrow"><span class="dot"></span> Our universe · Sloan galaxy pixels</p><h3>Did the galaxy light up?</h3>
+          <fieldset class="picks dipole-windows"><legend class="sr">Reserved telescope window</legend><label><input type="radio" name="dip-window" value="0" checked><span>Hε <small>candidate</small></span></label><label><input type="radio" name="dip-window" value="1"><span>H8 <small>candidate</small></span></label></fieldset>
+          <figure class="chart"><svg role="img" id="dipole-sky"></svg><figcaption><span><i class="legend-sky"></i> Galaxy pixels</span><span><i class="legend-forecast"></i> Sealed forecast</span></figcaption></figure>
+          <div class="reading"><span id="dipole-earth-label"></span><strong id="dipole-earth"></strong></div>
+          <p id="dipole-earth-text" class="fine" aria-live="polite"></p>
+        </section>
+      </div>
+      <p class="take"><b>Two new places to look, two emission misses.</b> The forecasts were 4,369.22 Å and 4,280.06 Å. The telescope scored −6.63 and −4.09 times the local noise. The registered test required a positive bump at least five times the noise.</p>
+      <details class="dipole-why"><summary>Could Bea predict how deep the next two dips would be?</summary><p>A separate test used the two previous dips to set one brightness scale. The researchers sealed their predictions for two fresh wavelength windows before looking at the pixels.</p>
+      <div class="table-wrap"><table><thead><tr><th>Forecast location</th><th>Dip predicted from Bea’s signal</th><th>Dip in the galaxy</th></tr></thead><tbody><tr><th>4,221.00 Å</th><td>12.38%</td><td>27.93% ± 4.67%</td></tr><tr><th>4,179.66 Å</th><td>8.75%</td><td>44.23% ± 4.40%</td></tr></tbody></table></div>
+      <p>Both dips were clear, at 5.82 and 9.63 times the noise. Both depth forecasts missed. A constant-depth guess of 25.24% also failed the joint test. The paired χ² scores were 67.83 and 12.69, respectively, for two held depths. Bea can point to frequencies. To forecast brightness she needs to know what gave off or absorbed the galaxy’s light. These dips alone cannot name an element.</p></details>
+      <details class="dipole-why"><summary>Where do the six frequencies and wavelengths come from?</summary>
+        <p>We supply a finite model of Coulomb attraction and start its electron in the lowest aligned <i>p</i> mode, a particular shape of the electron wave. One electric dipole probe couples that shape to the whole set of <i>s</i> and <i>d</i> shapes in the calculation. The model chooses no upper levels or separate pulse rhythms. It still supplies the atom, the probe and the clock coupling.</p>
+        <p>Ada sends the signed response on actual payments. Bea measures relative frequencies on direct-contact order. Earth’s measured Hα wavelength sets the length scale. The two extra windows used the first two peaks above the registered cutoff past Hδ. The finite frequency-bin allowance is about ±1 Å at either window. Coarsening the atom’s radial grid shifts the forecasts by about 0.72 Å. Small and large screens used the same local six-home apparatus.</p>
+        <p>The spikes show the strength of the prepared atom’s response. Galaxy brightness also depends on what excites, absorbs or blends its light. Calcium H absorption and neon emission can overlap the Hε region; helium can overlap H8. A dip alone cannot identify its cause.</p></details>
+      <details class="dipole-why" id="lamp-before-light"><summary>Could Bea call the missing red line before the lamp turned on?</summary>
+        <p>On Level 4 and the bounded Level 202 patch, Ada first compared the prepared source with a copy after one local clock step. Two sources had the same mirror symmetry. One turned through 0.785 radians against the supplied reference. The other turned through 0.196. From those early readings Bea called “no red” for the first and “red” for the second. Her forecast reached Ada before the exposure. Both calls matched what Bea later received, even though the payments followed exactly the same route. A later comparison with a second, red-producing source recovered both calls even if the same zero of energy was shifted for both sources. The two clocks still need a shared calibration.</p>
+        <p>The atom is still prepared in this experiment. Another version supplies one counted unit and lets its field spread across spherical shells. The shell areas and the connection to electric charge are assumptions. Coarse shells gave Bea two possible red lines. With the shell calculation refined to the detector’s resolution she found one. A field spreading across cylindrical shells gave her none. <a href="data/lamp-opening-and-field.json">Read the early calls and field controls</a>.</p>
+      </details>
+      <a class="download" href="data/dipole-lines.json" download>Download the dipole peaks &amp; telescope pixels <span>JSON ↓</span></a>
+    </section>
     <section id="experiment" aria-labelledby="experiment-title">
-      <div class="control-row"><h2 id="experiment-title">Choose a line to investigate</h2>
+      <div class="control-row"><h2 id="experiment-title">Four prepared rhythms</h2>
         <fieldset class="picks"><legend class="sr">Hydrogen line</legend>
           <label><input type="radio" name="line" value="beta" checked><span>Hβ <small>beta</small></span></label>
           <label><input type="radio" name="line" value="gamma"><span>Hγ <small>gamma</small></span></label>
