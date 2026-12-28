@@ -122,16 +122,20 @@
     const Kid = window.Kid;
     const redshiftOf = n => n === "earth" ? earth.lastScatteringZ : history[n].redshift;
     function renderStrip() {
-      const kit = "One microwave sky made from the kit’s recipe and blurred like the photograph beside it. The spots sit in other places than on our sky.";
+      const kit = "One microwave sky made from the lab’s recipe and blurred like the photograph beside it. The spots sit in other places than on our sky.";
+      // A baby universe of Level n has 20 × 4^n homes, and its sky holds one number per home:
+      // room for the spot sizes up to multipole √homes − 1 (tools/make_level_skies.py).
+      const homes = n => 20 * 4 ** n, finest = n => 180 / (Math.floor(Math.sqrt(homes(n))) - 1);
+      const fullSize = [4, 5, 6, 7, 8].map(n => `<a href="figures/sky-level${n}.png">${n === 4 ? "Level " : ""}${n}</a>`).join(" · ");
       Kid.strip(grid, {rows:true,
         picture:(n,big) => n === "earth"
           ? `<figure class="sp-map"><a href="figures/our-sky-wmap.png"><img src="figures/our-sky-wmap.png" width="480" height="240" loading="lazy" alt="The observed pattern of warmer and cooler microwave light across our sky."></a><figcaption>A photograph. <a href="${wmapUrl}">NASA’s WMAP satellite</a> took nine years over it.</figcaption></figure>`
           : big
-          ? `<figure class="sp-map"><a href="figures/level202-sky-kit.png"><img src="figures/level202-sky-kit.png" width="480" height="240" loading="lazy" alt="${kit}"></a><figcaption>A picture we painted from the scientist’s camera notes. Only the middle-sized spots come from the notes. We filled in the broadest blobs and the finest grain from our own model’s forecast, blurred the picture to match WMAP’s sharpness and used NASA’s colours.</figcaption></figure>`
-          : `<figure class="sp-map"><img src="figures/level202-sky-kit-small.webp" width="480" height="240" loading="lazy" alt="${kit}"></figure>`,
+          ? `<figure class="sp-map"><a href="figures/level202-sky-kit.png"><img src="figures/level202-sky-kit.png" width="480" height="240" loading="lazy" alt="${kit}"></a><figcaption>Painted from the scientist’s camera notes. The middle-sized spots come from the notes, the broadest blobs and the finest grain from the lab’s recipe. Blurred to WMAP’s sharpness, in NASA’s colours.</figcaption></figure>`
+          : `<figure class="sp-map"><img src="figures/sky-level${n}-small.webp" width="480" height="240" loading="lazy" alt="The microwave sky of the Level ${n} universe: one temperature for each of its ${homes(n).toLocaleString("en-US")} homes, with its own roll of the dice."></figure>`,
         value:n => localTemperature(Kid.temperature(n)),
-        caption:n => n === 202 || n === "earth" ? "the glow today" : "",
-        note:"<b>Why are the spots in different places?</b> The lab’s recipe says how many spots of each size a sky gets. Where they land is a roll of the dice. Our sky is one roll and the simulated sky is another, so compare the kind of pattern: how big the blobs are, how fine the speckle is, how much red there is. Every simulated universe got the same roll, which is why the Level 202 map and the five baby maps look alike. Their glow differs in temperature. In the scientists’ picture a small universe is young and has had little time and little room to cool. K stands for kelvin, degrees above absolute zero."});
+        caption:n => n === 202 || n === "earth" ? "the glow today" : homes(n).toLocaleString("en-US") + " homes",
+        note:`<b>Why do the skies differ?</b> The lab’s recipe says how many spots of each size a sky gets, the same in every universe. Where the spots land is a roll of the dice, and every universe rolls its own. So compare the kind of pattern: how big the blobs are, how fine the speckle is, how much red there is. <b>Why are the small skies coarse?</b> The edge of a scientist’s map has room for one patch of sky per home, so each baby map shows one temperature per home. Level 4 has ${homes(4).toLocaleString("en-US")} homes. That is room for spots down to about ${finest(4).toFixed(1)}° across, and in its full-size map you can see the triangles. Every smaller spot is missing, so its sky is paler, with about a quarter of the red of ours. From Level 6 on, the homes are finer than the one-degree blur of WMAP’s camera, and the maps look alike apart from the dice. Full size: ${fullSize}. Their glow differs in temperature. In the scientists’ picture a small universe is young and has had little time and little room to cool. K stands for kelvin, degrees above absolute zero.`});
     }
     const compare = node("p","kid-note sp-how");
     compare.innerHTML = "The eye says the two big maps are the same kind of sky. The camera chart below checks eleven patch sizes. On the page Which is ours?, a separate scorecard checks our forecast against 613 measured sky bands. Two satellites appear on this page. NASA’s WMAP took the photograph. The Planck satellite, a later and sharper one, measured the numbers in the charts.";
@@ -145,10 +149,10 @@
     supply.type = predict.type = "button";
     controls.append(supply,predict);section.append(controls);
     const graph = node("figure","sp-chart");
-    const svg = vector("svg",{role:"img","aria-label":"Power by patch size in the simulated skies and in Planck’s observations"});
+    const svg = vector("svg",{role:"img","aria-label":"Power by patch size in the Level 202 sky and in Planck’s observations"});
     const keys = node("div","sp-keys");
     const modelKey = node("span"), realKey = node("span"), predictKey = node("span");
-    modelKey.append(node("i"),"All six simulated skies");
+    modelKey.append(node("i"),"The simulated sky at Level 202");
     realKey.append(node("b"),"Our sky, measured by the Planck satellite");
     predictKey.append(node("em"),"Guessed from the neighbouring sizes");
     keys.append(modelKey,realKey,predictKey);graph.append(keys,svg);
@@ -159,7 +163,7 @@
     const shortAnswer=node("p","kid-box");
     shortAnswer.append(node("b","","Short answer.")," The cameras measured 259,200 temperature differences. We supplied where they point, how sensitive they are and the pattern of the sky.");
     body.append(shortAnswer);
-    const inputs=node("p","","Four model cameras measure 259,200 temperature differences across the sky. The scientist holds complete copies of all four camera books by page 8. A page number counts swaps of notes between neighbours. It is no clock time. The cameras’ pointing angles, their sensitivity and the sky’s pattern are part of the kit.");
+    const inputs=node("p","","In the Level 202 OPH Universe four model cameras measure 259,200 temperature differences across the sky. The scientist holds complete copies of all four camera books by page 8. A page number counts swaps of notes between neighbours. It is no clock time. The cameras’ pointing angles, their sensitivity and the sky’s pattern are part of the kit.");
     const means=node("p");
     means.append("The small spheres’ skies stay far hotter than ours. To compare their spots with ours, we turn each temperature difference into a share of that sky’s average, then scale it to Earth’s average of "+earth.temperatureK.toFixed(5)+" K. The temperatures and redshifts above come from the kit’s recipe for how the sky cools. Earth’s last-scattering redshift is inferred from the microwave data. ",source("Mean temperature measurement","https://doi.org/10.1088/0004-637X/707/2/916")," · ",source("Planck cosmological parameters",earth.planckTable));
     const camera=node("p");
@@ -179,7 +183,7 @@
     }
     table.append(thead,tbody);
     const painting=node("p");
-    painting.append("How the simulated picture was painted. The spots between half a degree and six degrees across are the ones in the camera book that reached the scientist. The broadest blobs and the finest grain lie outside that book. For those missing sizes we used our model’s growth curve, the matter and the starting ripples we supplied, and a second roll of the dice. Then we blurred everything to one degree, the sharpness of WMAP’s nine-year map, and painted it with NASA’s colours. Across eleven patch-size bins in the two finished pictures, the simulated power ranges from 72% to 119% of the WMAP image power. This compares two blurred pictures. The camera test below reads the original instrument books. ",source("The script that paints it","tools/make_kit_sky.py"));
+    painting.append("How the Level 202 picture was painted. The spots between half a degree and six degrees across are the ones in the camera book that reached the scientist. The broadest blobs and the finest grain lie outside that book. For those missing sizes we used our model’s growth curve, the matter and the starting ripples we supplied, and a second roll of the dice. Then we blurred everything to one degree, the sharpness of WMAP’s nine-year map, and painted it with NASA’s colours. Across eleven patch-size bins in the two finished pictures, the simulated power ranges from 72% to 119% of the WMAP image power. This compares two blurred pictures. The camera test below reads the original instrument books. The five baby maps come from a second script with the same recipe. It gives each universe its own roll of the dice and one temperature per home. ",source("The script that paints it","tools/make_kit_sky.py")," · ",source("The script for the baby skies","tools/make_level_skies.py")," · ",source("Their numbers","figures/level-skies.json"));
     body.append(inputs,painting,means,camera,comparison,table);
     host.replaceChildren(header,grid,compare,section,graph,outcome,details);
     let level = history[window.ophTestedLevel] && Number(window.ophTestedLevel) < 9 ? Number(window.ophTestedLevel) : 7;
@@ -197,7 +201,7 @@
       predictKey.hidden=full;
       if(!grid.firstChild)renderStrip();
       outcome.textContent = full
-        ? "The line runs through every circle. That is no surprise: the lab sets the strength of all 11 patch sizes to the Planck satellite’s measurements. What the match does show is that the numbers survive the trip. Four cameras, at homes 3, 7, 12 and 48, record the sky. The sharing rule copies their notes from home to home, and by page 8 the scientist holds them all. She does the arithmetic, and the numbers arrive unharmed. The peak says that spots about 0.8° across, about one and a half full Moons, are the strongest. The button “Leave out 3 sizes” hides three of those numbers and lets a smooth curve through the other eight guess them. Test 1 further down works the other way round: a recipe for the sound waves sets eight sizes, and three stay as set."
+        ? "The line runs through every circle. That is no surprise: the lab sets the strength of all 11 patch sizes to the Planck satellite’s measurements. What the match does show is that the numbers survive the trip. In the Level 202 OPH Universe four cameras, at homes 3, 7, 12 and 48, record the sky. The sharing rule copies their notes from home to home, and by page 8 the scientist holds them all. She does the arithmetic, and the numbers arrive unharmed. The peak says that spots about 0.8° across, about one and a half full Moons, are the strongest. The button “Leave out 3 sizes” hides three of those numbers and lets a smooth curve through the other eight guess them. Test 1 further down works the other way round: a recipe for the sound waves sets eight sizes, and three stay as set."
         : "Three of the 11 sizes are hidden, and a smooth curve through the other eight guesses them (the diamonds). The guessed peak comes out a little low, each time within two error bars. An error bar is the plus-or-minus that comes with a measurement, drawn here as the small stroke through each circle. This checks only that the curve is smooth. Test 1 further down, “Eight knobs come off the camera”, is harder and works the other way round: a recipe sets eight of the eleven sizes, and three stay as set.";
       draw();
     }
