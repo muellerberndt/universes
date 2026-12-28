@@ -69,7 +69,13 @@
   document.addEventListener("toggle", event => {
     if (event.target instanceof HTMLDetailsElement && event.target.open) window.dispatchEvent(new Event("resize"));
   }, true);
-  function restore() { activate(location.hash.slice(1), true); }
+  // Addresses that moved: the gravity page answered at #bet until 28 December 2026.
+  const MOVED = {bet:"gravity", "bet-score":"why-gravity", "bet-proof":"gravity-two-rulers", "bet-bench":"gravity-baby-universes"};
+  function restore() {
+    const anchor = location.hash.slice(1);
+    if (MOVED[anchor]) history.replaceState(null, "", "#" + MOVED[anchor]);
+    activate(MOVED[anchor] || anchor, true);
+  }
   window.addEventListener("hashchange", restore);
   window.addEventListener("popstate", restore);
   restore();

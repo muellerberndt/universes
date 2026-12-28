@@ -86,7 +86,7 @@
     return `<h3><span>today</span>${r.title}</h3>
       <dl><dt>Works</dt><dd>The patched box fits the microwave sky and the galaxy maps in fine detail, and the patches have passed tests they were never designed for.</dd>
       <dt>Open</dt><dd>Nobody has seen ${100 - atoms}% of the invoice. And two ways of working out how fast the box grows give two answers: one from the pattern of the microwave sky, one from the brightness of stars. <a href="#ruler-test">Ada has to borrow one of them →</a></dd>
-      <dt>Was it silly?</dt><dd>No. If you live in a box, every patch was the careful move. We gave the scientists on our holographic screens the same sky, and they reach for the same patches. <a href="#gravity">Watch them weigh the atoms →</a></dd>
+      <dt>Was it silly?</dt><dd>No. If you live in a box, every patch was the careful move. We gave the scientists on our holographic screens the same sky, and they reach for the same patches. <a href="#dark-matter">Watch them weigh the atoms →</a></dd>
       <dt>OPH’s answer</dt><dd>The box is the bug. In OPH, space is a picture that observers draw from the notes they share. The film of the universe is that picture run backwards. Nothing makes it the past of a container with one clock. Each patch stands in for something the box leaves out.</dd></dl>
       <ul class="kp-bets">
         <li><b>Instead of dark matter</b><span>Gravity from shared notes. A list of what shines leaves out the notes that neighbouring regions share. OPH proves that those pull like matter. With one fitted number its forecasts for other galaxies typically land within a factor of 1.4 of the measured pull, about as close as other simple formulas get. Several dwarf galaxies come out about twice too fast.</span></li>

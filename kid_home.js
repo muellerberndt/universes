@@ -272,7 +272,7 @@
     const ticks = n => Math.round(M.byLevel[n].ageSeconds / Kid.TICK);
     const cards = [
       ["history", "How old do they think it is?", `From ${ticks(4)} ticks of a clock to ${top.ageGyr.toFixed(1)} billion years. No clock shows any of it: every age is worked out.`],
-      ["gravity", "Would they invent dark matter too?", "Their clocks disagree with the atoms they can count. Watch them reach for invisible matter, as we did."],
+      ["dark-matter", "Would they invent dark matter too?", "Their clocks disagree with the atoms they can count. Watch them reach for invisible matter, as we did."],
       ["sky", "What does the sky look like?", "The same speckled glow at very different temperatures."],
       ["growth", "Does space grow?", "Four beacons, six echoes and the story Ada tells about them."],
       ["hilbert", "What changes when a detector clicks?", "Ada gets a result. Bea has to wait for the note."],
@@ -304,7 +304,7 @@
     laboratory: "Ada was sure that every home has a fixed spot in the great box of space. It took her four echoes and a page of sums to find out where she lives.",
     related: "Every scientist of Level 202, us included, grows up sure that the world is a box with an inside. Black holes keep pointing at the wrapping paper."
   };
-  const tour = [["sketch", "Start"], ["works", "How does the simulation work?"], ["ours", "Which holographic screen is ours?"], ["history", "How old do they think it is?"], ["gravity", "Would they invent dark matter too?"], ["bet", "Why is there gravity?"],
+  const tour = [["sketch", "Start"], ["works", "How does the simulation work?"], ["ours", "Which holographic screen is ours?"], ["history", "How old do they think it is?"], ["dark-matter", "Would they invent dark matter too?"], ["gravity", "Why is there gravity?"],
     ["sky", "What does the sky look like?"], ["growth", "Does space grow?"], ["hilbert", "What changes when a detector clicks?"], ["pairs", "Spooky action at a distance?"],
     ["quantum", "Two slits, one dot at a time"], ["particles", "Can Ada recover the same three laboratory readings?"],
     ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
@@ -330,10 +330,10 @@
       "Far light arrives redder, and a clock times how long the colour takes to change.",
       "The box has a birthday. Wind its one master clock back and everything starts in a single point, close to 14 billion years ago. What came before? Please do not ask.",
       "No master clock exists, and no notebook holds an age. Ada works the number out with her theory. Asking what came before is like asking which page of a book comes before page one."],
-    ["gravity", "The matter nobody sees", "pull", "Missing matter",
+    ["dark-matter", "The matter nobody sees", "pull", "Missing matter",
       "The last stretch on Ada’s clock takes about a fifth longer than her forecast from the atoms she can count.",
       "The box must hold matter that nobody can see, about five times as much as all the atoms. Nobody has caught a crumb of it. She books 84% of her matter as dark and keeps looking.",
-      "OPH needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part pulls like matter, at the ordinary strength of gravity, and a proof assistant has checked every step. <a href='#bet'>Why there is gravity at all.</a>"],
+      "OPH needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part pulls like matter, at the ordinary strength of gravity, and a proof assistant has checked every step. <a href='#gravity'>Why there is gravity at all.</a>"],
     ["sky", "The glow from everywhere", "sky", "Thermostats",
       "A faint microwave glow from every direction, speckled with slightly warmer and cooler spots.",
       "The oldest light in the box. Far sides of the sky agree in temperature although they never met, so the box gets a patch: inflation, a split second of furious growth.",

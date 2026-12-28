@@ -41,7 +41,7 @@
 
   // ---- Why is there gravity? · the four steps ------------------------------------
   function why() {
-    const host = $("bet-score");
+    const host = $("why-gravity");
     if (!host) return;
     host.innerHTML = `<h3 class="kid-h">From notes to falling, in four steps</h3>
       <ol class="law-recipe kv-why">
@@ -61,12 +61,12 @@
       <p class="kid-lead">Nobody has to pull. Picture a row of people marching side by side, each in step with a clock on the ground. Where the clocks run slow, that end of the row falls behind, and the whole row turns towards it. Bodies and light are waves, and they turn the same way. That is falling.</p>
       <div class="our-universe"><h3 class="comparison-label">OUR UNIVERSE</h3><p>Near the Sun clocks tick slower, which shifts the colour of sunlight as if the Sun moved away from us at about 633 metres per second. Scientists measured 639 ± 14 metres per second in sunlight reflected by the Moon. Starlight that grazes the Sun bends by 1.751 arcseconds, and photographs of the solar eclipse of 21 August 2017 gave 1.752 arcseconds, within about 3%. An arcsecond is the 3,600th part of a degree. <a href="https://arxiv.org/abs/2009.10558">The colour shift ↗</a> · <a href="https://arxiv.org/abs/1802.00343">The eclipse photographs ↗</a></p></div>
       <h3 class="kid-h">Shared notes pull too</h3>
-      <p class="kid-lead">A full boundary counts every note recorded inside a ball, also the notes that two regions share and that no list of stars contains. Those notes pull at the ordinary strength of gravity, and a proof assistant has checked that step too. That is why stars at the edge of a galaxy circle faster than its shining matter explains, with no invisible matter needed. <a href="#gravity">See Ada weigh her galaxies →</a></p>`;
+      <p class="kid-lead">A full boundary counts every note recorded inside a ball, also the notes that two regions share and that no list of stars contains. Those notes pull at the ordinary strength of gravity, and a proof assistant has checked that step too. That is why stars at the edge of a galaxy circle faster than its shining matter explains, with no invisible matter needed. <a href="#dark-matter">See Ada weigh her galaxies →</a></p>`;
   }
 
   // ---- Gravity bet · two rulers on one patch -----------------------------------
   function rulers() {
-    const host = $("bet-proof");
+    const host = $("gravity-two-rulers");
     if (!host) return;
     host.innerHTML = `<h3 class="kid-h">Try the proof: two rulers on one patch</h3>
       <p class="kid-lead">The budget rule says how much area a ball loses. Choose a loss. Then let Ada read her ruler, and the theorem tells Cal what his ruler has to show before he reads it.</p>
@@ -115,7 +115,7 @@
 
   // ---- Why is there gravity? · the baby universes ---------------------------------
   function small() {
-    const host = $("bet-bench");
+    const host = $("gravity-baby-universes");
     if (!host) return;
     host.innerHTML = `<h3 class="kid-h">Can the scientists of a baby universe see gravity?</h3>
       <p class="kid-box"><b>Short answer.</b> The rule holds there as well, but a baby universe has no room to show it. At Level 202 there is room, and its scientists find the gravity we know.</p>
@@ -150,7 +150,7 @@
     // A link into one of these boxes can arrive before they exist. Ask the tabs once more.
     let wanted = null;
     try { wanted = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (error) { wanted = null; }
-    const mine = ["bet-score", "bet-proof", "bet-bench", "kid-heard"].some(id => $(id) && wanted && $(id).contains(wanted));
+    const mine = ["why-gravity", "gravity-two-rulers", "gravity-baby-universes", "kid-heard"].some(id => $(id) && wanted && $(id).contains(wanted));
     if (mine) window.dispatchEvent(new Event("hashchange"));
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

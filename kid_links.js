@@ -719,8 +719,8 @@
       title: "Gravity from heat", tag: "Einstein’s equations as a summary",
       icon: icon('<path d="M13 3c3 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.500 2.500-5 .5 2 1.500 3 2.500 3 0-3-1-5 1-9z"/>'),
       what: `Ted Jacobson showed in 1995 that Einstein’s equations of gravity follow from two older ideas: every horizon has an ${tip("entropy", "entropy")}, a count of what it hides, in proportion to its area, and heat flows the way the laws of heat say. Gravity then resembles the pressure of a gas: a summary of something smaller.`,
-      meets: "This is OPH’s route to gravity. If the entropy on a holographic screen behaves as Jacobson requires, its observers measure Einstein’s gravity.",
-      differs: "In the baby universes Einstein’s equations come with the lab kit. OPH takes Jacobson’s road: from the entropy of the holographic screen to Einstein’s gravity."},
+      meets: "This is OPH’s route to gravity. Jacobson starts from a smooth space with horizons in it and assumes that every small horizon is in balance, the way heat settles. OPH starts from the notes on the holographic screen, and the balance follows from its budget rule. A proof assistant has checked the steps to Einstein’s gravity.",
+      differs: "The page <a href='#gravity'>Why is there gravity?</a> walks through OPH’s proof in four steps. The baby universes are too small to show gravity, so their labs are built with Einstein’s equations."},
     "fermion-systems": {
       title: "Causal fermion systems", tag: "space and time from overlaps",
       icon: icon('<path d="M2 10c2.500-6 4.500-6 7 0s4.500 6 7 0 4.500-6 8 0"/><path d="M2 17c2.500 6 4.500 6 7 0s4.500-6 7 0 4.500 6 8 0" opacity=".5"/>'),
@@ -802,7 +802,7 @@
     place("kid-alpha", "afterend", note("Who else studies this?", "The number 137 has puzzled physicists for a century. One small school gets it by counting strings of 0s and 1s.", "bit-strings", "Bit-string physics"));
     const firstDive = $("particles") && $("particles").querySelector(":scope > details.dive");
     if (firstDive) firstDive.insertAdjacentHTML("beforebegin", note("Who else studies this?", "How do you compute a proton from its quarks? On a grid, with a supercomputer.", "lattice", "Lattice QCD"));
-    foot("gravity", note("Where could gravity come from?", "In the baby universes Einstein’s gravity comes with the lab. Ted Jacobson showed in 1995 how it could follow from heat and horizons. A horizon is an edge that no signal from beyond can cross to reach you.", "heat-gravity", "Gravity from heat"));
+    foot("gravity", note("Who else studies this?", "OPH’s road to Einstein’s equation starts from an idea of Ted Jacobson. In 1995 he showed how gravity can follow from heat and horizons. A horizon is an edge that no signal from beyond can cross to reach you.", "heat-gravity", "Gravity from heat"));
     place("detector-memory", "afterend", note("Who else studies this?", "Mathematicians draw a perfectly fair random maze the same way: let arrows point at random and pop every loop. David Wilson found the method in 1996.", "sandpiles", "Sandpiles and their cousins"));
     foot("laboratory", note("Who else studies this?", "A computer works through the homes in some order, and no notebook may show which. Sandpiles are the classic case.", "sandpiles", "Try the sandpile"));
   }
@@ -813,7 +813,7 @@
   // under one heading. Without this script they simply stay where they are.
   function workshop() {
     const SHOPS = [
-      ["gravity", ["weigh-a-counter", "ruler-test", "counter-pull", "counter-rings", "gravity-arrow-memory", "compass-rim", "source-bearing", "reciprocal-range", "bulk-witness", "observer-doors"],
+      ["dark-matter", ["weigh-a-counter", "ruler-test", "counter-pull", "counter-rings", "gravity-arrow-memory", "compass-rim", "source-bearing", "reciprocal-range", "bulk-witness", "observer-doors"],
         "Einstein’s gravity, the clocks and the distance scales",
         "Can counters that homes pass to their neighbours stand in for light times, areas and, one day, gravity?",
         "Counters can count deliveries, point at a sender and settle an order, and Ada’s payment book reads like a flat sheet. Each box below gives the counters one more job."],

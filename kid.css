@@ -330,7 +330,7 @@
 @media(max-width:540px){.km-four{grid-template-columns:1fr}}
 
 /* Gravity and Expansion tabs: a gap between two opening paragraphs. */
-#gravity .brief p+p,#growth .brief p+p{margin-top:.7rem}
+#dark-matter .brief p+p,#growth .brief p+p{margin-top:.7rem}
 
 /* Start tab: score card, swap cards and word list (clarity pass). */
 .kb-chip.miss{background:#fbe6e0;color:#9b2f1d}
