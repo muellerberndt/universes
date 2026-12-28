@@ -32,6 +32,8 @@
     ["#gravity-gap-note", 1, "Where do the bars in this table come from?", false],
     [() => { const t = $("budget-title"); return t && t.previousElementSibling; }, () => { const n = $("budget-note"); return n && n.nextElementSibling; }, "", true],
     [T("#gravity-origin h3", "From a holographic screen to a room"), () => document.querySelector("#gravity-origin > details"), "", true],
+    // Which is ours?
+    [T("#kid-score > h2", "Level 202 beside Earth"), 0, "How does Level 202 look beside Earth with our textbook matter share?", true],
     // Quantum clicks
     [T("#qubit-reader > p.kf-p", "Is the square a brute fact"), "#q-collapse", "Is the square rule just a brute fact of nature?", false],
     ["#q-order", "#kid-between", "", true],
@@ -77,14 +79,14 @@
 
   // ---------- The words of each page ----------
   const W = {
-    box: ["The box", "What Ada believes she lives in: a ready-made space with one master clock. Our textbooks call it spacetime."],
+    box: ["The box", "What Ada believes she lives in: a ready-made space and time that would be there even if nothing happened in them. Our textbooks call it spacetime."],
     screen: ["Holographic screen", "The ball of triangles on which a universe is recorded."],
     home: ["Home", "One triangle of the holographic screen. A tiny machine in it keeps a notebook and a clock."],
     page: ["Page", "A notebook after one more swap of notes with the three neighbours. A note travels one home per page."],
     tick: ["Tick", "One step of a home’s own clock. No clock counts for everybody."],
     kit: ["Lab kit", "The clocks, rulers, light and detectors of a scientist’s laboratory, built to the same standards as ours. Like the cells and the repair law, the kit is one of the premises of every universe on this site."],
     baby: ["Baby universe", "A holographic screen of Level 4 to 8, small enough for a computer to run in full."],
-    l202: ["Level 202", "The size that OPH gives our own universe. No computer can run it, so we follow a small part of it."],
+    l202: ["Level 202", "The size of holographic screen that fits our own universe. No computer can run it, so we follow a small part of it."],
     curve: ["Growth curve", "A rule that says how far apart things are at each reading of a clock."],
     horizon: ["Horizon", "The edge of what Ada can see, worked out with her model. No instrument reads it."],
     companion: ["Companion", "The home next to Ada’s. It holds the stopwatch and sends her its readings."],
@@ -109,11 +111,21 @@
     ohm: ["Ohm", "The unit for how strongly something resists an electric current."],
     receipt: ["Receipt", "The arrival of one counter at a home. A home can count its receipts as a clock."],
     echo: ["Echo", "A signal sent to another home and back. Half the trip time gives a distance."],
-    unit: ["Clock unit", "One step of the clocks on this small ball. It has no link to seconds."]
+    unit: ["Clock unit", "One step of the clocks on this small ball. It has no link to seconds."],
+    note: ["Note", "One yes-or-no fact written down on the holographic screen. Scientists call it a bit of information."],
+    curved: ["Curved space", "Space where the rules of flat drawings fail. The rim around a region comes out shorter or longer than on a flat sheet."],
+    einstein: ["Einstein’s equation", "The law of gravity that Albert Einstein found in 1915. It says how energy bends space and time."],
+    proof: ["Proof assistant", "A computer program that checks a mathematical proof step by step and accepts no gaps. Lean is one."],
+    dark: ["Dark energy", "The energy that empty space seems to have. It makes the growth of distances speed up. In OPH its size is set by the number of triangles."],
+    ladder: ["Distance ladder", "Distances measured step by step: geometry for nearby stars, then pulsating stars, then exploding stars in far galaxies."],
+    tilt: ["Tilt", "How the strength of the earliest ripples changes from large sizes to small ones. A tilt of exactly 1 means no change."],
+    stamp: ["Stamped forecast", "A forecast whose fingerprint went into the Bitcoin blockchain before the data that decide it were published."]
   };
   const WORDS = {
     history: ["box", "home", "tick", "kit", "baby", "l202", "curve", "horizon", "companion"],
-    gravity: ["box", "home", "kit", "baby", "l202", "curve", "companion", "counter", "errbar"],
+    "dark-matter": ["box", "home", "kit", "baby", "l202", "curve", "companion", "counter", "errbar"],
+    gravity: ["box", "screen", "note", "curved", "einstein", "proof", "home", "baby", "l202"],
+    prove: ["box", "l202", "errbar", "dark", "desi", "planck", "ladder", "tilt", "stamp"],
     sky: ["box", "home", "kit", "baby", "l202", "spot", "kelvin", "planck", "errbar"],
     growth: ["box", "home", "kit", "baby", "l202", "curve", "beacon", "ruler", "desi", "errbar"],
     hilbert: ["box", "home", "page", "kit", "forecast", "hv", "arrow", "square"],
@@ -122,8 +134,7 @@
     particles: ["box", "home", "page", "kit", "counter", "exposure", "positron"],
     constants: ["box", "home", "kit", "baby", "l202", "digits", "ohm"],
     bulk: ["box", "home", "page", "tick", "kit", "counter", "receipt"],
-    laboratory: ["home", "page", "kit", "echo", "unit"],
-    bet: ["home", "counter", "receipt", "tick", "echo", "kit", "l202"]
+    laboratory: ["home", "page", "kit", "echo", "unit"]
   };
   function words() {
     Object.entries(WORDS).forEach(([id, keys]) => {

@@ -181,7 +181,7 @@
     const ageCell=n=>{
       const s=Kid.age(n);
       const sub=n==="earth" ? "worked out from the microwave sky, ± 0.023 billion years"
-        : n===202 ? "worked out from two timed waits" : "worked out: "+Math.round(s/Kid.TICK)+" ticks";
+        : n===202 ? "worked out from two timed waits, with our textbook matter share" : "worked out: "+Math.round(s/Kid.TICK)+" ticks";
       return {html:isLarge(n)?Kid.time(s):Kid.sci(s)+" s", bar:isLarge(n)?undefined:100*s/Kid.age(8), sub};
     };
     const sizeCell=n=>({html:Kid.length(Kid.radius(n)), sub:n==="earth"?"the horizon in the Planck team’s fit":"the horizon in her fitted curve"});

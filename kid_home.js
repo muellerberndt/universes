@@ -213,16 +213,17 @@
     const ref = sky.reference, galaxy = sky.galaxy;
     const earthFit = (reading, digits) => `${reading.planck.toFixed(digits)} ± ${reading.sigma}`;
     const board = `<div class="kid-board-wrap"><table class="kl-table"><thead><tr><th scope="col">Comparison</th>${near.map(k => `<th scope="col" class="${k === n ? "ours" : ""}">Level ${k}</th>`).join("")}<th scope="col" class="earth">Our universe</th></tr></thead><tbody>
-      ${group("From the holographic screen and its assumed horizon")}
-      ${line("Screen cells", "triangular homes", k => Kid.sci(cells(k),3), "Unknown")}
-      ${line("Entropy", "in nats", k => Kid.sci(cells(k) * Number(cal.P) / 4,3), "Inferred from a horizon model")}
+      ${group("Set by the level alone")}
+      ${line("Homes", "triangles of the holographic screen", k => Kid.sci(cells(k),3), "Unknown")}
       ${line("Information capacity", "in bits", k => Kid.sci(cells(k) * Number(cal.P) / (4 * Math.LN2),3), "Inferred from a horizon model")}
-      ${line("Cosmological constant", "× 10<sup>−52</sup> per square metre", k => lambda52(k).toFixed(2), (3 / E.vacuumRadiusM ** 2 * 1e52).toFixed(2) + "<small>from a flat-universe fit</small>")}
+      ${line("Cosmological constant", "sets the energy of empty space; in units of 10<sup>−52</sup> per square metre", k => lambda52(k).toFixed(2), (3 / E.vacuumRadiusM ** 2 * 1e52).toFixed(2) + "<small>from a flat-universe fit</small>")}
       ${line("Horizon radius", "billion light-years", k => horizonGly(k).toFixed(1), (E.vacuumRadiusM / Kid.LIGHT_YEAR / 1e9).toFixed(1) + "<small>vacuum horizon inferred from that fit</small>")}
-      ${group("After fitting the same three microwave clues")}
+      ${group("Ada turns one knob, the share of matter, to fit three microwave clues")}
+      ${line("Share of matter", "the knob, in % of all the energy", k => sky.levels[k].share.toFixed(2) + "%", (100*ref.matter_share.planck).toFixed(2) + " ± " + (100*ref.matter_share.sigma).toFixed(2) + "%")}
+      ${line("Sky score", "χ² on the three clues: 0 is a perfect fit, a few points is ordinary luck", k => sky.levels[k].chi < 10 ? sky.levels[k].chi.toFixed(2) : Math.round(sky.levels[k].chi).toLocaleString("en-US"), "Planck’s own fit<small>where the three clues come from</small>")}
       ${line("Inferred age", "billion years", k => sky.levels[k].age.toFixed(2), earthFit(ref.age_Gyr,3))}
       ${line("Inferred expansion rate", "km/s per megaparsec", k => sky.levels[k].h0.toFixed(2), earthFit(ref.H0_km_s_Mpc,2))}
-      ${line("Sky bands within one error bar", "band powers compared after the fit", k => sky.levels[k].inBand + " / 613", "613 measured by Planck")}
+      ${line("Sky bands within one error bar", "of 613 band powers compared after the fit; a perfect model gets about 419", k => sky.levels[k].inBand + " / 613", "613 measured by Planck")}
       ${end}`;
     const fits = start +
       compare("Expansion rate", "km/s per megaparsec", fixed.h0.toFixed(2), free.h0.toFixed(2), earthFit(ref.H0_km_s_Mpc,2)) +
@@ -239,22 +240,33 @@
     const point = (who,x,cls,err=0) => `<li><span>${who}</span><span class="kl-axis" aria-hidden="true">${err ? `<i class="kl-error" style="left:${pos(x-err)};width:${200*err/(upper-lower)}%"></i>` : ""}<b class="kl-pin ${cls}" style="left:${pos(x)}"></b></span><strong>${x.toFixed(3)}${err ? " ± " + err.toFixed(3) : ""}</strong></li>`;
     const plot = `<figure class="kl-distance"><figcaption><b>One galaxy reading at redshift 0.934</b><br>Distance across the sky, in lengths of the galaxy-spacing ruler. The shaded strip shows DESI’s quoted uncertainty.</figcaption><ul>${point("Our universe · DESI",galaxy.earth,"earth",galaxy.error)}${point("Level 202 · fixed horizon",fixed.at0934,"fixed")}${point("Free horizon",free.at0934,"free")}</ul></figure>`;
     why.innerHTML = `<h2 class="kid-h">Which level fits our sky?</h2>
-      <p class="kid-lead">Level ${n} comes closest of these three. Ada gives a model three clues from Earth’s microwave sky. The model treats her holographic screen’s area as the area of a cosmic horizon. A holographic screen one level larger has four times the area and a quarter of the cosmological constant. That changes the sky Ada expects to see.</p>
+      <p class="kid-lead">Two numbers set up a holographic screen: the size of one triangle and the level. The size of a triangle is tied to the strength of electric forces, and nobody adjusts it to fit the sky. <a href="#premises">See the premises.</a> The level is a whole number, so a rough look at the sky is enough to find it: two galaxy distances from the survey DESI and the ages of galaxies give a rough value for the energy of empty space, and only Level ${n} lies in its range. The microwave sky then tests the pick in three steps.</p>
+      <ol class="law-recipe kl-steps">
+        <li><strong>One rung per level.</strong> One level up gives the holographic screen four times the area and a quarter of the energy of empty space. The possible universes form a ladder with big rungs and nothing in between.</li>
+        <li><strong>Three clues and one knob.</strong> Ada takes three clues from Earth’s microwave sky. On each rung she turns one knob, the share of matter, until her model fits the clues as well as it can.</li>
+        <li><strong>Only one rung fits.</strong> On Level ${n} the best fit is excellent. On Levels ${n - 1} and ${n + 1} no share of matter makes the sky fit.</li>
+      </ol>
       ${board}
-      <p class="kid-note">A triangle covers ${Number(cal.P).toFixed(3)} Planck areas in all three cases. The clocks, early light and flat-universe equations come with the lab. The neighbouring levels are calculated alternatives. The separately dated two-observer forecast below used Level ${n}. Planck tests the same sky that supplied the clues. <a href="#level-sky-test">The separate DESI galaxy survey finds a discrepancy.</a></p>
-      <details class="dive" id="level-sky-test"><summary>Does the independent galaxy survey agree?</summary><div class="dive-body">
+      <p class="kid-note"><b>How to read the table.</b> The top four rows follow from the level alone. The share of matter is the one number that Ada fits. The age and the expansion rate come out of that same fit, so the table tests one number: the energy of empty space that the level fixes. The triangle size is the same in all three columns, and the clocks, the early light and the equations of a flat universe come with the lab.</p>
+      <section class="kid-box kl-luck" id="level-luck" aria-labelledby="level-luck-h"><h3 id="level-luck-h">Could Level ${n} be a lucky pick?</h3>
+        <p><b>Short answer.</b> A fit this close turns up by luck in about 4 tries out of 100. Measurements beyond the three clues are the real test, and two of them disagree with Level ${n}.</p>
+        <p>Some rung was bound to come closest, so coming closest proves little. What counts is how close. Ada’s best fit on Level ${n} misses the three clues by ${Math.sqrt(sky.levels[n].chi).toFixed(2)} error bars. If the rungs had been laid out without looking at the sky, some rung would land this close in only about 4 tries out of 100. So the real test comes from measurements beyond the three clues. DESI’s thirteen galaxy distances played no part in Ada’s fit, and they miss the Level ${n} forecast. Two of them helped the rough look, which can only pick a whole level. <a href="#level-sky-test">See the forecast.</a> The distance ladder, a step-by-step measurement of how fast space grows, misses it by more. If the distance ladder holds up, Level ${n} with this triangle size is not our universe. <a href="#prove">What would prove OPH wrong? →</a></p></section>
+      <details class="dive" id="level-sky-test"><summary>Does the galaxy survey DESI agree?</summary><div class="dive-body">
+        <p class="kid-box"><b>Short answer.</b> Not with Level ${n}. Both forecasts put the galaxies farther away than DESI reports. The one with the horizon fixed by Level ${n} misses by far more than luck allows, and the one with a freely chosen horizon passes.</p>
         <p>Galaxies bunch up at a favourite spacing. DESI uses it like a ruler. Before Ada opened the survey page, she wrote down what each of two models expected. One keeps the horizon fixed by the Level ${n} holographic screen. The other may choose its horizon. Both forecasts put these galaxies farther away than DESI reports.</p>
         ${plot}${scores}
         <p>A smaller χ² means a closer match. The score counts the uncertainties and how the readings vary together. Across the 13 DESI values, an error at least this large would occur about ${(100*fixed.tail).toFixed(3)}% of the time under the fixed model’s assumptions, or ${(100*free.tail).toFixed(1)}% under the free model’s. The seven readings below redshift 1 account for ${sky.desiSplit[0].toFixed(2)} of the fixed model’s ${fixed.wide.toFixed(2)} points. After accounting for those seven, the six more distant readings add ${sky.desiSplit[1].toFixed(2)}. <a href="data/matched-level202-desi-split.json">See the distance split</a>.</p>
         <p>Planck’s 613 bands also helped produce the three sky clues. Checking those bands measures how well the models describe the <b>same sky</b>. DESI was a separate survey. Its measured ratios played no part in either sky fit.</p>
       </div></details>
       <details class="dive" id="level-conclusions"><summary>What does a Level ${n} scientist infer?</summary><div class="dive-body">
+        <p class="kid-box"><b>Short answer.</b> An age of ${fixed.age.toFixed(2)} billion years and an expansion rate of ${fixed.h0.toFixed(2)} kilometres per second per megaparsec, each within one error bar of what the Planck team infers. Both come out of the same fit as her share of matter.</p>
         <p>Ada fits her matter content to the microwave clues. For Earth, the last column shows what the Planck team inferred by fitting its sky maps. Each age and expansion rate in this table belongs to a reconstruction.</p>${fits}
         <p><b>What if Ada copies the textbook matter share?</b> Putting in ${sky.copied.share.toFixed(2)}% from the start shifts the predicted size of the sky’s hot patches. The acoustic scale misses by about ${Math.round(sky.copied.scalePull)} published error bars. Checking the corresponding CAMB angle against Planck’s own angle also gives about ${Math.round(Math.abs(sky.copied.anglePull))}. Fitting her own sky lets Ada test a different assumption.</p>
       </div></details>
       <details class="dive" id="level-202-receipts"><summary>What was corrected, and when did the two readers see it?</summary><div class="dive-body">
+        <p class="kid-box"><b>Short answer.</b> One distance recipe was corrected to the one its authors published. Both readers had the frozen forecasts on an earlier page of their notebooks than the public readings.</p>
         <p>Chen, Huang and Wang published three compressed clues from Planck. At the published mean parameters, the earlier distance calculation gives an acoustic scale of ${sky.angularScale.old.toFixed(3)}. Using the authors’ distance and sound-horizon recipe gives ${sky.angularScale.matched.toFixed(3)}, beside their published ${sky.angularScale.earth.toFixed(3)}. The earlier sealed run had an inferred expansion rate of ${sky.previous.h0.toFixed(2)} and a band score of ${sky.previous.bands.toFixed(1)}.</p>
-        <p>In the corrected 27 December 2026 experiment, Ada (observer 0) first had the frozen forecasts on page ${sky.receipts["0"][0]} and the public readings on page ${sky.receipts["0"][1]}. Bea (observer 3) saw them on pages ${sky.receipts["3"][0]} and ${sky.receipts["3"][1]}. They compared all 613 band powers and 13 galaxy ratios from their own books. The Earth surveys had already been published when we ran this replay.</p>
+        <p>In the corrected 27 December 2026 experiment, Ada (observer 0) first had the frozen forecasts on page ${sky.receipts["0"][0]} and the public readings on page ${sky.receipts["0"][1]}. Bea (observer 3) saw them on pages ${sky.receipts["3"][0]} and ${sky.receipts["3"][1]}. They compared all 613 band powers and 13 galaxy ratios from their own books. The Earth surveys were published before we ran this replay.</p>
         <p><a href="data/matched-level202-observers.json">Both dated receipts</a> · <a href="data/matched-level202-paper.json">Matched-prior calculations</a> · <a href="data/fixed-screen-sky-scores.json">Earlier sealed fit</a> · <a href="data/neighbouring-screen-sky.json">Earlier three-level comparison</a> · <a href="https://arxiv.org/html/1808.05724">Published microwave priors</a> · <a href="https://arxiv.org/abs/2503.14738">DESI galaxy measurements</a></p>
       </div></details>`;
     // A link into one of these folds arrived before they existed. Ask the tabs once more.
@@ -292,7 +304,7 @@
   const quips = {
     history: "Ada arrived late to her own universe and missed the whole start. She filled the gap with a curve that has worked in every laboratory she ever built. Our scientists did exactly the same.",
     gravity: "Ada’s recipe for the universe lists 95 parts in 100 as “ingredient unknown”. It is also the most precise recipe she has ever written. Ours reads the same.",
-    bet: "Ada has ordered a bigger detector for her invisible matter. The last one found nothing, very precisely. The notes she is missing sit between the regions, in what they share.",
+    "dark-matter": "Ada has ordered a bigger detector for her invisible matter. The last one found nothing, very precisely. The notes she is missing sit between the regions, in what they share.",
     sky: "The far sides of Ada’s sky agree, although in her box they never had time to talk. So she adds a burst of growth at the very first instant and calls it a very short meeting. We call ours inflation.",
     growth: "Every distance doubled, so Ada orders a bigger box. Delivery address: everywhere, please. On the holographic screen no home has moved an inch.",
     hilbert: "Ada announces that her click collapsed a wave across the entire universe at once. Bea, a few homes away, has heard nothing about it. The universe forgot to tell the neighbours.",
@@ -301,13 +313,14 @@
     particles: "Asked where the 19 to 26 numbers of her rule book come from, Ada says: “From the box. The box knows.” Our own textbooks put it more politely.",
     constants: "Ada asks her box why light is not a little faster. The box has no answer, so she builds a bigger laboratory and measures the same number again, with more digits.",
     bulk: "Ada looks for the clock on the wall of the box, the one that would settle every argument about “at the same time”. The wall is in every drawing she makes. The clock never turns up for work.",
+    prove: "Ada’s box comes with a drawer of spare parts. When a measurement surprises her, she adds one more ingredient and the box fits again. On a holographic screen the energy of empty space is locked, and no spare part changes it.",
     laboratory: "Ada was sure that every home has a fixed spot in the great box of space. It took her four echoes and a page of sums to find out where she lives.",
     related: "Every scientist of Level 202, us included, grows up sure that the world is a box with an inside. Black holes keep pointing at the wrapping paper."
   };
   const tour = [["sketch", "Start"], ["works", "How does the simulation work?"], ["ours", "Which holographic screen is ours?"], ["history", "How old do they think it is?"], ["dark-matter", "Would they invent dark matter too?"], ["gravity", "Why is there gravity?"],
     ["sky", "What does the sky look like?"], ["growth", "Does space grow?"], ["hilbert", "What changes when a detector clicks?"], ["pairs", "Spooky action at a distance?"],
     ["quantum", "Two slits, one dot at a time"], ["particles", "Can Ada recover the same three laboratory readings?"],
-    ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
+    ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["prove", "What would prove OPH wrong?"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
   tour.forEach(([id], i) => {
     const panel = get(id), next = tour[(i + 1) % tour.length];
     if (!panel || panel.querySelector(".kid-next")) return;
@@ -333,7 +346,7 @@
     ["dark-matter", "The matter nobody sees", "pull", "Missing matter",
       "The last stretch on Ada’s clock takes about a fifth longer than her forecast from the atoms she can count.",
       "The box must hold matter that nobody can see, about five times as much as all the atoms. Nobody has caught a crumb of it. She books 84% of her matter as dark and keeps looking.",
-      "OPH needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part pulls like matter, at the ordinary strength of gravity, and a proof assistant has checked every step. <a href='#gravity'>Why there is gravity at all.</a>"],
+      "OPH needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part pulls like matter, at the ordinary strength of gravity, and every step is proved. <a href='#gravity'>Why there is gravity at all.</a>"],
     ["sky", "The glow from everywhere", "sky", "Thermostats",
       "A faint microwave glow from every direction, speckled with slightly warmer and cooler spots.",
       "The oldest light in the box. Far sides of the sky agree in temperature although they never met, so the box gets a patch: inflation, a split second of furious growth.",
