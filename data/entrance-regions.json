@@ -1,0 +1,398 @@
+{
+  "1": {
+    "roles": [
+      4,
+      3,
+      62,
+      76
+    ],
+    "readers": [
+      0,
+      2
+    ],
+    "enrollmentCredit": 4604,
+    "enrollmentTotalReceivedWithoutPrivatePoints": true,
+    "sameTwoHeadingsAndCompleteOpticalBooks": true,
+    "cases": {
+      "balanced": {
+        "answered": 32,
+        "decision": {
+          "lower": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "coveredAtLeast": 24,
+          "complete": true,
+          "prediction": {
+            "held": 18,
+            "x": {
+              "E": 9,
+              "F": 3,
+              "RE": 6,
+              "RF": 3,
+              "RR": 3
+            },
+            "y": {
+              "E": 3,
+              "F": 9,
+              "RF": 6,
+              "RR": 6
+            }
+          }
+        },
+        "scheduledPhase": 387,
+        "calSigned": 5673,
+        "calHeld": [
+          18,
+          5714
+        ],
+        "readings": {
+          "x": {
+            "counts": {
+              "E": 9,
+              "F": 3,
+              "RE": 6,
+              "RF": 3,
+              "RR": 3
+            },
+            "ada": [
+              5485,
+              11350
+            ],
+            "bea": [
+              5634,
+              11499
+            ]
+          },
+          "y": {
+            "counts": {
+              "E": 3,
+              "F": 9,
+              "RF": 6,
+              "RR": 6
+            },
+            "ada": [
+              5485,
+              11350
+            ],
+            "bea": [
+              5634,
+              11499
+            ]
+          }
+        },
+        "calExtra": [
+          3,
+          11702
+        ]
+      },
+      "impostor": {
+        "answered": 32,
+        "decision": {
+          "lower": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            0,
+            3,
+            3
+          ],
+          "coveredAtLeast": 21,
+          "complete": false,
+          "prediction": null
+        },
+        "scheduledPhase": 387,
+        "calSigned": 5673
+      },
+      "missing": {
+        "answered": 31,
+        "decision": null,
+        "scheduledPhase": 387
+      },
+      "moved": {
+        "answered": 32,
+        "decision": {
+          "lower": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "coveredAtLeast": 24,
+          "complete": true,
+          "prediction": {
+            "held": 18,
+            "x": {
+              "E": 9,
+              "F": 3,
+              "RE": 6,
+              "RF": 3,
+              "RR": 3
+            },
+            "y": {
+              "E": 3,
+              "F": 9,
+              "RF": 6,
+              "RR": 6
+            }
+          }
+        },
+        "scheduledPhase": 387,
+        "calSigned": 5673,
+        "calHeld": [
+          18,
+          5714
+        ],
+        "readings": {
+          "x": {
+            "counts": {
+              "E": 9,
+              "F": 3,
+              "RE": 6,
+              "RF": 3,
+              "RR": 3
+            },
+            "ada": [
+              5485,
+              11350
+            ],
+            "bea": [
+              5634,
+              11499
+            ]
+          },
+          "y": {
+            "counts": {
+              "E": 3,
+              "F": 9,
+              "RF": 6,
+              "RR": 6
+            },
+            "ada": [
+              5485,
+              11350
+            ],
+            "bea": [
+              5634,
+              11499
+            ]
+          }
+        },
+        "calExtra": [
+          6,
+          11702
+        ]
+      }
+    }
+  },
+  "202": {
+    "roles": [
+      8,
+      49,
+      19,
+      38
+    ],
+    "readers": [
+      0,
+      4
+    ],
+    "enrollmentCredit": 8606,
+    "enrollmentTotalReceivedWithoutPrivatePoints": true,
+    "sameTwoHeadingsAndCompleteOpticalBooks": true,
+    "cases": {
+      "balanced": {
+        "answered": 32,
+        "decision": {
+          "lower": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "coveredAtLeast": 24,
+          "complete": true,
+          "prediction": {
+            "held": 18,
+            "x": {
+              "E": 9,
+              "F": 3,
+              "RE": 6,
+              "RF": 3,
+              "RR": 3
+            },
+            "y": {
+              "E": 3,
+              "F": 9,
+              "RF": 6,
+              "RR": 6
+            }
+          }
+        },
+        "scheduledPhase": 453,
+        "calSigned": 9870,
+        "calHeld": [
+          18,
+          9914
+        ],
+        "readings": {
+          "x": {
+            "counts": {
+              "E": 9,
+              "F": 3,
+              "RE": 6,
+              "RF": 3,
+              "RR": 3
+            },
+            "ada": [
+              10009,
+              15874
+            ],
+            "bea": [
+              9997,
+              15862
+            ]
+          },
+          "y": {
+            "counts": {
+              "E": 3,
+              "F": 9,
+              "RF": 6,
+              "RR": 6
+            },
+            "ada": [
+              10009,
+              15961
+            ],
+            "bea": [
+              9997,
+              15949
+            ]
+          }
+        },
+        "calExtra": [
+          3,
+          15977
+        ]
+      },
+      "impostor": {
+        "answered": 32,
+        "decision": {
+          "lower": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            0,
+            3,
+            3
+          ],
+          "coveredAtLeast": 21,
+          "complete": false,
+          "prediction": null
+        },
+        "scheduledPhase": 453,
+        "calSigned": 9870
+      },
+      "missing": {
+        "answered": 31,
+        "decision": null,
+        "scheduledPhase": 453
+      },
+      "moved": {
+        "answered": 32,
+        "decision": {
+          "lower": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "coveredAtLeast": 24,
+          "complete": true,
+          "prediction": {
+            "held": 18,
+            "x": {
+              "E": 9,
+              "F": 3,
+              "RE": 6,
+              "RF": 3,
+              "RR": 3
+            },
+            "y": {
+              "E": 3,
+              "F": 9,
+              "RF": 6,
+              "RR": 6
+            }
+          }
+        },
+        "scheduledPhase": 453,
+        "calSigned": 9870,
+        "calHeld": [
+          18,
+          9914
+        ],
+        "readings": {
+          "x": {
+            "counts": {
+              "E": 9,
+              "F": 3,
+              "RE": 6,
+              "RF": 3,
+              "RR": 3
+            },
+            "ada": [
+              10009,
+              15874
+            ],
+            "bea": [
+              9997,
+              15862
+            ]
+          },
+          "y": {
+            "counts": {
+              "E": 3,
+              "F": 9,
+              "RF": 6,
+              "RR": 6
+            },
+            "ada": [
+              10009,
+              15961
+            ],
+            "bea": [
+              9997,
+              15949
+            ]
+          }
+        },
+        "calExtra": [
+          6,
+          15977
+        ]
+      }
+    }
+  }
+}
