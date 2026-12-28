@@ -292,7 +292,7 @@
   const quips = {
     history: "Ada arrived late to her own universe and missed the whole start. She filled the gap with a curve that has worked in every laboratory she ever built. Our scientists did exactly the same.",
     gravity: "Ada’s recipe for the universe lists 95 parts in 100 as “ingredient unknown”. It is also the most precise recipe she has ever written. Ours reads the same.",
-    bet: "Ada would not bet a single counter on notebooks. She has ordered a bigger detector for her invisible matter instead. The last one found nothing, very precisely.",
+    bet: "Ada has ordered a bigger detector for her invisible matter. The last one found nothing, very precisely. The notes she is missing sit between the regions, in what they share.",
     sky: "The far sides of Ada’s sky agree, although in her box they never had time to talk. So she adds a burst of growth at the very first instant and calls it a very short meeting. We call ours inflation.",
     growth: "Every distance doubled, so Ada orders a bigger box. Delivery address: everywhere, please. On the holographic screen no home has moved an inch.",
     hilbert: "Ada announces that her click collapsed a wave across the entire universe at once. Bea, a few homes away, has heard nothing about it. The universe forgot to tell the neighbours.",
@@ -304,7 +304,7 @@
     laboratory: "Ada was sure that every home has a fixed spot in the great box of space. It took her four echoes and a page of sums to find out where she lives.",
     related: "Every scientist of Level 202, us included, grows up sure that the world is a box with an inside. Black holes keep pointing at the wrapping paper."
   };
-  const tour = [["sketch", "Start"], ["works", "How does the simulation work?"], ["ours", "Which holographic screen is ours?"], ["history", "How old do they think it is?"], ["gravity", "Would they invent dark matter too?"], ["bet", "How far has OPH’s gravity bet got?"],
+  const tour = [["sketch", "Start"], ["works", "How does the simulation work?"], ["ours", "Which holographic screen is ours?"], ["history", "How old do they think it is?"], ["gravity", "Would they invent dark matter too?"], ["bet", "Why is there gravity?"],
     ["sky", "What does the sky look like?"], ["growth", "Does space grow?"], ["hilbert", "What changes when a detector clicks?"], ["pairs", "Spooky action at a distance?"],
     ["quantum", "Two slits, one dot at a time"], ["particles", "Can Ada recover the same three laboratory readings?"],
     ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
@@ -333,7 +333,7 @@
     ["gravity", "The matter nobody sees", "pull", "Missing matter",
       "The last stretch on Ada’s clock takes about a fifth longer than her forecast from the atoms she can count.",
       "The box must hold matter that nobody can see, about five times as much as all the atoms. Nobody has caught a crumb of it. She books 84% of her matter as dark and keeps looking.",
-      "OPH’s bet needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part could pull like matter. A proof assistant has checked the steps from this bet to a forecast for two rulers. <a href='#bet'>See how far the bet has got.</a>"],
+      "OPH needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part pulls like matter, at the ordinary strength of gravity, and a proof assistant has checked every step. <a href='#bet'>Why there is gravity at all.</a>"],
     ["sky", "The glow from everywhere", "sky", "Thermostats",
       "A faint microwave glow from every direction, speckled with slightly warmer and cooler spots.",
       "The oldest light in the box. Far sides of the sky agree in temperature although they never met, so the box gets a patch: inflation, a split second of furious growth.",
@@ -341,7 +341,7 @@
     ["growth", "The space that grows", "push", "The budget committee",
       "Echo times between four beacons, taken three times.",
       "Every distance doubles, so the box grows. It even grows faster and faster, so empty space gets an energy of its own: dark energy. Nobody knows what it is.",
-      "No home moves. OPH’s bet: the push is the size of the holographic screen in disguise, as the pitch of an organ pipe is set by its length. Sizes come in steps of four, and Level 202 lands within 2% of the number our scientists work out from the sky."],
+      "No home moves. In OPH the push is the size of the holographic screen in disguise, as the pitch of an organ pipe is set by its length. Sizes come in steps of four, and Level 202 lands within 2% of the number our scientists work out from the sky."],
     ["hilbert", "The click and the forecast", "", "",
       "Which detector fired, flash after flash, in Ada’s notebook and in Bea’s.",
       "A blurry wave fills the box and collapses everywhere at once when somebody looks. Nobody has ever seen the wave, only the clicks.",

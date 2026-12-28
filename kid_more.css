@@ -638,3 +638,8 @@ aside.kst-thread>p b{margin-right:10px;font:700 .68rem/1.4 var(--sans);letter-sp
 #premises .law-recipe a,#kid-recipe .law-recipe a{color:var(--sea);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#90b6b2}
 footer .foot-links{text-align:right}
 footer .foot-links a{white-space:nowrap}
+
+/* Why is there gravity (28 Dec 2026) */
+#bet .kv-why{max-width:78ch;margin-top:10px}
+#bet .kv-list{max-width:78ch}
+#bet .our-universe{max-width:78ch;margin:14px 0 18px}
