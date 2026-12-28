@@ -131,7 +131,7 @@
           : `<figure class="sp-map"><img src="figures/level202-sky-kit-small.webp" width="480" height="240" loading="lazy" alt="${kit}"></figure>`,
         value:n => localTemperature(Kid.temperature(n)),
         caption:n => n === 202 || n === "earth" ? "the glow today" : "",
-        note:"<b>Why are the spots in different places?</b> The kit is everything we typed in. Its recipe says how many spots of each size a sky gets. Where they land is a roll of the dice. Our sky is one roll and the simulated sky is another, so compare the kind of pattern: how big the blobs are, how fine the speckle is, how much red there is. Every simulated universe got the same roll, which is why the Level 202 map and the five baby maps look alike. Their glow differs in temperature. In the scientists’ picture a small universe is young and has had little time and little room to cool. K stands for kelvin, degrees above absolute zero."});
+        note:"<b>Why are the spots in different places?</b> The lab’s recipe says how many spots of each size a sky gets. Where they land is a roll of the dice. Our sky is one roll and the simulated sky is another, so compare the kind of pattern: how big the blobs are, how fine the speckle is, how much red there is. Every simulated universe got the same roll, which is why the Level 202 map and the five baby maps look alike. Their glow differs in temperature. In the scientists’ picture a small universe is young and has had little time and little room to cool. K stands for kelvin, degrees above absolute zero."});
     }
     const compare = node("p","kid-note sp-how");
     compare.innerHTML = "The eye says the two big maps are the same kind of sky. The camera chart below checks eleven patch sizes. On the page Which is ours?, a separate scorecard checks our forecast against 613 measured sky bands. Two satellites appear on this page. NASA’s WMAP took the photograph. The Planck satellite, a later and sharper one, measured the numbers in the charts.";
@@ -140,7 +140,7 @@
     const controls = node("div","switcher");
     controls.setAttribute("role","group");
     controls.setAttribute("aria-label","Choose the sky calibration");
-    const supply = node("button","","All 11 sizes typed in");
+    const supply = node("button","","All 11 sizes from Planck");
     const predict = node("button","","Leave out 3 sizes");
     supply.type = predict.type = "button";
     controls.append(supply,predict);section.append(controls);
@@ -197,8 +197,8 @@
       predictKey.hidden=full;
       if(!grid.firstChild)renderStrip();
       outcome.textContent = full
-        ? "The line runs through every circle. That is no surprise: the strength of all 11 patch sizes was typed in from the Planck satellite’s measurements. What the match does show is that the numbers survive the trip. Four cameras, at homes 3, 7, 12 and 48, record the sky. The sharing rule copies their notes from home to home, and by page 8 the scientist holds them all. She does the arithmetic, and the numbers arrive unharmed. The peak says that spots about 0.8° across, about one and a half full Moons, are the strongest. The button “Leave out 3 sizes” hides three of the typed-in numbers and lets a smooth curve through the other eight guess them. Test 1 further down works the other way round: a recipe for the sound waves sets eight sizes, and three stay typed in."
-        : "Three of the typed-in sizes are hidden, and a smooth curve through the other eight guesses them (the diamonds). The guessed peak comes out a little low, each time within two error bars. An error bar is the plus-or-minus that comes with a measurement, drawn here as the small stroke through each circle. This checks only that the curve is smooth. Test 1 further down, “Eight knobs come off the camera”, is harder and works the other way round: a recipe sets eight of the eleven sizes, and three stay typed in.";
+        ? "The line runs through every circle. That is no surprise: the lab sets the strength of all 11 patch sizes to the Planck satellite’s measurements. What the match does show is that the numbers survive the trip. Four cameras, at homes 3, 7, 12 and 48, record the sky. The sharing rule copies their notes from home to home, and by page 8 the scientist holds them all. She does the arithmetic, and the numbers arrive unharmed. The peak says that spots about 0.8° across, about one and a half full Moons, are the strongest. The button “Leave out 3 sizes” hides three of those numbers and lets a smooth curve through the other eight guess them. Test 1 further down works the other way round: a recipe for the sound waves sets eight sizes, and three stay as set."
+        : "Three of the 11 sizes are hidden, and a smooth curve through the other eight guesses them (the diamonds). The guessed peak comes out a little low, each time within two error bars. An error bar is the plus-or-minus that comes with a measurement, drawn here as the small stroke through each circle. This checks only that the curve is smooth. Test 1 further down, “Eight knobs come off the camera”, is harder and works the other way round: a recipe sets eight of the eleven sizes, and three stay as set.";
       draw();
     }
     supply.addEventListener("click",()=>version(true));

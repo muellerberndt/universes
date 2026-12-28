@@ -77,7 +77,7 @@
       "The Planck satellite measured microwave brightness and polarization across the sky. Fitting flat ΛCDM gives an expansion-rate parameter of 67.4 ± 0.5 km/s per megaparsec. The LISA Pathfinder spacecraft measured how little two free-falling test masses jitter against each other. The growth rate on this page is counted in the sphere’s own clock units. Nothing translates those into seconds, so the two rates cannot be set side by side. The curvature number also depends on the assumed history of matter, which here is empty space.",
       ["planck", "fall"]];
     return [
-      "Humans do this with the Moon. The APOLLO experiment fires laser pulses at a reflector on the Moon and times the echo, about 2.5 seconds later. It has shown that this gives the one-way distance to a millimetre. That reflector just reflects. The far home on this page waits a moment before it replies. This ball counts time in clock units of its own. They have no translation into seconds. The kit’s clock for the age boards of the baby universes is a different clock: there we set one tick to one Planck time.",
+      "Humans do this with the Moon. The APOLLO experiment fires laser pulses at a reflector on the Moon and times the echo, about 2.5 seconds later. It has shown that this gives the one-way distance to a millimetre. That reflector just reflects. The far home on this page waits a moment before it replies. This ball counts time in clock units of its own. They have no translation into seconds. The clock for the age boards of the baby universes is a different clock: there one tick lasts one Planck time.",
       ["lunar", "ranging"]];
   });
 

@@ -678,7 +678,7 @@
       icon: icon('<rect x="3" y="8" width="5.500" height="10" rx="2.700"/><path d="M13 8v10"/><rect x="17.500" y="8" width="5.500" height="10" rx="2.700"/>'),
       what: "Start with strings of 0s and 1s and one move: compare two strings bit by bit. Counting how many strings such comparisons can keep apart gives the numbers 3, 7 and 127. Their sum is 137, and the strength of the electric force is 1/137.036. Pierre Noyes at Stanford and a small group built a research programme on this.",
       meets: "Both start from the same place: a physical fact is a comparison of records. The question OPH takes from it: which differences can a later experiment still use?",
-      differs: "On this site the strength of the electric force, written 1/α, is part of the kit. Whether the 137 of the bit strings is a clue or a coincidence is debated."},
+      differs: "On this site the strength of the electric force, written 1/α, comes with the lab kit. Whether the 137 of the bit strings is a clue or a coincidence is debated."},
     "quantum-memory": {
       title: "Quantum experiments with a memory", tag: "what happens when you ask three times",
       icon: icon('<circle cx="5" cy="15" r="2.500"/><circle cx="13" cy="15" r="2.500"/><circle cx="21" cy="15" r="2.500"/><path d="M7.500 15h3M15.500 15h3M5 11.500c2-6 14-6 16 0"/>'),
@@ -720,7 +720,7 @@
       icon: icon('<path d="M13 3c3 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.500 2.500-5 .5 2 1.500 3 2.500 3 0-3-1-5 1-9z"/>'),
       what: `Ted Jacobson showed in 1995 that Einstein’s equations of gravity follow from two older ideas: every horizon has an ${tip("entropy", "entropy")}, a count of what it hides, in proportion to its area, and heat flows the way the laws of heat say. Gravity then resembles the pressure of a gas: a summary of something smaller.`,
       meets: "This is OPH’s route to gravity. If the entropy on a holographic screen behaves as Jacobson requires, its observers measure Einstein’s gravity.",
-      differs: "In the sketch on this site Einstein’s equations are part of the kit. Getting them out of the repair rule is the open job."},
+      differs: "In the baby universes Einstein’s equations come with the lab kit. OPH takes Jacobson’s road: from the entropy of the holographic screen to Einstein’s gravity."},
     "fermion-systems": {
       title: "Causal fermion systems", tag: "space and time from overlaps",
       icon: icon('<path d="M2 10c2.500-6 4.500-6 7 0s4.500 6 7 0 4.500-6 8 0"/><path d="M2 17c2.500 6 4.500 6 7 0s4.500-6 7 0 4.500 6 8 0" opacity=".5"/>'),
@@ -802,7 +802,7 @@
     place("kid-alpha", "afterend", note("Who else studies this?", "The number 137 has puzzled physicists for a century. One small school gets it by counting strings of 0s and 1s.", "bit-strings", "Bit-string physics"));
     const firstDive = $("particles") && $("particles").querySelector(":scope > details.dive");
     if (firstDive) firstDive.insertAdjacentHTML("beforebegin", note("Who else studies this?", "How do you compute a proton from its quarks? On a grid, with a supercomputer.", "lattice", "Lattice QCD"));
-    foot("gravity", note("Where could gravity come from?", "In this sketch Einstein’s gravity is handed over. Ted Jacobson showed in 1995 how it could follow from heat and horizons. A horizon is an edge that no signal from beyond can cross to reach you.", "heat-gravity", "Gravity from heat"));
+    foot("gravity", note("Where could gravity come from?", "In the baby universes Einstein’s gravity comes with the lab. Ted Jacobson showed in 1995 how it could follow from heat and horizons. A horizon is an edge that no signal from beyond can cross to reach you.", "heat-gravity", "Gravity from heat"));
     place("detector-memory", "afterend", note("Who else studies this?", "Mathematicians draw a perfectly fair random maze the same way: let arrows point at random and pop every loop. David Wilson found the method in 1996.", "sandpiles", "Sandpiles and their cousins"));
     foot("laboratory", note("Who else studies this?", "A computer works through the homes in some order, and no notebook may show which. Sandpiles are the classic case.", "sandpiles", "Try the sandpile"));
   }
@@ -816,17 +816,17 @@
       ["gravity", ["weigh-a-counter", "ruler-test", "counter-pull", "counter-rings", "gravity-arrow-memory", "compass-rim", "source-bearing", "reciprocal-range", "bulk-witness", "observer-doors"],
         "Einstein’s gravity, the clocks and the distance scales",
         "Can counters that homes pass to their neighbours stand in for light times, areas and, one day, gravity?",
-        "Not yet for gravity. Counters can count deliveries, point at a sender and settle an order, and Ada’s payment book reads like a flat sheet. No box below gets a pull or a distance in metres out of them, and each box says which piece is still handed over."],
+        "Counters can count deliveries, point at a sender and settle an order, and Ada’s payment book reads like a flat sheet. Each box below gives the counters one more job."],
       ["particles", ["two-turns", "three-reflections", "gauge-loops"], "the particle types and their detectors",
         "What could Ada learn by taking two different routes and comparing what comes back?",
-        "Not yet. Every box below still hands over part of the job, and each one says which part."],
+        "Each box below gives the homes one more part of the job."],
       ["bulk", ["fifth-echo", "light-books", "five-source-dimension", "free-survey", "radar-cells", "received-rate"], "the distance and volume calibrations",
-        "Can the homes survey their own sky, and can anything they do by themselves check a map that we handed over?",
-        "Not yet. The homes count, relay and settle by themselves, but no box below lets them check a map that we handed over."],
+        "Can the homes survey their own sky?",
+        "The homes count, relay and settle by themselves. The boxes below show how far that takes a survey."],
       ["hilbert", ["nine-lamps", "paired-notebooks", "three-gap-clock", "paid-choices", "detector-memory", "face-clock", "stopwatch-letters"],
         "the square rule and the detector’s dice",
-        "Where could a detector’s dice come from, and how would Ada catch a detector that cheats?",
-        "Partly. The homes carry the notes, and in some detectors their own hands count the trials. The square rule and the detector’s dice are still handed over, and the boxes below try to take them away."]
+        "Where could a detector’s dice come from, and how would Ada catch a faulty detector?",
+        "The homes carry the notes, and in some detectors their own hands count the trials. The boxes below give them more of the detector’s job."]
     ];
     for (const [panelId, ids, handed, question, short] of SHOPS) {
       const panel = $(panelId), boxes = ids.map($).filter(Boolean);
@@ -834,7 +834,7 @@
       const shop = document.createElement("section");
       shop.className = "kid-workshop";
       shop.id = panelId + "-workshop";
-      shop.innerHTML = `<h2 class="kid-h">The workshop: can the homes do it themselves?</h2>${short ? `<p class="kid-box"><b>Short answer.</b> ${short}</p>` : ""}<p class="kid-lead">Everything above uses the sketch as we built it, with ${handed} handed over. Down here we try to take such pieces away, one at a time, and let the homes do the job with a simple rule of their own. ${question}</p><p class="kid-note">This is the newest and hardest material on the page. Each box starts with a short answer and says what is still handed over.</p>`;
+      shop.innerHTML = `<h2 class="kid-h">The workshop: what can the homes do themselves?</h2>${short ? `<p class="kid-box"><b>Short answer.</b> ${short}</p>` : ""}<p class="kid-lead">Down here the homes take over jobs of the lab, one at a time, with a simple rule of their own. ${question}</p><p class="kid-note">This is the newest and hardest material on the page. Each box starts with a short answer.</p>`;
       for (const box of boxes) shop.appendChild(box);
       const next = panel.querySelector(":scope > .kid-next");
       if (next) panel.insertBefore(shop, next); else panel.appendChild(shop);

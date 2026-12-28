@@ -149,7 +149,7 @@
           <div class="kd-jumps" id="kd-jumps" role="group" aria-label="Jump to a level"></div>
         </div>
       </div>
-      <p class="kid-note">Slide through the levels to see what fits. With our kit, one level up doubles the age that its scientist works out and cools her sky by a factor of about 1.4. A proton first fits at Level ${firstLevelFor(1.7e-15)}, you at Level ${firstLevelFor(1.7)} and the Earth at Level ${firstLevelFor(1.2742e7)}. For Levels 4 to 8 and the Level 202 patch the numbers come from our runs. For every other level they follow the doubling rule. One triangle has area P times one Planck area, about ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas, about ${Kid.sci(cal.areaPerHomeM2, 2)} m². A Planck area is the natural unit of area that comes out of the constants of nature, and it is tiny.</p>`;
+      <p class="kid-note">Slide through the levels to see what fits. One level up doubles the age that its scientist works out and cools her sky by a factor of about 1.4. A proton first fits at Level ${firstLevelFor(1.7e-15)}, you at Level ${firstLevelFor(1.7)} and the Earth at Level ${firstLevelFor(1.2742e7)}. For Levels 4 to 8 and the Level 202 patch the numbers come from our runs. For every other level they follow the doubling rule. One triangle has area P times one Planck area, about ${cal.areaPerHomePlanckSquared.toFixed(3)} Planck areas, about ${Kid.sci(cal.areaPerHomeM2, 2)} m². A Planck area is the natural unit of area that comes out of the constants of nature, and it is tiny.</p>`;
     const range = get("kd-range"), ball = get("kd-ball");
     for (const el of dial.querySelectorAll("[data-kl-ball]")) new ResizeObserver(() => drawBall(el, Number(el.dataset.klBall))).observe(el);
     const jumps = [[0, "Level 0"], [4, "Level 4"], [8, "Level 8"],
@@ -241,7 +241,7 @@
     why.innerHTML = `<h2 class="kid-h">Which level fits our sky?</h2>
       <p class="kid-lead">Level ${n} comes closest of these three. Ada gives a model three clues from Earth’s microwave sky. The model treats her holographic screen’s area as the area of a cosmic horizon. A holographic screen one level larger has four times the area and a quarter of the cosmological constant. That changes the sky Ada expects to see.</p>
       ${board}
-      <p class="kid-note">A triangle covers ${Number(cal.P).toFixed(3)} Planck areas in all three cases. The clocks, early light and flat-universe equations come with the kit. The neighbouring levels are calculated alternatives. The separately dated two-observer forecast below used Level ${n}. Planck tests the same sky that supplied the clues. <a href="#level-sky-test">The separate DESI galaxy survey finds a discrepancy.</a></p>
+      <p class="kid-note">A triangle covers ${Number(cal.P).toFixed(3)} Planck areas in all three cases. The clocks, early light and flat-universe equations come with the lab. The neighbouring levels are calculated alternatives. The separately dated two-observer forecast below used Level ${n}. Planck tests the same sky that supplied the clues. <a href="#level-sky-test">The separate DESI galaxy survey finds a discrepancy.</a></p>
       <details class="dive" id="level-sky-test"><summary>Does the independent galaxy survey agree?</summary><div class="dive-body">
         <p>Galaxies bunch up at a favourite spacing. DESI uses it like a ruler. Before Ada opened the survey page, she wrote down what each of two models expected. One keeps the horizon fixed by the Level ${n} holographic screen. The other may choose its horizon. Both forecasts put these galaxies farther away than DESI reports.</p>
         ${plot}${scores}
@@ -265,34 +265,6 @@
 
   if (document.readyState === "complete") showReferenceLevels();
   else window.addEventListener("DOMContentLoaded", showReferenceLevels, {once: true});
-
-  // ---------- What the observers were handed ----------
-  const kit = get("kit");
-  if (kit) {
-    const icon = body => `<svg viewBox="0 0 26 26" fill="none" stroke="#076f68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
-    const cards = [
-      ["The holographic screen and the sharing rule", icon('<path d="M13 3l9 16H4z"/><path d="M13 3v16M8.5 11h9"/>'),
-        "Every home writes down what it measures, with a stamp from its own clock. It swaps pages with its three neighbours and keeps one copy of each original. That is the whole rule. Bea can check what Ada saw once Ada’s page has reached her. The cell at every home has twelve ports, fixed by OPH. Plain note swapping pushes none of them. <a href='#inside-a-home'>Look inside a home.</a>", "the rule itself", true],
-      ["Clocks", icon('<circle cx="13" cy="13" r="9.5"/><path d="M13 7.5V13l4 2.5"/>'),
-        `Every home has a clock of its own, and no clock rules them all. Ada’s is a hand that turns. She reads where it points and counts its laps. We built the clocks, and we chose the length of a tick: one Planck time, ${Kid.sci(Kid.TICK, 2)} seconds. Without that choice her ages would come in ticks and never in years. <span class='kit-out'><b>Out of the kit:</b> equal clock speeds for calling a race. <a href='#clock-race'>Call a close race.</a></span>`, "handed over"],
-      ["Light", icon('<path d="M2 13c2.5-6 4.5-6 7 0s4.5 6 7 0 4.5-6 8 0"/>'),
-        "Signals travel at the speed of light. On a long trip their colour arrives redder, and the kit decides by how much. Ada measures the shift. She explains it the way our textbooks do: space stretched the waves on their way. <span class='kit-out'><b>Out of the kit:</b> the two numbers of the wave rule, on a test bench. <a href='#s-less'>See doors make a wave.</a></span>", "handed over"],
-      ["A model for the beacon readings", icon('<circle cx="13" cy="13" r="4"/><circle cx="13" cy="13" r="9.5" stroke-dasharray="2.5 3"/>'),
-        "Our biggest cheat. We prepared the colours and return times of the signals at Ada’s beacons with the textbook recipe, Einstein’s equations for a space that grows. One number in the recipe comes from counting triangles. If the whole holographic screen is the horizon that Ada’s clock and ruler would find, its area fixes the cosmological constant. How matter and light shape the signals is supplied by us. Ada gets only clock readings, colours and echoes. When her map then shows a growing space, that could not have come out differently. <span class='kit-out'><b>Out of the kit:</b> many of its look-ups, each on one instrument. <a href='#kit-swaps'>See the swaps.</a></span>", "handed over"],
-      ["A hot early sky", icon('<path d="M13 3c3 4 6 6 6 11a6 6 0 01-12 0c0-2 1-3.5 2.5-5 .5 2 1.500 3 2.5 3 0-3-1-5 1-9z"/>'),
-        `A faint glow from every direction, with its colour shifted ${Math.round(cal.emissionRedshift + 1).toLocaleString("en-US")}-fold, as in our own sky. In Ada’s model it is light from a time when everything was ${Math.round(cal.emissionRedshift + 1).toLocaleString("en-US")} times closer together. <span class='kit-out'><b>Out of the kit:</b> its temperature and the eight hand-set numbers for its pattern, each on one instrument. <a href='#kit-swaps'>See the swaps.</a></span>`, "handed over"],
-      ["Quantum detectors", icon('<rect x="4" y="5" width="18" height="16" rx="2"/><circle cx="9.5" cy="10.5" r="1.4"/><circle cx="16.5" cy="15.500" r="1.4"/><circle cx="16.5" cy="10.5" r="1.4"/>'),
-        "Ada and Bea can agree on every click once the note has arrived. Forecasting the next click takes odds. OPH proves the square rule of quantum physics from three fair demands on the odds of every detector question. Whether detectors built by the sharing rule alone meet those demands is open, so the kit builds the rule in. <a href='#q-square'>See how the square rule follows.</a> The benches get different help. Particle detectors get the odds that Earth’s laboratories measured. Ada’s polarisation bench gets only the calibration of her filter, and the odds of 9 in 25 follow. At the two slits the computer rolls dice by the textbook rule. On the lamp bench we connect a payment reading to an electric field by hand. <a href='hydrogen-lines.html#retained-payment'>Swap the lamp connections.</a> <span class='kit-out'><b>Out of the kit:</b> the reset after a click, the table of detector yields, the brightness curve of a turning filter and the strength of the back-wall filter, which Ada and Bea set from their own counts, each on a test bench. <a href='#q-between'>See a filter in between</a>, <a href='#squares-from-yes-no'>squares from yes and no</a> or <a href='#new-filter-calibration'>Ada setting a filter</a>.</span>", "handed over, in three ways"],
-      ["The size of a triangle", icon('<path d="M4 20h18M4 20V8M4 20l6-10 5 6 3-4 4 8"/>'),
-        `Each triangle covers P ≈ ${Number(cal.P).toFixed(3)} Planck areas, on every holographic screen. OPH calculates this number before anybody looks at the sky, and we may not adjust it. The level of our holographic screen, 202, is fixed in the same way.`, "fixed by OPH"]
-    ];
-    kit.innerHTML = `<h2 class="kid-h">What we handed the scientists</h2>
-      <p class="kid-lead">Nobody can do science with a notebook alone. So we cheat. We hand the scientists a starter kit: clocks, light, detectors, a glowing sky and even the textbook model that prepares their signals. In the starting kit we enter Earth measurements as targets. Once we replace an input, the Level 202 forecast can miss. Bea’s lamp got close to two galaxy wavelengths and missed the depths of two other lines. The plan is to take the kit away piece by piece. Each time, Ada and Bea must get the same reading out of their own notes, or we record that the forecast missed. Each card names what has come out.</p>
-      <p class="kid-lead">What does the sketch test? Whether the notes a scientist needs arrive. Whether different observers end up with the same record of each event. And whether a scientist in a tiny, young universe would reach the conclusions that we reached, right or wrong.</p>
-      <div class="kid-cards">${cards.map(([title, picture, text, tag, law]) =>
-        `<article class="kid-card"><h4>${picture}${title}</h4><p>${text}</p><span class="tag${law ? " law" : ""}">${tag}</span></article>`).join("")}</div>
-      <p class="kid-note">The research plan is to take the pieces of the kit away one at a time and see how much the sharing rule produces by itself. Each piece that goes turns a number we supplied into a prediction that can fail.</p>`;
-  }
 
   // ---------- Questions for the astronomers ----------
   const questions = get("kid-questions");
@@ -325,17 +297,17 @@
     growth: "Every distance doubled, so Ada orders a bigger box. Delivery address: everywhere, please. On the holographic screen no home has moved an inch.",
     hilbert: "Ada announces that her click collapsed a wave across the entire universe at once. Bea, a few homes away, has heard nothing about it. The universe forgot to tell the neighbours.",
     pairs: "The box needs a secret line between the two laboratories that is faster than light and never carries a message. The notebooks manage with the ordinary post, one home per page.",
-    quantum: "Ada proudly confirms the square rule on 384 clicks. Then she reads the label on her detector: “square rule included”.",
+    quantum: "Ada proudly confirms the square rule on 384 clicks and asks her box why the rule is a square. The box has no idea. The notebooks do: only the square treats every detector question fairly.",
     particles: "Asked where the 19 to 26 numbers of her rule book come from, Ada says: “From the box. The box knows.” Our own textbooks put it more politely.",
-    constants: "At Level 202 Ada measures the speed of light and gets exactly the number we typed in. She calls it a constant of nature. We call it a constant of the keyboard.",
+    constants: "Ada asks her box why light is not a little faster. The box has no answer, so she builds a bigger laboratory and measures the same number again, with more digits.",
     bulk: "Ada looks for the clock on the wall of the box, the one that would settle every argument about “at the same time”. The wall is in every drawing she makes. The clock never turns up for work.",
     laboratory: "Ada was sure that every home has a fixed spot in the great box of space. It took her four echoes and a page of sums to find out where she lives.",
     related: "Every scientist of Level 202, us included, grows up sure that the world is a box with an inside. Black holes keep pointing at the wrapping paper."
   };
-  const tour = [["sketch", "Start"], ["works", "How does a holographic screen work?"], ["ours", "Which holographic screen is ours?"], ["history", "How old do they think it is?"], ["gravity", "Would they invent dark matter too?"], ["bet", "How far has OPH’s gravity bet got?"],
+  const tour = [["sketch", "Start"], ["works", "How does the simulation work?"], ["ours", "Which holographic screen is ours?"], ["history", "How old do they think it is?"], ["gravity", "Would they invent dark matter too?"], ["bet", "How far has OPH’s gravity bet got?"],
     ["sky", "What does the sky look like?"], ["growth", "Does space grow?"], ["hilbert", "What changes when a detector clicks?"], ["pairs", "Spooky action at a distance?"],
     ["quantum", "Two slits, one dot at a time"], ["particles", "Can Ada recover the same three laboratory readings?"],
-    ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["starter", "Where do we cheat? The starter kit"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
+    ["constants", "Can they measure the constants?"], ["bulk", "When does everyone agree?"], ["laboratory", "Watch the sharing rule at work"], ["related", "Who else works on ideas like these?"]];
   tour.forEach(([id], i) => {
     const panel = get(id), next = tour[(i + 1) % tour.length];
     if (!panel || panel.querySelector(".kid-next")) return;
@@ -357,39 +329,39 @@
     ["history", "The age nobody clocked", "rewind", "The Big Rewind",
       "Far light arrives redder, and a clock times how long the colour takes to change.",
       "The box has a birthday. Wind its one master clock back and everything starts in a single point, close to 14 billion years ago. What came before? Please do not ask.",
-      "No master clock exists, and no notebook holds an age. Ada works the number out with her theory. Asking what came before is like asking which page of a book comes before page one. On this site the growth curve behind her number comes from the starter kit."],
+      "No master clock exists, and no notebook holds an age. Ada works the number out with her theory. Asking what came before is like asking which page of a book comes before page one."],
     ["gravity", "The matter nobody sees", "pull", "Missing matter",
       "The last stretch on Ada’s clock takes about a fifth longer than her forecast from the atoms she can count.",
       "The box must hold matter that nobody can see, about five times as much as all the atoms. Nobody has caught a crumb of it. She books 84% of her matter as dark and keeps looking.",
-      "OPH’s bet needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part could pull like matter. A proof assistant has checked the steps from this bet to a forecast for two rulers, and <a href='#bet'>the bet itself is open</a>. On this site the extra pull is typed into the starter kit."],
+      "OPH’s bet needs no new stuff. Count what each region owns and you miss what regions share, the way flatmates’ lists miss the shared sofa. The shared part could pull like matter. A proof assistant has checked the steps from this bet to a forecast for two rulers. <a href='#bet'>See how far the bet has got.</a>"],
     ["sky", "The glow from everywhere", "sky", "Thermostats",
       "A faint microwave glow from every direction, speckled with slightly warmer and cooler spots.",
       "The oldest light in the box. Far sides of the sky agree in temperature although they never met, so the box gets a patch: inflation, a split second of furious growth.",
-      "Every cell of one holographic screen starts with the same odds, so far-apart regions agree without ever meeting. The speckles are a pattern of the whole holographic screen. OPH has a first guess at it and nothing that makes it from the sharing rule. On this site the glow and its pattern come from the starter kit."],
+      "Every cell of one holographic screen starts with the same odds, so far-apart regions agree without ever meeting. The speckles are a pattern of the whole holographic screen."],
     ["growth", "The space that grows", "push", "The budget committee",
       "Echo times between four beacons, taken three times.",
       "Every distance doubles, so the box grows. It even grows faster and faster, so empty space gets an energy of its own: dark energy. Nobody knows what it is.",
-      "No home moves. OPH’s bet: the push is the size of the holographic screen in disguise, as the pitch of an organ pipe is set by its length. Sizes come in steps of four, and Level 202 lands within 2% of the number our scientists work out from the sky. On this site the doubling comes from the starter kit."],
+      "No home moves. OPH’s bet: the push is the size of the holographic screen in disguise, as the pitch of an organ pipe is set by its length. Sizes come in steps of four, and Level 202 lands within 2% of the number our scientists work out from the sky."],
     ["hilbert", "The click and the forecast", "", "",
       "Which detector fired, flash after flash, in Ada’s notebook and in Bea’s.",
       "A blurry wave fills the box and collapses everywhere at once when somebody looks. Nobody has ever seen the wave, only the clicks.",
-      "The wave is a forecast in Ada’s notebook. A click writes one more line and the forecast updates: Ada’s at once, Bea’s when the note arrives. A forecast says rain, then it rains, and nothing in the sky collapsed. A theorem that OPH builds on shows that only the square rule meets three fair demands on the odds. On this site the rule is typed into the starter kit."],
+      "The wave is a forecast in Ada’s notebook. A click writes one more line and the forecast updates: Ada’s at once, Bea’s when the note arrives. A forecast says rain, then it rains, and nothing in the sky collapsed. A theorem that OPH builds on shows that only the square rule meets three fair demands on the odds."],
     ["pairs", "The match nobody sent", "", "",
       "Two lists of plus and minus signs from laboratories far apart. Each list alone looks like coin flips.",
       "Side by side the lists match more often than any answer sheet allows. So the box needs a link between the two laboratories that is faster than light and never carries a message. Einstein called it spooky.",
-      "Neither list holds the pattern. It exists only where the two lists meet, and they travel to that meeting page by page, like any other note. Nothing passes between the laboratories. Whether the sharing rule alone makes such pairs is open. On this site the pairs come from the starter kit."],
+      "Neither list holds the pattern. It exists only where the two lists meet, and they travel to that meeting page by page, like any other note. Nothing passes between the laboratories."],
     ["quantum", "The dot and the stripes", "", "",
       "One dot per arrival. After many arrivals, bright and dark stripes.",
       "A thing in the box that travels like a wave and lands like a ball. It goes through both slits, unless somebody watches. Then it behaves.",
-      "A dot is one line in a notebook, and the stripes come from the ways that nobody wrote down. Record the way, like footprints in snow, and the stripes fade. Whether the homes make stripes by themselves is open. On this site the dots follow the square rule from the starter kit."],
+      "A dot is one line in a notebook, and the stripes come from the ways that nobody wrote down. Record the way, like footprints in snow, and the stripes fade."],
     ["particles", "The rule book of clicks", "", "",
       "The exit a particle of light takes at a filter, the sign of a charge, a count of collisions.",
       "The box holds 17 kinds of particles. Their rule book, the Standard Model, needs 19 to 26 numbers that nobody can explain, so they are measured and typed in. It works superbly, which is a little embarrassing.",
-      "Particles belong to the picture that observers build from their detector records. A theorem says that twelve ports which pass four tests can only sort their pushes as 8 + 3 + 1, the pattern of the three forces in the rule book. Which particles exist, and how heavy they are, is open. On this site particles and odds are typed in."],
+      "Particles belong to the picture that observers build from their detector records. A theorem says that twelve ports which pass four tests can only sort their pushes as 8 + 3 + 1, the pattern of the three forces in the rule book."],
     ["constants", "The numbers nobody chose", "", "",
       "The speed of light, the strength of electric forces and the strength of gravity, each on a laboratory instrument.",
       "Numbers that came with the box, such as 137 for the strength of electric forces. Why these? The box does not say.",
-      "OPH has one equation that ties the strength of electric forces to the area of one triangle. It claims no forecast of 137, because the equation was written with the measured value known. On this site all three constants are typed into the starter kit and read back."],
+      "OPH has one equation that ties the strength of electric forces to the area of one triangle."],
     ["bulk", "The room nobody has seen", "", "",
       "Her own pages, and the pages that a friend confirms.",
       "One room for everybody, where each event has its place and its time whether or not anybody looks.",

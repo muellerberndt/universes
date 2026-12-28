@@ -32,23 +32,23 @@
   const cards = [
     {
       id:"speed", title:"c · Speed of light", colour:"#087c72",
-      sentence:"The sharing rule moves a note at most one home per page, so news on the holographic screen has a top speed. A page is one swap of notes between neighbours. Whether that top speed is the speed of light is open. In the lab the speed of light comes from the kit, and observers measure it by timing a flash to a mirror and back across a measured distance.",
+      sentence:"The sharing rule moves a note at most one home per page, so news on the holographic screen has a top speed. A page is one swap of notes between neighbours. Whether that top speed is the speed of light is open. In the lab, observers measure the speed of light by timing a flash to a mirror and back across a measured distance.",
       summary:"What sets the speed?",
-      short:"On the holographic screen, the sharing rule: a note moves at most one home per page. In the lab, the speed of light is typed into the kit. Whether the two top speeds are the same is open.",
+      short:"On the holographic screen, the sharing rule: a note moves at most one home per page. In the lab, the speed of light is built into the instruments. Whether the two top speeds are the same is open.",
       detail:"The sharing rule puts a limit on how fast news can spread from neighbour to neighbour. Turning that limit into a speed takes a clock and a ruler. In the model’s lab, a separate rod gives the distance and a calibrated clock gives the round-trip time. The SI definition assigns vacuum light exactly 299,792,458 metres per second. Showing that every observer and every kind of signal shares the same limiting speed remains open."
     },
     {
       id:"gravity", title:"G · Strength of gravity", colour:"#7157bf",
       sentence:"Observers first find the mass of a heavy ball without using gravity: they push it and watch how it recoils. Then they move the ball and watch how a small probe nearby speeds up towards it.",
       summary:"Why compare mass and motion?",
-      short:"Gravity’s pull depends on the mass of the ball, so the mass has to be found first and without gravity: from the recoil. In the lab the force law and the value of G are typed in. Getting gravity out of the sharing rule is open.",
+      short:"Gravity’s pull depends on the mass of the ball, so the mass has to be found first and without gravity: from the recoil. In the lab the force law and the value of G are built into the bench. Getting gravity out of the sharing rule is open.",
       detail:"The proof connects measured energy to curvature when changes in information and boundary area balance in regions of fixed volume, checked in enough directions. Establishing that balance on this repair remains open. In the model’s lab, observers find the source mass from recoil and compare probe motion at two distances. The lab supplies the force law and Earth’s coupling. Its readings recover an effective G for this source and probe. A common value for all materials still needs an independent test."
     },
     {
       id:"alpha", title:"α · Alpha, the fine-structure constant", colour:"#ab5818",
       sentence:"Observers balance two electrical resistances against each other: that of empty space, 377 ohms, and that of a quantum Hall chip, 25,813 ohms. Twice the chip’s value divided by the value of empty space gives about 137. That is 1/α, a pure number with no units.",
       summary:"Where does the number come from?",
-      short:"From us. Both electrical responses are typed in, so the dial only narrows down a value we supplied. Getting 137 out of the sharing rule is open.",
+      short:"From the lab: both electrical responses are built with our value, and the dial narrows it down. Getting 137 out of the sharing rule is open.",
       detail:"The dial compares the vacuum’s electrical impedance with a quantum Hall resistance standard. Half their ratio is α, about 1/137 in our universe. The model supplies both electrical responses, so the signed readings narrow the allowed value. Deriving it from the repair requires establishing how charges respond and screen one another. Counting possible charge states alone leaves that strength undetermined."
     }
   ];

@@ -328,7 +328,7 @@
 .kid-workshop>.kid-h{margin-top:1.3rem}
 .kid-workshop>.kid-note{margin-bottom:1rem}
 /* ---------- Who did what: three lines under a board ---------- */
-.kb-who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 24px;margin:6px 0 12px;padding:11px 16px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfd;max-width:98ch}
+.kb-who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin:6px 0 12px;padding:11px 16px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfd;max-width:98ch}
 .kb-who div{min-width:0;font:.86rem/1.45 var(--sans);color:#3e586a}
 .kb-who dt{margin:0 0 2px;font:700 .68rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .kb-who dd{margin:0}
@@ -633,3 +633,8 @@ aside.kst-thread>p b{margin-right:10px;font:700 .68rem/1.4 var(--sans);letter-sp
   .kl-distance .kl-axis{grid-column:1/-1;grid-row:2;margin:.25rem .4rem}
   .kl-distance strong{grid-column:2;grid-row:1}
 }
+/* Premises on the How it works page and the footer links (28 Dec 2026) */
+#premises .law-recipe{max-width:78ch;margin-top:10px}
+#premises .law-recipe a,#kid-recipe .law-recipe a{color:var(--sea);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#90b6b2}
+footer .foot-links{text-align:right}
+footer .foot-links a{white-space:nowrap}

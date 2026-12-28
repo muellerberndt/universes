@@ -201,7 +201,7 @@
         : pixels(seen(n), `Six detector pixels with ${seen(n).join(", ")} hits`) + (large ? numbers(seen(n)) : ""),
       value: n => n === "earth" ? "Grey in the dark pixel" : bank(n, "coherent")[3] + " in the black pixel",
       caption: n => n === "earth" ? `The middle stripe of the real photograph, cut into the same six pixels. The numbers give the brightness of each pixel, in percent of the brightest.` : bank(n, "coherent")[0] + " in the brightest. The rule says 128.",
-      note: `Hits per pixel in the Level 202 OPH Universe, from left to right: ${ORDER.map(c => big[c]).join(", ")}. The rule in the kit forecasts 0, 32, 96, 128, 96 and 32. The scatter around those numbers is the luck of 384 throws.`});
+      note: `Hits per pixel in the Level 202 OPH Universe, from left to right: ${ORDER.map(c => big[c]).join(", ")}. The square rule forecasts 0, 32, 96, 128, 96 and 32. The scatter around those numbers is the luck of 384 throws.`});
   }
 
   // ---- 3 · Why stripes: add the arrows, then square -----------------------------

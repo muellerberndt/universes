@@ -35,10 +35,10 @@
     // Quantum clicks
     [T("#qubit-reader > p.kf-p", "Is the square a brute fact"), "#q-collapse", "Is the square rule just a brute fact of nature?", false],
     ["#q-order", "#kid-between", "", true],
-    ["#kid-between", 1, "Does the same test work on a bench with less typed in?", true],
+    ["#kid-between", 1, "Does the same test work on a simpler bench?", true],
     ["#q-sizes", () => { const c = $("jq-comparison"); return c && c.nextElementSibling; }, "", true],
     // Spooky pairs
-    [T("#kid-pair > p.kid-note", "What we typed in"), 0, "What did we type in, and what did the homes do?", false],
+    [T("#kid-pair > p.kid-note", "The set-up"), 0, "What does the lab set up, and what do the homes do?", false],
     // Two slits
     [T("#kid-slits > aside.kid-box", "What is drawn here"), 1, "What did we type in to draw this plate?", true],
     ["#kid-slit-later", 1, "", true],
@@ -82,7 +82,7 @@
     home: ["Home", "One triangle of the holographic screen. A tiny machine in it keeps a notebook and a clock."],
     page: ["Page", "A notebook after one more swap of notes with the three neighbours. A note travels one home per page."],
     tick: ["Tick", "One step of a home’s own clock. No clock counts for everybody."],
-    kit: ["Starter kit", "The clocks, instruments and rules that we hand the scientists. What comes out of it is no discovery."],
+    kit: ["Lab kit", "The clocks, rulers, light and detectors of a scientist’s laboratory, built to the same standards as ours. Like the cells and the repair law, the kit is one of the premises of every universe on this site."],
     baby: ["Baby universe", "A holographic screen of Level 4 to 8, small enough for a computer to run in full."],
     l202: ["Level 202", "The size that OPH gives our own universe. No computer can run it, so we follow a small part of it."],
     curve: ["Growth curve", "A rule that says how far apart things are at each reading of a clock."],
