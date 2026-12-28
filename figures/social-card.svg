@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif">
+<title>Universes · OPH Observatory</title>
+<desc>Ada lives on a holographic screen. She thinks it is a box. Drawn from the six story pictures on the Start page of universes.floatingpragma.ai by tools/social_card.py.</desc>
+<defs>
+<clipPath id="card-inside"><rect x="29" y="29" width="1142" height="572" rx="27"/></clipPath>
+<marker id="kst-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1f8f84"/></marker>
+<marker id="kst-tip-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8aa5a0"/></marker>
+<g id="kst-page"><rect x="-4.5" y="-5.5" width="9" height="11" rx="1" fill="#fff" stroke="#203038" stroke-width="1.1"/><path d="M-2.5 -2h5M-2.5 .5h5M-2.5 3h3" stroke="#9fb3ae" stroke-width=".9" fill="none"/></g>
+<g id="kst-clock"><circle r="11" fill="#fff" stroke="#203038" stroke-width="1.5"/><path d="M0 0V-7M0 0l5 2.5" stroke="#203038" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle r="1.3" fill="#203038"/></g>
+<g id="kst-ada" stroke="#203038" stroke-width="1.5" stroke-linejoin="round">
+<path d="M-11 0-8-22Q0-27 8-22L11 0z" fill="#2bb3a5"/><circle cy="-33" r="9" fill="#f6d7b8"/>
+<path d="M-9.2-34Q-10-44 0-44.5 10-44 9.2-34 5-40 0-40-5-40-9.2-34z" fill="#5a3b22"/><circle cy="-46.5" r="3.6" fill="#5a3b22"/>
+<g stroke="none" fill="#203038"><circle cx="-3" cy="-32.5" r="1.1"/><circle cx="3" cy="-32.5" r="1.1"/></g><path d="M-3-29Q0-26.6 3-29" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+<text y="-7" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" stroke="none">A</text></g>
+<g id="kst-bea" stroke="#203038" stroke-width="1.5" stroke-linejoin="round">
+<path d="M-11 0-8-22Q0-27 8-22L11 0z" fill="#7a63c7"/><circle cy="-33" r="9" fill="#d9a57a"/>
+<path d="M-10-27Q-12-44.5 0-44.5 12-44.5 10-27L7.4-28Q8-39.5 0-39.5-8-39.5-7.4-28z" fill="#22262b"/>
+<g stroke="none" fill="#203038"><circle cx="-3" cy="-32.5" r="1.1"/><circle cx="3" cy="-32.5" r="1.1"/></g><path d="M-3-29Q0-26.6 3-29" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+<text y="-7" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" stroke="none">B</text></g>
+<g id="kst-cal" stroke="#203038" stroke-width="1.5" stroke-linejoin="round">
+<path d="M-11 0-8-22Q0-27 8-22L11 0z" fill="#e08a4f"/><circle cy="-33" r="9" fill="#f2c9a0"/>
+<path d="M-9.2-36Q-8-45 0-45 8-45 9.2-36L15-35 9-33.6Q0-37.5-9.2-36z" fill="#2f5d8a"/>
+<g stroke="none" fill="#203038"><circle cx="-3" cy="-31.5" r="1.1"/><circle cx="3" cy="-31.5" r="1.1"/></g><path d="M-3-28.4Q0-26 3-28.4" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+<text y="-7" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" stroke="none">C</text></g>
+<g id="kst-dee" stroke="#203038" stroke-width="1.5" stroke-linejoin="round">
+<path d="M-11 0-8-22Q0-27 8-22L11 0z" fill="#4f7fa8"/><circle cy="-33" r="9" fill="#b9825a"/>
+<path d="M-9.4-35-8-44-4-40 0-46 4-40 8-44 9.4-35Q0-40-9.4-35z" fill="#3a2418"/>
+<g stroke="none" fill="#203038"><circle cx="-3" cy="-32" r="1.1"/><circle cx="3" cy="-32" r="1.1"/></g><path d="M-3-28.6Q0-26.2 3-28.6" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+<text y="-7" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" stroke="none">D</text></g>
+</defs>
+<rect width="1200" height="630" fill="#f4f3ed"/>
+<rect x="28" y="28" width="1144" height="574" rx="28" fill="#fff" stroke="#d0d4c9" stroke-width="2"/>
+<rect x="76" y="72" width="46" height="46" rx="11" fill="#29564c"/>
+<text x="99" y="106" text-anchor="middle" font-size="44" fill="#eaece1">◎</text>
+<text x="138" y="105" font-size="31" font-weight="700" letter-spacing="-1.1" fill="#202e2c">Universes</text>
+<rect x="296" y="80" width="1.6" height="30" fill="#d0d4c9"/>
+<text x="314" y="104" font-size="22" font-weight="600" fill="#202e2c">OPH Observatory</text>
+<g font-size="52" font-weight="700" letter-spacing="-1.9" fill="#202e2c">
+<text x="74" y="222">Ada lives on a</text>
+<text x="74" y="286">holographic screen.</text>
+<text x="74" y="350" fill="#7157bf">She thinks it’s a box.</text></g>
+<g font-size="23" fill="#3e586a">
+<text x="76" y="418">What would scientists like us measure</text>
+<text x="76" y="451">in holographic universes of different sizes?</text>
+<text x="76" y="484">And what would they conclude?</text></g>
+<g clip-path="url(#card-inside)"><g transform="translate(628 36) scale(1.9)">
+<circle cx="130" cy="495" r="262" fill="#dff1ee" stroke="#7fb0a8" stroke-width="1.5"/>
+<path fill="none" stroke="#7fb0a8" d="M10 262.1 40 282.9 70 240 100 268.7 130 233 160 268.7 190 240 220 282.9 250 262.1M40 282.9 100 268.7H160L220 282.9M100 268.7 84 295M100 268.7 118 295M160 268.7 142 295M160 268.7 178 295"/>
+<g fill="#f2b441" stroke="#b97f12" stroke-width="1.2" stroke-linejoin="round"><path d="M10 262.1 70 240 40 282.9z"/><path d="M70 240 130 233 100 268.7z"/><path d="M130 233 190 240 160 268.7z"/><path d="M190 240 250 262.1 220 282.9z"/></g>
+<g fill="none" stroke="#8aa5a0" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#kst-tip-soft)"><path d="M110 186Q130 166 150 186"/><path d="M170 188Q190 172 210 200"/></g>
+<use href="#kst-page" transform="translate(130 174) rotate(8)"/><use href="#kst-page" transform="translate(190 182) rotate(16)"/>
+<use href="#kst-ada" transform="translate(40 262)"/><use href="#kst-bea" transform="translate(100 248)"/><use href="#kst-cal" transform="translate(160 248)"/><use href="#kst-dee" transform="translate(220 262)"/>
+<g fill="#fff" stroke="#8aa5a0" stroke-width="1.3"><circle cx="48" cy="199" r="3"/><circle cx="57" cy="180" r="4.4"/><circle cx="69" cy="158" r="6"/>
+<path transform="translate(-176.8 -4.5) scale(1.78)" stroke-width=".73" d="M150 62Q136 60 140 46 136 30 154 30 160 14 180 20 196 8 212 22 236 20 236 40 248 54 232 64 222 76 204 68 188 78 172 68 158 72 150 62z"/></g>
+<g transform="translate(59.3 20.55) scale(.7)"><path d="M66 64 104 36H232L196 64z" fill="#e9d2a8" stroke="#b98f52" stroke-linejoin="round"/>
+<path d="M196 64 232 36V114L196 140z" fill="#d6b987" stroke="#b98f52" stroke-linejoin="round"/>
+<rect x="66" y="64" width="130" height="76" fill="#e2c697" stroke="#b98f52"/>
+<text x="131" y="94" text-anchor="middle" font-size="15" font-weight="800" fill="#6b4a17" letter-spacing=".05em">SPACETIME</text>
+<text x="131" y="107" text-anchor="middle" font-size="8.5" fill="#8a6a36">one clock for everything</text>
+<path d="M146 36l-4-8M162 36l4-8" stroke="#203038" stroke-width="1.5" stroke-linecap="round"/><use href="#kst-clock" x="154" y="24"/>
+<g font-size="8.5" font-weight="700" fill="#7a4a1c" text-anchor="middle">
+<g transform="rotate(-8 100 124)"><rect x="70" y="116.5" width="60" height="15" rx="7.5" fill="#fbe9d6" stroke="#c58d5a"/><text x="100" y="127">dark matter</text></g>
+<g transform="rotate(7 162 124)"><rect x="133" y="116.5" width="58" height="15" rx="7.5" fill="#fbe9d6" stroke="#c58d5a"/><text x="162" y="127">dark energy</text></g>
+<g transform="rotate(-36 214 84)"><rect x="192" y="77" width="44" height="14" rx="7" fill="#fbe9d6" stroke="#c58d5a"/><text x="214" y="87" font-size="8">inflation</text></g></g></g>
+<text x="190" y="290" text-anchor="middle" font-size="10" fill="#2c6e66" stroke="#dff1ee" stroke-width="5" stroke-linejoin="round" paint-order="stroke">the holographic screen</text>
+</g></g>
+</svg>
