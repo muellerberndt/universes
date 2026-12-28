@@ -4,6 +4,8 @@
   const tabs = Array.from(document.querySelectorAll(".topic-nav [role=tab]"));
   const panels = Array.from(document.querySelectorAll(".topic-panel"));
   const chooser = document.getElementById("section-chooser");
+  // The Start tab keeps the page's own title, which is the one search engines show.
+  const pageTitle = document.title;
   // The baby universe shown in the single-level exhibits. A row of a comparison
   // board, or an exhibit's own chooser, selects it.
   window.ophTestedLevel = 7;
@@ -32,8 +34,8 @@
       tab.tabIndex = selected ? 0 : -1;
     }
     chooser.value = next.id;
-    document.title = tabs.find(t => t.getAttribute("aria-controls") === next.id).textContent +
-      " · Universes";
+    document.title = next.id === "sketch" ? pageTitle :
+      tabs.find(t => t.getAttribute("aria-controls") === next.id).textContent + " · Universes";
     window.dispatchEvent(new CustomEvent("oph:tab", {detail:{panel:next.id}}));
     requestAnimationFrame(() => {
       window.dispatchEvent(new Event("resize"));
