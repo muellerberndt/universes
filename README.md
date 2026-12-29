@@ -1,6 +1,10 @@
 # Universes
 
-## Janus observer spectra
+[Open the site](https://universes.floatingpragma.ai/) · [Observer Patch Holography](https://github.com/FloatingPragma/observer-patch-holography) · [Repair-network theory](https://philpapers.org/rec/MUEAAS-2)
+
+Ada lives on a holographic screen and thinks she lives in a box called spacetime. This site asks what scientists like her, and like us, would measure in holographic universes of different sizes, and what they would conclude. It compares five baby universes with the Level 202 OPH Universe and with our own, written for high-school readers. Observer Patch Holography is a concrete model of the simulation we inhabit, and this site shows it from the inside.
+
+## Earlier pages: observer spectra of an archived law
 
 [2+1D surface](atlas.html) · [Curved 3+1D](3d.html) · [Standard Model Candidates](standard-model.html) · [Release manifest](data/manifest.json) · [Reference law](readings.html#source-spec-5-65-80ca094d)
 
