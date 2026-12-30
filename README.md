@@ -6,7 +6,9 @@ Ada lives on a holographic screen and thinks she lives in a box called spacetime
 
 ## Earlier pages: observer spectra of an archived law
 
-[2+1D surface](atlas.html) · [Curved 3+1D](3d.html) · [Standard Model Candidates](standard-model.html) · [Release manifest](data/manifest.json) · [Reference law](readings.html#source-spec-5-65-80ca094d)
+The reference repair law of OPH is [level-indexed repair](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/level_indexed_repair/README.md). The pages below read the records of an earlier law and are kept for reference.
+
+[2+1D surface](atlas.html) · [Curved 3+1D](3d.html) · [Standard Model Candidates](standard-model.html) · [Release manifest](data/manifest.json) · [Specification of the archived law](readings.html#source-spec-5-65-80ca094d)
 
 **The released records show localized signals. No stable particle species or mass has been established.** The spectra measure consecutive observer readings. No duration in seconds, binding energy, physical speed or common clock has been calibrated here. The survey uses naturally occurring signals. The charge reversal, port rotation and middle-question controls also use prepared inputs.
 
